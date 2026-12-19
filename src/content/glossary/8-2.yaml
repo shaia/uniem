@@ -1,0 +1,15 @@
+# Terms first defined in lesson 8.2. One spelling per concept, course-wide; `reject` lists spellings that must not
+# appear in course text (lint-content enforces it).
+
+- id: continuity-equation
+  term: משוואת הרציפות
+  en: continuity equation
+  symbol: '\nabla\cdot\vec J = -\partial\rho/\partial t'
+  definition: שימור מטען מקומי. בצורה האינטגרלית, הזרם שיוצא ממשטח סגור שווה לקצב שבו קטן המטען שבתוכו, ∮J·dA = −dQ/dt. בצורה הדיפרנציאלית, ∇·J = −∂ρ/∂t. בזרם קבוע ∇·J = 0.
+  lesson: '8.2'
+
+- id: junction
+  term: צומת
+  en: junction (node)
+  definition: נקודה במעגל שבה נפגשים שלושה מוליכים או יותר. בזרם קבוע מטען לא נאגר בצומת, ולכן סכום הזרמים שנכנסים אליו שווה לסכום הזרמים שיוצאים ממנו. לא לבלבל עם צומת של גל עומד.
+  lesson: '8.2'

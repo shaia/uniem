@@ -1,0 +1,236 @@
+# Lesson 8.1 question bank: the comprehension ladder of "זרם וצפיפות זרם".
+# Every objective has ≥ 3 questions, one of them qualitative; the lesson climbs basic → mid → bagrut (exam level).
+# Strings may hold $inline$ / $$display$$ TeX and **bold**; lint-content and the build render them.
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed with src/physics/constants.ts (E_CHARGE = 1.6e-19, N_AVOGADRO = 6.02e23) by
+# .scratch/ch8/ladder.ts:
+#   electron-count: It/e = 2.0·5.0/1.6e-19 = 6.25e19 (It = 10; I/e = 1.25e19);
+#   nonuniform-j: J = J0 (s/R)², J0 = 6.0e6 A/m², R = 1.0 mm: I = πJ0R²/2 = 9.42 A (a midpoint sum of J·2πs ds gives
+#     9.425); uniform πR²J0 = 18.8; without the Jacobian, πR²J0/3 = 6.28; the mean J is J0/2;
+#   copper-drift: 1.5 A, 1.0 mm², n = 8.5e28: v = I/(neA) = 1.10e-4 m/s (A = 1 m²: 1.10e-10; A = 1e-3: 1.10e-7);
+#   lamp-delay: 3.0 m at 1.10e-4 m/s takes 2.72e4 s = 7.6 h; 3.0 m at c takes 1.0e-8 s;
+#   aluminium: n = 3·(2.70e3/0.027)·N_A = 1.81e29 m⁻³, d = 2.0 mm, I = 10 A: v = 1.10e-4 m/s (one electron per
+#     atom: 3.31e-4; diameter used as radius: 2.75e-5; density left in g/cm³, n/1000: 0.110).
+
+chapter: 8
+questions:
+  # ---------------------------------------------------------------- OBJ-8.1-1 current and current density, I as the flux of J
+  - id: Q-8.1-current-direction
+    type: vector
+    objectives: [OBJ-8.1-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      תיל נחושת ישר מונח לאורך הדף. מחברים את קצותיו למקור, ואלקטרוני ההולכה בתיל סוחפים בממוצע שמאלה (מערבה).
+      מה הכיוון של צפיפות הזרם $\vec J$ בתיל? (n = למעלה בדף, e = ימינה)
+    answer: e
+    correctFeedback: >-
+      נכון. צפיפות הזרם היא $\vec J = nq\vec v_d$, והמטען של אלקטרון שלילי, $q = -e$. לכן $\vec J$ פונה הפוך למהירות
+      הסחיפה של האלקטרונים: ימינה. זרם של מטען שלילי שמאלה הוא, מבחינת המטען שעובר, אותו דבר כמו זרם של מטען חיובי ימינה.
+    wrongFeedback: 'כתבו $\vec J = nq\vec v_d$ ושימו לב לסימן של $q$ לאלקטרון.'
+    wrong:
+      - dir: w
+        feedback: >-
+          זה כיוון התנועה של האלקטרונים, לא כיוון הזרם. ב-$\vec J = nq\vec v_d$ המטען $q = -e$ שלילי, והוא הופך את
+          הכיוון: הזרם פונה ימינה.
+        misconception: MC-8-current-follows-electrons
+      - dir: zero
+        feedback: >-
+          כל אלקטרון אכן נע מהר בכיוונים אקראיים, אבל צפיפות הזרם נקבעת על ידי מהירות **הסחיפה**, הממוצע של כולם, והיא
+          כאן שמאלה ושונה מאפס.
+    hints:
+      - 'מה הסימן של המטען של אלקטרון, ואיך הוא נכנס ל-$\vec J = nq\vec v_d$?'
+
+  - id: Q-8.1-electron-count
+    type: numeric
+    objectives: [OBJ-8.1-1]
+    level: basic
+    prompt: >-
+      בתיל עובר זרם קבוע $I = 2.0\,\text{A}$ במשך $5.0\,\text{s}$. כמה אלקטרונים עוברים בזמן הזה דרך חתך של התיל?
+      ($e = 1.6\cdot10^{-19}\,\text{C}$)
+    answer: 6.25e19
+    unit: ''
+    correctFeedback: >-
+      נכון. המטען שעובר הוא $Q = It = 2.0\cdot5.0 = 10\,\text{C}$, ומספר האלקטרונים $N = Q/e = 10/(1.6\cdot10^{-19}) = 6.25\cdot10^{19}$.
+      קולון אחד הוא כמעט $10^{19}$ אלקטרונים, ולכן זרם של אמפרים אחדים הוא כמות עצומה של נשאים.
+    wrongFeedback: 'זרם הוא מטען לזמן, $I = dQ/dt$. חשבו את המטען $Q = It$, ואז חלקו במטען של אלקטרון אחד.'
+    commonWrong:
+      - value: 10
+        feedback: 'זה המטען בקולון, $Q = It$. כדי לקבל מספר אלקטרונים חלקו אותו במטען של אלקטרון אחד.'
+      - value: 1.25e19
+        feedback: 'זה $I/e$, מספר האלקטרונים בשנייה אחת. הזרם זורם $5.0\,\text{s}$, וצריך לכפול גם בזמן.'
+    hints:
+      - 'כמה קולון עוברים ב-$5.0\,\text{s}$?'
+
+  - id: Q-8.1-oblique-cut
+    type: mc
+    objectives: [OBJ-8.1-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בתיל ישר שחתך הרוחב שלו $A$ עוברת צפיפות זרם אחידה $\vec J$ לאורך הציר, והזרם בתיל הוא $I$. חותכים את התיל במישור
+      נטוי, שהנורמל שלו יוצר זווית $\theta$ עם ציר התיל. מה הזרם דרך החתך הנטוי?
+    choices:
+      - text: '$I$, כמו דרך חתך ישר.'
+        correct: true
+        feedback: >-
+          נכון. החתך הנטוי הוא אליפסה ששטחה $A/\cos\theta$, והזרם הוא השטף $\int\vec J\cdot d\vec A = J\cdot\dfrac{A}{\cos\theta}\cdot\cos\theta = JA = I$.
+          השטח הגדול והזווית מתקזזים בדיוק. ובלי חישוב: כל נשא שעובר בחתך הישר עובר גם בחתך הנטוי, פעם אחת.
+      - text: '$I\cos\theta$, כי רק הרכיב של $\vec J$ בכיוון הנורמל נספר.'
+        feedback: >-
+          הרכיב הניצב אכן קטן פי $\cos\theta$, אבל שכחתם שהחתך הנטוי גדול יותר: שטחו $A/\cos\theta$. שני הגורמים
+          מתבטלים.
+      - text: '$I/\cos\theta$, כי שטח החתך הנטוי גדול יותר.'
+        feedback: >-
+          השטח אכן גדל פי $1/\cos\theta$, אבל הזרם הוא שטף: $\vec J\cdot d\vec A$, לא $J\,dA$. דרך משטח נטוי נספר רק
+          הרכיב הניצב של $\vec J$, שקטן פי $\cos\theta$.
+        misconception: MC-2-flux-ignores-angle
+      - text: 'אפס, כשהזווית $\theta$ קרובה ל-$90^\circ$, כי אז $\vec J$ כמעט מקביל לחתך.'
+        feedback: >-
+          כש-$\theta \to 90^\circ$ החתך הופך לאליפסה ארוכה מאוד, ששטחה $A/\cos\theta$ גדל בלי גבול, והמכפלה נשארת $JA$.
+          כל עוד החתך מנתק את התיל, כל הזרם עובר דרכו.
+    hints:
+      - 'מה השטח של חתך נטוי בזווית $\theta$ של גליל שחתך הרוחב שלו $A$?'
+
+  - id: Q-8.1-nonuniform-j
+    type: numeric
+    objectives: [OBJ-8.1-1]
+    level: bagrut
+    prompt: >-
+      בתיל גלילי ברדיוס $R = 1.0\,\text{mm}$ צפיפות הזרם פונה לאורך הציר, וגודלה תלוי במרחק $s$ מהציר:
+      $J(s) = J_0\,(s/R)^2$, עם $J_0 = 6.0\cdot10^{6}\,\text{A/m}^2$. מה הזרם הכולל בתיל?
+    answer: 9.42
+    unit: A
+    correctFeedback: >-
+      נכון. טבעת דקה ברדיוס $s$ וברוחב $ds$ היא אלמנט שטח $dA = 2\pi s\,ds$, ו-$\vec J$ ניצב לה:
+      $$I = \int_0^R J_0\frac{s^2}{R^2}\,2\pi s\,ds = \frac{2\pi J_0}{R^2}\cdot\frac{R^4}{4} = \frac{\pi J_0R^2}{2} = 9.42\,\text{A}$$
+      בדיקת גבולות: אילו $J$ היה אחיד, $J_0$, היינו מקבלים $\pi R^2J_0$; התוצאה היא חצי מזה, כי הצפיפות הממוצעת על
+      החתך היא $J_0/2$: רוב השטח נמצא קרוב לשפה, שם $J$ קרוב ל-$J_0$.
+    wrongFeedback: 'חלקו את החתך לטבעות דקות ברדיוס $s$. מה השטח של טבעת כזו, ומה הזרם דרכה?'
+    commonWrong:
+      - value: 18.8
+        feedback: 'זה $\pi R^2J_0$, כאילו הצפיפות $J_0$ בכל החתך. אבל $J$ קטן מ-$J_0$ בכל מקום חוץ מהשפה, ולכן הזרם קטן יותר.'
+      - value: 6.28
+        feedback: >-
+          זה $\pi R^2J_0/3$: מיצעתם את $(s/R)^2$ לאורך הרדיוס, $\int_0^1 x^2dx = 1/3$, כאילו לכל $s$ אותו משקל. אבל
+          טבעת רחוקה מהציר גדולה יותר, $dA = 2\pi s\,ds$, ולכן המשקל של $s$ גדול הוא $s$.
+        misconception: MC-0-area-element-no-jacobian
+    hints:
+      - '$I = \int\vec J\cdot d\vec A$, ובקואורדינטות גליליות אלמנט השטח של החתך הוא $2\pi s\,ds$.'
+
+  # ---------------------------------------------------------------- OBJ-8.1-2 J = nqv_d, and the drift speed in a metal
+  - id: Q-8.1-rank-drift
+    type: rank
+    objectives: [OBJ-8.1-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      ארבעה תילים עשויים מאותה מתכת, ולכן צפיפות הנשאים $n$ בכולם שווה. דרגו אותם לפי מהירות הסחיפה של האלקטרונים,
+      מהגדולה לקטנה.
+    items:
+      - { id: a, label: 'זרם $I$, שטח חתך $A$' }
+      - { id: b, label: 'זרם $2I$, שטח חתך $A$' }
+      - { id: c, label: 'זרם $I$, שטח חתך $2A$' }
+      - { id: d, label: 'זרם $2I$, שטח חתך $4A$' }
+    order: [b, a, [c, d]]
+    correctFeedback: >-
+      נכון. $I = nev_dA$, ולכן $v_d = \dfrac{I}{neA} \propto \dfrac IA$: היחסים הם $2$, $1$, $\tfrac12$, $\tfrac12$. מהירות
+      הסחיפה נקבעת על ידי צפיפות הזרם $J = I/A$, לא על ידי הזרם לבדו.
+    wrongFeedback: 'כתבו $I = nev_dA$ ובודדו את $v_d$. מה היחס $I/A$ בכל תיל?'
+    hints:
+      - 'באותה מתכת $v_d$ פרופורציונית לצפיפות הזרם $J = I/A$.'
+
+  - id: Q-8.1-copper-drift
+    type: numeric
+    objectives: [OBJ-8.1-2]
+    level: mid
+    prompt: >-
+      בתיל נחושת ששטח החתך שלו $1.0\,\text{mm}^2$ עובר זרם $1.5\,\text{A}$. צפיפות אלקטרוני ההולכה בנחושת היא
+      $n = 8.5\cdot10^{28}\,\text{m}^{-3}$, והמטען של כל אחד $e = 1.6\cdot10^{-19}\,\text{C}$. מה מהירות הסחיפה שלהם?
+    answer: 1.10e-4
+    unit: m/s
+    correctFeedback: >-
+      נכון. $v_d = \dfrac{I}{neA} = \dfrac{1.5}{8.5\cdot10^{28}\cdot1.6\cdot10^{-19}\cdot1.0\cdot10^{-6}} = 1.10\cdot10^{-4}\,\text{m/s}$,
+      בערך עשירית מילימטר בשנייה. המהירות קטנה כל כך כי הנשאים רבים כל כך: כל מילימטר מעוקב של נחושת מכיל כ-$10^{20}$
+      אלקטרוני הולכה.
+    wrongFeedback: 'הזרם הוא $I = JA = nev_dA$. בודדו את $v_d$, והמירו את השטח למטרים רבועים.'
+    commonWrong:
+      - value: 1.10e-7
+        feedback: 'המרתם $1\,\text{mm}^2$ ל-$10^{-3}\,\text{m}^2$. מילימטר הוא $10^{-3}\,\text{m}$, ולכן מילימטר רבוע הוא $10^{-6}\,\text{m}^2$.'
+      - value: 1.10e-10
+        feedback: 'השמטתם את השטח, כלומר חישבתם $J/(ne)$ עם $J = I$. צפיפות הזרם היא זרם **לשטח**: $J = I/A$.'
+    hints:
+      - 'כמה מטרים רבועים יש במילימטר רבוע?'
+
+  - id: Q-8.1-lamp-delay
+    type: twotier
+    objectives: [OBJ-8.1-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נורה מחוברת למתג בתיל נחושת באורך $3.0\,\text{m}$, ומהירות הסחיפה בתיל היא כ-$10^{-4}\,\text{m/s}$. כמה זמן עובר
+      מהרגע שסוגרים את המתג עד שהנורה נדלקת?
+    choices:
+      - text: 'פחות ממיליונית שנייה: כמעט מיד.'
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: 'כשמונה שעות, הזמן שלוקח לאלקטרונים לעבור $3.0\,\text{m}$ במהירות הסחיפה.'
+        feedback: >-
+          חשבון הזמן נכון, $3.0/(1.1\cdot10^{-4}) = 2.7\cdot10^4\,\text{s}$, אבל הוא עונה על שאלה אחרת: כמה זמן לוקח
+          לאלקטרון מסוים להגיע מהמתג לנורה. הנורה לא מחכה לאלקטרון הזה.
+        misconception: MC-8-drift-is-signal-speed
+      - text: 'כמה שניות, כי האלקטרונים צריכים להאיץ ממנוחה עד מהירות הסחיפה.'
+        feedback: >-
+          ההגעה למהירות הסחיפה קצרה מאוד: בין התנגשויות עוברים כ-$10^{-14}\,\text{s}$. וחוץ מזה, זה לא מה שמעכב את
+          הנורה.
+    reasons:
+      - text: >-
+          כשסוגרים את המתג, השדה החשמלי לאורך התיל נבנה במהירות קרובה למהירות האור, והאלקטרונים שכבר נמצאים בחוט הלהט
+          של הנורה מתחילים לסחוף מיד. הם, לא האלקטרונים מהמתג, נושאים את הזרם בנורה.
+        correct: true
+        feedback: >-
+          זה הנימוק. התיל מלא בנשאים לכל אורכו. כמו מים בצינור מלא: כשפותחים את הברז, המים יוצאים בקצה מיד, אף שכל טיפה
+          זזה לאט.
+      - text: 'האלקטרונים נעים בתיל במהירות האור, ולכן הם מגיעים לנורה מיד.'
+        feedback: >-
+          מהירות הסחיפה היא כ-$10^{-4}\,\text{m/s}$, רחוקה מאוד ממהירות האור. מה שמתפשט במהירות קרובה למהירות האור הוא
+          השינוי בשדה, לא האלקטרונים.
+        misconception: MC-8-drift-is-signal-speed
+      - text: 'האלקטרונים הראשונים שיוצאים מהמתג נעים הרבה יותר מהר ממהירות הסחיפה הממוצעת.'
+        feedback: >-
+          אין "אלקטרונים ראשונים" שנוסעים לנורה. כל הנשאים לאורך התיל מתחילים לסחוף כמעט באותו רגע, כולם באותה מהירות
+          סחיפה קטנה.
+        misconception: MC-8-drift-is-signal-speed
+    hints:
+      - 'האם יש אלקטרוני הולכה בחוט הלהט של הנורה עוד לפני שסוגרים את המתג?'
+
+  - id: Q-8.1-aluminium-drift
+    type: numeric
+    objectives: [OBJ-8.1-2]
+    level: bagrut
+    prompt: >-
+      העריכו את מהירות הסחיפה בתיל אלומיניום שקוטרו $2.0\,\text{mm}$ ועובר בו זרם $10\,\text{A}$. הצפיפות של אלומיניום
+      $2.70\,\text{g/cm}^3$, המסה המולרית שלו $27.0\,\text{g/mol}$, וכל אטום תורם $3$ אלקטרוני הולכה.
+      ($N_A = 6.02\cdot10^{23}\,\text{mol}^{-1}$, $e = 1.6\cdot10^{-19}\,\text{C}$)
+    answer: 1.10e-4
+    unit: m/s
+    correctFeedback: >-
+      נכון. צפיפות האטומים היא $\dfrac{2.70\cdot10^3\,\text{kg/m}^3}{0.0270\,\text{kg/mol}}\cdot6.02\cdot10^{23} = 6.02\cdot10^{28}\,\text{m}^{-3}$,
+      ולכן $n = 3\cdot6.02\cdot10^{28} = 1.81\cdot10^{29}\,\text{m}^{-3}$. שטח החתך $\pi(1.0\cdot10^{-3})^2 = 3.14\cdot10^{-6}\,\text{m}^2$, ו-
+      $$v_d = \frac{I}{neA} = \frac{10}{1.81\cdot10^{29}\cdot1.6\cdot10^{-19}\cdot3.14\cdot10^{-6}} = 1.10\cdot10^{-4}\,\text{m/s}$$
+      שוב עשירית מילימטר בשנייה, כמו בנחושת: בכל מתכת $n$ הוא בסדר גודל של $10^{29}\,\text{m}^{-3}$, כאטום אחד או
+      כמה אלקטרונים לכל אטום.
+    wrongFeedback: >-
+      שלבים: צפיפות האטומים היא הצפיפות חלקי המסה המולרית, כפול $N_A$ (ביחידות SI); כפלו במספר האלקטרונים לאטום;
+      ואז $v_d = I/(neA)$ עם הרדיוס, חצי הקוטר.
+    commonWrong:
+      - value: 3.31e-4
+        feedback: 'לקחתם אלקטרון הולכה אחד לכל אטום. באלומיניום כל אטום תורם שלושה, ולכן $n$ גדול פי 3 ו-$v_d$ קטנה פי 3.'
+      - value: 2.75e-5
+        feedback: 'השתמשתם בקוטר, $2.0\,\text{mm}$, כרדיוס. השטח יצא גדול פי 4, והמהירות קטנה פי 4.'
+      - value: 0.110
+        feedback: 'צפיפות האטומים יצאה קטנה פי 1000: הצבתם את הצפיפות ב-$\text{g/cm}^3$ והמסה המולרית ב-$\text{kg/mol}$. $2.70\,\text{g/cm}^3 = 2.70\cdot10^3\,\text{kg/m}^3$.'
+    hints:
+      - 'כמה מולים יש במטר מעוקב של אלומיניום?'
+      - 'הרדיוס הוא חצי הקוטר.'

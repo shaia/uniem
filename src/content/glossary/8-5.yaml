@@ -1,0 +1,19 @@
+# Terms first defined in lesson 8.5. One spelling per concept, course-wide; `reject` lists spellings that must not
+# appear in course text (lint-content enforces it).
+
+- id: emf
+  term: כוח אלקטרו־מניע (כא״מ)
+  en: electromotive force (emf)
+  symbol: '\mathcal E'
+  unit: V
+  definition: העבודה ליחידת מטען שמקור עושה על המטען שעובר דרכו, בכוח שאינו אלקטרוסטטי (כימי בסוללה). למרות השם זה לא כוח, ויחידתו וולט. מקור אידאלי שומר על הפרש פוטנציאל ℰ בין ההדקים שלו בכל זרם.
+  reject: [כוח אלקטרומניע]
+  lesson: '8.5'
+
+- id: internal-resistance
+  term: התנגדות פנימית
+  en: internal resistance
+  symbol: 'r'
+  unit: Ω
+  definition: ההתנגדות של מקור אמיתי עצמו. מתארים אותו כמקור אידאלי ℰ בטור עם r, ולכן מתח ההדקים הוא V = ℰ − Ir כשהמקור נותן זרם I.
+  lesson: '8.5'

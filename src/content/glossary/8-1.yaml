@@ -1,0 +1,32 @@
+# Terms first defined in lesson 8.1. One spelling per concept, course-wide; `reject` lists spellings that must not
+# appear in course text (lint-content enforces it).
+
+- id: electric-current
+  term: זרם חשמלי
+  en: electric current
+  symbol: 'I = dQ/dt'
+  unit: A
+  definition: קצב המעבר של מטען דרך משטח, I = dQ/dt, בכיוון שנבחר לנורמל של המשטח. זה השטף של צפיפות הזרם דרך המשטח, I = ∫J·dA, ולכן הוא סקלר עם סימן. יחידתו אמפר, קולון לשנייה.
+  lesson: '8.1'
+
+- id: current-density
+  term: צפיפות זרם
+  en: current density
+  symbol: '\vec J = nq\vec v_d'
+  unit: A/m²
+  definition: שדה וקטורי שגודלו הזרם ליחידת שטח של משטח שניצב לו, וכיוונו כיוון התנועה של מטען חיובי. לנשאים בצפיפות n, במטען q ובמהירות סחיפה v, J = nqv. הזרם דרך משטח הוא השטף של J דרכו.
+  lesson: '8.1'
+
+- id: drift-velocity
+  term: מהירות סחיפה
+  en: drift velocity
+  symbol: '\vec v_d'
+  unit: m/s
+  definition: המהירות הממוצעת של נשאי המטען במוליך, הממוצע על פני כל הנשאים. בלי שדה היא אפס, אף שכל נשא נע מהר; בשדה היא קטנה מאוד, במתכות בסדר גודל של עשירית מילימטר בשנייה.
+  lesson: '8.1'
+
+- id: charge-carrier
+  term: נשא מטען
+  en: charge carrier
+  definition: חלקיק טעון שחופשי לנוע בחומר ונושא את הזרם, כמו אלקטרון הולכה במתכת, יון בתמיסה או חור במוליך למחצה. הצפיפות שלו n והמטען שלו q קובעים את צפיפות הזרם.
+  lesson: '8.1'

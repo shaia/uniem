@@ -1,0 +1,14 @@
+# Misconceptions first detected in lesson 8.2 (משוואת הרציפות). Each is detected by at least one distractor and has
+# a remedy; no anchors until the lesson is written.
+
+- id: MC-8-current-used-up
+  title: הזרם נגמר בנגד
+  belief: נגד או נורה צורכים חלק מהזרם, ולכן הזרם שיוצא מהם קטן מהזרם שנכנס אליהם.
+  truth: בזרם קבוע מטען לא נאגר בשום מקום, ולכן הזרם שנכנס לכל רכיב שווה לזרם שיוצא ממנו. מה שהנגד ממיר לחום הוא אנרגיה, לא מטען.
+  remedy: { lesson: '8.2', label: 'שיעור 8.2: זרם קבוע ושימור מטען' }
+
+- id: MC-8-continuity-sign
+  title: מטען מצטבר במקום שהזרם יוצא ממנו
+  belief: במקום שבו הדיברגנץ של צפיפות הזרם חיובי, כלומר זרם נטו יוצא, צפיפות המטען גדלה.
+  truth: משוואת הרציפות היא ∇·J = −∂ρ/∂t. זרם נטו שיוצא מנפח לוקח ממנו מטען, ולכן במקום שבו ∇·J חיובי צפיפות המטען קטנה.
+  remedy: { lesson: '8.2', label: 'שיעור 8.2: הסימן במשוואת הרציפות' }

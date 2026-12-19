@@ -1,0 +1,40 @@
+# Terms first defined in lesson 8.3. One spelling per concept, course-wide; `reject` lists spellings that must not
+# appear in course text (lint-content enforces it).
+
+- id: drude-model
+  term: מודל דרודה
+  en: Drude model
+  definition: מודל קלאסי של הולכה במתכת. אלקטרוני ההולכה נעים בחופשיות ומתנגשים ביונים, ואחרי כל התנגשות כיוון התנועה אקראי. השדה מוסיף בממוצע מהירות qEτ/m, ומכאן J = σE עם σ = nq²τ/m.
+  lesson: '8.3'
+
+- id: mean-free-time
+  term: זמן בין התנגשויות
+  en: mean free time
+  symbol: '\tau'
+  unit: s
+  definition: הזמן הממוצע בין שתי התנגשויות של נשא מטען במודל דרודה. במתכות בטמפרטורת החדר הוא בסדר גודל של 10⁻¹⁴ שניות.
+  lesson: '8.3'
+
+- id: conductivity
+  term: מוליכות
+  en: conductivity
+  symbol: '\sigma'
+  unit: S/m
+  definition: המקדם בחוק אוהם המקומי, J = σE. תכונה של החומר, לא של הגוף; במודל דרודה σ = nq²τ/m. יחידתה סימנס למטר, כלומר 1/(Ω·m).
+  lesson: '8.3'
+
+- id: resistivity
+  term: התנגדות סגולית
+  en: resistivity
+  symbol: '\rho = 1/\sigma'
+  unit: Ω·m
+  definition: ההפכי של המוליכות, ρ = 1/σ, ולכן E = ρJ. תכונה של החומר; בנחושת בטמפרטורת החדר היא כ-1.7·10⁻⁸ Ω·m.
+  reject: [התנגדות ספציפית]
+  lesson: '8.3'
+
+- id: ohms-law
+  term: חוק אוהם
+  en: Ohm's law
+  symbol: '\vec J = \sigma\vec E'
+  definition: בצורה המקומית J = σE עם מוליכות שלא תלויה בשדה; לגוף שלם V = IR עם התנגדות קבועה. זו תכונה של חומרים מסוימים בתנאים קבועים, לא חוק טבע כללי.
+  lesson: '8.3'

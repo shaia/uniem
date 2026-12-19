@@ -1,0 +1,9 @@
+# Terms first defined in lesson 8.6. One spelling per concept, course-wide; `reject` lists spellings that must not
+# appear in course text (lint-content enforces it).
+
+- id: kirchhoff-laws
+  term: חוקי קירכהוף
+  en: Kirchhoff's laws
+  definition: שני כללים לפתרון רשתות בזרם קבוע. חוק הצמתים, סכום הזרמים שנכנסים לצומת שווה לסכום היוצאים, נובע משימור מטען. חוק הלולאות, סכום השינויים בפוטנציאל סביב כל לולאה סגורה הוא אפס, נובע מכך שהשדה האלקטרוסטטי משמר.
+  reject: [חוקי קירכוף]
+  lesson: '8.6'

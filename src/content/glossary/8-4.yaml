@@ -1,0 +1,24 @@
+# Terms first defined in lesson 8.4. One spelling per concept, course-wide; `reject` lists spellings that must not
+# appear in course text (lint-content enforces it).
+
+- id: resistance
+  term: התנגדות
+  en: resistance
+  symbol: 'R = V/I'
+  unit: Ω
+  definition: היחס בין הפרש הפוטנציאל על גוף מוליך לזרם שעובר בו. תכונה של הגוף, כלומר של החומר ושל הגאומטריה; לתיל אחיד R = ρL/A. יחידתה אוהם, וולט לאמפר.
+  lesson: '8.4'
+
+- id: resistor
+  term: נגד
+  en: resistor
+  definition: רכיב מעגל שההתנגדות שלו קבועה וידועה. במעגל מרוכז מתייחסים אליו כרכיב שהמתח עליו V = IR, לפי מוסכמת הסימנים הפסיבית.
+  lesson: '8.4'
+
+- id: joule-heating
+  term: חימום ג׳אול
+  en: Joule heating
+  symbol: 'P = I^2R'
+  unit: W
+  definition: ההמרה של אנרגיה חשמלית לחום במוליך. צפיפות ההספק היא J·E, ובנגד ההספק הכולל הוא P = IV = I²R = V²/R. השדה עושה עבודה על הנשאים, וההתנגשויות מעבירות אותה לסריג.
+  lesson: '8.4'

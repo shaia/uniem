@@ -1,0 +1,470 @@
+# Chapter 8 review problems (שאלות חזרה): a scenario with lettered parts (א, ב, ג…), 25 points each, climbing
+# basic → mid → bagrut (exam level). Each problem joins objectives from at least two lessons, and the four together
+# touch every lesson: 1 (8.1, 8.3, 8.4), 2 (8.2, 8.4), 3 (8.4, 8.5, 8.6), 4 (8.5, 8.6). Open parts carry ≥ 13 of the
+# 25 points, the first part is auto-graded, and the last part is a symbolic result with a limit check. Open parts
+# follow the course format: law → manipulation → limit → units → substitution → result.
+#   1: numeric 4, numeric 4, open 9, open 8: open 17
+#   2: mc 4, numeric 5, open 8, open 8: open 16
+#   3: numeric 4, numeric 5, open 8, open 8: open 16
+#   4: mc 4, numeric 5, open 9, open 7: open 16
+# Every Kirchhoff solution states the assumed direction of each branch current before it writes an equation.
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed with src/physics/constants.ts (E_CHARGE = 1.6e-19, M_ELECTRON = 9.11e-31,
+# EPS0 = 1/(4πK)) by .scratch/ch8/review.ts; every network twice, by node analysis (circuit.ts) and by mesh currents:
+#   1: L = 10 m, A = 1.0 mm², I = 2.0 A, n = 8.5e28, ρ = 1.68e-8: v_d = 1.47e-4 m/s (A as 1e-3 m²: 1.47e-7);
+#      J = 2.0e6 A/m², E = ρJ = 0.0336 V/m (J/ρ = 1.19e14; V = IR = 0.336 V); τ = m/(ρne²) = 2.49e-14 s, and
+#      eEτ/m = 1.47e-4 reproduces v_d; P = I²R = 0.672 W = J·E·AL = (eEv_d)(nAL);
+#   2: coax a = 0.50 mm, b = 2.5 mm, L = 100 m, ρ = 1.0e12 Ω·m, κ = 2.3, V0 = 500 V: R = ρ ln(b/a)/(2πL) = 2.56e9 Ω
+#      (a sum over thin shells agrees; ρ(b − a)/(2πaL) = 6.37e9; ρ ln5/(πL) = 5.12e9; mean radius 2.12e9);
+#      I = 1.95e-7 A; C = 2πκε0L/ln(b/a) = 7.95e-9 F, RC = ρκε0 = 20.4 s (with 8.85e-12 also 20.4); thin-gap limit
+#      ρd/(2πaL) matches the exact formula to 0.1% at d = 1 μm; in a metal ρε0 = 1.5e-19 s;
+#   3: ℰ = 12 V, r = 0.80 Ω, R = 4.0 Ω: I = 2.5 A (ℰ/R = 3.0; ℰ/r = 15), P = 25 W (ℰI = 30; ℰ²/R = 36; I²r = 5.0);
+#      P_max = ℰ²/(4r) = 45 W at R = r; two batteries in parallel on 4.0 Ω: node analysis 2.73 A = ℰ/(R + r/2), each
+#      battery 1.36 A; R → 0: 2ℰ/r = 30 A;
+#   4: ℰ1 = 18 V with R1 = 3.0 Ω, ℰ2 = 6.0 V with R2 = 2.0 Ω, R3 = 6.0 Ω: V_a = 9.0 V (Millman's formula agrees),
+#      I1 = 3.0 A, I2 = −1.5 A, I3 = 1.5 A (mesh currents 3.0 and 1.5); superposition 1.0 + 0.5 (difference 0.5);
+#      ℰ1/(R1 + R3) = 2.0; (ℰ1 + ℰ2)/(R1 + R2 + R3) = 2.18; powers: ℰ1I1 = 54 W = 27 + 4.5 + 13.5 + 9.0 (into ℰ2);
+#      I2 = 0 when ℰ2 = ℰ1R3/(R1 + R3) = 12 V (node analysis gives I2 = 0 there); R3 → ∞: V_a = 10.8 V.
+
+chapter: 8
+questions:
+  # ------------------------------------------------------------ 1: one copper wire, from drift speed to Joule heating
+  - id: Q-8-bagrut-1
+    type: bagrut
+    title: תיל נחושת מבפנים
+    prompt: >-
+      תיל נחושת באורך $L = 10\,\text{m}$ ושטח חתך $A = 1.0\,\text{mm}^2$ נושא זרם קבוע $I = 2.0\,\text{A}$, המפולג באופן
+      אחיד על החתך. בנחושת צפיפות אלקטרוני ההולכה $n = 8.5\cdot10^{28}\,\text{m}^{-3}$ וההתנגדות הסגולית
+      $\rho = 1.68\cdot10^{-8}\,\Omega\cdot\text{m}$. ($e = 1.6\cdot10^{-19}\,\text{C}$, $m_e = 9.11\cdot10^{-31}\,\text{kg}$)
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        level: basic
+        objectives: [OBJ-8.1-2]
+        prompt: מה מהירות הסחיפה של אלקטרוני ההולכה בתיל?
+        answer: 1.47e-4
+        unit: m/s
+        correctFeedback: >-
+          נכון. $v_d = \dfrac{I}{neA} = \dfrac{2.0}{8.5\cdot10^{28}\cdot1.6\cdot10^{-19}\cdot1.0\cdot10^{-6}} = 1.47\cdot10^{-4}\,\text{m/s}$:
+          כדי לעבור את כל התיל אלקטרון צריך כמעט 19 שעות.
+        wrongFeedback: '$I = nev_dA$. בודדו את $v_d$, עם השטח במטרים רבועים.'
+        commonWrong:
+          - value: 1.47e-7
+            feedback: 'המרתם $1.0\,\text{mm}^2$ ל-$10^{-3}\,\text{m}^2$. מילימטר רבוע הוא $10^{-6}\,\text{m}^2$.'
+        hints:
+          - '$1\,\text{mm}^2 = 10^{-6}\,\text{m}^2$.'
+
+      - label: ב
+        type: numeric
+        points: 4
+        level: mid
+        objectives: [OBJ-8.4-1]
+        prompt: מה גודל השדה החשמלי בתוך התיל?
+        answer: 0.0336
+        unit: V/m
+        correctFeedback: >-
+          נכון. $J = I/A = 2.0\cdot10^{6}\,\text{A/m}^2$, ולפי חוק אוהם המקומי $E = \rho J = 1.68\cdot10^{-8}\cdot2.0\cdot10^{6} = 0.0336\,\text{V/m}$.
+          אותו דבר מהתיל כולו: $R = \rho L/A = 0.168\,\Omega$, $V = IR = 0.336\,\text{V}$, ו-$E = V/L$. שדה חלש מאוד,
+          ובכל זאת מניע זרם של אמפרים, כי הנשאים רבים כל כך.
+        wrongFeedback: 'חוק אוהם המקומי: $\vec E = \rho\vec J$, עם $J = I/A$.'
+        commonWrong:
+          - value: 0.336
+            feedback: 'זה המתח על כל התיל, $V = IR$, בוולט. השדה הוא מתח ליחידת אורך: חלקו ב-$L = 10\,\text{m}$.'
+          - value: 1.19e14
+            feedback: 'חישבתם $J/\rho$. מ-$J = \sigma E$ ו-$\sigma = 1/\rho$ נקבל $E = \rho J$: ההתנגדות הסגולית במונה.'
+        hints:
+          - 'חשבו קודם את צפיפות הזרם.'
+
+      - label: ג
+        type: open
+        points: 9
+        level: bagrut
+        standalone: false
+        objectives: [OBJ-8.3-1, OBJ-8.3-2]
+        prompt: >-
+          (1) במודל דרודה, גזרו את מהירות הסחיפה ואת המוליכות $\sigma$ בעזרת הזמן הממוצע בין התנגשויות $\tau$.
+
+          (2) חשבו את $\tau$ בנחושת מהנתונים.
+
+          (3) בדקו שהמהירות $e E\tau/m_e$, עם השדה מחלק ב, נותנת את מהירות הסחיפה של חלק א. הסבירו למה זו בדיקה של
+          עקביות ולא תוצאה חדשה.
+        hints:
+          - 'מה המהירות הממוצעת שאלקטרון צבר מהשדה מאז ההתנגשות האחרונה שלו?'
+          - '$\sigma = 1/\rho$.'
+        solution:
+          - { kind: law, text: 'מודל דרודה: בין התנגשויות האלקטרון מאיץ ב-$\vec a = -e\vec E/m_e$, ואחרי כל התנגשות כיוון מהירותו אקראי. בממוצע, הזמן מאז ההתנגשות האחרונה הוא $\tau$.' }
+          - { kind: manipulation, text: 'מיצוע על האלקטרונים: התרומה האקראית מתאפסת, ונשאר $\vec v_d = -\dfrac{e\vec E\tau}{m_e}$. אז $\vec J = n(-e)\vec v_d = \dfrac{ne^2\tau}{m_e}\vec E$, כלומר $\sigma = \dfrac{ne^2\tau}{m_e}$, וחוק אוהם המקומי $\vec J = \sigma\vec E$.' }
+          - { kind: manipulation, text: 'מכאן $\tau = \dfrac{m_e\sigma}{ne^2} = \dfrac{m_e}{\rho ne^2}$.' }
+          - { kind: limit, text: 'בגבול $\tau \to \infty$, בלי התנגשויות, $\sigma \to \infty$: מוליך מושלם, שבו כל שדה מאיץ את הנשאים בלי הגבלה. וכש-$\tau \to 0$, $\sigma \to 0$: מבודד.' }
+          - { kind: units, text: '$\dfrac{\text{kg}}{\Omega\cdot\text{m}\cdot\text{m}^{-3}\cdot\text{C}^2} = \dfrac{\text{kg}\cdot\text{m}^2}{\Omega\cdot\text{C}^2}$, ועם $\Omega = \text{kg}\cdot\text{m}^2/(\text{s}\cdot\text{C}^2)$ זה $\text{s}$.' }
+          - { kind: substitution, text: '$\tau = \dfrac{9.11\cdot10^{-31}}{1.68\cdot10^{-8}\cdot8.5\cdot10^{28}\cdot(1.6\cdot10^{-19})^2} = 2.49\cdot10^{-14}\,\text{s}$. ואז $\dfrac{eE\tau}{m_e} = \dfrac{1.6\cdot10^{-19}\cdot0.0336\cdot2.49\cdot10^{-14}}{9.11\cdot10^{-31}} = 1.47\cdot10^{-4}\,\text{m/s}$, כמו בחלק א.' }
+          - { kind: result, text: '$v_d = eE\tau/m_e$, $\sigma = ne^2\tau/m_e$, ובנחושת $\tau = 2.49\cdot10^{-14}\,\text{s}$. ההתאמה לחלק א לא בודקת את המודל: $\tau$ חושב מאותם $\rho$ ו-$n$, ולכן היא בודקת רק שהחשבון עקבי. את המודל בודקים מול מדידה בלתי תלויה, כמו התלות בטמפרטורה.' }
+        rubric:
+          - text: 'גזרתי $v_d = eE\tau/m_e$ ממיצוע על התנגשויות, ומשם $\sigma = ne^2\tau/m_e$.'
+          - text: 'חישבתי $\tau = m_e/(\rho ne^2) = 2.49\cdot10^{-14}\,\text{s}$ ובדקתי שהיחידות הן שניות.'
+          - text: 'בדקתי שמהירות הסחיפה מהמודל שווה לזו של חלק א, והסברתי למה זו בדיקת עקביות בלבד.'
+          - text: 'בדקתי את הגבולות $\tau \to \infty$ ו-$\tau \to 0$.'
+
+      - label: ד
+        type: open
+        points: 8
+        level: bagrut
+        objectives: [OBJ-8.4-2, OBJ-8.1-2]
+        prompt: >-
+          (1) בטאו את ההספק שמתפזר בתיל בעזרת $I$, $\rho$, $L$ ו-$A$, בשלוש דרכים: מ-$I^2R$; מצפיפות ההספק
+          $\vec J\cdot\vec E$ כפול נפח התיל; ומההספק שהשדה מעביר לכל נשא, כפול מספר הנשאים בתיל. הראו שהשלוש שוות.
+
+          (2) בדקו את התוצאה בגבול $\rho \to 0$ בזרם קבוע, ובדקו יחידות.
+
+          (3) חשבו את ההספק.
+        hints:
+          - 'השדה מפעיל על כל נשא כוח $eE$, והנשא זז בממוצע במהירות $v_d$.'
+          - 'מספר הנשאים בתיל הוא $nAL$.'
+        solution:
+          - { kind: law, text: 'הספק בנגד: $P = I^2R$ עם $R = \rho L/A$. צפיפות הספק: $p = \vec J\cdot\vec E$. הספק של כוח על נשא: $\vec F\cdot\vec v_d$.' }
+          - { kind: manipulation, text: 'דרך ראשונה: $P = I^2\rho L/A$. דרך שנייה: $J = I/A$ ו-$E = \rho J$ אחידים בתיל, ולכן $P = JE\cdot AL = \dfrac{I}{A}\cdot\dfrac{\rho I}{A}\cdot AL = \dfrac{I^2\rho L}{A}$.' }
+          - { kind: manipulation, text: 'דרך שלישית: על כל נשא השדה עושה עבודה בהספק $eEv_d$ (הכוח והמהירות הממוצעת באותו כיוון). יש $nAL$ נשאים: $P = eEv_d\cdot nAL = (nev_dA)\cdot EL = I\cdot EL = IV$, ועם $V = EL = \rho IL/A$ זה שוב $I^2\rho L/A$. השדה נותן לנשאים אנרגיה, וההתנגשויות מעבירות אותה לסריג באותו קצב: מהירות הסחיפה לא גדלה, והתיל מתחמם.' }
+          - { kind: limit, text: 'כש-$\rho \to 0$ בזרם קבוע, $P \to 0$: במוליך מושלם הזרם זורם בלי שדה ובלי חימום. וגם $L \to 0$ נותן $P \to 0$, ו-$A \to \infty$ מקטין את $J$ ואת ההספק.' }
+          - { kind: units, text: '$\text{A}^2\cdot\Omega\cdot\text{m}\cdot\text{m}/\text{m}^2 = \text{A}^2\cdot\Omega = \text{A}\cdot\text{V} = \text{W}$.' }
+          - { kind: substitution, text: '$P = \dfrac{2.0^2\cdot1.68\cdot10^{-8}\cdot10}{1.0\cdot10^{-6}} = 0.672\,\text{W}$; ובדרך השלישית $1.6\cdot10^{-19}\cdot0.0336\cdot1.47\cdot10^{-4}\cdot8.5\cdot10^{28}\cdot10^{-5} = 0.672\,\text{W}$.' }
+          - { kind: result, text: '$P = \dfrac{I^2\rho L}{A} = 0.672\,\text{W}$, באותה תוצאה בשלוש הדרכים. האנרגיה באה מהעבודה של השדה על הנשאים, לא מהאנרגיה הקינטית שלהם.' }
+        rubric:
+          - text: 'קיבלתי $P = I^2\rho L/A$ מ-$I^2R$ ומ-$\vec J\cdot\vec E$ כפול הנפח.'
+          - text: 'חישבתי את ההספק לנשא, $eEv_d$, כפלתי ב-$nAL$, והראיתי שזה $IV$.'
+          - text: 'בדקתי את הגבול $\rho \to 0$ ואת היחידות.'
+          - text: 'חישבתי $0.672\,\text{W}$.'
+
+  # ------------------------------------------------------------ 2: a leaky coaxial cable
+  - id: Q-8-bagrut-2
+    type: bagrut
+    title: כבל קואקסיאלי דולף
+    prompt: >-
+      כבל קואקסיאלי באורך $L = 100\,\text{m}$: מוליך פנימי ברדיוס $a = 0.50\,\text{mm}$ ומעטפת מוליכה ברדיוס
+      $b = 2.5\,\text{mm}$. ביניהם מבודד לא מושלם, בעל התנגדות סגולית $\rho = 1.0\cdot10^{12}\,\Omega\cdot\text{m}$ וקבוע
+      דיאלקטרי $\kappa = 2.3$. המוליכים עצמם מוליכים מצוינים, וכל אחד מהם שווה פוטנציאל. מחברים בין המוליכים מתח
+      $V_0 = 500\,\text{V}$, ודרך המבודד זורם זרם דליפה רדיאלי. הזניחו את השפעת הקצוות.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        level: basic
+        qualitative: true
+        objectives: [OBJ-8.2-2]
+        prompt: 'במצב קבוע, איך תלויה צפיפות זרם הדליפה במבודד במרחק $s$ מהציר?'
+        choices:
+          - text: '$J \propto 1/s$: הזרם דרך כל גליל ברדיוס $s$ זהה, והשטח שלו $2\pi sL$.'
+            correct: true
+            feedback: >-
+              נכון. במצב קבוע $\nabla\cdot\vec J = 0$, ולכן בין שני גלילים, ברדיוסים $s_1$ ו-$s_2$, לא מצטבר מטען: אותו זרם
+              $I$ חוצה כל גליל. $J = \dfrac{I}{2\pi sL}$.
+          - text: '$J$ אחיד, כי המבודד אחיד.'
+            feedback: >-
+              אילו $J$ היה אחיד, דרך גליל גדול יותר היה עובר זרם גדול יותר, ומטען היה נעלם בין הגלילים. החומר אחיד, אבל
+              הגאומטריה לא: השטח גדל עם $s$.
+          - text: '$J \propto 1/s^2$, כמו שדה של מטען נקודתי.'
+            feedback: 'הדליפה יוצאת מקו, לא מנקודה. השטח של גליל גדל כמו $s$, לא כמו $s^2$.'
+          - text: 'הזרם קטן ככל שמתרחקים מהציר, כי המבודד "בולע" חלק ממנו בדרך.'
+            feedback: 'המבודד לא צורך מטען. במצב קבוע כל מה שנכנס לשכבה גלילית יוצא ממנה, ולכן הזרם (לא צפיפות הזרם) קבוע.'
+            misconception: MC-8-current-used-up
+        hints:
+          - 'במצב קבוע, האם יכול להצטבר מטען בין שני גלילים ברדיוסים שונים?'
+
+      - label: ב
+        type: numeric
+        points: 5
+        level: mid
+        objectives: [OBJ-8.4-1]
+        prompt: 'מה התנגדות הדליפה של הכבל, בין המוליך הפנימי למעטפת?'
+        answer: 2.56e9
+        unit: Ω
+        correctFeedback: >-
+          נכון. $R = \dfrac{\rho\ln(b/a)}{2\pi L} = \dfrac{1.0\cdot10^{12}\cdot\ln5}{2\pi\cdot100} = 2.56\cdot10^{9}\,\Omega$,
+          וזרם הדליפה $V_0/R = 1.95\cdot10^{-7}\,\text{A}$. ההתנגדות הפוכה לאורך הכבל: כבל ארוך יותר הוא יותר
+          נגדים במקביל.
+        wrongFeedback: 'חלקו את המבודד לקליפות גליליות דקות ברדיוס $s$ ובעובי $ds$. הן מחוברות בטור: $dR = \rho\,ds/(2\pi sL)$.'
+        commonWrong:
+          - value: 6.37e9
+            feedback: 'השתמשתם ב-$\rho(b - a)/(2\pi aL)$, כאילו כל השכבה בשטח של הגליל הפנימי. השטח גדל עם $s$, וצריך אינטגרל.'
+          - value: 5.12e9
+            feedback: 'חסר לכם 2: שטח המעטפת של גליל הוא $2\pi sL$, לא $\pi sL$.'
+          - value: 2.12e9
+            feedback: 'השתמשתם ברדיוס הממוצע. הקליפות הפנימיות צרות ותורמות יותר, ולכן הממוצע הנכון לוגריתמי: $(b - a)/\ln(b/a)$.'
+        hints:
+          - 'קליפות בטור: $R = \int_a^b\dfrac{\rho\,ds}{2\pi sL}$.'
+
+      - label: ג
+        type: open
+        points: 8
+        level: bagrut
+        objectives: [OBJ-8.4-1]
+        prompt: >-
+          (1) גזרו את התנגדות הדליפה: הניחו זרם $I$, מצאו את $J(s)$ ואת $E(s)$ במבודד, וחשבו את הפרש הפוטנציאל בין
+          המוליכים.
+
+          (2) בדקו את התוצאה בגבול של שכבה דקה, $b = a + d$ עם $d \ll a$, ובדקו יחידות.
+        hints:
+          - 'הפרש הפוטנציאל הוא $\int_a^bE\,ds$.'
+          - '$\ln(1 + x) \approx x$ כש-$x \ll 1$.'
+        solution:
+          - { kind: law, text: 'במצב קבוע אותו זרם $I$ חוצה כל גליל ברדיוס $s$ (משוואת הרציפות), וחוק אוהם המקומי $\vec E = \rho\vec J$.' }
+          - { kind: manipulation, text: '$J(s) = \dfrac{I}{2\pi sL}$, רדיאלי, ו-$E(s) = \dfrac{\rho I}{2\pi sL}$. הפרש הפוטנציאל, מהמוליך הפנימי למעטפת: $V = \int_a^bE\,ds = \dfrac{\rho I}{2\pi L}\ln\dfrac ba$.' }
+          - { kind: manipulation, text: '$R = \dfrac VI = \dfrac{\rho\ln(b/a)}{2\pi L}$.' }
+          - { kind: limit, text: 'כש-$b = a + d$ עם $d \ll a$: $\ln(1 + d/a) \approx d/a$, ו-$R \approx \dfrac{\rho d}{2\pi aL}$: התנגדות סגולית כפול עובי, חלקי שטח, כמו של לוח שטוח בעובי $d$ ובשטח $2\pi aL$. וכש-$b \to a$, $R \to 0$.' }
+          - { kind: units, text: '$\Omega\cdot\text{m}/\text{m} = \Omega$; הלוגריתם חסר יחידות.' }
+          - { kind: substitution, text: '$R = \dfrac{10^{12}\cdot1.609}{628.3} = 2.56\cdot10^{9}\,\Omega$, וזרם הדליפה $I = 500/2.56\cdot10^{9} = 1.95\cdot10^{-7}\,\text{A}$.' }
+          - { kind: result, text: '$R = \dfrac{\rho\ln(b/a)}{2\pi L} = 2.56\cdot10^{9}\,\Omega$, וזרם הדליפה $1.95\cdot10^{-7}\,\text{A}$.' }
+        rubric:
+          - text: 'נימקתי שהזרם דרך כל גליל זהה, וכתבתי $J = I/(2\pi sL)$ ו-$E = \rho J$.'
+          - text: 'עשיתי אינטגרל על $E$ וקיבלתי $R = \rho\ln(b/a)/(2\pi L)$.'
+          - text: 'בדקתי את גבול השכבה הדקה מול $\rho d/A$ ואת היחידות.'
+
+      - label: ד
+        type: open
+        points: 8
+        level: bagrut
+        objectives: [OBJ-8.2-1, OBJ-8.4-1]
+        prompt: >-
+          ברגע $t = 0$ מנתקים את המקור, והכבל, שהוא גם קבל, נפרק דרך המבודד של עצמו. המטען על המוליך הפנימי הוא $Q(t)$.
+
+          (1) עם חוק גאוס במבודד ומשוואת הרציפות בצורה האינטגרלית, על גליל שעוטף את המוליך הפנימי, מצאו את $Q(t)$.
+
+          (2) הראו שקבוע הזמן לא תלוי בגאומטריה, ושהוא שווה ל-$RC$ עם $C = \dfrac{2\pi\kappa\varepsilon_0L}{\ln(b/a)}$.
+
+          (3) בדקו את התוצאה בגבולות $\rho \to \infty$ ו-$\rho$ של מתכת, $1.7\cdot10^{-8}\,\Omega\cdot\text{m}$, וחשבו את
+          קבוע הזמן של הכבל. ($\varepsilon_0 = 8.85\cdot10^{-12}\,\text{C}^2/(\text{N}\cdot\text{m}^2)$)
+        hints:
+          - 'במבודד, בין המוליכים, $E = \dfrac{Q}{2\pi\kappa\varepsilon_0Ls}$.'
+          - 'הזרם שיוצא מהגליל הוא הקצב שבו $Q$ קטן.'
+        solution:
+          - { kind: law, text: 'חוק גאוס עם מבודד ליניארי: $E(s) = \dfrac{Q}{2\pi\kappa\varepsilon_0Ls}$, כאשר $Q$ המטען החופשי על המוליך הפנימי. משוואת הרציפות, על גליל ברדיוס $s$ עם נורמל חיצוני: $\oint\vec J\cdot d\vec A = -\dfrac{dQ}{dt}$. חוק אוהם: $J = E/\rho$.' }
+          - { kind: manipulation, text: 'הזרם היוצא: $\oint\vec J\cdot d\vec A = \dfrac{E}{\rho}\cdot2\pi sL = \dfrac{Q}{\kappa\varepsilon_0\rho}$, בלי תלות ב-$s$. לכן $\dfrac{dQ}{dt} = -\dfrac{Q}{\kappa\varepsilon_0\rho}$, ו-$Q(t) = Q_0e^{-t/\tau}$ עם $\tau = \kappa\varepsilon_0\rho$.' }
+          - { kind: manipulation, text: '$RC = \dfrac{\rho\ln(b/a)}{2\pi L}\cdot\dfrac{2\pi\kappa\varepsilon_0L}{\ln(b/a)} = \kappa\varepsilon_0\rho$: הגאומטריה מתבטלת, כי שני הגדלים נבנים מאותו שדה באותו מרחב. $\tau$ הוא תכונה של החומר בלבד.' }
+          - { kind: limit, text: 'כש-$\rho \to \infty$, מבודד מושלם, $\tau \to \infty$: המטען נשאר לעד, כמו בקבל אידאלי. במתכת, $\rho = 1.7\cdot10^{-8}\,\Omega\cdot\text{m}$ ו-$\kappa \approx 1$, $\tau \approx 1.5\cdot10^{-19}\,\text{s}$: מטען בתוך מוליך נעלם כמעט מיד, ולכן בשיווי משקל אין מטען בתוך מוליך (פרק 5).' }
+          - { kind: units, text: '$\dfrac{\text{C}^2}{\text{N}\cdot\text{m}^2}\cdot\Omega\cdot\text{m} = \dfrac{\text{C}^2\cdot\Omega}{\text{J}} = \dfrac{\text{C}^2\cdot\text{V}/\text{A}}{\text{C}\cdot\text{V}} = \text{s}$.' }
+          - { kind: substitution, text: '$\tau = 2.3\cdot8.85\cdot10^{-12}\cdot1.0\cdot10^{12} = 20.4\,\text{s}$. בדיקה: $C = 7.95\cdot10^{-9}\,\text{F}$ ו-$RC = 2.56\cdot10^{9}\cdot7.95\cdot10^{-9} = 20.4\,\text{s}$.' }
+          - { kind: result, text: '$Q(t) = Q_0e^{-t/\tau}$ עם $\tau = \kappa\varepsilon_0\rho = RC = 20.4\,\text{s}$, בלי תלות ב-$a$, $b$ ו-$L$.' }
+        rubric:
+          - text: 'כתבתי את משוואת הרציפות על גליל סביב המוליך הפנימי, עם הזרם היוצא שווה לקצב שבו $Q$ קטן.'
+          - text: 'צירפתי את חוק גאוס וחוק אוהם, וקיבלתי $dQ/dt = -Q/(\kappa\varepsilon_0\rho)$.'
+          - text: 'הראיתי ש-$RC = \kappa\varepsilon_0\rho$ ושהגאומטריה מתבטלת.'
+          - text: 'בדקתי את הגבולות $\rho \to \infty$ ומתכת, ואת היחידות.'
+          - text: 'חישבתי $\tau = 20.4\,\text{s}$.'
+
+  # ------------------------------------------------------------ 3: a battery, its load, and a second battery
+  - id: Q-8-bagrut-3
+    type: bagrut
+    title: סוללה, עומס וסוללה שנייה
+    prompt: >-
+      לסוללה כא״מ $\mathcal E = 12\,\text{V}$ והתנגדות פנימית $r = 0.80\,\Omega$. מחברים להדקיה נגד עומס $R$.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        level: basic
+        objectives: [OBJ-8.5-2]
+        prompt: 'מה הזרם במעגל כש-$R = 4.0\,\Omega$?'
+        answer: 2.5
+        unit: A
+        correctFeedback: >-
+          נכון. הכא״מ דוחף זרם דרך $R$ ודרך $r$, שמחוברים בטור: $I = \dfrac{\mathcal E}{R + r} = \dfrac{12}{4.8} = 2.5\,\text{A}$.
+          מתח ההדקים $\mathcal E - Ir = 10\,\text{V}$.
+        wrongFeedback: 'ההתנגדות הפנימית בטור עם העומס.'
+        commonWrong:
+          - value: 3.0
+            feedback: 'זה $\mathcal E/R$, כאילו מתח ההדקים הוא $12\,\text{V}$. ההתנגדות הפנימית בטור עם העומס, ועליה נופל חלק מהכא״מ.'
+            misconception: MC-8-terminal-voltage-is-emf
+          - value: 15
+            feedback: 'זה $\mathcal E/r$, זרם הקצר, כשאין עומס בכלל. כאן $R$ בטור עם $r$.'
+        hints:
+          - '$I = \mathcal E/(R + r)$.'
+
+      - label: ב
+        type: numeric
+        points: 5
+        level: mid
+        objectives: [OBJ-8.4-2, OBJ-8.5-2]
+        prompt: 'מה ההספק שמתפזר בעומס כש-$R = 4.0\,\Omega$?'
+        answer: 25
+        unit: W
+        correctFeedback: >-
+          נכון. $P = I^2R = 2.5^2\cdot4.0 = 25\,\text{W}$, או $V^2/R$ עם מתח ההדקים $10\,\text{V}$. הסוללה נותנת
+          $\mathcal EI = 30\,\text{W}$, ו-$I^2r = 5.0\,\text{W}$ מתפזרים בתוכה: $25 + 5.0 = 30$.
+        wrongFeedback: 'ההספק בעומס הוא $I^2R$, עם הזרם שעובר בו.'
+        commonWrong:
+          - value: 30
+            feedback: 'זה $\mathcal EI$, כל ההספק שהסוללה נותנת. חלק ממנו, $I^2r$, מתפזר בתוך הסוללה עצמה.'
+          - value: 36
+            feedback: 'זה $\mathcal E^2/R$, כאילו מתח ההדקים הוא $12\,\text{V}$. המתח על העומס הוא $10\,\text{V}$.'
+            misconception: MC-8-terminal-voltage-is-emf
+          - value: 5.0
+            feedback: 'זה $I^2r$, ההספק שמתפזר בתוך הסוללה. בעומס מתפזר $I^2R$.'
+        hints:
+          - 'מה הזרם בעומס? (חלק א)'
+
+      - label: ג
+        type: open
+        points: 8
+        level: bagrut
+        objectives: [OBJ-8.5-2]
+        prompt: >-
+          (1) בטאו את ההספק בעומס כפונקציה של $R$, ומצאו את $R$ שבו הוא מרבי ואת ההספק המרבי.
+
+          (2) מה הנצילות, החלק מההספק של הסוללה שמגיע לעומס, בנקודה הזו? בדקו את הגבולות $R \to 0$ ו-$R \to \infty$.
+        hints:
+          - 'גזרו את $P(R)$ לפי $R$.'
+        solution:
+          - { kind: law, text: 'הזרם $I = \mathcal E/(R + r)$ עובר בטור ב-$R$ וב-$r$. ההספק בעומס $P = I^2R$.' }
+          - { kind: manipulation, text: '$P(R) = \dfrac{\mathcal E^2R}{(R + r)^2}$. $\dfrac{dP}{dR} = \mathcal E^2\dfrac{(R + r) - 2R}{(R + r)^3} = \mathcal E^2\dfrac{r - R}{(R + r)^3}$, שמתאפסת ב-$R = r$, ומשנה בה סימן מחיובי לשלילי: מקסימום. $P_{\max} = \dfrac{\mathcal E^2}{4r}$.' }
+          - { kind: manipulation, text: 'הנצילות: $\eta = \dfrac{I^2R}{I^2(R + r)} = \dfrac{R}{R + r}$, ובהתאמה $\eta = \tfrac12$.' }
+          - { kind: limit, text: 'כש-$R \to 0$ (קצר): $P \to 0$, כי אין מתח על העומס, ו-$\eta \to 0$. כש-$R \to \infty$: $P \to 0$, כי אין זרם, אבל $\eta \to 1$. ההספק המרבי והנצילות המרבית לא מתקבלים באותו עומס.' }
+          - { kind: units, text: '$\text{V}^2/\Omega = \text{W}$; הנצילות חסרת יחידות.' }
+          - { kind: substitution, text: '$R = r = 0.80\,\Omega$, $P_{\max} = \dfrac{12^2}{4\cdot0.80} = 45\,\text{W}$, $\eta = 50\%$. לעומת $R = 4.0\,\Omega$: $25\,\text{W}$ בנצילות $83\%$.' }
+          - { kind: result, text: 'ההספק בעומס מרבי ב-$R = r = 0.80\,\Omega$, $P_{\max} = \mathcal E^2/(4r) = 45\,\text{W}$, והנצילות שם רק 50%.' }
+        rubric:
+          - text: 'כתבתי $P(R) = \mathcal E^2R/(R + r)^2$, גזרתי, ומצאתי $R = r$.'
+          - text: 'חישבתי $P_{\max} = 45\,\text{W}$ ונצילות של 50%.'
+          - text: 'בדקתי את הגבולות $R \to 0$ ו-$R \to \infty$ גם להספק וגם לנצילות.'
+
+      - label: ד
+        type: open
+        points: 8
+        level: bagrut
+        objectives: [OBJ-8.5-1, OBJ-8.6-2]
+        prompt: >-
+          מחברים במקביל לסוללה סוללה שנייה זהה ($\mathcal E$, $r$), פלוס לפלוס ומינוס למינוס, ושתיהן יחד מזינות את העומס
+          $R$.
+
+          (1) בעזרת חוקי קירכהוף, עם כיוונים שאתם קובעים לכל זרם, מצאו את הזרם בעומס כביטוי ב-$\mathcal E$, $r$ ו-$R$.
+          הראו שהצמד מתנהג כמקור יחיד, ומצאו את הכא״מ ואת ההתנגדות הפנימית שלו.
+
+          (2) בדקו את התוצאה בגבולות $r \to 0$ ו-$R \to 0$.
+
+          (3) חשבו את הזרם בעומס של $4.0\,\Omega$ ואת הזרם בכל סוללה.
+        hints:
+          - 'מהסימטריה, הזרם בשתי הסוללות שווה.'
+          - 'בחרו את ההדק השלילי המשותף כאפס פוטנציאל, ואת המשותף החיובי כ-$V$.'
+        solution:
+          - { kind: law, text: 'כיוונים: $I_1$ ו-$I_2$ יוצאים מההדק החיובי של כל סוללה אל הצומת העליון, ו-$I$ עובר בעומס מהצומת העליון לתחתון. חוק הצמתים: $I_1 + I_2 = I$. חוק הלולאות, בכל לולאה שעוברת בסוללה אחת ובעומס, בכיוון הזרם: $\mathcal E - I_kr - IR = 0$.' }
+          - { kind: manipulation, text: 'משתי משוואות הלולאות $I_1r = I_2r$, ולכן $I_1 = I_2 = I/2$. הצבה: $\mathcal E - \dfrac{Ir}{2} - IR = 0$, ו-$I = \dfrac{\mathcal E}{R + r/2}$. זה בדיוק מקור יחיד עם כא״מ $\mathcal E$ והתנגדות פנימית $r/2$: שתי ההתנגדויות הפנימיות במקביל.' }
+          - { kind: limit, text: 'כש-$r \to 0$: $I \to \mathcal E/R$, כמו בסוללה אידאלית אחת; סוללה שנייה לא מוסיפה דבר. כש-$R \to 0$ (קצר): $I \to 2\mathcal E/r$, וכל סוללה נותנת את זרם הקצר שלה, $\mathcal E/r$.' }
+          - { kind: units, text: '$\text{V}/\Omega = \text{A}$.' }
+          - { kind: substitution, text: '$I = \dfrac{12}{4.0 + 0.40} = 2.73\,\text{A}$, $1.36\,\text{A}$ בכל סוללה; לעומת $2.5\,\text{A}$ מסוללה אחת. פתרון מלא במשוואות צמתים נותן אותם ערכים.' }
+          - { kind: result, text: '$I = \dfrac{\mathcal E}{R + r/2} = 2.73\,\text{A}$: הצמד הוא מקור יחיד בעל כא״מ $\mathcal E$ והתנגדות פנימית $r/2$, וכל סוללה נושאת חצי מהזרם.' }
+        rubric:
+          - text: 'קבעתי כיוון לכל זרם וכתבתי משוואת צומת ושתי משוואות לולאה בסימנים עקביים.'
+          - text: 'קיבלתי $I = \mathcal E/(R + r/2)$ וזיהיתי מקור שקול $(\mathcal E, r/2)$.'
+          - text: 'בדקתי את הגבולות $r \to 0$ ו-$R \to 0$ ואת היחידות.'
+          - text: 'חישבתי $2.73\,\text{A}$ בעומס ו-$1.36\,\text{A}$ בכל סוללה.'
+
+  # ------------------------------------------------------------ 4: two sources, three branches
+  - id: Q-8-bagrut-4
+    type: bagrut
+    title: שני מקורות ושלושה ענפים
+    prompt: >-
+      שלושה ענפים מחברים צומת עליון $a$ לצומת תחתון $b$. בענף השמאלי מקור $\mathcal E_1 = 18\,\text{V}$, שההדק החיובי שלו
+      פונה אל $a$, בטור עם $R_1 = 3.0\,\Omega$. בענף הימני מקור $\mathcal E_2 = 6.0\,\text{V}$, שגם ההדק החיובי שלו פונה אל
+      $a$, בטור עם $R_2 = 2.0\,\Omega$. בענף האמצעי נגד $R_3 = 6.0\,\Omega$. ההתנגדויות הפנימיות כלולות בנגדים.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        level: basic
+        qualitative: true
+        objectives: [OBJ-8.6-1]
+        prompt: 'כמה משוואות בלתי תלויות נותנים חוקי קירכהוף לשלושת זרמי הענפים?'
+        choices:
+          - text: 'משוואת צומת אחת ושתי משוואות לולאה.'
+            correct: true
+            feedback: >-
+              נכון. יש שני צמתים, ומשוואת הצומת של $b$ היא זו של $a$ בסימן הפוך. יש שלוש לולאות (שמאל־אמצע, אמצע־ימין,
+              שמאל־ימין), אבל השלישית היא סכום שתי האחרות. בסך הכול $b - n + 1 = 3 - 2 + 1 = 2$ לולאות ועוד צומת: שלוש
+              משוואות לשלושה נעלמים.
+          - text: 'שתי משוואות צמתים ושלוש משוואות לולאה.'
+            feedback: 'זה חמש משוואות לשלושה נעלמים: חלקן תלויות. המשוואה של $b$ חוזרת על זו של $a$, ולולאה אחת היא סכום שתיים.'
+          - text: 'שתי משוואות צמתים ומשוואת לולאה אחת.'
+            feedback: 'שתי משוואות הצמתים כאן זהות (עד סימן). חסרה לכם משוואת לולאה שנייה.'
+          - text: 'שלוש משוואות לולאה, ולא צריך משוואות צמתים.'
+            feedback: 'שלוש הלולאות תלויות: אחת היא סכום השתיים האחרות. בלי חוק הצמתים נשארות רק שתי משוואות.'
+        hints:
+          - 'חברו את משוואות הלולאה של שתי הלולאות הקטנות. איזו לולאה מתקבלת?'
+
+      - label: ב
+        type: numeric
+        points: 5
+        level: mid
+        objectives: [OBJ-8.6-2]
+        prompt: 'מה הזרם בנגד האמצעי $R_3$?'
+        answer: 1.5
+        unit: A
+        correctFeedback: >-
+          נכון. עם $V_b = 0$, חוק הצמתים ב-$a$:
+          $\dfrac{18 - V_a}{3.0} + \dfrac{6.0 - V_a}{2.0} = \dfrac{V_a}{6.0}$, ולכן $V_a = 9.0\,\text{V}$ ו-$I_3 = V_a/R_3 = 1.5\,\text{A}$,
+          מ-$a$ אל $b$. בדיקה בסופרפוזיציה: $\mathcal E_1$ לבדו נותן ב-$R_3$ זרם של $1.0\,\text{A}$ ו-$\mathcal E_2$ לבדו
+          $0.5\,\text{A}$, באותו כיוון.
+        wrongFeedback: 'קבעו $V_b = 0$, הביעו כל זרם ענף בעזרת $V_a$, וכתבו את חוק הצמתים ב-$a$.'
+        commonWrong:
+          - value: 2.0
+            feedback: 'זה $\mathcal E_1/(R_1 + R_3)$, כאילו הענף הימני לא קיים. גם הוא מחובר בין $a$ ל-$b$ ומשנה את $V_a$.'
+          - value: 2.18
+            feedback: 'חיברתם את שני המקורות ואת שלושת הנגדים בטור. הם לא בטור: יש שני צמתים, והזרם מתפצל.'
+          - value: 0.5
+            feedback: 'חיסרתם את התרומות של שני המקורות. שניהם מחוברים עם הפלוס אל $a$, ושניהם מעלים את $V_a$: התרומות שלהם ל-$I_3$ מתחברות.'
+            misconception: MC-8-emf-sign-by-current
+        hints:
+          - 'שני הצמתים נמצאים בהפרש פוטנציאל אחד, $V_a - V_b$, המשותף לשלושת הענפים.'
+
+      - label: ג
+        type: open
+        points: 9
+        level: bagrut
+        objectives: [OBJ-8.6-2]
+        prompt: >-
+          (1) קבעו כיוון לכל זרם ענף ולכל לולאה, כתבו את משוואות קירכהוף ופתרו אותן לשלושת הזרמים.
+
+          (2) פרשו את הסימן של כל זרם. איזה מקור נותן אנרגיה ואיזה קולט?
+
+          (3) בדקו את הפתרון במאזן הספק.
+        hints:
+          - 'שתי לולאות: שמאל־אמצע ואמצע־ימין, שתיהן בכיוון השעון.'
+          - 'מקור קולט הספק כשהזרם נכנס להדק החיובי שלו.'
+        solution:
+          - { kind: law, text: 'כיוונים: $I_1$ מ-$b$ אל $a$ דרך $\mathcal E_1$, $I_2$ מ-$b$ אל $a$ דרך $\mathcal E_2$, $I_3$ מ-$a$ אל $b$ דרך $R_3$. צומת $a$: $I_1 + I_2 = I_3$. הלולאות בכיוון השעון; מקור שעוברים ממינוס לפלוס תורם $+\mathcal E$, ונגד שעוברים בכיוון הזרם המונח תורם ירידה של $IR$.' }
+          - { kind: manipulation, text: 'לולאה שמאלית (עולים דרך $\mathcal E_1$, יורדים דרך $R_3$): $18 - 3.0I_1 - 6.0I_3 = 0$. לולאה ימנית (עולים דרך $R_3$ נגד $I_3$, יורדים דרך $R_2$ ו-$\mathcal E_2$ נגד $I_2$): $6.0I_3 + 2.0I_2 - 6.0 = 0$.' }
+          - { kind: manipulation, text: 'הצבת $I_3 = I_1 + I_2$: $9.0I_1 + 6.0I_2 = 18$ ו-$6.0I_1 + 8.0I_2 = 6.0$. הפתרון: $I_1 = 3.0\,\text{A}$, $I_2 = -1.5\,\text{A}$, $I_3 = 1.5\,\text{A}$. בדיקה בפוטנציאל הצומת: $V_a = 18 - 3.0\cdot3.0 = 9.0\,\text{V}$, ו-$I_3 = 9.0/6.0 = 1.5\,\text{A}$.' }
+          - { kind: limit, text: 'פרשנות: $I_1, I_3 > 0$, בכיוונים שהונחו. $I_2 < 0$: בענף הימני זורם $1.5\,\text{A}$ מ-$a$ אל $b$, נכנס להדק החיובי של $\mathcal E_2$, והמקור נטען. מקרה קצה לבדיקה: אילו $\mathcal E_2 = V_a$, הזרם בו היה אפס; כאן $\mathcal E_2 = 6.0\,\text{V} < 9.0\,\text{V}$, ולכן הזרם נכנס אליו.' }
+          - { kind: units, text: 'בכל משוואת לולאה כל איבר בוולט ($\Omega\cdot\text{A} = \text{V}$); הזרמים יוצאים באמפר.' }
+          - { kind: substitution, text: 'מאזן הספק: $\mathcal E_1$ נותן $18\cdot3.0 = 54\,\text{W}$. בנגדים: $3.0^2\cdot3.0 = 27\,\text{W}$, $1.5^2\cdot2.0 = 4.5\,\text{W}$, $1.5^2\cdot6.0 = 13.5\,\text{W}$; $\mathcal E_2$ קולט $6.0\cdot1.5 = 9.0\,\text{W}$. סכום: $27 + 4.5 + 13.5 + 9.0 = 54\,\text{W}$.' }
+          - { kind: result, text: '$I_1 = 3.0\,\text{A}$, $I_2 = -1.5\,\text{A}$ (כלומר $1.5\,\text{A}$ מ-$a$ אל $b$ בענף הימני), $I_3 = 1.5\,\text{A}$. $\mathcal E_1$ נותן $54\,\text{W}$, ו-$\mathcal E_2$ קולט $9.0\,\text{W}$; המאזן נסגר.' }
+        rubric:
+          - text: 'קבעתי וכתבתי כיוון לכל זרם וכיוון לכל לולאה לפני שכתבתי משוואה.'
+          - text: 'כתבתי משוואת צומת ושתי משוואות לולאה בסימנים עקביים ופתרתי אותן.'
+          - text: 'פירשתי את $I_2 < 0$ כזרם בכיוון ההפוך, וזיהיתי ש-$\mathcal E_2$ נטען.'
+          - text: 'בדקתי שההספק ש-$\mathcal E_1$ נותן שווה לסכום ההספקים בנגדים וב-$\mathcal E_2$.'
+
+      - label: ד
+        type: open
+        points: 7
+        level: bagrut
+        objectives: [OBJ-8.6-2, OBJ-8.5-1]
+        prompt: >-
+          (1) בטאו את $V_a - V_b$ באופן כללי, בעזרת $\mathcal E_1$, $\mathcal E_2$, $R_1$, $R_2$ ו-$R_3$.
+
+          (2) מצאו את הכא״מ $\mathcal E_2$ שבו לא זורם זרם בענף הימני, כביטוי וכמספר.
+
+          (3) בדקו את הביטוי של (1) בגבולות $R_2 \to \infty$ ו-$R_3 \to \infty$, ובדקו יחידות.
+        hints:
+          - 'חוק הצמתים ב-$a$, כשכל זרם מבוטא בעזרת $V_a$.'
+        solution:
+          - { kind: law, text: 'עם $V_b = 0$ ו-$V_a = V$: $I_1 = (\mathcal E_1 - V)/R_1$, $I_2 = (\mathcal E_2 - V)/R_2$ (שניהם מ-$b$ אל $a$ דרך המקורות), $I_3 = V/R_3$ (מ-$a$ אל $b$). צומת $a$: $I_1 + I_2 = I_3$.' }
+          - { kind: manipulation, text: '$\dfrac{\mathcal E_1 - V}{R_1} + \dfrac{\mathcal E_2 - V}{R_2} = \dfrac{V}{R_3}$, ולכן $$V = \frac{\mathcal E_1/R_1 + \mathcal E_2/R_2}{1/R_1 + 1/R_2 + 1/R_3}$$ ממוצע משוקלל של הכא״מים, עם המוליכויות כמשקלות (ו-$R_3$ כמקור של $0\,\text{V}$).' }
+          - { kind: manipulation, text: '$I_2 = 0$ פירושו $V = \mathcal E_2$, ואז הענף הימני לא משפיע, ו-$V$ נקבע על ידי מחלק המתח $R_1$, $R_3$: $\mathcal E_2 = \dfrac{\mathcal E_1R_3}{R_1 + R_3}$.' }
+          - { kind: limit, text: 'כש-$R_2 \to \infty$ (הענף הימני מנותק): $V \to \dfrac{\mathcal E_1/R_1}{1/R_1 + 1/R_3} = \dfrac{\mathcal E_1R_3}{R_1 + R_3}$, מחלק מתח, $12\,\text{V}$. כש-$R_3 \to \infty$ (אין ענף אמצעי): $V \to \dfrac{\mathcal E_1R_2 + \mathcal E_2R_1}{R_1 + R_2}$, לולאה אחת עם שני מקורות, $10.8\,\text{V}$. ועם הנתונים $V = 9.0\,\text{V}$, כמו בחלק ג.' }
+          - { kind: units, text: 'במונה $\text{V}/\Omega = \text{A}$, במכנה $1/\Omega$: המנה בוולט.' }
+          - { kind: substitution, text: '$V = \dfrac{18/3.0 + 6.0/2.0}{1/3.0 + 1/2.0 + 1/6.0} = \dfrac{9.0}{1.0} = 9.0\,\text{V}$, ו-$\mathcal E_2 = \dfrac{18\cdot6.0}{3.0 + 6.0} = 12\,\text{V}$. פתרון מלא של הרשת עם $\mathcal E_2 = 12\,\text{V}$ נותן אכן $I_2 = 0$.' }
+          - { kind: result, text: '$V_a - V_b = \dfrac{\mathcal E_1/R_1 + \mathcal E_2/R_2}{1/R_1 + 1/R_2 + 1/R_3}$, והזרם בענף הימני מתאפס כש-$\mathcal E_2 = \mathcal E_1R_3/(R_1 + R_3) = 12\,\text{V}$, בלי תלות ב-$R_2$.' }
+        rubric:
+          - text: 'הבעתי כל זרם בעזרת $V_a$ עם כיוונים מוצהרים, וקיבלתי את הביטוי הכללי ל-$V_a - V_b$.'
+          - text: 'מצאתי $\mathcal E_2 = \mathcal E_1R_3/(R_1 + R_3) = 12\,\text{V}$.'
+          - text: 'בדקתי את הגבולות $R_2 \to \infty$ ו-$R_3 \to \infty$ ואת היחידות.'
