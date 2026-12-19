@@ -15,7 +15,7 @@
 #      U ungrounded = (kQ²/2)(1/a − 1/b + 1/c) = 1.820 µJ, grounded (kQ²/2)(1/a − 1/b) = Q²/2C = 1.011 µJ,
 #      difference kQ²/2c = 0.8091 µJ, isolated sphere kQ²/2a = 2.023 µJ;
 #   2: q = 5.0 nC, d = 2.0 cm: F = kq²/4d² = 1.405e-4 N (wrong kq²/d² = 5.619e-4, kq²/2d² = 2.809e-4);
-#      σ(0) = −q/2πd² = −1.989e-6 C/m²; ∫σ dA to ρ = 2000 d numerically = −4.998 nC = analytic −q(1 − d/√(ρ² + d²));
+#      σ(0) = −q/2πd² = −1.989e-6 C/m²; ∫σ dA to s = 2000 d numerically = −4.998 nC = analytic −q(1 − d/√(s² + d²));
 #      sphere R = 10 cm, D = 12 cm: images q' = −qR/D = −4.167 nC at R²/D = 8.333 cm give F = 1.393e-4 N = kq²RD/(D² − R²)² (both routes),
 #      0.992 of the plane value; R = 1, 10, 100 m with D − R = 2 cm: 1.405e-4 N; D = 2 m: exact 2.823e-9 vs kq²R/D³ 2.809e-9;
 #   3: C1 = 6.0 µF at 120 V; C2 = 3.0 µF, C3 = 6.0 µF in series: Cs = 2.0 µF (wrong 9.0, 0.5); Q0 = 720 µC, Vf = 90 V
@@ -236,9 +236,10 @@ questions:
         level: bagrut
         objectives: [OBJ-5.3-2, OBJ-5.2-1]
         prompt: >-
-          (1) מצאו את צפיפות המטען המושרה $\sigma(\rho)$ על המישור, כפונקציה של המרחק $\rho$ מהנקודה שמתחת ל-$q$.
+          (1) מצאו את צפיפות המטען המושרה $\sigma(s)$ על המישור, כפונקציה של המרחק $s$ מהנקודה שמתחת ל-$q$
+          (הקואורדינטה הגלילית $s$, סביב הציר שעובר דרך $q$ וניצב למישור).
 
-          (2) הראו שהמטען המושרה הכולל הוא $(-q)$. בדקו את $\sigma(\rho)$ בגבול $\rho \gg d$ וביחידות.
+          (2) הראו שהמטען המושרה הכולל הוא $(-q)$. בדקו את $\sigma(s)$ בגבול $s \gg d$ וביחידות.
 
           (3) חשבו את $\sigma$ בנקודה שממש מתחת ל-$q$.
         hints:
@@ -248,32 +249,32 @@ questions:
           - kind: law
             text: >-
               ממש מחוץ למוליך $E_z = \sigma/\varepsilon_0$, עם $z$ כלפי מעלה. מעל המישור השדה הוא השדה של $q$ ב-$(0,\,0,\,d)$ ושל
-              $(-q)$ ב-$(0,\,0,\,-d)$. בנקודה על המישור, במרחק $\rho$ מהציר, המרחק לשניהם $r = \sqrt{\rho^2 + d^2}$.
+              $(-q)$ ב-$(0,\,0,\,-d)$. בנקודה על המישור, במרחק $s$ מהציר, המרחק לשניהם $r = \sqrt{s^2 + d^2}$.
           - kind: manipulation
             text: >-
               הרכיב האנכי של שדה $q$ שם הוא $E_z^{(q)} = -\dfrac{kq}{r^2}\cdot\dfrac dr$ (כלפי מטה), ושל התמונה אותו דבר; הרכיבים
               האופקיים מתבטלים. לכן $E_z = -\dfrac{2kqd}{r^3}$ ו-
-              $$\sigma(\rho) = \varepsilon_0E_z = -\frac{qd}{2\pi\left(\rho^2 + d^2\right)^{3/2}}$$
+              $$\sigma(s) = \varepsilon_0E_z = -\frac{qd}{2\pi\left(s^2 + d^2\right)^{3/2}}$$
               המטען הכולל:
-              $$\int_0^\infty\sigma\,2\pi\rho\,d\rho = -qd\int_0^\infty\frac{\rho\,d\rho}{\left(\rho^2 + d^2\right)^{3/2}} = -qd\left[-\frac{1}{\sqrt{\rho^2 + d^2}}\right]_0^\infty = -qd\cdot\frac1d = -q$$
+              $$\int_0^\infty\sigma\,2\pi s\,ds = -qd\int_0^\infty\frac{s\,ds}{\left(s^2 + d^2\right)^{3/2}} = -qd\left[-\frac{1}{\sqrt{s^2 + d^2}}\right]_0^\infty = -qd\cdot\frac1d = -q$$
           - kind: limit
             text: >-
-              כש-$\rho \gg d$: $\sigma \approx -\dfrac{qd}{2\pi\rho^3}$, דעיכה כמו $1/\rho^3$, השדה של דיפול ($q$ ותמונתו) על
+              כש-$s \gg d$: $\sigma \approx -\dfrac{qd}{2\pi s^3}$, דעיכה כמו $1/s^3$, השדה של דיפול ($q$ ותמונתו) על
               המישור שלו. וכש-$d \to 0$, $\sigma$ מתרכז בנקודה: $q$ צמוד למישור, והמטען המושרה צמוד אליו.
           - kind: units
-            text: '$\dfrac{qd}{\rho^3}$ ביחידות $\text{C}\cdot\text{m}/\text{m}^3 = \text{C/m}^2$, צפיפות משטחית.'
+            text: '$\dfrac{qd}{s^3}$ ביחידות $\text{C}\cdot\text{m}/\text{m}^3 = \text{C/m}^2$, צפיפות משטחית.'
           - kind: substitution
             text: >-
-              ב-$\rho = 0$: $\sigma(0) = -\dfrac{q}{2\pi d^2} = -\dfrac{5.0\cdot10^{-9}}{2\pi\cdot(0.020)^2} = -1.99\cdot10^{-6}\,\text{C/m}^2$.
+              ב-$s = 0$: $\sigma(0) = -\dfrac{q}{2\pi d^2} = -\dfrac{5.0\cdot10^{-9}}{2\pi\cdot(0.020)^2} = -1.99\cdot10^{-6}\,\text{C/m}^2$.
           - kind: result
             text: >-
-              $\sigma(\rho) = -\dfrac{qd}{2\pi(\rho^2 + d^2)^{3/2}}$, שסכומו על כל המישור בדיוק $(-q)$. מתחת ל-$q$:
+              $\sigma(s) = -\dfrac{qd}{2\pi(s^2 + d^2)^{3/2}}$, שסכומו על כל המישור בדיוק $(-q)$. מתחת ל-$q$:
               $\sigma = -1.99\cdot10^{-6}\,\text{C/m}^2$.
         rubric:
           - text: 'השתמשתי ב-$E_z = \sigma/\varepsilon_0$ ממש מעל המישור, עם כיוון $z$ מוצהר.'
-          - text: 'חיברתי את הרכיבים האנכיים של $q$ ושל התמונה וקיבלתי $\sigma = -qd/2\pi(\rho^2 + d^2)^{3/2}$.'
+          - text: 'חיברתי את הרכיבים האנכיים של $q$ ושל התמונה וקיבלתי $\sigma = -qd/2\pi(s^2 + d^2)^{3/2}$.'
           - text: 'ביצעתי את האינטגרל על המישור וקיבלתי $(-q)$.'
-          - text: 'בדקתי את הדעיכה $1/\rho^3$ ואת היחידות, וחישבתי $\sigma(0) \approx -1.99\cdot10^{-6}\,\text{C/m}^2$.'
+          - text: 'בדקתי את הדעיכה $1/s^3$ ואת היחידות, וחישבתי $\sigma(0) \approx -1.99\cdot10^{-6}\,\text{C/m}^2$.'
 
       - label: ד
         type: open
@@ -465,7 +466,8 @@ questions:
     title: כוח ועבודה בקבל לוחות
     prompt: >-
       קבל לוחות עם ריק בין הלוחות: שטח כל לוח $A = 0.050\,\text{m}^2$, והמרווח $d = 2.0\,\text{mm}$, קטן מאוד לעומת רוחב
-      הלוחות, כך שאפשר להזניח את תופעות השוליים. הקבל מחובר לסוללה של $V = 400\,\text{V}$.
+      הלוחות, כך שאפשר להזניח את תופעות השוליים (השדה הלא אחיד ליד שפות
+      הלוחות). הקבל מחובר לסוללה של $V = 400\,\text{V}$.
     parts:
       - label: א
         type: numeric
