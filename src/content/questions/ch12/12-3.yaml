@@ -1,18 +1,19 @@
 # Lesson 12.3 question bank: the comprehension ladder of "דיא־, פרא־ ופרומגנטיות".
 # Every objective has ≥ 3 questions, one of them qualitative, and the lesson climbs basic → mid → bagrut (exam
 # level). Susceptibilities and loop parameters are stated in each prompt as representative values for the problem:
-# χm ≈ −10⁻⁵ for diamagnets (water, copper, bismuth), +10⁻⁵…10⁻³ for paramagnets (aluminium, oxygen), μr ≈ 10²–10⁴
+# χm ≈ −10⁻⁵ for diamagnets (water, copper; bismuth −1.7·10⁻⁴), +10⁻⁵…10⁻³ for paramagnets (aluminium, oxygen), μr ≈ 10²–10⁴
 # for soft iron. Curie's law and hysteresis are treated qualitatively, plus one loss estimate.
 # Strings may hold $inline$ / $$display$$ TeX and **bold**; lint-content and the build render them.
 # YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
 #
 # Every number was computed with src/physics/constants.ts (MU0 = 4π·10⁻⁷, G = 9.8) by .scratch/ch12/l123.ts:
-#   rank-m: H = 1000 A/m: M = 5.0·10⁶ (iron, μr = 5000), 0.022 (aluminium), 0, −0.0090 A/m (water);
+#   rank-m: H = 100 A/m: M = 5.0·10⁵ (iron, μr = 5000; B = 0.63 T, below saturation), 0.0022 (aluminium), 0,
+#     −9.0·10⁻⁴ A/m (water) [review: was H = 1000 A/m, which put iron at M = 5.0·10⁶ A/m, B = 6.3 T, past saturation];
 #   aluminium-m: χm = 2.2·10⁻⁵, H = 2.0·10⁴ A/m: M = 0.440 A/m (times μ₀ 5.53·10⁻⁷, H/χ 9.09·10⁸); B₀ = 0.0251 T,
 #     relative change of B 0.0022%;
 #   curie: 300 K → 150 K doubles χm;
 #   levitation: water χm = −9.0·10⁻⁶, ρ = 1000 kg/m³: |B dB/dz| = μ₀ρg/|χm| = 1.37·10³ T²/m (without μ₀ 1.09·10⁹,
-#     μ₀ on the wrong side 7.02·10⁴); with |dB/dz| ≈ B/(0.10 m), B ≈ 11.7 T; the force per volume at that gradient
+#     multiplied by |χm|/μ₀ instead of dividing 7.02·10⁴); with |dB/dz| ≈ B/(0.10 m), B ≈ 11.7 T; the force per volume at that gradient
 #     equals ρg to 10⁻¹⁵;
 #   hysteresis-loss: rectangular loop ±1.2 T, ±50 A/m: area 4B_mH_c = 240 J/m³ (shoelace on the polygon agrees),
 #     V = 1.0·10⁻³ m³, 50 Hz: 12.0 W (per cycle 0.240 J, B_mH_c only 3.0 W, half the area 6.0 W).
@@ -54,7 +55,7 @@ questions:
     qualitative: true
     level: basic
     prompt: >-
-      ארבעה גופים, כל אחד בתוך סליל ארוך שבו $H = 1000\,\text{A/m}$ בכיוון $+x$. סדרו אותם לפי הרכיב $M_x$ של המגנטיזציה,
+      ארבעה גופים, כל אחד בתוך סליל ארוך שבו $H = 100\,\text{A/m}$ בכיוון $+x$. סדרו אותם לפי הרכיב $M_x$ של המגנטיזציה,
       **עם הסימן**, מהגדול לקטן. (ערכים מייצגים שנתונים לבעיה; את הברזל התייחסו כאל ליניארי בשדה הזה.)
     items:
       - { id: iron, label: 'ברזל רך, $\mu_r = 5000$' }
@@ -63,8 +64,8 @@ questions:
       - { id: water, label: 'מים, $\chi_m = -9.0\cdot10^{-6}$' }
     order: [iron, al, vac, water]
     correctFeedback: >-
-      נכון. $M_x = \chi_mH$: בברזל $\chi_m = \mu_r - 1 \approx 5000$, ו-$M_x \approx 5.0\cdot10^{6}\,\text{A/m}$; באלומיניום
-      $0.022\,\text{A/m}$; בריק אפס; ובמים $\chi_m \lt 0$, ולכן $M_x$ שלילי, הפוך לשדה. בין הברזל לאלומיניום יש פי $10^8$:
+      נכון. $M_x = \chi_mH$: בברזל $\chi_m = \mu_r - 1 \approx 5000$, ו-$M_x \approx 5.0\cdot10^{5}\,\text{A/m}$; באלומיניום
+      $0.0022\,\text{A/m}$; בריק אפס; ובמים $\chi_m \lt 0$, ולכן $M_x$ שלילי, הפוך לשדה. בין הברזל לאלומיניום יש פי $10^8$:
       פרומגנטיות אינה "פראמגנטיות חזקה" אלא תופעה אחרת.
     wrongFeedback: 'חשבו $M_x = \chi_mH$ לכל גוף, עם $\chi_m = \mu_r - 1$ לברזל. מספר שלילי קטן מאפס.'
     hints:
@@ -81,8 +82,8 @@ questions:
     unit: A/m
     correctFeedback: >-
       נכון. $M = \chi_mH = 2.2\cdot10^{-5}\cdot2.0\cdot10^{4} = 0.44\,\text{A/m}$, בכיוון השדה: אלומיניום פראמגנטי. השדה
-      בסליל הריק $\mu_0H = 0.025\,\text{T}$, והמוט משנה אותו רק ב-$\chi_m = 0.0022\%$. בחומר פראמגנטי השדה מיישר מעט
-      מאוד מהמומנטים האטומיים נגד התנועה התרמית.
+      בסליל הריק $\mu_0H = 0.025\,\text{T}$, והמוט משנה אותו רק ב-$\chi_m = 0.0022\%$. באלומיניום המקור הוא בעיקר האלקטרונים החופשיים
+      (פראמגנטיות של פאולי); בחומרים פראמגנטיים אחרים השדה מיישר מעט מאוד מהמומנטים האטומיים נגד התנועה התרמית.
     wrongFeedback: 'בחומר ליניארי $\vec M = \chi_m\vec H$, ויחידות $M$ הן כמו של $H$.'
     commonWrong:
       - value: 5.53e-7
@@ -148,7 +149,7 @@ questions:
       - value: 1.09e9
         feedback: 'שכחתם את $\mu_0$. $B\,dB/dz = \mu_0\rho g/|\chi_m|$, ובלי $\mu_0$ היה צריך שדה של עשרות אלפי טסלה.'
       - value: 7.02e4
-        feedback: 'הצבתם את $\mu_0$ במכנה. מ-$\dfrac{|\chi_m|}{\mu_0}B\dfrac{dB}{dz} = \rho g$ מקבלים $\mu_0$ במונה.'
+        feedback: 'כפלתם ב-$|\chi_m|/\mu_0$ במקום לחלק בו. מ-$\dfrac{|\chi_m|}{\mu_0}B\dfrac{dB}{dz} = \rho g$ מקבלים $\mu_0$ במונה ו-$|\chi_m|$ במכנה.'
     hints:
       - 'בשיווי משקל $|f_z| = \rho g$.'
       - 'איזה סימן צריך ל-$dB/dz$ כדי שכוח על חומר עם $\chi_m \lt 0$ יפנה כלפי מעלה?'

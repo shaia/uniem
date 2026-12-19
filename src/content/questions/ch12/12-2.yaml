@@ -11,7 +11,7 @@
 #   h-from-b: B = 0.40 T, μr = 800: H = B/(μ₀μr) = 398 A/m (B/μ₀ 3.18·10⁵, μr B/μ₀ 2.55·10⁸, B/μr 5.0·10⁻⁴);
 #     M = (μr − 1)H = 3.179·10⁵ A/m against B/μ₀ = 3.183·10⁵;
 #   iron-wire: I = 10 A uniform, R = 1.0 mm, μr = 100, s = R/2: H = Is/(2πR²) = 796 A/m, B = 0.100 T (no μr 1.0·10⁻³,
-#     all of I enclosed 0.400, the value at R 0.200); free + bound route μ₀(1 + χ)I_enc/(2πs) agrees exactly;
+#     all of I enclosed 0.400, enclosed taken as I/2 (linear in s) 0.200); free + bound route μ₀(1 + χ)I_enc/(2πs) agrees exactly;
 #     bound surface current −χI = −990 A;
 #   solenoid-core: n = 1000 /m, I = 0.50 A, μr = 500: H = 500 A/m, B = 0.314 T (no core 6.28·10⁻⁴); the route through
 #     the core's bound surface current K_b = χnI agrees exactly;
@@ -122,7 +122,7 @@ questions:
       - value: 0.4
         feedback: 'לקחתם את כל הזרם $I$ כמוקף. מעגל ברדיוס $R/2$ מקיף רק רבע מהחתך, $I/4$.'
       - value: 0.2
-        feedback: 'הצבתם את הנוסחה $I/(2\pi s)$ שמתאימה **מחוץ** לתיל. בפנים הזרם המוקף גדל כמו $s^2$.'
+        feedback: 'לקחתם זרם מוקף $I/2$, כאילו הוא גדל כמו $s$. הזרם מתפזר על שטח החתך, ולכן המוקף גדל כמו $s^2$: $I/4$.'
     hints:
       - 'איזה חלק מהזרם החופשי עובר בתוך מעגל ברדיוס $s = R/2$?'
 
