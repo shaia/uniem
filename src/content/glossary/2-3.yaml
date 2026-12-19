@@ -1,0 +1,14 @@
+# Terms first defined in lesson 2.3. One spelling per concept, course-wide; `reject` lists spellings that must not
+# appear in course text (lint-content enforces it).
+
+- id: c2-gaussian-pillbox
+  term: קופסת גאוס
+  en: Gaussian pillbox
+  definition: משטח גאוס בצורת קופסה או גליל נמוך, עם שני מכסים שטוחים ומקבילים, אחד מכל צד של מישור או לוח טעון, ודופן ניצבת למכסים. כשהשדה ניצב למכסים ומקביל לדופן, השטף עובר רק דרך המכסים.
+  lesson: '2.3'
+
+- id: c2-coaxial
+  term: קואקסיאלי
+  en: coaxial
+  definition: בעל אותו ציר. גליל גאוס קואקסיאלי לקו טעון או לגליל טעון הוא גליל שהציר שלו הוא הציר של ההתפלגות, ולכן כל נקודה על הדופן שלו נמצאת באותו מרחק מהציר.
+  lesson: '2.3'

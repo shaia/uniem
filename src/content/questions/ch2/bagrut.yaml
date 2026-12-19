@@ -104,7 +104,7 @@ questions:
           - { kind: law, text: 'חוק גאוס על כדור ברדיוס $r$ שמרכזו במרכז הכדור. מהסימטריה הכדורית השדה רדיאלי וקבוע עליו, ולכן $E\cdot4\pi r^2 = Q_{\text{enc}}(r)/\varepsilon_0$.' }
           - { kind: manipulation, text: '$Q_{\text{enc}}(r) = \displaystyle\int_0^r \rho_0\frac{u}{R}\,4\pi u^2\,du = \frac{\pi\rho_0r^4}{R}$. ב-$r = R$: $Q = \pi\rho_0R^3$, ולכן $\rho_0 = \dfrac{Q}{\pi R^3}$ ו-$Q_{\text{enc}}(r) = Q\left(\dfrac{r}{R}\right)^4$.' }
           - { kind: manipulation, text: 'בתוך הכדור: $E = \dfrac{Q_{\text{enc}}}{4\pi\varepsilon_0r^2} = \dfrac{kQr^2}{R^4}$. מחוץ לו $Q_{\text{enc}} = Q$, ו-$E = \dfrac{kQ}{r^2}$.' }
-          - { kind: limit, text: 'ב-$r = R$ שני הביטויים נותנים $kQ/R^2$: השדה רציף. ליד המרכז $E \propto r^2$, יורד לאפס מהר יותר מבכדור אחיד ($E \propto r$), כי ליד המרכז יש מעט מטען. רחוק, $kQ/r^2$: מטען נקודתי. הגרף: פרבולה שעולה מאפס עד מקסימום ב-$r = R$, ומשם יורד כמו $1/r^2$.' }
+          - { kind: limit, text: 'ב-$r = R$ שני הביטויים נותנים $kQ/R^2$: השדה רציף. ליד המרכז $E \propto r^2$, יורד לאפס מהר יותר מאשר בכדור אחיד ($E \propto r$), כי ליד המרכז יש מעט מטען. רחוק, $kQ/r^2$: מטען נקודתי. הגרף: פרבולה שעולה מאפס עד מקסימום ב-$r = R$, ומשם יורד כמו $1/r^2$.' }
           - { kind: units, text: '$kQ/R^2$ ביחידות $\text{N}\cdot\text{m}^2/\text{C}^2\cdot\text{C}/\text{m}^2 = \text{N/C}$, ו-$r^2/R^2$ חסר ממדים.' }
           - { kind: substitution, text: '$E(R) = \dfrac{8.99\cdot10^9\cdot8.0\cdot10^{-9}}{0.10^2} = 7190\,\text{N/C}$, ו-$E(R/2) = E(R)/4 = 1800\,\text{N/C}$. (השטף דרך כדור ברדיוס $R/2$ הוא $Q/(16\varepsilon_0) = 56.5\,\text{N}\cdot\text{m}^2/\text{C}$.)' }
           - { kind: result, text: '$E(r) = \dfrac{kQr^2}{R^4}$ בפנים ו-$\dfrac{kQ}{r^2}$ בחוץ: $E(R/2) \approx 1800\,\text{N/C}$, $E(R) \approx 7190\,\text{N/C}$, רדיאלי החוצה.' }
@@ -230,12 +230,13 @@ questions:
         level: bagrut
         objectives: [OBJ-2.5-2, OBJ-2.6-1]
         prompt: >-
-          עכשיו מחליפים את השדה החיצוני האחיד בשדה $\vec E_{\text{ext}} = \beta x\,\hat x$, עם $\beta = 2.0\cdot10^4\,\text{N/(C}\cdot\text{m)}$.
-          המטען $q$ נשאר במרכז.
+          עכשיו מחליפים את השדה החיצוני האחיד בשדה נוסף $\vec E_2 = \beta x\,\hat x$, עם $\beta = 2.0\cdot10^4\,\text{N/(C}\cdot\text{m)}$.
+          המטען $q$ נשאר במרכז. המקורות של $\vec E_2$ לא נתונים, ואין להניח שכולם מחוץ לקובייה: את המטען הכלוא יש למצוא
+          מהשטף.
 
-          (1) חשבו את השטף של $\vec E_{\text{ext}}$ דרך הקובייה בשתי דרכים: במשפט הדיברגנץ, וישירות דרך הפאות.
+          (1) חשבו את השטף של $\vec E_2$ דרך הקובייה בשתי דרכים: במשפט הדיברגנץ, וישירות דרך הפאות.
 
-          (2) מה השטף הכולל דרך הקובייה, ומה המטען הכלוא בה? איזו צפיפות מטען יוצרת את $\vec E_{\text{ext}}$? בדקו את
+          (2) מה השטף הכולל דרך הקובייה, ומה המטען הכלוא בה? איזו צפיפות מטען יוצרת את $\vec E_2$? בדקו את
           הגבול $\beta \to 0$ ובדקו יחידות.
 
           (3) חשבו את השטף הכולל ואת המטען הכלוא.
@@ -244,14 +245,14 @@ questions:
           - 'חוק גאוס הדיפרנציאלי: $\rho = \varepsilon_0\nabla\cdot\vec E$.'
         solution:
           - { kind: law, text: 'משפט הדיברגנץ, $\oint\vec E\cdot d\vec A = \int_V\nabla\cdot\vec E\,dV$, וחוק גאוס בשתי צורותיו: $\Phi = Q_{\text{enc}}/\varepsilon_0$ ו-$\nabla\cdot\vec E = \rho/\varepsilon_0$.' }
-          - { kind: manipulation, text: 'במשפט הדיברגנץ: $\nabla\cdot\vec E_{\text{ext}} = \beta$, קבוע, ולכן $\Phi_{\text{ext}} = \beta a^3$. ישירות: בפאה $x = +a/2$, $\vec E\cdot\hat n = \beta a/2$, והשטף $\beta a^3/2$. בפאה $x = -a/2$ השדה $\vec E = -(\beta a/2)\,\hat x$ והנורמל $\hat n = -\hat x$, ולכן $\vec E\cdot\hat n = +\beta a/2$ ושוב $\beta a^3/2$. בארבע הפאות האחרות אפס. סך הכול $\beta a^3$, כמו במשפט.' }
-          - { kind: manipulation, text: 'השטף הכולל: $\Phi = \dfrac{q}{\varepsilon_0} + \beta a^3$, ולכן $Q_{\text{enc}} = q + \varepsilon_0\beta a^3$. בשונה מחלק ג, הפעם השדה החיצוני **כן** משנה את השטף: $\nabla\cdot\vec E_{\text{ext}} = \beta \ne 0$ פירושו שהשדה הזה נוצר על ידי מטען שממלא את המרחב, בצפיפות $\rho = \varepsilon_0\beta$, גם בתוך הקובייה.' }
+          - { kind: manipulation, text: 'במשפט הדיברגנץ: $\nabla\cdot\vec E_2 = \beta$, קבוע, ולכן $\Phi_2 = \beta a^3$. ישירות: בפאה $x = +a/2$, $\vec E\cdot\hat n = \beta a/2$, והשטף $\beta a^3/2$. בפאה $x = -a/2$ השדה $\vec E = -(\beta a/2)\,\hat x$ והנורמל $\hat n = -\hat x$, ולכן $\vec E\cdot\hat n = +\beta a/2$ ושוב $\beta a^3/2$. בארבע הפאות האחרות אפס. סך הכול $\beta a^3$, כמו במשפט.' }
+          - { kind: manipulation, text: 'השטף הכולל: $\Phi = \dfrac{q}{\varepsilon_0} + \beta a^3$, ולכן $Q_{\text{enc}} = q + \varepsilon_0\beta a^3$. בשונה מחלק ג, הפעם השדה הנוסף **כן** משנה את השטף: $\nabla\cdot\vec E_2 = \beta \ne 0$ פירושו שהשדה הזה נוצר על ידי מטען שממלא את המרחב, בצפיפות $\rho = \varepsilon_0\beta$, גם בתוך הקובייה.' }
           - { kind: limit, text: 'כש-$\beta \to 0$: $\Phi \to q/\varepsilon_0$, התוצאה של חלק ג. וכשהקובייה קטנה, $a \to 0$, התרומה $\beta a^3$ קטנה כמו הנפח: שטף ליחידת נפח שווה לדיברגנץ.' }
           - { kind: units, text: '$\beta a^3$ ביחידות $\text{N/(C}\cdot\text{m)}\cdot\text{m}^3 = \text{N}\cdot\text{m}^2/\text{C}$, ו-$\varepsilon_0\beta$ ביחידות $\text{C}^2/(\text{N}\cdot\text{m}^2)\cdot\text{N/(C}\cdot\text{m)} = \text{C/m}^3$.' }
           - { kind: substitution, text: '$\beta a^3 = 2.0\cdot10^4\cdot0.20^3 = 160\,\text{N}\cdot\text{m}^2/\text{C}$ ($80$ דרך כל פאת $x$). $\Phi = 565 + 160 = 725\,\text{N}\cdot\text{m}^2/\text{C}$. $\rho = \varepsilon_0\beta = 1.77\cdot10^{-7}\,\text{C/m}^3$, ו-$Q_{\text{enc}} = 5.0 + 1.42 = 6.42\,\text{nC}$.' }
           - { kind: result, text: '$\Phi = \dfrac{q}{\varepsilon_0} + \beta a^3 = 725\,\text{N}\cdot\text{m}^2/\text{C}$, ו-$Q_{\text{enc}} = q + \varepsilon_0\beta a^3 = 6.42\,\text{nC}$: השדה $\beta x\,\hat x$ דורש מטען בצפיפות $\varepsilon_0\beta$ בתוך הקובייה.' }
         rubric:
-          - text: 'חישבתי $\Phi_{\text{ext}} = \beta a^3$ במשפט הדיברגנץ, וקיבלתי אותו ערך ישירות, עם $\beta a^3/2$ חיובי בכל אחת מפאות $x$.'
+          - text: 'חישבתי $\Phi_2 = \beta a^3$ במשפט הדיברגנץ, וקיבלתי אותו ערך ישירות, עם $\beta a^3/2$ חיובי בכל אחת מפאות $x$.'
           - text: 'מצאתי $Q_{\text{enc}} = q + \varepsilon_0\beta a^3$ והסברתי שדיברגנץ שונה מאפס פירושו מטען בתוך הקובייה, $\rho = \varepsilon_0\beta$.'
           - text: 'בדקתי שכש-$\beta \to 0$ חוזרים לחלק ג, ובדקתי יחידות.'
           - text: 'חישבתי $\Phi \approx 725\,\text{N}\cdot\text{m}^2/\text{C}$ ו-$Q_{\text{enc}} \approx 6.42\,\text{nC}$.'
@@ -458,7 +459,7 @@ questions:
         prompt: >-
           (1) הראו שמחוץ לגליל $\nabla\cdot\vec E = 0$.
 
-          (2) בעזרת חוק גאוס על גליל קואקסיאלי ברדיוס $s \gt R$ ובאורך $h$, מצאו את המטען ליחידת אורך $\lambda$ של הגליל
+          (2) בעזרת חוק גאוס על גליל קואקסיאלי, כלומר גליל שהציר שלו הוא ציר הגליל הטעון, ברדיוס $s \gt R$ ובאורך $h$, מצאו את המטען ליחידת אורך $\lambda$ של הגליל
           הטעון, והשוו ל-$\rho\pi R^2$ מחלק ב. בדקו את השדה ב-$s = R$ ובגבול $R \to 0$ כש-$\lambda$ קבוע, ובדקו יחידות.
 
           (3) חשבו את $\lambda$ ואת גודל השדה במרחק $s = 10\,\text{cm}$ מהציר.

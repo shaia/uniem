@@ -6,8 +6,8 @@
 # Every number was computed with src/physics/constants.ts by .scratch/ch2/numbers.ts, divergence3 (vectorcalc.ts) as a check:
 #   rho-linear: E = α(x, y, z), α = 2.0e3 N/(C·m): ρ = 3ε0α = 5.31e-8 C/m³ (ε0α = 1.77e-8, 2ε0α = 3.54e-8,
 #     3α/ε0 = 6.78e14);
-#   slab: E = E0 x/d inside, E0 = 6.0e4 N/C, d = 0.020 m: ρ = ε0E0/d = 2.66e-5 C/m³ (ε0E0 = 5.31e-7,
-#     ε0E0/(2d) = 1.33e-5);
+#   slab: E = E0 x/a inside (a = half-thickness), E0 = 6.0e4 N/C, a = 0.020 m: ρ = ε0E0/a = 2.66e-5 C/m³
+#     (ε0E0 = 5.31e-7, ε0E0/(2a) = 1.33e-5);
 #   rho-spherical: E = κr² r̂, κ = 4.0e6 N/(C·m²), r = 0.050 m: ρ = 4ε0κr = 7.08e-6 C/m³ (ε0 · divergence3 of
 #     the Cartesian field at r = 0.05: 7.08e-6; ε0 dE/dr = 3.54e-6, 3ε0κr = 5.31e-6, ε0E/r = 1.77e-6).
 
@@ -107,24 +107,24 @@ questions:
     objectives: [OBJ-2.6-1]
     level: mid
     prompt: >-
-      השדה החשמלי של לוח עבה ואינסופי, $|x| \le d$, הוא $\vec E = E_0\,\dfrac{x}{d}\,\hat x$ בתוך הלוח, ו-$\vec E = \pm E_0\,\hat x$
-      מחוצה לו (פלוס מימין, מינוס משמאל), עם $E_0 = 6.0\cdot10^4\,\text{N/C}$ ו-$d = 2.0\,\text{cm}$. מה צפיפות המטען
+      השדה החשמלי של לוח עבה ואינסופי, $|x| \le a$, הוא $\vec E = E_0\,\dfrac{x}{a}\,\hat x$ בתוך הלוח, ו-$\vec E = \pm E_0\,\hat x$
+      מחוצה לו (פלוס מימין, מינוס משמאל), עם $E_0 = 6.0\cdot10^4\,\text{N/C}$ ו-$a = 2.0\,\text{cm}$. מה צפיפות המטען
       הנפחית בתוך הלוח?
     answer: 2.66e-5
     unit: C/m³
     correctFeedback: >-
-      נכון. בתוך הלוח $\nabla\cdot\vec E = \dfrac{d}{dx}\left(E_0\dfrac{x}{d}\right) = \dfrac{E_0}{d}$, ולכן
-      $\rho = \dfrac{\varepsilon_0E_0}{d} = \dfrac{8.85\cdot10^{-12}\cdot6.0\cdot10^4}{0.020} = 2.66\cdot10^{-5}\,\text{C/m}^3$.
+      נכון. בתוך הלוח $\nabla\cdot\vec E = \dfrac{d}{dx}\left(E_0\dfrac{x}{a}\right) = \dfrac{E_0}{a}$, ולכן
+      $\rho = \dfrac{\varepsilon_0E_0}{a} = \dfrac{8.85\cdot10^{-12}\cdot6.0\cdot10^4}{0.020} = 2.66\cdot10^{-5}\,\text{C/m}^3$.
       מחוץ ללוח השדה קבוע, ולכן $\rho = 0$ שם, אף שהשדה לא אפס. **בדיקת גבולות:** המטען ליחידת שטח של הלוח הוא
-      $\rho\cdot2d = 2\varepsilon_0E_0$, וכש-$d \to 0$ הלוח הופך למשטח טעון בצפיפות $\sigma = 2\varepsilon_0E_0$, שהשדה
+      $\rho\cdot2a = 2\varepsilon_0E_0$, וכש-$a \to 0$ הלוח הופך למשטח טעון בצפיפות $\sigma = 2\varepsilon_0E_0$, שהשדה
       שלו $\sigma/(2\varepsilon_0) = E_0$: בדיוק השדה שבחוץ.
     wrongFeedback: 'השדה תלוי רק ב-$x$ ויש לו רק רכיב $x$. גזרו את $E_x$ לפי $x$, וכפלו ב-$\varepsilon_0$.'
     commonWrong:
       - value: 5.31e-7
-        feedback: 'זה $\varepsilon_0E_0$. הצפיפות נקבעת על ידי **הנגזרת** של השדה, $E_0/d$, לא על ידי השדה עצמו.'
+        feedback: 'זה $\varepsilon_0E_0$. הצפיפות נקבעת על ידי **הנגזרת** של השדה, $E_0/a$, לא על ידי השדה עצמו.'
         misconception: MC-2-zero-divergence-zero-field
       - value: 1.33e-5
-        feedback: 'חילקתם בעובי הלוח, $2d$. הנגזרת של $E_0x/d$ לפי $x$ היא $E_0/d$.'
+        feedback: 'חילקתם בעובי הלוח, $2a$. הנגזרת של $E_0x/a$ לפי $x$ היא $E_0/a$.'
     hints:
       - '$\rho = \varepsilon_0\,\partial E_x/\partial x$, כשזה הרכיב היחיד.'
 
@@ -205,8 +205,10 @@ questions:
         feedback: נכון. בחרו את הנימוק.
       - text: 'כן. משפט הדיברגנץ לא חל על מטענים נקודתיים, וזה חריג ידוע.'
         feedback: >-
-          המשפט חל, כשמתייחסים נכון לנקודה הסינגולרית: הצפיפות של מטען נקודתי היא $q\,\delta^3(\vec r)$, והדיברגנץ
-          $(q/\varepsilon_0)\,\delta^3(\vec r)$. שני הצדדים של המשפט נותנים $q/\varepsilon_0$.
+          המשפט חל, כשמתייחסים נכון לנקודה הסינגולרית. הצפיפות של מטען נקודתי היא $q\,\delta^3(\vec r)$, כאשר
+          $\delta^3(\vec r)$, פונקציית הדלתא, אפס בכל מקום מלבד הראשית, והאינטגרל שלה על כל נפח שמכיל את הראשית הוא 1:
+          כל המטען בנקודה אחת. הדיברגנץ הוא $(q/\varepsilon_0)\,\delta^3(\vec r)$, ושני הצדדים של המשפט נותנים
+          $q/\varepsilon_0$.
         misconception: MC-2-point-charge-no-source
       - text: 'לא, כי השטף דרך הכדור הוא בעצם אפס, ו-$q/\varepsilon_0$ הוא רק קירוב.'
         feedback: 'השטף הוא $\dfrac{kq}{R^2}\cdot4\pi R^2 = q/\varepsilon_0$, בדיוק, בכל רדיוס. מה שצריך לתקן הוא את צד הנפח.'
@@ -217,11 +219,12 @@ questions:
     reasons:
       - text: >-
           כשמקטינים את הכדור, השטף נשאר $q/\varepsilon_0$ והנפח שואף לאפס, ולכן השטף ליחידת נפח בראשית אינסופי, עם
-          אינטגרל סופי: פונקציית דלתא, $\nabla\cdot\vec E = (q/\varepsilon_0)\,\delta^3(\vec r)$.
+          אינטגרל סופי: $\nabla\cdot\vec E = (q/\varepsilon_0)\,\delta^3(\vec r)$. פונקציית הדלתא $\delta^3(\vec r)$ היא אפס
+          בכל מקום מלבד הראשית, והאינטגרל שלה על כל נפח שמכיל את הראשית הוא 1.
         correct: true
         feedback: >-
-          זה הנימוק. אותה תמונה מתאימה לחוק גאוס הדיפרנציאלי: הצפיפות של מטען נקודתי היא $q\,\delta^3(\vec r)$, ו-$\rho/\varepsilon_0$
-          נותן בדיוק את הדיברגנץ.
+          זה הנימוק. אותה תמונה מתאימה לחוק גאוס הדיפרנציאלי: הצפיפות של מטען נקודתי היא $q\,\delta^3(\vec r)$, כל המטען
+          בנקודה אחת, עם אינטגרל $q$; ו-$\rho/\varepsilon_0$ נותן בדיוק את הדיברגנץ.
       - text: מטען נקודתי הוא חסר נפח, ולכן צפיפות המטען אפס בכל מקום והוא לא נכנס לשום אינטגרל נפחי.
         feedback: >-
           אם הצפיפות הייתה אפס בכל מקום, המטען הכולל היה אפס. מטען סופי בנקודה אחת פירושו צפיפות אינסופית בה, עם
