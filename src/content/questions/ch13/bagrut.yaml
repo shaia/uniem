@@ -12,7 +12,7 @@
 #
 # Every number was computed with src/physics/constants.ts (EPS0 = 1/(4πK), MU0 = 4π·10⁻⁷, C_LIGHT = 3.0e8) in
 # .scratch/ch13/numbers.ts (sections "review 1" … "review 4"), each with a second route:
-#   1: R = 5.0 cm, d = 2.0 mm, I = 0.20 A from t = 0: dE/dt = I/(ε0πR²) = 2.88e12 V/(m·s) (no π: 9.04e12; 2πR:
+#   1: a = R = 5.0 cm (plate radius, written a in the bank), d = 2.0 mm, I = 0.20 A from t = 0: dE/dt = I/(ε0πR²) = 2.88e12 V/(m·s) (no π: 9.04e12; 2πR:
 #      7.19e10; times d: 5.75e9); B(R) = μ0I/(2πR) = 8.0e-7 T, B(R/2) = B(2R) = 4.0e-7 T; at t = 0.50 μs:
 #      E = 1.44e6 V/m, V = Ed = 2.88e3 V, S(R) = EB/μ0 = 9.16e5 W/m², S·2πRd = 575 W = VI = d/dt(½ε0E²πR²d)
 #      (numerical derivative of U(t) gives 575.4 W);
@@ -32,9 +32,9 @@ questions:
     type: bagrut
     title: קבל נטען - השדה המגנטי והאנרגיה שנכנסת
     prompt: >-
-      קבל לוחות עגולים בריק, ברדיוס $R = 5.0\,\text{cm}$ ובמרווח $d = 2.0\,\text{mm}$, אינו טעון ברגע $t = 0$. מאותו רגע
-      הוא נטען בזרם קבוע $I = 0.20\,\text{A}$. ציר $z$ הוא ציר הקבל, מכוון מהלוח שנטען חיובית אל הלוח השלילי, ו-$r$
-      המרחק מהציר. השדה בין הלוחות אחיד, ושפות הלוחות זניחות. ($\varepsilon_0 = 8.85\cdot10^{-12}\,\text{C}^2/(\text{N}\cdot\text{m}^2)$,
+      קבל לוחות עגולים בריק, ברדיוס $a = 5.0\,\text{cm}$ ובמרווח $d = 2.0\,\text{mm}$, אינו טעון ברגע $t = 0$. מאותו רגע
+      הוא נטען בזרם שאינו משתנה בזמן, $I = 0.20\,\text{A}$. ציר $z$ הוא ציר הקבל, מכוון מהלוח שנטען חיובית אל הלוח השלילי, ו-$r$
+      המרחק מהציר. השדה בין הלוחות אחיד, ותופעות השוליים זניחות. ($\varepsilon_0 = 8.85\cdot10^{-12}\,\text{C}^2/(\text{N}\cdot\text{m}^2)$,
       $\mu_0 = 4\pi\cdot10^{-7}\,\text{T}\cdot\text{m/A}$)
     parts:
       - label: א
@@ -46,18 +46,18 @@ questions:
         answer: 2.88e12
         unit: V/(m·s)
         correctFeedback: >-
-          נכון. $E = Q/(\varepsilon_0\pi R^2)$ ו-$dQ/dt = I$, ולכן $\dfrac{dE}{dt} = \dfrac{I}{\varepsilon_0\pi R^2} = 2.88\cdot10^{12}\,\text{V}/(\text{m}\cdot\text{s})$.
-          באותה מידה: זרם ההעתקה $\varepsilon_0\pi R^2\,dE/dt$ שווה ל-$I$.
+          נכון. $E = Q/(\varepsilon_0\pi a^2)$ ו-$dQ/dt = I$, ולכן $\dfrac{dE}{dt} = \dfrac{I}{\varepsilon_0\pi a^2} = 2.88\cdot10^{12}\,\text{V}/(\text{m}\cdot\text{s})$.
+          באותה מידה: זרם ההעתקה $\varepsilon_0\pi a^2\,dE/dt$ שווה ל-$I$.
         wrongFeedback: 'כתבו את השדה בין הלוחות לפי המטען על הלוח, $E = \sigma/\varepsilon_0$, וגזרו לפי הזמן.'
         commonWrong:
           - value: 9.04e12
-            feedback: 'חסר $\pi$: שטח הלוח הוא $\pi R^2$.'
+            feedback: 'חסר $\pi$: שטח הלוח הוא $\pi a^2$.'
           - value: 7.19e10
-            feedback: 'חילקתם ב-$2\pi R$, ההיקף. המטען מתפזר על **שטח** הלוח, $\pi R^2$.'
+            feedback: 'חילקתם ב-$2\pi a$, ההיקף. המטען מתפזר על **שטח** הלוח, $\pi a^2$.'
           - value: 5.75e9
-            feedback: 'הכפלתם במרווח $d$. השדה בין הלוחות לא תלוי במרווח: $E = Q/(\varepsilon_0\pi R^2)$.'
+            feedback: 'הכפלתם במרווח $d$. השדה בין הלוחות לא תלוי במרווח: $E = Q/(\varepsilon_0\pi a^2)$.'
         hints:
-          - '$E = \sigma/\varepsilon_0$ עם $\sigma = Q/(\pi R^2)$.'
+          - '$E = \sigma/\varepsilon_0$ עם $\sigma = Q/(\pi a^2)$.'
 
       - label: ב
         type: mc
@@ -66,23 +66,23 @@ questions:
         qualitative: true
         objectives: [OBJ-13.1-2]
         prompt: >-
-          במישור האמצעי בין הלוחות משווים את גודל השדה המגנטי בשתי נקודות: אחת ב-$r = R/2$, בין הלוחות, ואחת ב-$r = 2R$,
+          במישור האמצעי בין הלוחות משווים את גודל השדה המגנטי בשתי נקודות: אחת ב-$r = a/2$, בין הלוחות, ואחת ב-$r = 2a$,
           מחוץ להם. מה נכון?
         choices:
           - text: 'השדות שווים בגודלם.'
             correct: true
             feedback: >-
-              נכון. בפנים $B = \dfrac{\mu_0Ir}{2\pi R^2}$, וב-$r = R/2$ זה $\dfrac{\mu_0I}{4\pi R}$. בחוץ $B = \dfrac{\mu_0I}{2\pi r}$,
-              וב-$r = 2R$ זה אותו $\dfrac{\mu_0I}{4\pi R} = 4.0\cdot10^{-7}\,\text{T}$. השדה עולה ליניארית עד $R$ ודועך כמו
+              נכון. בפנים $B = \dfrac{\mu_0Ir}{2\pi a^2}$, וב-$r = a/2$ זה $\dfrac{\mu_0I}{4\pi a}$. בחוץ $B = \dfrac{\mu_0I}{2\pi r}$,
+              וב-$r = 2a$ זה אותו $\dfrac{\mu_0I}{4\pi a} = 4.0\cdot10^{-7}\,\text{T}$. השדה עולה ליניארית עד $a$ ודועך כמו
               $1/r$ אחר כך.
-          - text: 'ב-$r = R/2$ השדה אפס, כי בין הלוחות אין זרם.'
+          - text: 'ב-$r = a/2$ השדה אפס, כי בין הלוחות אין זרם.'
             feedback: 'בין הלוחות יש זרם העתקה, והשדה המגנטי שם גדל ליניארית עם $r$.'
             misconception: MC-13-no-b-between-plates
-          - text: 'ב-$r = R/2$ השדה גדול יותר, כי הנקודה קרובה יותר לציר.'
+          - text: 'ב-$r = a/2$ השדה גדול יותר, כי הנקודה קרובה יותר לציר.'
             feedback: >-
-              קרבה לציר מגדילה את השדה רק כשכל הזרם כלוא. בפנים מעגל ברדיוס $R/2$ כולא רק רבע מזרם ההעתקה, וזה מקטין את
+              קרבה לציר מגדילה את השדה רק כשכל הזרם כלוא. בפנים מעגל ברדיוס $a/2$ כולא רק רבע מזרם ההעתקה, וזה מקטין את
               השדה בדיוק פי 4 לעומת $\mu_0I/(2\pi r)$.
-          - text: 'ב-$r = 2R$ השדה גדול יותר, כי שם כל זרם ההעתקה כלוא.'
+          - text: 'ב-$r = 2a$ השדה גדול יותר, כי שם כל זרם ההעתקה כלוא.'
             feedback: 'כל הזרם אכן כלוא, אבל ההיקף גדול פי 4. שני הגורמים יחד נותנים בדיוק אותו שדה.'
         hints:
           - 'כמה זרם העתקה כלוא בכל אחד משני המעגלים, ומה ההיקף של כל אחד?'
@@ -93,26 +93,26 @@ questions:
         level: bagrut
         objectives: [OBJ-13.1-2]
         prompt: >-
-          (1) בעזרת חוק אמפר־מקסוול מצאו את גודל השדה המגנטי $B(r)$ במישור האמצעי, בתוך הלוחות ($r < R$) ומחוץ להם
-          ($r > R$), באמצעות $\mu_0$, $I$, $R$ ו-$r$. קבעו את הכיוון.
+          (1) בעזרת חוק אמפר־מקסוול מצאו את גודל השדה המגנטי $B(r)$ במישור האמצעי, בתוך הלוחות ($r < a$) ומחוץ להם
+          ($r > a$), באמצעות $\mu_0$, $I$, $a$ ו-$r$. קבעו את הכיוון.
 
-          (2) בדקו את התוצאה בגבולות $r \to 0$, $r = R$ ו-$r \gg R$, ובדקו יחידות.
+          (2) בדקו את התוצאה בגבולות $r \to 0$, $r = a$ ו-$r \gg a$, ובדקו יחידות.
 
           (3) חשבו את $B$ בשפת הלוחות.
         hints:
           - 'מסלול אמפר: מעגל ברדיוס $r$ סביב הציר, מכוון לפי כלל יד ימין עם $+\hat z$.'
         solution:
           - { kind: law, text: 'חוק אמפר־מקסוול על מעגל ברדיוס $r$ במישור האמצעי, מכוון נגד כיוון השעון כשמסתכלים מ-$+z$, כך שהנורמל של הדיסקה שהוא תוחם הוא $+\hat z$: $\oint\vec B\cdot d\vec l = \mu_0\varepsilon_0\,\dfrac{d\Phi_E}{dt}$, כי שום זרם הולכה לא חוצה את הדיסקה.' }
-          - { kind: manipulation, text: 'מסימטריה $\vec B$ משיקי וגודלו קבוע על המעגל, ולכן האגף השמאלי $B\cdot2\pi r$. בפנים $\Phi_E = E\pi r^2$, ועם $dE/dt = I/(\varepsilon_0\pi R^2)$: $$B\cdot2\pi r = \mu_0I\frac{r^2}{R^2}\ \Rightarrow\ B = \frac{\mu_0Ir}{2\pi R^2}.$$ בחוץ $\Phi_E = E\pi R^2$, כל השטף, ולכן $B = \dfrac{\mu_0I}{2\pi r}$. האגף הימני חיובי, ולכן $\vec B$ בכיוון $+\hat\varphi$: נגד כיוון השעון כשמסתכלים מ-$+z$.' }
-          - { kind: limit, text: 'כש-$r \to 0$: $B \to 0$, כפי שהסימטריה מחייבת על הציר. ב-$r = R$ שני הביטויים נותנים $\mu_0I/(2\pi R)$: השדה רציף. כש-$r \gg R$: $B = \mu_0I/(2\pi r)$, בדיוק השדה סביב התיל שמטעין את הקבל, כפי שהיה חייב לצאת, כי מרחוק מסלול אמפר לא "יודע" אם הוא מקיף תיל או קבל.' }
-          - { kind: units, text: '$\mu_0I/r$ ביחידות $(\text{T}\cdot\text{m/A})\cdot\text{A}/\text{m} = \text{T}$, ו-$Ir/R^2$ ביחידות $\text{A}/\text{m}$, כמו $I/r$.' }
-          - { kind: substitution, text: '$B(R) = \dfrac{4\pi\cdot10^{-7}\cdot0.20}{2\pi\cdot0.050} = 8.0\cdot10^{-7}\,\text{T}$.' }
-          - { kind: result, text: '$B = \dfrac{\mu_0Ir}{2\pi R^2}$ ל-$r < R$ ו-$B = \dfrac{\mu_0I}{2\pi r}$ ל-$r > R$, בכיוון $+\hat\varphi$. בשפה $B = 8.0\cdot10^{-7}\,\text{T}$.' }
+          - { kind: manipulation, text: 'מסימטריה $\vec B$ משיקי וגודלו קבוע על המעגל, ולכן האגף השמאלי $B\cdot2\pi r$. בפנים $\Phi_E = E\pi r^2$, ועם $dE/dt = I/(\varepsilon_0\pi a^2)$: $$B\cdot2\pi r = \mu_0I\frac{r^2}{a^2}\ \Rightarrow\ B = \frac{\mu_0Ir}{2\pi a^2}.$$ בחוץ $\Phi_E = E\pi a^2$, כל השטף, ולכן $B = \dfrac{\mu_0I}{2\pi r}$. האגף הימני חיובי, ולכן $\vec B$ בכיוון $+\hat\varphi$: נגד כיוון השעון כשמסתכלים מ-$+z$.' }
+          - { kind: limit, text: 'כש-$r \to 0$: $B \to 0$, כפי שהסימטריה מחייבת על הציר. ב-$r = a$ שני הביטויים נותנים $\mu_0I/(2\pi a)$: השדה רציף. כש-$r \gg a$: $B = \mu_0I/(2\pi r)$, בדיוק השדה סביב התיל שמטעין את הקבל, כפי שהיה חייב לצאת, כי מרחוק מסלול אמפר לא "יודע" אם הוא מקיף תיל או קבל.' }
+          - { kind: units, text: '$\mu_0I/r$ ביחידות $(\text{T}\cdot\text{m/A})\cdot\text{A}/\text{m} = \text{T}$, ו-$Ir/a^2$ ביחידות $\text{A}/\text{m}$, כמו $I/r$.' }
+          - { kind: substitution, text: '$B(a) = \dfrac{4\pi\cdot10^{-7}\cdot0.20}{2\pi\cdot0.050} = 8.0\cdot10^{-7}\,\text{T}$.' }
+          - { kind: result, text: '$B = \dfrac{\mu_0Ir}{2\pi a^2}$ ל-$r < a$ ו-$B = \dfrac{\mu_0I}{2\pi r}$ ל-$r > a$, בכיוון $+\hat\varphi$. בשפה $B = 8.0\cdot10^{-7}\,\text{T}$.' }
         rubric:
           - text: 'כתבתי את חוק אמפר־מקסוול עם זרם ההעתקה בלבד, וקשרתי את כיוון המעגל לנורמל בכלל יד ימין.'
-          - text: 'מצאתי $B = \mu_0Ir/(2\pi R^2)$ בפנים ו-$B = \mu_0I/(2\pi r)$ בחוץ.'
-          - text: 'בדקתי את $r \to 0$, את הרציפות ב-$r = R$ ואת ההתאמה לשדה של תיל רחוק, ובדקתי יחידות.'
-          - text: 'חישבתי $B(R) \approx 8\cdot10^{-7}\,\text{T}$.'
+          - text: 'מצאתי $B = \mu_0Ir/(2\pi a^2)$ בפנים ו-$B = \mu_0I/(2\pi r)$ בחוץ.'
+          - text: 'בדקתי את $r \to 0$, את הרציפות ב-$r = a$ ואת ההתאמה לשדה של תיל רחוק, ובדקתי יחידות.'
+          - text: 'חישבתי $B(a) \approx 8\cdot10^{-7}\,\text{T}$.'
 
       - label: ד
         type: open
@@ -120,7 +120,7 @@ questions:
         level: bagrut
         objectives: [OBJ-13.5-2, OBJ-13.5-1]
         prompt: >-
-          (1) מצאו את וקטור פוינטינג על המעטפת הגלילית $r = R$ שבין שפות הלוחות, ברגע $t$, בגודל ובכיוון.
+          (1) מצאו את וקטור פוינטינג על המעטפת הגלילית $r = a$ שבין שפות הלוחות, ברגע $t$, בגודל ובכיוון.
 
           (2) הראו שההספק שנכנס דרך המעטפת שווה לקצב הגידול של האנרגיה החשמלית בין הלוחות, ולהספק $VI$ שהמקור מוסר.
 
@@ -128,18 +128,18 @@ questions:
 
           (4) חשבו את גודל וקטור פוינטינג ואת ההספק הנכנס ברגע $t = 0.50\,\mu\text{s}$.
         hints:
-          - 'ברגע $t$, $E = \dfrac{It}{\varepsilon_0\pi R^2}$. האנרגיה החשמלית בין הלוחות היא $\tfrac12\varepsilon_0E^2$ כפול הנפח.'
+          - 'ברגע $t$, $E = \dfrac{It}{\varepsilon_0\pi a^2}$. האנרגיה החשמלית בין הלוחות היא $\tfrac12\varepsilon_0E^2$ כפול הנפח.'
         solution:
           - { kind: law, text: 'וקטור פוינטינג $\vec S = \vec E\times\vec B/\mu_0$, ומשפט פוינטינג: בנפח שבין הלוחות אין מטענים שהשדה עושה עליהם עבודה, ולכן ההספק שנכנס דרך המשטח שתוחם אותו שווה ל-$dU/dt$.' }
-          - { kind: manipulation, text: 'ב-$r = R$: $\vec E = E\hat z$ עם $E = It/(\varepsilon_0\pi R^2)$, ו-$\vec B = \dfrac{\mu_0I}{2\pi R}\hat\varphi$ מחלק ג. $\hat z\times\hat\varphi = -\hat r$, ולכן $\vec S = -\dfrac{EI}{2\pi R}\hat r$: פנימה, אל הציר. ההספק דרך המעטפת, ששטחה $2\pi Rd$: $P = S\cdot2\pi Rd = EId$.' }
-          - { kind: manipulation, text: 'האנרגיה בין הלוחות: $U = \tfrac12\varepsilon_0E^2\pi R^2d$, ולכן $\dfrac{dU}{dt} = \varepsilon_0E\dfrac{dE}{dt}\pi R^2d = \varepsilon_0E\cdot\dfrac{I}{\varepsilon_0\pi R^2}\cdot\pi R^2d = EId$. ו-$V = Ed$, ולכן גם $VI = EId$. שלושת הביטויים שווים: האנרגיה נכנסת לקבל מהצד, ולא דרך התילים.' }
+          - { kind: manipulation, text: 'ב-$r = a$: $\vec E = E\hat z$ עם $E = It/(\varepsilon_0\pi a^2)$, ו-$\vec B = \dfrac{\mu_0I}{2\pi a}\hat\varphi$ מחלק ג. $\hat z\times\hat\varphi = -\hat r$, ולכן $\vec S = -\dfrac{EI}{2\pi a}\hat r$: פנימה, אל הציר. ההספק דרך המעטפת, ששטחה $2\pi ad$: $P = S\cdot2\pi ad = EId$.' }
+          - { kind: manipulation, text: 'האנרגיה בין הלוחות: $U = \tfrac12\varepsilon_0E^2\pi a^2d$, ולכן $\dfrac{dU}{dt} = \varepsilon_0E\dfrac{dE}{dt}\pi a^2d = \varepsilon_0E\cdot\dfrac{I}{\varepsilon_0\pi a^2}\cdot\pi a^2d = EId$. ו-$V = Ed$, ולכן גם $VI = EId$. שלושת הביטויים שווים: האנרגיה נכנסת לקבל מהצד, ולא דרך התילים.' }
           - { kind: limit, text: 'כש-$t \to 0$: $E \to 0$ ולכן $S \to 0$, אף ש-$B$ כבר שונה מאפס: קבל ריק עדיין לא צובר אנרגיה, ו-$VI = 0$ כש-$V = 0$. ההספק גדל ליניארית עם $t$, ו-$U \propto t^2$, כמו $Q^2/(2C)$ עם $Q = It$.' }
           - { kind: units, text: '$EB/\mu_0$ ביחידות $(\text{V/m})\cdot\text{T}/(\text{T}\cdot\text{m/A}) = \text{V}\cdot\text{A}/\text{m}^2 = \text{W/m}^2$, ו-$EId$ ביחידות $\text{V}\cdot\text{A} = \text{W}$.' }
           - { kind: substitution, text: '$E = 2.88\cdot10^{12}\cdot0.50\cdot10^{-6} = 1.44\cdot10^{6}\,\text{V/m}$, $S = \dfrac{1.44\cdot10^{6}\cdot8.0\cdot10^{-7}}{4\pi\cdot10^{-7}} = 9.16\cdot10^{5}\,\text{W/m}^2$, ו-$P = EId = 1.44\cdot10^{6}\cdot0.20\cdot2.0\cdot10^{-3} = 575\,\text{W}$, כלומר $V = 2.88\,\text{kV}$ כפול $0.20\,\text{A}$.' }
-          - { kind: result, text: '$\vec S = -\dfrac{EI}{2\pi R}\hat r$, פנימה; ההספק הנכנס $EId = dU/dt = VI$. ב-$t = 0.50\,\mu\text{s}$: $S = 9.16\cdot10^{5}\,\text{W/m}^2$ ו-$P = 575\,\text{W}$.' }
+          - { kind: result, text: '$\vec S = -\dfrac{EI}{2\pi a}\hat r$, פנימה; ההספק הנכנס $EId = dU/dt = VI$. ב-$t = 0.50\,\mu\text{s}$: $S = 9.16\cdot10^{5}\,\text{W/m}^2$ ו-$P = 575\,\text{W}$.' }
         rubric:
           - text: 'קבעתי את הכיוון של $\vec E\times\vec B$ ומצאתי ש-$\vec S$ מכוון פנימה, אל הציר.'
-          - text: 'חישבתי $S\cdot2\pi Rd = EId$ והראיתי שזה שווה ל-$d(\tfrac12\varepsilon_0E^2\pi R^2d)/dt$ ול-$VI$.'
+          - text: 'חישבתי $S\cdot2\pi ad = EId$ והראיתי שזה שווה ל-$d(\tfrac12\varepsilon_0E^2\pi a^2d)/dt$ ול-$VI$.'
           - text: 'בדקתי את הגבול $t \to 0$ ובדקתי יחידות.'
           - text: 'חישבתי $S \approx 9.2\cdot10^{5}\,\text{W/m}^2$ ו-$P \approx 575\,\text{W}$.'
 
@@ -148,9 +148,10 @@ questions:
     type: bagrut
     title: ממשוואות מקסוול לשימור מטען ולגלים
     prompt: >-
-      משוואות מקסוול בצורה הדיפרנציאלית, בריק עם צפיפות מטען $\rho$ וצפיפות זרם $\vec J$:
+      משוואות מקסוול בצורה הדיפרנציאלית, בלי חומר (דיאלקטרי או מגנטי), עם צפיפות מטען $\rho$ וצפיפות זרם $\vec J$:
       $$\nabla\cdot\vec E = \frac{\rho}{\varepsilon_0},\qquad \nabla\cdot\vec B = 0,\qquad \nabla\times\vec E = -\frac{\partial\vec B}{\partial t},\qquad \nabla\times\vec B = \mu_0\vec J + \mu_0\varepsilon_0\frac{\partial\vec E}{\partial t}.$$
-      ($\varepsilon_0 = 8.85\cdot10^{-12}\,\text{C}^2/(\text{N}\cdot\text{m}^2)$, $\mu_0 = 4\pi\cdot10^{-7}\,\text{T}\cdot\text{m/A}$)
+      ($\varepsilon_0 = 8.85\cdot10^{-12}\,\text{C}^2/(\text{N}\cdot\text{m}^2)$,
+      $\mu_0 = 4\pi\cdot10^{-7}\,\text{T}\cdot\text{m/A} = 4\pi\cdot10^{-7}\,\text{N/A}^2$, כי $\text{T} = \text{N}/(\text{A}\cdot\text{m})$)
     parts:
       - label: א
         type: mc
@@ -208,16 +209,16 @@ questions:
 
           (2) כתבו אותה בצורה אינטגרלית עבור נפח $V$ התחום במשטח סגור, ופרשו.
 
-          (3) מה היא נותנת בזרם קבוע? ומה היה קורה בלי האיבר $\mu_0\varepsilon_0\,\partial\vec E/\partial t$?
+          (3) מה היא נותנת בזרם יציב? ומה היה קורה בלי האיבר $\mu_0\varepsilon_0\,\partial\vec E/\partial t$?
         hints:
           - 'קחו דיברגנץ של חוק אמפר־מקסוול. מה $\nabla\cdot(\nabla\times\vec B)$?'
         solution:
           - { kind: law, text: 'חוק אמפר־מקסוול, חוק גאוס, והזהות $\nabla\cdot(\nabla\times\vec A) = 0$ לכל שדה וקטורי $\vec A$.' }
           - { kind: manipulation, text: 'דיברגנץ של שני האגפים: $0 = \mu_0\nabla\cdot\vec J + \mu_0\varepsilon_0\dfrac{\partial}{\partial t}(\nabla\cdot\vec E) = \mu_0\left(\nabla\cdot\vec J + \dfrac{\partial\rho}{\partial t}\right)$, ולכן $\nabla\cdot\vec J + \partial\rho/\partial t = 0$.' }
           - { kind: manipulation, text: 'אינטגרל על נפח $V$ ומשפט הדיברגנץ (נורמל חיצוני): $\oint_{\partial V}\vec J\cdot d\vec A = -\dfrac{d}{dt}\displaystyle\int_V\rho\,dV$. הזרם נטו שיוצא מהנפח שווה לקצב הירידה של המטען שבתוכו: מטען לא נוצר ולא נעלם, רק זורם.' }
-          - { kind: limit, text: 'בזרם קבוע $\partial\rho/\partial t = 0$, ולכן $\oint\vec J\cdot d\vec A = 0$: הזרם שנכנס לכל נפח שווה לזה שיוצא ממנו. לנפח קטן סביב צומת במעגל זה כלל הצומת של קירכהוף. בלי האיבר של מקסוול הדיברגנץ היה נותן $\nabla\cdot\vec J = 0$ תמיד, כלומר אי אפשר היה להטעין קבל: סתירה לניסוי.' }
+          - { kind: limit, text: 'בזרם יציב $\partial\rho/\partial t = 0$, ולכן $\oint\vec J\cdot d\vec A = 0$: הזרם שנכנס לכל נפח שווה לזה שיוצא ממנו. לנפח קטן סביב צומת במעגל זה כלל הצומת של קירכהוף. בלי האיבר של מקסוול הדיברגנץ היה נותן $\nabla\cdot\vec J = 0$ תמיד, כלומר אי אפשר היה להטעין קבל: סתירה לניסוי.' }
           - { kind: units, text: '$\nabla\cdot\vec J$ ביחידות $(\text{A/m}^2)/\text{m} = \text{C}/(\text{m}^3\cdot\text{s})$, כמו $\partial\rho/\partial t$.' }
-          - { kind: result, text: '$\nabla\cdot\vec J + \partial\rho/\partial t = 0$, ובצורה אינטגרלית $\oint\vec J\cdot d\vec A = -dQ_{\text{enc}}/dt$. שימור המטען נובע ממשוואות מקסוול בזכות זרם ההעתקה, ובזרם קבוע הוא כלל הצומת.' }
+          - { kind: result, text: '$\nabla\cdot\vec J + \partial\rho/\partial t = 0$, ובצורה אינטגרלית $\oint\vec J\cdot d\vec A = -dQ_{\text{enc}}/dt$. שימור המטען נובע ממשוואות מקסוול בזכות זרם ההעתקה, ובזרם יציב הוא כלל הצומת.' }
         rubric:
           - text: 'לקחתי דיברגנץ של חוק אמפר־מקסוול והשתמשתי ב-$\nabla\cdot(\nabla\times\vec B) = 0$ ובחוק גאוס.'
           - text: 'עברתי לצורה האינטגרלית בעזרת משפט הדיברגנץ, עם נורמל חיצוני, ופירשתי אותה כשימור מטען.'
@@ -237,13 +238,14 @@ questions:
 
           (3) בדקו מה היה מתקבל בלי האיבר $\mu_0\varepsilon_0\,\partial\vec E/\partial t$.
         hints:
-          - 'קחו רוטור של חוק אמפר־מקסוול והציבו את חוק פאראדיי.'
+          - 'קחו רוטור של חוק אמפר־מקסוול והציבו את חוק פאראדיי. מותר להחליף את סדר הרוטור והנגזרת בזמן, $\nabla\times(\partial\vec E/\partial t) = \partial(\nabla\times\vec E)/\partial t$, כי נגזרות לפי המקום ולפי הזמן מתחלפות.'
+          - '$\nabla^2\vec B$ פירושו הלפלסיאן של כל רכיב קרטזי בנפרד: $(\nabla^2B_x, \nabla^2B_y, \nabla^2B_z)$.'
         solution:
           - { kind: law, text: 'בריק: $\nabla\cdot\vec B = 0$, $\nabla\times\vec E = -\partial\vec B/\partial t$, $\nabla\times\vec B = \mu_0\varepsilon_0\,\partial\vec E/\partial t$.' }
           - { kind: manipulation, text: 'רוטור של חוק אמפר־מקסוול: $\nabla\times(\nabla\times\vec B) = \mu_0\varepsilon_0\dfrac{\partial}{\partial t}(\nabla\times\vec E) = -\mu_0\varepsilon_0\dfrac{\partial^2\vec B}{\partial t^2}$. באגף השמאלי, לפי הזהות ועם $\nabla\cdot\vec B = 0$: $-\nabla^2\vec B$. לכן $$\nabla^2\vec B = \mu_0\varepsilon_0\frac{\partial^2\vec B}{\partial t^2}.$$' }
           - { kind: manipulation, text: 'בהשוואה למשוואת הגלים $\nabla^2f = \dfrac{1}{v^2}\dfrac{\partial^2f}{\partial t^2}$: $v = 1/\sqrt{\mu_0\varepsilon_0}$.' }
           - { kind: limit, text: 'בלי האיבר של מקסוול $\nabla\times\vec B = 0$, ואז $\nabla^2\vec B = 0$: משוואה בלי זמן, בלי גלים, וכאילו $v \to \infty$ (שינוי במקור היה מורגש מיד בכל המרחב). כלומר הגלים קיימים בזכות זרם ההעתקה, ו-$\varepsilon_0$, שנמדד בניסויי חשמל סטטי, קובע יחד עם $\mu_0$ את מהירות האור.' }
-          - { kind: units, text: '$\varepsilon_0$ ביחידות $\text{C}^2/(\text{N}\cdot\text{m}^2)$ ו-$\mu_0$ ביחידות $\text{N/A}^2$, ולכן $\mu_0\varepsilon_0$ ביחידות $\text{C}^2/(\text{A}^2\cdot\text{m}^2) = \text{s}^2/\text{m}^2$, ו-$1/\sqrt{\mu_0\varepsilon_0}$ ביחידות $\text{m/s}$.' }
+          - { kind: units, text: '$\varepsilon_0$ ביחידות $\text{C}^2/(\text{N}\cdot\text{m}^2)$ ו-$\mu_0$ ביחידות $\text{T}\cdot\text{m/A} = \text{N/A}^2$ (כי $\text{T} = \text{N}/(\text{A}\cdot\text{m})$), ולכן $\mu_0\varepsilon_0$ ביחידות $\text{C}^2/(\text{A}^2\cdot\text{m}^2) = \text{s}^2/\text{m}^2$, ו-$1/\sqrt{\mu_0\varepsilon_0}$ ביחידות $\text{m/s}$.' }
           - { kind: substitution, text: '$v = \dfrac{1}{\sqrt{4\pi\cdot10^{-7}\cdot8.85\cdot10^{-12}}} = 3.00\cdot10^{8}\,\text{m/s}$, מהירות האור.' }
           - { kind: result, text: '$\nabla^2\vec B = \mu_0\varepsilon_0\,\partial^2\vec B/\partial t^2$, גלים במהירות $c = 1/\sqrt{\mu_0\varepsilon_0} = 3.00\cdot10^{8}\,\text{m/s}$. בלי זרם ההעתקה אין גלים.' }
         rubric:
@@ -257,7 +259,7 @@ questions:
     type: bagrut
     title: גל מישורי - שדות, אנרגיה ולחץ קרינה
     prompt: >-
-      גל מישורי מונוכרומטי באורך גל $\lambda = 500\,\text{nm}$ מתקדם בריק בכיוון $+z$, החוצה מהדף. השדה החשמלי שלו הוא
+      גל מישורי מונוכרומטי (בתדירות אחת) באורך גל $\lambda = 500\,\text{nm}$ מתקדם בריק בכיוון $+z$, החוצה מהדף. השדה החשמלי שלו הוא
       $\vec E = E_0\cos(kz - \omega t)\,\hat x$ עם $E_0 = 600\,\text{V/m}$, כאשר $\hat x$ ימינה ו-$\hat y$ כלפי מעלה
       בדף. ($\mu_0 = 4\pi\cdot10^{-7}\,\text{T}\cdot\text{m/A}$, $\varepsilon_0 = 8.85\cdot10^{-12}\,\text{C}^2/(\text{N}\cdot\text{m}^2)$,
       $c = 3.0\cdot10^{8}\,\text{m/s}$)
@@ -292,7 +294,7 @@ questions:
         points: 5
         level: mid
         objectives: [OBJ-13.5-2]
-        prompt: מה העוצמה של הגל (הממוצע בזמן של גודל וקטור פוינטינג)?
+        prompt: 'מה העוצמה $I$ של הגל (הממוצע בזמן של גודל וקטור פוינטינג)?'
         answer: 477
         unit: W/m²
         correctFeedback: >-
@@ -304,7 +306,7 @@ questions:
             feedback: 'זה $E_0^2/(\mu_0c)$, ערך השיא של $S$. העוצמה היא ממוצע בזמן.'
             misconception: MC-13-intensity-without-average
           - value: 239
-            feedback: 'חילקתם ב-4. הממוצע של $\cos^2$ הוא $\tfrac12$, פעם אחת.'
+            feedback: 'החצי נספר פעמיים: הצבתם $E_{\text{rms}} = E_0/\sqrt2$, שכבר כולל את $\langle\cos^2\rangle = \tfrac12$, וגם הכפלתם ב-$\tfrac12$.'
         hints:
           - '$I = E_0^2/(2\mu_0c)$.'
 
@@ -349,9 +351,10 @@ questions:
 
           (3) חשבו את הלחץ כש-$\mathcal R = 0.60$.
         hints:
-          - 'לגל אלקטרומגנטי צפיפות התנע היא $u/c$. מה מעבירה לחלק שמוחזר החזרה?'
+          - 'הנימוק ל-(1): לאור $U = pc$ (יחסות, מקורס המכניקה), ולכן כל חלק מהאנרגיה של הגל נושא תנע השווה לאנרגיה שלו חלקי $c$.'
+          - 'החלק המוחזר הופך את כיוון התנע שלו. כמה תנע הוא מעביר למשטח?'
         solution:
-          - { kind: law, text: 'לגל אלקטרומגנטי בריק צפיפות התנע היא $u/c$ בכיוון ההתקדמות. הלחץ הוא קצב העברת התנע ליחידת שטח (החוק השני של ניוטון).' }
+          - { kind: law, text: 'לאור האנרגיה והתנע קשורים ב-$U = pc$ (יחסות, מקורס המכניקה), ולכן לגל אלקטרומגנטי בריק צפיפות התנע היא $u/c$ בכיוון ההתקדמות. הלחץ הוא קצב העברת התנע ליחידת שטח (החוק השני של ניוטון).' }
           - { kind: manipulation, text: 'בזמן $dt$ מגיעה למשטח האנרגיה שבגליל באורך $c\,dt$: $\langle u\rangle\,c\,dt\,A = IA\,dt$, ותנע $IA\,dt/c$. לכן הגל נושא תנע $I/c$ ליחידת זמן ליחידת שטח, בכיוון $+z$.' }
           - { kind: manipulation, text: 'החלק הנבלע, $1 - \mathcal R$, מוסר את כל התנע שלו: $(1 - \mathcal R)I/c$. החלק המוחזר, $\mathcal R$, הופך את כיוון התנע: השינוי הוא פעמיים, $2\mathcal RI/c$. בסך הכול $P = \dfrac{(1 - \mathcal R)I + 2\mathcal RI}{c} = \dfrac{(1 + \mathcal R)I}{c}$, בכיוון $+z$.' }
           - { kind: limit, text: 'כש-$\mathcal R = 0$ (בולע מושלם): $P = I/c$. כש-$\mathcal R = 1$ (מראה): $P = 2I/c$, כמו כדור שקופץ מקיר לעומת כדור שנדבק בו. הלחץ עולה ליניארית בין שני הגבולות.' }

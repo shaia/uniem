@@ -42,17 +42,17 @@ questions:
     type: mc
     objectives: [OBJ-13.4-1]
     qualitative: true
-    level: basic
+    level: mid
     prompt: >-
-      בגל מישורי מונוכרומטי שמתקדם בריק בכיוון $+x$, השדה החשמלי הוא $\vec E = E_0\cos(kx - \omega t)\,\hat y$. איך נראה
+      בגל מישורי מונוכרומטי (בתדירות אחת בלבד, $\omega$) שמתקדם בריק בכיוון $+x$, השדה החשמלי הוא $\vec E = E_0\cos(kx - \omega t)\,\hat y$. איך נראה
       השדה המגנטי בזמן ובמקום, ביחס לשדה החשמלי?
     choices:
       - text: '$\vec B = (E_0/c)\cos(kx - \omega t)\,\hat z$: באותו מופע, כך ששני השדות מגיעים לשיא ולאפס באותו מקום ובאותו רגע.'
         correct: true
         feedback: >-
           נכון. מחוק פאראדיי, $\partial E_y/\partial x = -\partial B_z/\partial t$: השמאלי הוא $-kE_0\sin(kx - \omega t)$,
-          ולכן $B_z = (kE_0/\omega)\cos(kx - \omega t) = (E_0/c)\cos(kx - \omega t)$, בלי שום הפרש מופע. בגל מתקדם השדות
-          "נושמים" יחד.
+          ולכן $B_z = (kE_0/\omega)\cos(kx - \omega t) = (E_0/c)\cos(kx - \omega t)$, בלי שום הפרש מופע. בגל מתקדם שני
+          השדות מגיעים לשיא ולאפס באותו מקום ובאותו רגע.
       - text: '$\vec B = (E_0/c)\sin(kx - \omega t)\,\hat z$: מוסט ברבע מחזור, כך שכשהשדה החשמלי בשיא, השדה המגנטי אפס.'
         feedback: >-
           זה נשמע כמו מתנד, שבו האנרגיה עוברת הלוך ושוב בין שתי צורות. אבל בגל מתקדם האנרגיה לא עוברת בין השדות: היא
@@ -78,7 +78,7 @@ questions:
     unit: m
     correctFeedback: >-
       נכון. ההצבה במשוואת הגלים נותנת $\omega = ck$, ולכן $k = \omega/c = 20\,\text{rad/m}$ ו-$\lambda = 2\pi/k = 0.314\,\text{m}$.
-      התדירות היא $f = \omega/2\pi = 9.55\cdot10^{8}\,\text{Hz}$, ואכן $\lambda f = c$: גל מיקרו.
+      התדירות היא $f = \omega/2\pi = 9.55\cdot10^{8}\,\text{Hz}$, ואכן $\lambda f = c$: מיקרוגל.
     wrongFeedback: 'קודם $k = \omega/c$, ואז $\lambda = 2\pi/k$.'
     commonWrong:
       - value: 0.050
@@ -169,7 +169,7 @@ questions:
     answer: out
     allowOutIn: true
     correctFeedback: >-
-      נכון. כיוון ההתקדמות הוא הכיוון של $\vec E\times\vec B$ (הכיוון של וקטור פוינטינג). עם $\hat x$ ימינה, $\hat y$
+      נכון. כיוון ההתקדמות הוא הכיוון של $\vec E\times\vec B$ (בשיעור 13.5 נראה שזה גם כיוון זרימת האנרגיה). עם $\hat x$ ימינה, $\hat y$
       למעלה ו-$\hat z$ החוצה מהדף: $\hat y\times\hat z = \hat x$, ולכן $\vec B$ מכוון החוצה מהדף. באופן שקול, $\vec B = \hat k\times\vec E/c$.
     wrongFeedback: '$\vec B$ ניצב גם ל-$\vec E$ וגם לכיוון ההתקדמות, ו-$\vec E\times\vec B$ מכוון בכיוון ההתקדמות.'
     wrong:
@@ -241,7 +241,7 @@ questions:
   - id: Q-13.4-two-components
     type: numeric
     objectives: [OBJ-13.4-2, OBJ-13.4-1]
-    level: bagrut
+    level: mid
     prompt: >-
       גל מישורי מתקדם בריק בכיוון $+z$, והשדה החשמלי שלו הוא $\vec E = (E_{0x}\hat x + E_{0y}\hat y)\cos(kz - \omega t)$ עם
       $E_{0x} = 3.0\,\text{V/m}$ ו-$E_{0y} = 4.0\,\text{V/m}$. מה המשרעת של השדה המגנטי? ($c = 3.0\cdot10^{8}\,\text{m/s}$)

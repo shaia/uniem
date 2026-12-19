@@ -17,6 +17,10 @@
 #     mirror (I/2, A) 1;
 #   wire-poynting: a = 1.0 mm, L = 2.0 m, I = 3.0 A, R = 0.50 Ω: E = IR/L = 0.75 V/m, B = μ0I/(2πa) = 6.0e-4 T,
 #     S = EB/μ0 = 358 W/m² = I²R/(2πaL); S·2πaL = 4.50 W = I²R (I²R: 4.5; I²R/(πa²): 1.43e6; I²R/(πaL): 716).
+# Added by .scratch/ch13/ped.ts:
+#   light-momentum: I = 1.36e3 W/m² on an absorber: P = I/c = 4.53e-6 Pa, the same from (IA dt/c)/(A dt)
+#     (mirror 2I/c: 9.07e-6; I·c: 4.08e11; I/c²: 1.51e-14);
+#   intensity 1.66 = ½·E_rms²/(μ0c), the half counted twice.
 
 chapter: 13
 questions:
@@ -109,13 +113,59 @@ questions:
     hints:
       - 'הציבו: $-dU/dt = +5.0\,\text{W}$.'
 
+  - id: Q-13.5-poynting-derivation
+    type: multi
+    objectives: [OBJ-13.5-1]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      גוזרים את משפט פוינטינג בצורה הדיפרנציאלית,
+      $$-\frac{\partial u}{\partial t} = \nabla\cdot\vec S + \vec J\cdot\vec E,\qquad u = \frac{\varepsilon_0E^2}{2} + \frac{B^2}{2\mu_0},\quad \vec S = \frac{1}{\mu_0}\vec E\times\vec B,$$
+      משתי משוואות הרוטור של מקסוול. אילו מהצעדים הבאים הם חלק מהגזירה? סמנו את כל הנכונים.
+    choices:
+      - text: >-
+          מכפילים סקלרית את חוק פאראדיי ב-$\vec B/\mu_0$:
+          $\dfrac{1}{\mu_0}\vec B\cdot(\nabla\times\vec E) = -\dfrac{\partial}{\partial t}\left(\dfrac{B^2}{2\mu_0}\right)$.
+        correct: true
+        feedback: 'נכון. $\vec B\cdot\partial\vec B/\partial t = \tfrac12\,\partial(B^2)/\partial t$: כך מופיעה צפיפות האנרגיה המגנטית.'
+      - text: >-
+          מכפילים סקלרית את חוק אמפר־מקסוול ב-$\vec E/\mu_0$:
+          $\dfrac{1}{\mu_0}\vec E\cdot(\nabla\times\vec B) = \vec J\cdot\vec E + \dfrac{\partial}{\partial t}\left(\dfrac{\varepsilon_0E^2}{2}\right)$.
+        correct: true
+        feedback: 'נכון. כך מופיעים גם צפיפות האנרגיה החשמלית וגם $\vec J\cdot\vec E$, העבודה של השדה על המטענים ליחידת זמן וליחידת נפח.'
+      - text: >-
+          מחסרים את שתי המשוואות ומשתמשים בזהות
+          $\nabla\cdot(\vec E\times\vec B) = \vec B\cdot(\nabla\times\vec E) - \vec E\cdot(\nabla\times\vec B)$.
+        correct: true
+        feedback: >-
+          נכון. החיסור נותן $\dfrac{1}{\mu_0}\left[\vec B\cdot(\nabla\times\vec E) - \vec E\cdot(\nabla\times\vec B)\right] = -\dfrac{\partial u}{\partial t} - \vec J\cdot\vec E$,
+          והאגף השמאלי הוא $\nabla\cdot\vec S$. בדיקת גבולות: באזור בלי מטענים, $\vec J = 0$, נשאר
+          $\partial u/\partial t + \nabla\cdot\vec S = 0$, משוואת רציפות לאנרגיה, בדיוק כמו
+          $\partial\rho/\partial t + \nabla\cdot\vec J = 0$ למטען: אנרגיה לא נוצרת ולא נעלמת, רק זורמת.
+      - text: >-
+          משתמשים בזהות $\nabla\cdot(\vec E\times\vec B) = \vec E\cdot(\nabla\times\vec B) - \vec B\cdot(\nabla\times\vec E)$.
+        feedback: >-
+          הסימן הפוך. הזהות הנכונה היא $\nabla\cdot(\vec E\times\vec B) = \vec B\cdot(\nabla\times\vec E) - \vec E\cdot(\nabla\times\vec B)$
+          (הגורם הראשון במכפלה נגזר בחיוב). עם הסימן ההפוך היה יוצא ש-$\vec S$ מצביע אל המקום שממנו האנרגיה זורמת.
+      - text: 'מציבים את חוק גאוס, $\nabla\cdot\vec E = \rho/\varepsilon_0$, כדי להכניס את המטענים.'
+        feedback: >-
+          המטענים נכנסים דרך $\vec J$ שבחוק אמפר־מקסוול, באיבר $\vec J\cdot\vec E$. משוואות הדיברגנץ לא נדרשות בגזירה
+          הזאת.
+      - text: 'לוקחים דיברגנץ של חוק אמפר־מקסוול.'
+        feedback: >-
+          זה נותן את משוואת הרציפות של המטען (שיעור 13.2), לא את שימור האנרגיה. כאן מכפילים סקלרית בשדות, כי צפיפות
+          האנרגיה ריבועית בהם.
+    hints:
+      - 'צפיפות האנרגיה ריבועית בשדות. איך מקבלים $\partial(E^2)/\partial t$ מהמשוואה שבה מופיע $\partial\vec E/\partial t$?'
+      - 'השוו לזהות של נגזרת מכפלה: הדיברגנץ של $\vec E\times\vec B$ מכיל את הרוטור של כל אחד מהשדות.'
+
   # ---------------------------------------------------------------- OBJ-13.5-2 intensity, radiation pressure, a wire and a capacitor
   - id: Q-13.5-intensity
     type: numeric
     objectives: [OBJ-13.5-2]
     level: basic
     prompt: >-
-      המשרעת של השדה החשמלי בגל מישורי בריק היא $E_0 = 50\,\text{V/m}$. מה העוצמה של הגל, כלומר הממוצע בזמן של גודל
+      המשרעת של השדה החשמלי בגל מישורי בריק היא $E_0 = 50\,\text{V/m}$. מה העוצמה $I$ של הגל, כלומר הממוצע בזמן של גודל
       וקטור פוינטינג? ($\mu_0 = 4\pi\cdot10^{-7}\,\text{T}\cdot\text{m/A}$, $c = 3.0\cdot10^{8}\,\text{m/s}$)
     answer: 3.32
     unit: W/m²
@@ -129,16 +179,47 @@ questions:
         feedback: 'זה $E_0^2/(\mu_0c)$, הערך של $S$ ברגע השיא. העוצמה היא ממוצע בזמן, ו-$\langle\cos^2\rangle = \tfrac12$.'
         misconception: MC-13-intensity-without-average
       - value: 1.66
-        feedback: 'חילקתם ב-4. הממוצע של $\cos^2$ הוא $\tfrac12$, ושני השדות כבר נמצאים במכפלה $EB$: אין עוד חצי.'
+        feedback: >-
+          החצי נספר פעמיים: הצבתם $E_{\text{rms}} = E_0/\sqrt2$, שכבר כולל את הממוצע $\langle\cos^2\rangle = \tfrac12$, וגם
+          הכפלתם ב-$\tfrac12$. השתמשו באחד מהם בלבד: $E_0^2/(2\mu_0c)$ או $E_{\text{rms}}^2/(\mu_0c)$.
     hints:
       - '$B = E/c$, ולכן $S = E^2/(\mu_0c)$.'
+
+  - id: Q-13.5-light-momentum
+    type: numeric
+    objectives: [OBJ-13.5-2]
+    level: basic
+    prompt: >-
+      בקורס המכניקה (יחסות) ראיתם שלאור האנרגיה והתנע קשורים ב-$U = pc$ (שם נכתב $E = pc$; כאן $E$ שמור לשדה
+      החשמלי). לכן כל חלק מהאנרגיה של גל אלקטרומגנטי נושא תנע השווה לאנרגיה שלו חלקי $c$, בכיוון ההתקדמות. אור השמש,
+      בעוצמה $1.36\cdot10^{3}\,\text{W/m}^2$, נופל בניצב על לוח שחור שבולע את כולו. מה הלחץ שהאור מפעיל על הלוח?
+      ($c = 3.0\cdot10^{8}\,\text{m/s}$)
+    answer: 4.53e-6
+    unit: Pa
+    correctFeedback: >-
+      נכון. בזמן $dt$ מגיעה ללוח בשטח $A$ האנרגיה $IA\,dt$, ואיתה התנע $IA\,dt/c$. הלוח בולע אותו, ולכן לפי החוק השני
+      של ניוטון הכוח הוא $F = dp/dt = IA/c$, והלחץ $P = I/c = 1.36\cdot10^{3}/(3.0\cdot10^{8}) = 4.53\cdot10^{-6}\,\text{Pa}$.
+      במילים אחרות: צפיפות התנע של הגל היא $u/c$, ושטף התנע הוא $S/c$. בדיקת יחידות: $(\text{W/m}^2)/(\text{m/s}) = \text{N/m}^2$.
+    wrongFeedback: 'כמה אנרגיה מגיעה ליחידת שטח ביחידת זמן? וכמה תנע היא נושאת לפי $U = pc$?'
+    commonWrong:
+      - value: 9.07e-6
+        feedback: 'זה $2I/c$, הלחץ על מראה שמחזירה את האור והופכת את כיוון התנע שלו. לוח שחור רק בולע: $I/c$.'
+      - value: 4.08e11
+        feedback: 'הכפלתם ב-$c$. לפי $U = pc$ התנע הוא האנרגיה **חלקי** $c$, ו-$(\text{W/m}^2)\cdot(\text{m/s})$ אינו לחץ.'
+      - value: 1.51e-14
+        feedback: >-
+          זה $I/c^2$, צפיפות התנע של הגל (תנע ליחידת נפח). הלחץ הוא התנע שמגיע ליחידת שטח ביחידת זמן: צפיפות התנע כפול
+          $c$, כלומר $I/c$.
+    hints:
+      - 'לחץ הוא קצב העברת התנע ליחידת שטח.'
+      - 'ביחידת זמן מגיעה ליחידת שטח האנרגיה $I$. כמה תנע היא נושאת?'
 
   - id: Q-13.5-sun-field
     type: numeric
     objectives: [OBJ-13.5-2]
     level: mid
     prompt: >-
-      העוצמה של אור השמש מחוץ לאטמוספירה היא כ-$1.36\cdot10^{3}\,\text{W/m}^2$. נניח שזה גל מישורי מונוכרומטי. מה
+      העוצמה של אור השמש מחוץ לאטמוספירה היא כ-$1.36\cdot10^{3}\,\text{W/m}^2$. נניח שזה גל מישורי מונוכרומטי (בתדירות אחת). מה
       **המשרעת** של השדה החשמלי שלו? ($\mu_0 = 4\pi\cdot10^{-7}\,\text{T}\cdot\text{m/A}$, $c = 3.0\cdot10^{8}\,\text{m/s}$)
     answer: 1.01e3
     unit: V/m
@@ -211,7 +292,7 @@ questions:
     qualitative: true
     level: mid
     prompt: >-
-      נגד גלילי ישר נושא זרם קבוע ומתחמם. מה הכיוון של וקטור פוינטינג על פני השטח של הנגד?
+      נגד גלילי ישר נושא זרם שאינו משתנה בזמן, ומתחמם. מה הכיוון של וקטור פוינטינג על פני השטח של הנגד?
     choices:
       - text: 'רדיאלית פנימה, אל תוך הנגד, מכל הצדדים.'
         correct: true
@@ -227,7 +308,7 @@ questions:
           המעגל, $\vec E$ לאורך הנגד ו-$\vec B$ סביבו, נותנים $\vec S$ פנימה.
     reasons:
       - text: >-
-          $\vec E$ מכוון לאורך הנגד בכיוון הזרם, ו-$\vec B$ מסתובב סביבו לפי כלל יד ימין. המכפלה $\vec E\times\vec B$ מכוונת
+          $\vec E$ מכוון לאורך הנגד בכיוון הזרם, ו-$\vec B$ מקיף אותו לפי כלל יד ימין. המכפלה $\vec E\times\vec B$ מכוונת
           אל הציר, והשטף הכולל שלה דרך פני השטח שווה ל-$I^2R$.
         correct: true
         feedback: >-
@@ -239,9 +320,9 @@ questions:
           האלקטרונים נעים במהירות סחיפה של מילימטרים בשנייה, והאנרגיה מגיעה לנגד כמעט מיד עם סגירת המעגל. ההתנגשויות
           הן המקום שבו האנרגיה הופכת לחום, אבל היא הגיעה לשם מהשדות, דרך פני השטח.
         misconception: MC-13-resistor-energy-along-wire
-      - text: 'בזרם קבוע השדות לא משתנים, ולכן וקטור פוינטינג אפס.'
+      - text: 'כשהזרם אינו משתנה בזמן גם השדות לא משתנים, ולכן וקטור פוינטינג אפס.'
         feedback: >-
-          $\vec S$ תלוי בשדות עצמם, לא בקצב השינוי שלהם. בזרם קבוע $U$ לא משתנה, ולכן לפי משפט פוינטינג האנרגיה שנכנסת
+          $\vec S$ תלוי בשדות עצמם, לא בקצב השינוי שלהם. כשהזרם אינו משתנה בזמן $U$ לא משתנה, ולכן לפי משפט פוינטינג האנרגיה שנכנסת
           דרך פני השטח שווה בדיוק לחום שנוצר.
     hints:
       - 'מה הכיוון של $\vec E$ בתוך הנגד ועל פניו? ומה הכיוון של $\vec B$ סביבו?'
@@ -251,8 +332,8 @@ questions:
     objectives: [OBJ-13.5-2]
     level: bagrut
     prompt: >-
-      תיל ישר ברדיוס $a = 1.0\,\text{mm}$ ובאורך $L = 2.0\,\text{m}$ הוא נגד של $R = 0.50\,\Omega$, ועובר בו זרם קבוע
-      $I = 3.0\,\text{A}$. מה גודל וקטור פוינטינג על פני השטח של התיל? ($\mu_0 = 4\pi\cdot10^{-7}\,\text{T}\cdot\text{m/A}$)
+      תיל ישר ברדיוס $a = 1.0\,\text{mm}$ ובאורך $L = 2.0\,\text{m}$ הוא נגד של $R = 0.50\,\Omega$, ועובר בו זרם שאינו משתנה
+      בזמן, $I = 3.0\,\text{A}$. מה גודל וקטור פוינטינג על פני השטח של התיל? ($\mu_0 = 4\pi\cdot10^{-7}\,\text{T}\cdot\text{m/A}$)
     answer: 358
     unit: W/m²
     correctFeedback: >-
@@ -278,16 +359,16 @@ questions:
     qualitative: true
     level: bagrut
     prompt: >-
-      קבל לוחות עגולים ברדיוס $R$ ובמרווח $d$ נטען בזרם קבוע. השדה החשמלי בין הלוחות אחיד וגדל, ובשפת הלוחות, ב-$r = R$,
-      השדה המגנטי הוא $B = \mu_0\varepsilon_0\dfrac{R}{2}\dfrac{dE}{dt}$. מה נכון לגבי וקטור פוינטינג על המעטפת הגלילית
+      קבל לוחות עגולים ברדיוס $a$ ובמרווח $d$ נטען בזרם שאינו משתנה בזמן. השדה החשמלי בין הלוחות אחיד וגדל, ובשפת הלוחות, ב-$r = a$,
+      השדה המגנטי הוא $B = \mu_0\varepsilon_0\dfrac{a}{2}\dfrac{dE}{dt}$. מה נכון לגבי וקטור פוינטינג על המעטפת הגלילית
       שבין שפות הלוחות?
     choices:
       - text: >-
-          הוא מכוון רדיאלית פנימה, וההספק שנכנס דרך המעטפת, $S\cdot2\pi Rd = \varepsilon_0E\,\dfrac{dE}{dt}\,\pi R^2d$, שווה
+          הוא מכוון רדיאלית פנימה, וההספק שנכנס דרך המעטפת, $S\cdot2\pi ad = \varepsilon_0E\,\dfrac{dE}{dt}\,\pi a^2d$, שווה
           בדיוק לקצב הגידול של האנרגיה החשמלית בין הלוחות.
         correct: true
         feedback: >-
-          נכון. $S = EB/\mu_0 = \tfrac12\varepsilon_0RE\,dE/dt$, וכפול $2\pi Rd$ מתקבל $\dfrac{d}{dt}\left(\tfrac12\varepsilon_0E^2\cdot\pi R^2d\right)$.
+          נכון. $S = EB/\mu_0 = \tfrac12\varepsilon_0aE\,dE/dt$, וכפול $2\pi ad$ מתקבל $\dfrac{d}{dt}\left(\tfrac12\varepsilon_0E^2\cdot\pi a^2d\right)$.
           האנרגיה נכנסת לקבל מהצד, דרך הרווח שבין השפות, ולא דרך התילים. בדיקת גבולות: כש-$dE/dt \to 0$ גם $B \to 0$,
           ושום אנרגיה לא נכנסת, כמו שצריך בקבל שהטעינה שלו נגמרה.
       - text: 'הוא אפס, כי בין הלוחות אין זרם ולכן אין שדה מגנטי.'
@@ -296,7 +377,7 @@ questions:
         misconception: MC-13-no-b-between-plates
       - text: 'האנרגיה נכנסת דרך התילים ומשם ללוחות, ועל המעטפת $\vec S$ מכוון לאורך הציר, מלוח ללוח.'
         feedback: >-
-          $\vec E$ מכוון לאורך הציר ו-$\vec B$ מסתובב סביבו, ולכן $\vec E\times\vec B$ ניצב לציר: רדיאלי. האנרגיה לא
+          $\vec E$ מכוון לאורך הציר ו-$\vec B$ מקיף אותו, ולכן $\vec E\times\vec B$ ניצב לציר: רדיאלי. האנרגיה לא
           זורמת לאורך התיל אל הלוחות, אלא נכנסת מהצד.
         misconception: MC-13-resistor-energy-along-wire
       - text: 'הוא מכוון רדיאלית החוצה, כי הקבל צובר אנרגיה ומקרין חלק ממנה.'
@@ -304,4 +385,4 @@ questions:
           אם האנרגיה בין הלוחות גדלה ואין שם מטענים שהשדה עושה עליהם עבודה, משפט פוינטינג מחייב שטף **פנימה**. קבעו
           את הכיוון גם מהמכפלה $\vec E\times\vec B$.
     hints:
-      - 'קבעו את הכיוון מ-$\vec E\times\vec B$, ואז השוו את $S\cdot2\pi Rd$ ל-$\frac{d}{dt}\left(\frac12\varepsilon_0E^2\cdot\pi R^2d\right)$.'
+      - 'קבעו את הכיוון מ-$\vec E\times\vec B$, ואז השוו את $S\cdot2\pi ad$ ל-$\frac{d}{dt}\left(\frac12\varepsilon_0E^2\cdot\pi a^2d\right)$.'

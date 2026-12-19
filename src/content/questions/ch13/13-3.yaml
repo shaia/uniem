@@ -81,6 +81,10 @@ questions:
       גוזרים את משוואת הגלים לשדה **החשמלי** בריק: לוקחים רוטור של אחת המשוואות, משתמשים בזהות
       $\nabla\times(\nabla\times\vec E) = \nabla(\nabla\cdot\vec E) - \nabla^2\vec E$ ומציבים. באילו ממשוואות מקסוול
       (בריק, $\rho = 0$, $\vec J = 0$) משתמשים בגזירה הזאת? סמנו את כל הנכונות.
+
+      שני כלים לגזירה: $\nabla^2\vec E$ פירושו הלפלסיאן של כל רכיב קרטזי בנפרד,
+      $\nabla^2\vec E = (\nabla^2E_x, \nabla^2E_y, \nabla^2E_z)$; ו-$\nabla\times(\partial\vec B/\partial t) = \partial(\nabla\times\vec B)/\partial t$,
+      כי נגזרות לפי המקום ולפי הזמן מתחלפות.
     choices:
       - text: '$\nabla\times\vec E = -\partial\vec B/\partial t$'
         correct: true
@@ -131,9 +135,10 @@ questions:
           בלי זמן.
         correct: true
         feedback: >-
-          זה הנימוק. בדיקת גבולות: כש-$\mu_0\varepsilon_0 \to 0$ המהירות $1/\sqrt{\mu_0\varepsilon_0}$ שואפת לאינסוף,
-          והשדה בכל רגע הוא השדה הסטטי של המקורות באותו רגע. כלומר, בלי זרם ההעתקה שינוי במקור היה מורגש מיד בכל
-          המרחב, ולא היה גל שמתקדם.
+          זה הנימוק. בדיקת גבולות: האיבר שהושמט הוא $\mu_0\varepsilon_0\,\partial\vec E/\partial t = \dfrac{1}{c^2}\dfrac{\partial\vec E}{\partial t}$,
+          ולכן השמטתו היא הגבול $c \to \infty$, כש-$\varepsilon_0$ שבחוק גאוס ו-$\mu_0$ שבחוק אמפר נשארים כמו שהם. בגבול
+          הזה השדות עוקבים אחרי המקורות מיד, בלי השהיה: בכל רגע השדה המגנטי הוא השדה הסטטי של הזרמים באותו רגע,
+          ושינוי במקור מורגש מיד בכל המרחב. אין גל שמתקדם.
       - text: 'בלי זרם העתקה אין שימור אנרגיה, ולכן הגל דועך מיד.'
         feedback: >-
           הבעיה אינה דעיכה. בלי זרם העתקה המשוואות לא מכילות פתרון שמתקדם בכלל: $\nabla^2\vec E = 0$ אינה משוואת גלים.
@@ -148,7 +153,7 @@ questions:
   - id: Q-13.3-dielectric-speed
     type: numeric
     objectives: [OBJ-13.3-1]
-    level: bagrut
+    level: mid
     prompt: >-
       בתווך שקוף מסוים משוואות מקסוול נראות כמו בריק, אבל עם $\varepsilon = 2.25\,\varepsilon_0$ במקום $\varepsilon_0$
       ($\mu_0$ בלי שינוי). חזרו על הגזירה של משוואת הגלים והסיקו את מהירות הגלים בתווך. ($c = 3.0\cdot10^{8}\,\text{m/s}$)
@@ -157,7 +162,7 @@ questions:
     correctFeedback: >-
       נכון. הגזירה זהה, עם $\varepsilon$ במקום $\varepsilon_0$: $\nabla^2\vec E = \mu_0\varepsilon\,\partial^2\vec E/\partial t^2$,
       ולכן $v = 1/\sqrt{\mu_0\varepsilon} = c/\sqrt{2.25} = c/1.5 = 2.00\cdot10^{8}\,\text{m/s}$. בדיקת גבולות: כש-$\varepsilon \to \varepsilon_0$
-      חוזרים ל-$c$. היחס $c/v = 1.5$ הוא מקדם השבירה של זכוכית.
+      חוזרים ל-$c$. היחס $n = c/v$ נקרא מקדם השבירה של התווך; כאן $n = 1.5$, כמו של זכוכית.
     wrongFeedback: 'המהירות היא $1/\sqrt{\mu_0\varepsilon}$. איך היא משתנה כש-$\varepsilon$ גדל פי 2.25?'
     commonWrong:
       - value: 1.33e8

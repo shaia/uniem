@@ -1,6 +1,12 @@
 # Terms first defined in lesson 13.4. One spelling per concept, course-wide; `reject` lists spellings that must not
 # appear in course text (lint-content enforces it).
 
+- id: c13-monochromatic
+  term: מונוכרומטי
+  en: monochromatic
+  definition: גל בתדירות אחת בלבד - כל רכיב של השדות שלו תלוי בזמן כקוסינוס של ωt (ועוד מופע קבוע) עם ω אחת. אור לבן ואור השמש מכילים תדירויות רבות; גל מונוכרומטי הוא אבן הבניין שממנה מרכיבים אותם.
+  lesson: '13.4'
+
 - id: plane-wave
   term: גל מישורי
   en: plane wave

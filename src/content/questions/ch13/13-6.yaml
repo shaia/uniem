@@ -14,6 +14,8 @@
 #   lowest-mode: L = 15 cm: f1 = c/(2L) = 1.00e9 Hz (c/L: 2.0e9; c/(4L): 5.0e8);
 #   cavity-length: adjacent modes 2.40 and 2.70 GHz: L = c/(2Δf) = 0.500 m, n = 8 for 2.40 GHz (c/Δf: 1.0;
 #     c/(2·2.40e9): 0.0625; c/(4Δf): 0.25).
+# Added by .scratch/ch13/ped.ts: b-near-wall with kx = 1.026 read as degrees: cos = 0.9998, (2E0/c)·0.9998 = 6.67e-7,
+#   0.02% from the wall value 2E0/c, so the 6.67e-7 entry names both slips.
 
 chapter: 13
 questions:
@@ -23,8 +25,9 @@ questions:
     objectives: [OBJ-13.6-1]
     level: basic
     prompt: >-
-      גל $E_0\cos(kx - \omega t)\,\hat y$ פוגע בקיר מוליך ומוחזר כגל $-E_0\cos(kx + \omega t)\,\hat y$. מה השדה החשמלי
-      הכולל? (העזרו בזהות $\cos(a - b) - \cos(a + b) = 2\sin a\sin b$.)
+      גל $E_0\cos(kx - \omega t)\,\hat y$ פוגע בקיר מוליך אידיאלי ב-$x = 0$. על מוליך אידיאלי הרכיב המשיקי של השדה
+      החשמלי אפס בכל רגע, גם כשהשדות משתנים, ולכן הגל המוחזר חוזר עם סימן מינוס: $-E_0\cos(kx + \omega t)\,\hat y$
+      (בדקו: ב-$x = 0$ הסכום אפס בכל $t$). מה השדה החשמלי הכולל? (העזרו בזהות $\cos(a - b) - \cos(a + b) = 2\sin a\sin b$.)
     choices:
       - text: '$2E_0\sin(kx)\sin(\omega t)\,\hat y$'
         correct: true
@@ -131,7 +134,7 @@ questions:
     objectives: [OBJ-13.6-1]
     level: bagrut
     prompt: >-
-      גל מיקרו בתדירות $f = 2.45\,\text{GHz}$, במשרעת $E_0 = 100\,\text{V/m}$, פוגע בניצב בקיר מתכת (מוליך אידיאלי)
+      מיקרוגל בתדירות $f = 2.45\,\text{GHz}$, במשרעת $E_0 = 100\,\text{V/m}$, פוגע בניצב בקיר מתכת (מוליך אידיאלי)
       ומוחזר ממנו לגמרי. מה המשרעת של התנודה של השדה המגנטי במרחק $2.0\,\text{cm}$ מהקיר? ($c = 3.0\cdot10^{8}\,\text{m/s}$)
     answer: 3.45e-7
     unit: T
@@ -142,7 +145,10 @@ questions:
     wrongFeedback: 'השדה המגנטי של גל עומד ליד מוליך הוא $(2E_0/c)\cos(kx)\cos(\omega t)$, כש-$x$ המרחק מהקיר.'
     commonWrong:
       - value: 6.67e-7
-        feedback: 'זה $2E_0/c$, המשרעת על הקיר עצמו. במרחק $2.0\,\text{cm}$ צריך להכפיל ב-$|\cos(kx)|$.'
+        feedback: >-
+          זה $2E_0/c$, המשרעת על הקיר עצמו. הוא מתקבל משתי טעויות שונות: (1) לא הכפלתם ב-$|\cos(kx)|$; (2) הכפלתם,
+          אבל המחשבון במצב מעלות, ואז $\cos(1.03^\circ) \approx 1.00$. בדקו שהמחשבון ברדיאנים: $kx = 1.03\,\text{rad}$
+          ו-$\cos(kx) = 0.518$.
       - value: 1.73e-7
         feedback: 'חסר הגורם 2: הגל הפוגע והגל המוחזר תורמים כל אחד $E_0/c$.'
       - value: 5.70e-7
@@ -180,7 +186,10 @@ questions:
     qualitative: true
     level: mid
     prompt: >-
-      בחלל בין שתי מראות מוליכות אידיאליות יש גל עומד באופן יחיד. אילו מהטענות נכונות? סמנו את כל הנכונות.
+      בחלל בין שתי מראות מוליכות אידיאליות יש גל עומד באופן תנודה אחד של החלל (מוד אחד). השדות שלו הם
+      $E_y = 2E_0\sin(kx)\sin(\omega t)$ ו-$B_z = (2E_0/c)\cos(kx)\cos(\omega t)$, ולכן
+      $S_x = E_yB_z/\mu_0 \propto \sin(kx)\cos(kx)\,\sin(\omega t)\cos(\omega t)$. אילו מהטענות נכונות? סמנו את כל
+      הנכונות.
     choices:
       - text: 'הממוצע בזמן של וקטור פוינטינג אפס בכל נקודה.'
         correct: true
@@ -207,7 +216,7 @@ questions:
           $E$, למשל, היא כולה מגנטית ומתאפסת פעמיים במחזור. רק באמצע בין צומת של $E$ לצומת של $B$ (למשל ב-$x = \lambda/8$
           מהקיר) היא קבועה.
     hints:
-      - 'כתבו את $\vec S = \vec E\times\vec B/\mu_0$ עם $E \propto \sin(kx)\sin(\omega t)$ ו-$B \propto \cos(kx)\cos(\omega t)$.'
+      - 'השתמשו ב-$2\sin a\cos a = \sin 2a$ פעמיים, ואז חשבו את הממוצע של $\sin(2\omega t)$ על מחזור.'
 
   - id: Q-13.6-cavity-length
     type: numeric
