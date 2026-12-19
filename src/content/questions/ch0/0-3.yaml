@@ -13,6 +13,8 @@
 #   ρ = ρ₀r/R, ρ₀ = 3.0 μC/m³, R = 0.10 m: Q = πρ₀R³ = 9.42 nC (uniform 12.6, no r² 1885, no 4π 0.750, ρ₀/2
 #   times the volume 6.28);
 #   E₀ẑ over the hemisphere z ≥ 0, R = 0.30 m, E₀ = 200 N/C, outward normal: πR²E₀ = 56.5 N·m²/C (2πR²E₀ = 113).
+#   (.scratch/ch0/ped.ts) E = (300, 0, 400) N/C through a flat square L = 0.20 m in the xy plane, normal +ẑ:
+#   E_z L² = 16.0 N·m²/C (|E|L² 20.0, E_x L² 12.0, E_z L 80.0; cos α = 0.80).
 
 chapter: 0
 questions:
@@ -146,8 +148,8 @@ questions:
     correctFeedback: >-
       נכון. עם $x = t$, $y = t^2$, $0 \le t \le 1$: $dx = dt$ ו-$dy = 2t\,dt$, ולכן
       $\vec F\cdot d\vec l = b\left(t^2 + 2t\cdot2t\right)dt = 5bt^2\,dt$, והאינטגרל $5b/3 = 1.67\,\text{N}\cdot\text{m/C}$.
-      **בדיקת גבולות:** לאורך הישר $y = x$ יוצא $\int_0^1 3bt\,dt = 1.50$, ערך אחר. ההפרש אומר שהשדה אינו גרדיאנט:
-      לגרדיאנט היה $\partial F_x/\partial y = \partial F_y/\partial x$, וכאן $b \ne 2b$.
+      **השוואה:** לאורך הישר $y = x$ יוצא $\int_0^1 3bt\,dt = 1.50$, ערך אחר. אינטגרל קווי תלוי בדרך כלל במסלול. בשיעור 0.4
+      נראה שדות מיוחדים, גרדיאנטים, שבהם הוא תלוי רק בנקודות הקצה.
     wrongFeedback: >-
       בחרו פרמטר, $x = t$, וכתבו את $y$, $dx$ ו-$dy$ בעזרתו. אז $\vec F\cdot d\vec l = F_x\,dx + F_y\,dy$ הוא אינטגרל
       רגיל ב-$t$.
@@ -190,6 +192,36 @@ questions:
         feedback: 'בדקו יחידות: זה אורך, לא שטח. גם הצלע לאורך $\theta$, $R\,d\theta$, תורמת $R$.'
     hints:
       - 'מה הרדיוס של המעגל ש-$\varphi$ מסתובבת עליו בגובה $\theta$?'
+
+  - id: Q-0.3-flat-surface
+    type: numeric
+    objectives: [OBJ-0.3-2]
+    level: basic
+    prompt: >-
+      ריבוע שטוח בצלע $L = 0.20\,\text{m}$ מונח במישור $xy$. וקטור אלמנט השטח שלו ניצב לריבוע ופונה בכיוון ציר $z$
+      החיובי: $d\vec A = \hat z\,dA$. שדה אחיד $\vec E = (300\,\hat x + 400\,\hat z)\,\text{N/C}$ ממלא את המרחב. חשבו את
+      האינטגרל המשטחי $\displaystyle\int\vec E\cdot d\vec A$ על הריבוע.
+    answer: 16.0
+    unit: N·m²/C
+    correctFeedback: >-
+      נכון. בכל נקודה $\vec E\cdot d\vec A = E_z\,dA$: רק הרכיב של השדה בכיוון הנורמל נספר. השדה אחיד והריבוע שטוח, ולכן
+      האינטגרל הוא $E_zA = 400\cdot0.040 = 16.0\,\text{N}\cdot\text{m}^2/\text{C}$. אותו דבר בעזרת הזווית $\alpha$ בין השדה לנורמל:
+      $|\vec E|A\cos\alpha = 500\cdot0.040\cdot0.80$.
+    wrongFeedback: >-
+      כתבו $d\vec A = \hat z\,dA$ וחשבו את המכפלה הסקלרית $\vec E\cdot\hat z$. השדה אחיד, ולכן נשאר לכפול בשטח $L^2$.
+    commonWrong:
+      - value: 20.0
+        feedback: >-
+          זה $|\vec E|A = 500\cdot0.040$, כאילו השדה מקביל לנורמל. השדה נוטה ממנו, ורק הרכיב שלו בכיוון $\hat z$ נכנס
+          למכפלה הסקלרית.
+        misconception: MC-0-dot-product-dropped
+      - value: 12.0
+        feedback: >-
+          זה $E_xA$, הרכיב של השדה שמקביל למשטח. וקטור השטח ניצב למשטח, ולכן דווקא הרכיב הזה לא תורם: $\hat x\cdot\hat z = 0$.
+      - value: 80.0
+        feedback: 'כפלתם בצלע, $L = 0.20\,\text{m}$, ולא בשטח. שטח הריבוע $L^2 = 0.040\,\text{m}^2$.'
+    hints:
+      - 'וקטור השטח ניצב לריבוע. איזה רכיב של $\vec E$ מקביל לו?'
 
   - id: Q-0.3-cylinder-volume-element
     type: twotier
