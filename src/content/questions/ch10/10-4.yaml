@@ -118,7 +118,7 @@ questions:
     type: twotier
     objectives: [OBJ-10.4-1]
     qualitative: true
-    level: bagrut
+    level: mid
     prompt: >-
       סטודנט מציע את השדה $\vec B = B_0\,\dfrac{x}{a}\,\hat x$ כשדה מגנטי באזור שאין בו זרמים. הוא בודק ש-$\nabla\times\vec B = 0$
       ומסיק שהשדה מתאים. האם השדה הזה יכול להיות שדה מגנטי?
@@ -147,33 +147,6 @@ questions:
       - 'יש שתי משוואות לשדה המגנטי הסטטי. הסטודנט בדק רק אחת.'
 
   # ---------------------------------------------------------------- OBJ-10.4-2 current density from a given field; the jump at a surface current
-  - id: Q-10.4-which-jumps
-    type: mc
-    objectives: [OBJ-10.4-2]
-    qualitative: true
-    level: basic
-    prompt: >-
-      משטח שזורם בו זרם משטחי $\vec K$ מפריד בין שני אזורים. מה קורה לשדה המגנטי כשחוצים את המשטח?
-    choices:
-      - text: 'הרכיב הניצב למשטח רציף; הרכיב המקביל למשטח וניצב ל-$\vec K$ קופץ ב-$\mu_0K$.'
-        correct: true
-        feedback: >-
-          נכון. קופסה דקה שחוצה את המשטח ו-$\nabla\cdot\vec B = 0$ נותנות רכיב ניצב רציף. מסלול אמפר מלבני דק שחוצה את
-          המשטח, בניצב ל-$\vec K$, חוסם זרם $K\ell$, ונותן קפיצה $\mu_0K$ ברכיב המקביל. בקיצור:
-          $\vec B_{\text{above}} - \vec B_{\text{below}} = \mu_0\vec K\times\hat n$.
-      - text: 'הרכיב הניצב למשטח קופץ ב-$\mu_0K$, והרכיב המקביל רציף, כמו בשדה החשמלי ליד משטח טעון.'
-        feedback: >-
-          בשדה החשמלי הרכיב הניצב קופץ, כי למשטח טעון יש מטען שהוא מקור. לשדה המגנטי אין מקורות, $\nabla\cdot\vec B = 0$,
-          ולכן הרכיב הניצב שלו רציף. הזרם, שמופיע ברוטור, גורם לקפיצה ברכיב המקביל.
-        misconception: MC-10-b-jump-normal
-      - text: 'שני הרכיבים רציפים, כי זרם משטחי דק מדי כדי לשנות את השדה.'
-        feedback: 'משטח זרם אינסופי לבדו יוצר $\mu_0K/2$ בכל צד בכיוונים הפוכים: זו קפיצה של $\mu_0K$, לא שינוי זניח.'
-      - text: 'הרכיב שמקביל ל-$\vec K$ קופץ.'
-        feedback: 'השדה של זרם ניצב לזרם. הרכיב שקופץ מקביל למשטח אבל **ניצב** ל-$\vec K$; הרכיב לאורך $\vec K$ רציף.'
-        misconception: MC-10-b-along-current
-    hints:
-      - 'מה כל אחת משתי המשוואות, $\nabla\cdot\vec B = 0$ ו-$\nabla\times\vec B = \mu_0\vec J$, אומרת על רכיב אחר של השדה?'
-
   - id: Q-10.4-j-inside-wire
     type: numeric
     objectives: [OBJ-10.4-2]
@@ -209,7 +182,7 @@ questions:
       נכון. $\nabla\cdot\vec B = \partial B_x/\partial x = 0$, ולכן זה שדה מגנטי אפשרי.
       $\mu_0J_z = \dfrac{\partial B_y}{\partial x} - \dfrac{\partial B_x}{\partial y} = 0 - \dfrac{B_0}{a}$, ולכן
       $J_z = -\dfrac{B_0}{\mu_0a} = -3.18\cdot10^{4}\,\text{A/m}^2$: הזרם זורם בכיוון $-\hat z$. בדיקה בכלל יד ימין: מעל
-      $y = 0$ השדה בכיוון $+x$ ומתחת בכיוון $-x$, כמו מעל ומתחת לזרם שנכנס לכיוון $-z$.
+      $y = 0$ השדה בכיוון $+x$ ומתחת בכיוון $-x$, כמו מעל ומתחת לזרם שזורם בכיוון $-z$.
     wrongFeedback: '$\mu_0J_z = \partial B_y/\partial x - \partial B_x/\partial y$. שימו לב לסדר ולסימן.'
     commonWrong:
       - value: 3.183e4
@@ -218,6 +191,34 @@ questions:
         feedback: 'כפלתם ב-$\mu_0$ במקום לחלק. $\nabla\times\vec B = \mu_0\vec J$, ולכן $\vec J = (\nabla\times\vec B)/\mu_0$.'
     hints:
       - 'רק רכיב אחד של השדה שונה מאפס, והוא תלוי רק ב-$y$. איזו נגזרת חלקית שורדת?'
+
+  - id: Q-10.4-which-jumps
+    type: mc
+    objectives: [OBJ-10.4-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      משטח שזורם בו זרם משטחי $\vec K$ מפריד בין אזור "מתחת" לאזור "מעל", ו-$\hat n$ הוא וקטור היחידה הניצב למשטח,
+      בכיוון מלמטה למעלה. מה קורה לשדה המגנטי כשחוצים את המשטח מלמטה למעלה?
+    choices:
+      - text: 'הרכיב הניצב למשטח רציף; הרכיב המקביל למשטח וניצב ל-$\vec K$ קופץ ב-$\mu_0K$.'
+        correct: true
+        feedback: >-
+          נכון. קופסה דקה שחוצה את המשטח ו-$\nabla\cdot\vec B = 0$ נותנות רכיב ניצב רציף. מסלול אמפר מלבני דק שחוצה את
+          המשטח, בניצב ל-$\vec K$, חוסם זרם $K\ell$, ונותן קפיצה $\mu_0K$ ברכיב המקביל. בקיצור:
+          $\vec B_{\text{above}} - \vec B_{\text{below}} = \mu_0\vec K\times\hat n$.
+      - text: 'הרכיב הניצב למשטח קופץ ב-$\mu_0K$, והרכיב המקביל רציף, כמו בשדה החשמלי ליד משטח טעון.'
+        feedback: >-
+          בשדה החשמלי הרכיב הניצב קופץ, כי למשטח טעון יש מטען שהוא מקור. לשדה המגנטי אין מקורות, $\nabla\cdot\vec B = 0$,
+          ולכן הרכיב הניצב שלו רציף. הזרם, שמופיע ברוטור, גורם לקפיצה ברכיב המקביל.
+        misconception: MC-10-b-jump-normal
+      - text: 'שני הרכיבים רציפים, כי זרם משטחי דק מדי כדי לשנות את השדה.'
+        feedback: 'משטח זרם אינסופי לבדו יוצר $\mu_0K/2$ בכל צד בכיוונים הפוכים: זו קפיצה של $\mu_0K$, לא שינוי זניח.'
+      - text: 'הרכיב שמקביל ל-$\vec K$ קופץ.'
+        feedback: 'השדה של זרם ניצב לזרם. הרכיב שקופץ מקביל למשטח אבל **ניצב** ל-$\vec K$; הרכיב לאורך $\vec K$ רציף.'
+        misconception: MC-10-b-along-current
+    hints:
+      - 'מה כל אחת משתי המשוואות, $\nabla\cdot\vec B = 0$ ו-$\nabla\times\vec B = \mu_0\vec J$, אומרת על רכיב אחר של השדה?'
 
   - id: Q-10.4-jump
     type: numeric
@@ -232,7 +233,9 @@ questions:
       נכון. עם $\hat n = +\hat z$ מלמטה למעלה, $\vec B_{\text{above}} - \vec B_{\text{below}} = \mu_0\vec K\times\hat n$. ההפרש
       הוא $3.0 - (-1.0) = 4.0\,\text{mT}$ בכיוון $+x$, ולכן $K = 4.0\cdot10^{-3}/\mu_0 = 3.18\cdot10^{3}\,\text{A/m}$, ומכיוון
       ש-$\hat y\times\hat z = \hat x$, הזרם בכיוון $+y$. המשטח לבדו יוצר $\mu_0K/2 = 2.0\,\text{mT}$ בכל צד; ה-$1.0\,\text{mT}$
-      הנוסף בכיוון $+x$ הוא שדה חיצוני אחיד.
+      הנוסף בכיוון $+x$ הוא שדה חיצוני אחיד. אותו כלל חל על משטח זרם גלילי ברדיוס $b$ סביב ציר $z$: שם $\hat n = \hat s$
+      (מבפנים החוצה), וזרם משטחי בכיוון $+z$ נותן $\hat z\times\hat s = \hat\phi$, כלומר קפיצה בכיוון $\hat\phi$,
+      $\vec B_{\text{out}} - \vec B_{\text{in}} = \mu_0K\,\hat\phi$, כמו השדה המשיק של תיל.
     wrongFeedback: 'הקפיצה היא ההפרש בין הווקטורים, עם הסימנים: $B_x$ מעל פחות $B_x$ מתחת.'
     commonWrong:
       - value: 1592

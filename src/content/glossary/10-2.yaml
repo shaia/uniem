@@ -1,6 +1,18 @@
 # Terms first defined in lesson 10.2. One spelling per concept, course-wide; `reject` lists spellings that must not
 # appear in course text (lint-content enforces it).
 
+- id: c10-winding
+  term: ליפוף
+  en: turn (winding)
+  definition: סיבוב אחד שלם של תיל סביב סליל או טבעת. סליל עם N ליפופים הוא N לולאות זרם שמחוברות בטור, ולכן כל אחת נושאת את אותו זרם, וכל השדות שלהן מצטרפים.
+  lesson: '10.2'
+
+- id: c10-flat-coil
+  term: סליל שטוח
+  en: flat coil
+  definition: תיל שמלופף N פעמים במעגל, כמעט באותו מישור, כך שאורך הסליל קטן בהרבה מרדיוסו. הוא מתנהג כמו N טבעות צמודות, והשדה והמומנט המגנטי שלו גדולים פי N מאלה של טבעת אחת.
+  lesson: '10.2'
+
 - id: solenoid
   term: סליל
   en: solenoid

@@ -13,6 +13,10 @@
 #   torque: m = 0.024 A·m², B = 0.30 T, 30°: τ = mB sin30° = 3.60e-3 N·m (the direct sum over the rectangle's sides
 #     gives 3.600e-3; cos 6.24e-3, mB 7.2e-3);
 #   flip-work: 0° → 180°, W = 2mB = 0.0144 J (mB 7.2e-3);
+#   axis-force (.scratch/ch10/ped.ts): a coil N = 20, R = 5.0 cm, I = 5.0 A; m = 2.0e-3 A·m² along +z at z = 5.0 cm:
+#     Bz = 4.44e-4 T, dBz/dz = −3Nμ0IR²z/(2(R²+z²)^{5/2}) = −1.333e-2 T/m (finite difference and a Biot–Savart sum
+#     agree), F_z = −2.666e-5 N (sign flipped +2.67e-5, dipole form −3μ0m1m/(2πz⁴) −1.51e-4, 3/2 dropped −1.78e-5);
+#   moment-direction: loop in the y–z plane, current +y at z > 0: r × v = (ẑ) × (ŷ) = −x̂, m to the left;
 #   force-direction: a coil of R = 10 cm on the x axis, a small m along +x at x = 15 cm: dBx/dx < 0 (−1.48e-4 T/m
 #     for 10 A), so F = m dBx/dx points to −x, toward the coil.
 
@@ -47,24 +51,31 @@ questions:
     level: basic
     allowOutIn: true
     prompt: >-
-      לולאת זרם מונחת במישור הדף, והזרם בה זורם עם כיוון השעון כשמסתכלים עליה מול הדף. מה הכיוון של המומנט המגנטי
-      $\vec m$ שלה?
-    answer: in
+      לולאת זרם מעגלית עומדת בניצב לדף: המישור שלה ניצב לדף ופוגש אותו לאורך קו אנכי, כך שרואים אותה מהצד כקטע אנכי.
+      בחצי הלולאה שלפני הדף (קרוב אליכם) הזרם זורם למעלה, ובחצי שמאחורי הדף הוא זורם למטה. מה הכיוון של המומנט
+      המגנטי $\vec m$ שלה?
+    answer: w
     correctFeedback: >-
-      נכון. $\vec m = IA\,\hat n$, ו-$\hat n$ נקבע בכלל יד ימין: האצבעות עם הזרם (כאן עם כיוון השעון), והאגודל אל
-      תוך הדף. זה גם כיוון השדה של הלולאה במרכזה.
-    wrongFeedback: 'המומנט המגנטי ניצב למישור הלולאה. כלל יד ימין: האצבעות עם הזרם, האגודל בכיוון $\vec m$.'
+      נכון. $\vec m = IA\,\hat n$ ניצב למישור הלולאה, ולכן אופקי בדף: ימינה או שמאלה. כלל יד ימין: הסתכלו על הלולאה
+      מימין. החצי שלפני הדף נמצא אז משמאלכם, והזרם בו עולה; החצי שמאחורי הדף מימינכם, והזרם בו יורד. זה זרם עם כיוון
+      השעון, ולכן $\vec m$ פונה הרחק מכם, שמאלה. (בצירים: בנקודה שלפני הדף $\vec r \propto \hat z$ והזרם בכיוון $\hat y$,
+      ו-$\hat z\times\hat y = -\hat x$.)
+    wrongFeedback: 'המומנט המגנטי ניצב למישור הלולאה. הסתכלו על הלולאה מהצד, כך שתראו אותה כמעגל, והפעילו את כלל יד ימין.'
     wrong:
-      - dir: out
-        feedback: 'זה הכיוון לזרם נגד כיוון השעון. עם כיוון השעון האגודל של יד ימין פונה אל תוך הדף.'
       - dir: e
+        feedback: 'זה הכיוון לזרם ההפוך. כשמסתכלים מימין הזרם מקיף עם כיוון השעון, והאגודל של יד ימין פונה הרחק מכם, שמאלה.'
+      - dir: n
         feedback: >-
-          המומנט המגנטי לא נמצא במישור הלולאה. הוא ניצב לשטח שהלולאה חוסמת, כמו הנורמל של המשטח.
+          זה כיוון הזרם בחצי הקרוב, והוא נמצא במישור הלולאה. המומנט המגנטי ניצב לשטח שהלולאה חוסמת, כמו הנורמל של המשטח.
+        misconception: MC-10-moment-in-plane-of-loop
+      - dir: out
+        feedback: >-
+          הכיוון שיוצא מהדף נמצא במישור הלולאה, כי הלולאה עומדת בניצב לדף. המומנט המגנטי ניצב למישור הלולאה.
         misconception: MC-10-moment-in-plane-of-loop
       - dir: zero
         feedback: 'הזרם אכן זורם בכיוונים הפוכים בצדדים הפוכים של הלולאה, אבל המומנט המגנטי הוא זרם כפול שטח, והשטח לא מתבטל.'
     hints:
-      - 'כלל יד ימין ללולאה: האצבעות עם הזרם.'
+      - 'דמיינו שאתם מסתכלים על הלולאה מימין, בניצב למישור שלה. באיזה כיוון מקיף הזרם?'
 
   - id: Q-10.6-same-area
     type: twotier
@@ -161,7 +172,7 @@ questions:
   - id: Q-10.6-torque
     type: numeric
     objectives: [OBJ-10.6-2]
-    level: mid
+    level: basic
     prompt: >-
       סליל שטוח עם מומנט מגנטי $m = 0.024\,\text{A}\cdot\text{m}^2$ נמצא בשדה מגנטי אחיד $B = 0.30\,\text{T}$, והזווית בין
       $\vec m$ ל-$\vec B$ היא $30^\circ$. מה גודל מומנט הכוח על הסליל?
@@ -210,10 +221,10 @@ questions:
   - id: Q-10.6-flip-work
     type: numeric
     objectives: [OBJ-10.6-2]
-    level: bagrut
+    level: mid
     prompt: >-
       סליל עם מומנט מגנטי $m = 0.024\,\text{A}\cdot\text{m}^2$ נמצא בשדה מגנטי אחיד $B = 0.30\,\text{T}$, עם $\vec m$ מקביל
-      ל-$\vec B$. כמה עבודה צריך כוח חיצוני לעשות כדי לסובב אותו לאט, בזרם קבוע, עד ש-$\vec m$ הפוך ל-$\vec B$?
+      ל-$\vec B$. כמה עבודה צריך כוח חיצוני לעשות כדי לסובב אותו לאט, בזרם שאינו משתנה בזמן, עד ש-$\vec m$ הפוך ל-$\vec B$?
     answer: 0.0144
     unit: J
     correctFeedback: >-
@@ -228,6 +239,41 @@ questions:
         misconception: MC-6-dipole-energy-sign
     hints:
       - 'מה $U = -mB\cos\theta$ ב-$\theta = 0$ וב-$\theta = 180^\circ$?'
+
+  - id: Q-10.6-axis-force
+    type: numeric
+    objectives: [OBJ-10.6-2]
+    level: mid
+    prompt: >-
+      סליל שטוח עם $N = 20$ ליפופים ברדיוס $R = 5.0\,\text{cm}$ נושא זרם $I = 5.0\,\text{A}$. צירו ציר $z$, מרכזו
+      בראשית, והשדה שלו על הציר הוא
+      $$B_z(z) = \frac{N\mu_0IR^2}{2\left(R^2 + z^2\right)^{3/2}}$$
+      (שיעור 10.2), בכיוון $+z$. על הציר, ב-$z = 5.0\,\text{cm}$, נמצאת לולאה קטנה עם מומנט מגנטי
+      $m = 2.0\cdot10^{-3}\,\text{A}\cdot\text{m}^2$ בכיוון $+z$, קטנה מספיק כדי שהשדה יהיה כמעט אחיד עליה. בשדה לא אחיד
+      הכוח על דיפול מגנטי הוא $\vec F = \nabla(\vec m\cdot\vec B)$. מה $F_z$, עם הסימן?
+    answer: -2.666e-5
+    unit: N
+    correctFeedback: >-
+      נכון. על הציר $\vec m\cdot\vec B = mB_z(z)$, ולכן $F_z = m\,\dfrac{dB_z}{dz}$, עם
+      $$\frac{dB_z}{dz} = -\frac{3N\mu_0IR^2z}{2\left(R^2 + z^2\right)^{5/2}} = -1.33\cdot10^{-2}\,\text{T/m}$$
+      ב-$z = R$. לכן $F_z = 2.0\cdot10^{-3}\cdot\left(-1.33\cdot10^{-2}\right) = -2.67\cdot10^{-5}\,\text{N}$: הלולאה נמשכת אל
+      הסליל, לכיוון השדה החזק. **בדיקת גבולות:** ב-$z = 0$ השדה מרבי, $dB_z/dz = 0$ והכוח אפס.
+    wrongFeedback: 'על הציר $F_z = m\,dB_z/dz$. גזרו את $(R^2 + z^2)^{-3/2}$ לפי $z$ בכלל השרשרת.'
+    commonWrong:
+      - value: 2.666e-5
+        feedback: >-
+          הסימן הפוך. השדה נחלש כשמתרחקים, $dB_z/dz < 0$, ולכן $F_z < 0$: הכוח פונה אל השדה החזק, לא בכיוון השדה.
+        misconception: MC-6-dipole-force-along-field
+      - value: -1.508e-4
+        feedback: >-
+          השתמשתם בשדה הרחוק של הסליל, $\dfrac{\mu_0m_1}{2\pi z^3}$ עם $m_1 = NI\pi R^2$. כאן $z = R$, רחוק מ-$z \gg R$,
+          והקירוב טועה פי 5.7.
+      - value: -1.777e-5
+        feedback: >-
+          איבדתם את הגורם $3/2$ מהנגזרת: $\dfrac{d}{dz}\left(R^2 + z^2\right)^{-3/2} = -\dfrac32\cdot2z\left(R^2 + z^2\right)^{-5/2}$.
+    hints:
+      - 'על הציר $\vec m\cdot\vec B = mB_z(z)$, ולכן $F_z = m\,dB_z/dz$.'
+      - 'כלל השרשרת: הנגזרת של $u^{-3/2}$ היא $-\tfrac32u^{-5/2}$, כפול $du/dz$.'
 
   - id: Q-10.6-force-direction
     type: vector
@@ -275,7 +321,7 @@ questions:
         correct: true
         feedback: >-
           נכון. קווי השדה המגנטי עוברים דרך הלולאה וממשיכים, כי הם סגורים; קווי השדה החשמלי מתחילים ב-$+q$ ונגמרים
-          ב-$-q$. ההבדל הזה נעלם רחוק מהדיפול, ומופיע שוב בחומרים: מגנטיזציה מול קיטוב.
+          ב-$-q$. ההבדל הזה נעלם רחוק מהדיפול, ומופיע שוב בחומרים: מגנטיזציה (פרק 12) מול קיטוב.
       - text: 'גם הכוח השקול על דיפול מגנטי בשדה אחיד שונה מאפס, כי הלולאה נושאת זרם.'
         feedback: 'בשדה אחיד $\oint I\,d\vec l\times\vec B = I\left(\oint d\vec l\right)\times\vec B = 0$, כי $\oint d\vec l = 0$ ללולאה סגורה. בדיוק כמו בדיפול חשמלי.'
         misconception: MC-1-dipole-net-force

@@ -310,7 +310,7 @@ questions:
         level: bagrut
         objectives: [OBJ-10.5-1, OBJ-10.5-2]
         prompt: >-
-          בכיול קולון $\vec A = A_\phi(s)\,\hat\phi$.
+          בכיול קולון ($\nabla\cdot\vec A = 0$) $\vec A = A_\phi(s)\,\hat\phi$.
 
           (1) בעזרת $\oint\vec A\cdot d\vec l = \Phi_B$ מצאו את $A_\phi(s)$ בתוך הסליל ומחוצה לו.
 
