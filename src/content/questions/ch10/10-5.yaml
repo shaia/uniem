@@ -112,7 +112,7 @@ questions:
         feedback: 'נכון. בחרו את הנימוק.'
       - text: 'הוא אפס, כי $\vec B = \nabla\times\vec A = 0$ שם.'
         feedback: >-
-          רוטור אפס לא מחייב שדה אפס. $\vec A = \dfrac{\Phi}{2\pi s}\,\hat\phi$ שונה מאפס, והרוטור שלו מחוץ לציר אפס,
+          רוטור אפס לא מחייב שדה אפס. $\vec A = \dfrac{\Phi}{2\pi s}\,\hat\varphi$ שונה מאפס, והרוטור שלו מחוץ לציר אפס,
           כמו השדה של תיל מחוץ לתיל.
         misconception: MC-10-a-zero-where-b-zero
       - text: 'הוא קבוע, כי השדה המגנטי שם קבוע (אפס).'
@@ -123,7 +123,7 @@ questions:
     reasons:
       - text: >-
           לפי משפט סטוקס, $\oint\vec A\cdot d\vec l = \int(\nabla\times\vec A)\cdot d\vec a = \Phi_B$. מעגל ברדיוס $s$ סביב
-          הסליל חוסם את כל השטף שבתוכו, $\Phi = B\pi R^2$, ולכן $A_\phi\cdot2\pi s = \Phi$.
+          הסליל חוסם את כל השטף שבתוכו, $\Phi = B\pi R^2$, ולכן $A_\varphi\cdot2\pi s = \Phi$.
         correct: true
         feedback: >-
           זה הנימוק. $\vec A$ "יודע" על השטף שבתוך הסליל גם במקום שבו $\vec B = 0$. אותו מבנה כמו בחוק אמפר: שם
@@ -143,21 +143,21 @@ questions:
     level: bagrut
     prompt: >-
       בתוך סליל ארוך ברדיוס $R = 2.0\,\text{cm}$ השדה המגנטי אחיד, $B = 0.050\,\text{T}$, ובחוץ הוא אפס. בכיול קולון
-      ($\nabla\cdot\vec A = 0$) $\vec A = A_\phi(s)\,\hat\phi$. מה $A_\phi$ מחוץ לסליל, במרחק $s = 5.0\,\text{cm}$ מהציר?
+      ($\nabla\cdot\vec A = 0$) $\vec A = A_\varphi(s)\,\hat\varphi$. מה $A_\varphi$ מחוץ לסליל, במרחק $s = 5.0\,\text{cm}$ מהציר?
     answer: 2.0e-4
     unit: T·m
     correctFeedback: >-
-      נכון. מעגל ברדיוס $s$, בכיוון שקובע נורמל עם $\vec B$: $\oint\vec A\cdot d\vec l = A_\phi\cdot2\pi s = \Phi_B = B\pi R^2$,
+      נכון. מעגל ברדיוס $s$, בכיוון שקובע נורמל עם $\vec B$: $\oint\vec A\cdot d\vec l = A_\varphi\cdot2\pi s = \Phi_B = B\pi R^2$,
       ולכן
-      $$A_\phi = \frac{BR^2}{2s} = \frac{0.050\cdot(0.020)^2}{2\cdot0.050} = 2.0\cdot10^{-4}\,\text{T}\cdot\text{m}.$$
-      **בדיקת גבולות:** בתוך הסליל אותו טיעון נותן $A_\phi = Bs/2$, ושני הביטויים שווים ב-$s = R$: $\vec A$ רציף על
+      $$A_\varphi = \frac{BR^2}{2s} = \frac{0.050\cdot(0.020)^2}{2\cdot0.050} = 2.0\cdot10^{-4}\,\text{T}\cdot\text{m}.$$
+      **בדיקת גבולות:** בתוך הסליל אותו טיעון נותן $A_\varphi = Bs/2$, ושני הביטויים שווים ב-$s = R$: $\vec A$ רציף על
       המעטפת. סכום של $(\mu_0/4\pi)\oint I\,d\vec l/r$ על 4000 טבעות נותן אותו ערך.
     wrongFeedback: 'השתמשו ב-$\oint\vec A\cdot d\vec l = \Phi_B$ על מעגל ברדיוס $s$. כמה שטף עובר דרכו, כש-$\vec B$ שונה מאפס רק בתוך הסליל?'
     commonWrong:
       - value: 1.25e-3
         feedback: 'זה $Bs/2$, הביטוי שבתוך הסליל. בחוץ השטף שהמעגל חוסם לא גדל עם $s$: הוא נשאר $B\pi R^2$.'
       - value: 4.0e-4
-        feedback: 'איבדתם גורם 2: $A_\phi\cdot2\pi s = B\pi R^2$ נותן $BR^2/(2s)$.'
+        feedback: 'איבדתם גורם 2: $A_\varphi\cdot2\pi s = B\pi R^2$ נותן $BR^2/(2s)$.'
       - value: 0
         feedback: 'השדה בחוץ אפס, אבל $\vec A$ לא: הסירקולציה שלו סביב הסליל שווה לשטף שבתוכו.'
         misconception: MC-10-a-zero-where-b-zero
@@ -240,7 +240,7 @@ questions:
     answer: 1.386e-6
     unit: T·m
     correctFeedback: >-
-      נכון. $\vec B = \nabla\times(A_z\hat z) = -\dfrac{dA_z}{ds}\,\hat\phi$, ו-$B_\phi = \dfrac{\mu_0I}{2\pi s}$, ולכן
+      נכון. $\vec B = \nabla\times(A_z\hat z) = -\dfrac{dA_z}{ds}\,\hat\varphi$, ו-$B_\varphi = \dfrac{\mu_0I}{2\pi s}$, ולכן
       $A_z(s) = -\dfrac{\mu_0I}{2\pi}\ln\dfrac{s}{s_0}$. ההפרש לא תלוי ב-$s_0$:
       $$A_z(s_1) - A_z(s_2) = \frac{\mu_0I}{2\pi}\ln\frac{s_2}{s_1} = 2\cdot10^{-7}\cdot5.0\cdot\ln4 = 1.39\cdot10^{-6}\,\text{T}\cdot\text{m}.$$
       חיובי: $\vec A$ מקביל לזרם וגדול יותר קרוב לתיל.
@@ -251,9 +251,9 @@ questions:
       - value: 6.021e-7
         feedback: 'השתמשתם בלוגריתם עשרוני. האינטגרל של $ds/s$ הוא הלוגריתם הטבעי, $\ln4 = 1.386$.'
       - value: -1.386e-6
-        feedback: 'הסימן הפוך. $B_\phi = -dA_z/ds > 0$, ולכן $A_z$ **יורד** עם המרחק, וב-$1.0\,\text{cm}$ הוא גדול יותר.'
+        feedback: 'הסימן הפוך. $B_\varphi = -dA_z/ds > 0$, ולכן $A_z$ **יורד** עם המרחק, וב-$1.0\,\text{cm}$ הוא גדול יותר.'
     hints:
-      - 'לשדה $A_z(s)\,\hat z$: $(\nabla\times\vec A)_\phi = -dA_z/ds$.'
+      - 'לשדה $A_z(s)\,\hat z$: $(\nabla\times\vec A)_\varphi = -dA_z/ds$.'
 
   - id: Q-10.5-wire-reference
     type: mc

@@ -118,7 +118,7 @@ questions:
     answer: -1.35e-6
     unit: J
     correctFeedback: >-
-      נכון. בקואורדינטות כדוריות $d\vec l = dr\,\hat r + r\,d\theta\,\hat\theta + r\sin\theta\,d\phi\,\hat\phi$, והשדה רדיאלי,
+      נכון. בקואורדינטות כדוריות $d\vec l = dr\,\hat r + r\,d\theta\,\hat\theta + r\sin\theta\,d\varphi\,\hat\varphi$, והשדה רדיאלי,
       ולכן $\vec E\cdot d\vec l = E_r\,dr$: הסיבובים לא תורמים דבר, ונשאר
       $W = kQq\left(\dfrac{1}{r_A} - \dfrac{1}{r_B}\right) = (-8.99\cdot10^{-8})(20 - 5.0) = -1.35\cdot10^{-6}\,\text{J}$.
       העבודה שלילית: $Q$ מושך את $q$, ו-$q$ מתרחק. אותו נימוק מראה שכל שדה רדיאלי $E_r(r)\,\hat r$ משמר.

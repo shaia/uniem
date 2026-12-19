@@ -187,7 +187,7 @@ questions:
         unit: T
         correctFeedback: >-
           נכון. מעגל ברדיוס $s$, מוקף נגד כיוון השעון כשמסתכלים מצד $+z$ (נורמל $+\hat z$), חוצה את כל המוליך הפנימי:
-          $I_{\text{enc}} = I$, ו-$B = \dfrac{\mu_0I}{2\pi s} = \dfrac{2\cdot10^{-7}\cdot5.0}{0.0020} = 5.0\cdot10^{-4}\,\text{T}$, בכיוון $+\hat\phi$.
+          $I_{\text{enc}} = I$, ו-$B = \dfrac{\mu_0I}{2\pi s} = \dfrac{2\cdot10^{-7}\cdot5.0}{0.0020} = 5.0\cdot10^{-4}\,\text{T}$, בכיוון $+\hat\varphi$.
         wrongFeedback: 'מה הזרם שחוצה עיגול ברדיוס $s$, כש-$a < s < b$?'
         commonWrong:
           - value: 2.0e-3
@@ -212,12 +212,12 @@ questions:
           - 'בתוך המוליך הפנימי הזרם הכלוא הוא החלק היחסי של השטח.'
           - 'זרם $I$ על היקף $2\pi b$ נותן $K = I/(2\pi b)$.'
         solution:
-          - { kind: law, text: 'חוק אמפר על מעגל ברדיוס $s$ סביב הציר, מוקף נגד כיוון השעון מצד $+z$ (נורמל $+\hat z$): $B_\phi\cdot2\pi s = \mu_0I_{\text{enc}}$. מהסימטריה $\vec B = B_\phi(s)\,\hat\phi$.' }
-          - { kind: manipulation, text: '$s < a$: $I_{\text{enc}} = Is^2/a^2$, $B_\phi = \dfrac{\mu_0Is}{2\pi a^2}$. $a < s < b$: $I_{\text{enc}} = I$, $B_\phi = \dfrac{\mu_0I}{2\pi s}$. $s > b$: $I_{\text{enc}} = I - I = 0$, ולכן $B_\phi\cdot2\pi s = 0$; מהסימטריה $B_\phi$ קבוע על המעגל, ולכן $B_\phi = 0$.' }
-          - { kind: manipulation, text: 'הקליפה: $\vec K = -\dfrac{I}{2\pi b}\,\hat z$, $K = 199\,\text{A/m}$. ב-$s = b$ השדה קופץ מ-$\dfrac{\mu_0I}{2\pi b} = 2.5\cdot10^{-4}\,\text{T}$ לאפס. עם $\hat n = \hat s$ (מבפנים החוצה): $\vec B_{\text{out}} - \vec B_{\text{in}} = \mu_0\vec K\times\hat s = -\mu_0K\,\hat\phi$, כלומר $B_{\text{in}} = \mu_0K = 2.5\cdot10^{-4}\,\text{T}$: מתאים.' }
+          - { kind: law, text: 'חוק אמפר על מעגל ברדיוס $s$ סביב הציר, מוקף נגד כיוון השעון מצד $+z$ (נורמל $+\hat z$): $B_\varphi\cdot2\pi s = \mu_0I_{\text{enc}}$. מהסימטריה $\vec B = B_\varphi(s)\,\hat\varphi$.' }
+          - { kind: manipulation, text: '$s < a$: $I_{\text{enc}} = Is^2/a^2$, $B_\varphi = \dfrac{\mu_0Is}{2\pi a^2}$. $a < s < b$: $I_{\text{enc}} = I$, $B_\varphi = \dfrac{\mu_0I}{2\pi s}$. $s > b$: $I_{\text{enc}} = I - I = 0$, ולכן $B_\varphi\cdot2\pi s = 0$; מהסימטריה $B_\varphi$ קבוע על המעגל, ולכן $B_\varphi = 0$.' }
+          - { kind: manipulation, text: 'הקליפה: $\vec K = -\dfrac{I}{2\pi b}\,\hat z$, $K = 199\,\text{A/m}$. ב-$s = b$ השדה קופץ מ-$\dfrac{\mu_0I}{2\pi b} = 2.5\cdot10^{-4}\,\text{T}$ לאפס. עם $\hat n = \hat s$ (מבפנים החוצה): $\vec B_{\text{out}} - \vec B_{\text{in}} = \mu_0\vec K\times\hat s = -\mu_0K\,\hat\varphi$, כלומר $B_{\text{in}} = \mu_0K = 2.5\cdot10^{-4}\,\text{T}$: מתאים.' }
           - { kind: limit, text: 'ב-$s = a$ שני הביטויים נותנים $\mu_0I/(2\pi a) = 1.0\cdot10^{-3}\,\text{T}$: השדה רציף על פני מוליך עם זרם נפחי. בציר, $s \to 0$, השדה מתאפס. כש-$b \to \infty$ חוזרים לשדה של תיל עבה בודד.' }
           - { kind: units, text: '$\mu_0K$: $\text{T}\cdot\text{m}/\text{A}\cdot\text{A}/\text{m} = \text{T}$.' }
-          - { kind: result, text: '$B_\phi = \dfrac{\mu_0Is}{2\pi a^2}$ ($s < a$), $\dfrac{\mu_0I}{2\pi s}$ ($a < s < b$), $0$ ($s > b$). הקפיצה ב-$s = b$ היא $2.5\cdot10^{-4}\,\text{T} = \mu_0K$ עם $K = 199\,\text{A/m}$.' }
+          - { kind: result, text: '$B_\varphi = \dfrac{\mu_0Is}{2\pi a^2}$ ($s < a$), $\dfrac{\mu_0I}{2\pi s}$ ($a < s < b$), $0$ ($s > b$). הקפיצה ב-$s = b$ היא $2.5\cdot10^{-4}\,\text{T} = \mu_0K$ עם $K = 199\,\text{A/m}$.' }
         rubric:
           - text: 'כתבתי את $I_{\text{enc}}$ בכל אזור, עם החלק היחסי $s^2/a^2$ בפנים ועם $I - I = 0$ בחוץ.'
           - text: 'נימקתי שהשדה בחוץ אפס בעזרת הסימטריה, לא רק מ-$I_{\text{enc}} = 0$.'
@@ -238,10 +238,10 @@ questions:
 
           (3) מה קורה לרוטור בגבול $a \to 0$, עם $I$ קבוע?
         hints:
-          - 'לשדה $B_\phi(s)\,\hat\phi$: $(\nabla\times\vec B)_z = \dfrac1s\dfrac{d(sB_\phi)}{ds}$, ו-$\nabla\cdot\vec B = \dfrac1s\dfrac{\partial B_\phi}{\partial\phi}$.'
+          - 'לשדה $B_\varphi(s)\,\hat\varphi$: $(\nabla\times\vec B)_z = \dfrac1s\dfrac{d(sB_\varphi)}{ds}$, ו-$\nabla\cdot\vec B = \dfrac1s\dfrac{\partial B_\varphi}{\partial\varphi}$.'
         solution:
-          - { kind: law, text: '$\nabla\times\vec B = \mu_0\vec J$ ו-$\nabla\cdot\vec B = 0$ בכל נקודה. לשדה $B_\phi(s)\,\hat\phi$: $(\nabla\times\vec B)_z = \dfrac1s\dfrac{d(sB_\phi)}{ds}$, ו-$\nabla\cdot\vec B = 0$ כי $B_\phi$ לא תלוי ב-$\phi$.' }
-          - { kind: manipulation, text: '$s < a$: $sB_\phi = \dfrac{\mu_0Is^2}{2\pi a^2}$, ו-$\dfrac1s\dfrac{d}{ds}\left(sB_\phi\right) = \dfrac{\mu_0I}{\pi a^2} = \mu_0J$ עם $J = \dfrac{I}{\pi a^2} = 1.59\cdot10^{6}\,\text{A/m}^2$, בכיוון $+z$. $a < s < b$: $sB_\phi = \mu_0I/(2\pi)$ קבוע, הרוטור אפס, ושם אכן $J = 0$. $s > b$: $\vec B = 0$, הרוטור אפס.' }
+          - { kind: law, text: '$\nabla\times\vec B = \mu_0\vec J$ ו-$\nabla\cdot\vec B = 0$ בכל נקודה. לשדה $B_\varphi(s)\,\hat\varphi$: $(\nabla\times\vec B)_z = \dfrac1s\dfrac{d(sB_\varphi)}{ds}$, ו-$\nabla\cdot\vec B = 0$ כי $B_\varphi$ לא תלוי ב-$\varphi$.' }
+          - { kind: manipulation, text: '$s < a$: $sB_\varphi = \dfrac{\mu_0Is^2}{2\pi a^2}$, ו-$\dfrac1s\dfrac{d}{ds}\left(sB_\varphi\right) = \dfrac{\mu_0I}{\pi a^2} = \mu_0J$ עם $J = \dfrac{I}{\pi a^2} = 1.59\cdot10^{6}\,\text{A/m}^2$, בכיוון $+z$. $a < s < b$: $sB_\varphi = \mu_0I/(2\pi)$ קבוע, הרוטור אפס, ושם אכן $J = 0$. $s > b$: $\vec B = 0$, הרוטור אפס.' }
           - { kind: manipulation, text: 'משפט סטוקס: $\oint\vec B\cdot d\vec l = \int(\nabla\times\vec B)\cdot d\vec a$ על משטח שהמעגל חוסם. המשטח חוצה את המוליך הפנימי, ושם $\nabla\times\vec B = \mu_0\vec J$ שונה מאפס; האינטגרל עליו נותן $\mu_0I$. הסירקולציה "יושבת" במוליך, לא על המעגל.' }
           - { kind: limit, text: 'כש-$a \to 0$ עם $I$ קבוע, $J = I/(\pi a^2) \to \infty$ על שטח שואף לאפס, והשטף של הרוטור נשאר $\mu_0I$: הרוטור מתרכז בציר, כמו בתיל דק, והשדה בחוץ $\mu_0I/(2\pi s)$ לא משתנה.' }
           - { kind: units, text: '$\dfrac1s\dfrac{d(sB)}{ds}$ ביחידות $\text{T/m}$, ו-$\mu_0J$: $\text{T}\cdot\text{m}/\text{A}\cdot\text{A}/\text{m}^2 = \text{T/m}$. כאן $\mu_0J = 2.0\,\text{T/m}$.' }
@@ -310,30 +310,30 @@ questions:
         level: bagrut
         objectives: [OBJ-10.5-1, OBJ-10.5-2]
         prompt: >-
-          בכיול קולון ($\nabla\cdot\vec A = 0$) $\vec A = A_\phi(s)\,\hat\phi$.
+          בכיול קולון ($\nabla\cdot\vec A = 0$) $\vec A = A_\varphi(s)\,\hat\varphi$.
 
-          (1) בעזרת $\oint\vec A\cdot d\vec l = \Phi_B$ מצאו את $A_\phi(s)$ בתוך הסליל ומחוצה לו.
+          (1) בעזרת $\oint\vec A\cdot d\vec l = \Phi_B$ מצאו את $A_\varphi(s)$ בתוך הסליל ומחוצה לו.
 
           (2) בדקו ש-$\nabla\times\vec A$ נותן את השדה הנכון בשני האזורים, ושהפוטנציאל רציף ב-$s = R$. איזה פוטנציאל וקטורי
           של שדה אחיד מתקבל בתוך הסליל?
 
-          (3) חשבו את השטף דרך הסליל ואת $A_\phi$ ב-$s = R$.
+          (3) חשבו את השטף דרך הסליל ואת $A_\varphi$ ב-$s = R$.
         hints:
           - 'מעגל ברדיוס $s$ סביב הציר: כמה שטף הוא חוסם כש-$s < R$, וכמה כש-$s > R$?'
-          - 'לשדה $A_\phi(s)\,\hat\phi$: $(\nabla\times\vec A)_z = \dfrac1s\dfrac{d(sA_\phi)}{ds}$.'
+          - 'לשדה $A_\varphi(s)\,\hat\varphi$: $(\nabla\times\vec A)_z = \dfrac1s\dfrac{d(sA_\varphi)}{ds}$.'
         solution:
-          - { kind: law, text: 'משפט סטוקס: $\oint\vec A\cdot d\vec l = \int(\nabla\times\vec A)\cdot d\vec a = \Phi_B$. על מעגל ברדיוס $s$, מוקף נגד כיוון השעון מצד $+z$ (נורמל $+\hat z$, עם $\vec B$): $A_\phi\cdot2\pi s = \Phi_B(s)$.' }
-          - { kind: manipulation, text: '$s < R$: $\Phi_B = B\pi s^2$, ולכן $A_\phi = \dfrac{Bs}{2}$. $s > R$: $\Phi_B = B\pi R^2$, ולכן $A_\phi = \dfrac{BR^2}{2s}$, עם $B = \mu_0nI$.' }
-          - { kind: manipulation, text: 'בדיקה: בפנים $\dfrac1s\dfrac{d}{ds}\left(\dfrac{Bs^2}{2}\right) = B$; בחוץ $\dfrac1s\dfrac{d}{ds}\left(\dfrac{BR^2}{2}\right) = 0$. בפנים $\vec A = \dfrac{Bs}{2}\,\hat\phi = \dfrac12\vec B\times\vec r$, הפוטנציאל הסימטרי של שדה אחיד.' }
-          - { kind: limit, text: 'ב-$s = R$ שני הביטויים נותנים $BR/2$: $\vec A$ רציף, אף ש-$\vec B$ קופץ מ-$B$ לאפס. ב-$s \to 0$, $A_\phi \to 0$, וב-$s \to \infty$ הוא דועך כמו $1/s$ אך לא מתאפס באף $s$ סופי בחוץ, שם $\vec B = 0$.' }
+          - { kind: law, text: 'משפט סטוקס: $\oint\vec A\cdot d\vec l = \int(\nabla\times\vec A)\cdot d\vec a = \Phi_B$. על מעגל ברדיוס $s$, מוקף נגד כיוון השעון מצד $+z$ (נורמל $+\hat z$, עם $\vec B$): $A_\varphi\cdot2\pi s = \Phi_B(s)$.' }
+          - { kind: manipulation, text: '$s < R$: $\Phi_B = B\pi s^2$, ולכן $A_\varphi = \dfrac{Bs}{2}$. $s > R$: $\Phi_B = B\pi R^2$, ולכן $A_\varphi = \dfrac{BR^2}{2s}$, עם $B = \mu_0nI$.' }
+          - { kind: manipulation, text: 'בדיקה: בפנים $\dfrac1s\dfrac{d}{ds}\left(\dfrac{Bs^2}{2}\right) = B$; בחוץ $\dfrac1s\dfrac{d}{ds}\left(\dfrac{BR^2}{2}\right) = 0$. בפנים $\vec A = \dfrac{Bs}{2}\,\hat\varphi = \dfrac12\vec B\times\vec r$, הפוטנציאל הסימטרי של שדה אחיד.' }
+          - { kind: limit, text: 'ב-$s = R$ שני הביטויים נותנים $BR/2$: $\vec A$ רציף, אף ש-$\vec B$ קופץ מ-$B$ לאפס. ב-$s \to 0$, $A_\varphi \to 0$, וב-$s \to \infty$ הוא דועך כמו $1/s$ אך לא מתאפס באף $s$ סופי בחוץ, שם $\vec B = 0$.' }
           - { kind: units, text: '$Bs$: $\text{T}\cdot\text{m}$, היחידה של $\vec A$; $\Phi_B$: $\text{T}\cdot\text{m}^2$.' }
-          - { kind: substitution, text: '$\Phi_B = B\pi R^2 = 1.257\cdot10^{-3}\cdot\pi\cdot(0.020)^2 = 1.58\cdot10^{-6}\,\text{T}\cdot\text{m}^2$, ו-$A_\phi(R) = BR/2 = 1.26\cdot10^{-5}\,\text{T}\cdot\text{m}$.' }
-          - { kind: result, text: '$A_\phi = \dfrac{\mu_0nIs}{2}$ ($s < R$) ו-$\dfrac{\mu_0nIR^2}{2s}$ ($s > R$); $\Phi_B = 1.58\cdot10^{-6}\,\text{T}\cdot\text{m}^2$, $A_\phi(R) = 1.26\cdot10^{-5}\,\text{T}\cdot\text{m}$.' }
+          - { kind: substitution, text: '$\Phi_B = B\pi R^2 = 1.257\cdot10^{-3}\cdot\pi\cdot(0.020)^2 = 1.58\cdot10^{-6}\,\text{T}\cdot\text{m}^2$, ו-$A_\varphi(R) = BR/2 = 1.26\cdot10^{-5}\,\text{T}\cdot\text{m}$.' }
+          - { kind: result, text: '$A_\varphi = \dfrac{\mu_0nIs}{2}$ ($s < R$) ו-$\dfrac{\mu_0nIR^2}{2s}$ ($s > R$); $\Phi_B = 1.58\cdot10^{-6}\,\text{T}\cdot\text{m}^2$, $A_\varphi(R) = 1.26\cdot10^{-5}\,\text{T}\cdot\text{m}$.' }
         rubric:
           - text: 'השתמשתי ב-$\oint\vec A\cdot d\vec l = \Phi_B$ עם השטף הכלוא הנכון בכל אזור.'
           - text: 'בדקתי ברוטור שמתקבל $B$ בפנים ואפס בחוץ.'
           - text: 'בדקתי רציפות ב-$s = R$, וזיהיתי את $\tfrac12\vec B\times\vec r$ בפנים.'
-          - text: 'חישבתי את השטף ואת $A_\phi(R)$ ביחידות הנכונות.'
+          - text: 'חישבתי את השטף ואת $A_\varphi(R)$ ביחידות הנכונות.'
 
       - label: ד
         type: open

@@ -53,7 +53,7 @@ questions:
     qualitative: true
     level: mid
     prompt: >-
-      מחוץ לתיל ישר ארוך השדה הוא $\vec B = \dfrac{\mu_0I}{2\pi s}\,\hat\phi$, וקווי השדה הם מעגלים סביב התיל. מה
+      מחוץ לתיל ישר ארוך השדה הוא $\vec B = \dfrac{\mu_0I}{2\pi s}\,\hat\varphi$, וקווי השדה הם מעגלים סביב התיל. מה
       $\nabla\times\vec B$ בנקודה מחוץ לתיל?
     choices:
       - text: 'אפס.'
@@ -68,8 +68,8 @@ questions:
         feedback: 'זו צפיפות הזרם הממוצעת בתוך המעגל. הרוטור נקודתי: הוא שווה ל-$\mu_0\vec J$ **במקום** עצמו, ומחוץ לתיל $\vec J = 0$.'
     reasons:
       - text: >-
-          $\nabla\times\vec B = \mu_0\vec J$ בכל נקודה, ומחוץ לתיל $\vec J = 0$. בחישוב: $(\nabla\times\vec B)_z = \dfrac1s\dfrac{\partial(sB_\phi)}{\partial s} = 0$,
-          כי $sB_\phi$ קבוע. הסירקולציה $\mu_0I$ סביב התיל "יושבת" כולה על הציר, שם עובר הזרם.
+          $\nabla\times\vec B = \mu_0\vec J$ בכל נקודה, ומחוץ לתיל $\vec J = 0$. בחישוב: $(\nabla\times\vec B)_z = \dfrac1s\dfrac{\partial(sB_\varphi)}{\partial s} = 0$,
+          כי $sB_\varphi$ קבוע. הסירקולציה $\mu_0I$ סביב התיל "יושבת" כולה על הציר, שם עובר הזרם.
         correct: true
         feedback: >-
           זה הנימוק. משפט סטוקס מקשר את השניים: כל משטח שמעגל סביב התיל חוסם חוצה את התיל, ושם הרוטור שונה מאפס. מעגל
@@ -81,10 +81,10 @@ questions:
         misconception: MC-3-curl-zero-on-path-enough
       - text: 'השדה דועך כמו $1/s$, ולכן כל הנגזרות שלו שונות מאפס, וגם הרוטור.'
         feedback: >-
-          נגזרות שונות מאפס לא מבטיחות רוטור שונה מאפס: הרוטור הוא צירוף מסוים שלהן. ב-$\dfrac1s\dfrac{\partial(sB_\phi)}{\partial s}$
+          נגזרות שונות מאפס לא מבטיחות רוטור שונה מאפס: הרוטור הוא צירוף מסוים שלהן. ב-$\dfrac1s\dfrac{\partial(sB_\varphi)}{\partial s}$
           הדעיכה $1/s$ בדיוק מבטלת את הגורם $s$.
     hints:
-      - 'בקואורדינטות גליליות, לשדה $B_\phi(s)\,\hat\phi$: $(\nabla\times\vec B)_z = \dfrac1s\dfrac{d(sB_\phi)}{ds}$.'
+      - 'בקואורדינטות גליליות, לשדה $B_\varphi(s)\,\hat\varphi$: $(\nabla\times\vec B)_z = \dfrac1s\dfrac{d(sB_\varphi)}{ds}$.'
 
   - id: Q-10.4-which-fields
     type: multi
@@ -152,22 +152,22 @@ questions:
     objectives: [OBJ-10.4-2]
     level: mid
     prompt: >-
-      בתוך תיל גלילי ארוך שצירו ציר $z$, השדה המגנטי הוא $\vec B = Cs\,\hat\phi$ עם $C = 0.50\,\text{T/m}$, כאשר $s$ המרחק
+      בתוך תיל גלילי ארוך שצירו ציר $z$, השדה המגנטי הוא $\vec B = Cs\,\hat\varphi$ עם $C = 0.50\,\text{T/m}$, כאשר $s$ המרחק
       מהציר. מה גודל צפיפות הזרם בתיל?
     answer: 7.958e5
     unit: A/m²
     correctFeedback: >-
       נכון. $\mu_0\vec J = \nabla\times\vec B$, ובקואורדינטות גליליות
-      $$(\nabla\times\vec B)_z = \frac1s\frac{\partial(sB_\phi)}{\partial s} = \frac1s\frac{\partial(Cs^2)}{\partial s} = 2C,$$
+      $$(\nabla\times\vec B)_z = \frac1s\frac{\partial(sB_\varphi)}{\partial s} = \frac1s\frac{\partial(Cs^2)}{\partial s} = 2C,$$
       ולכן $J = 2C/\mu_0 = 7.96\cdot10^{5}\,\text{A/m}^2$, אחידה, בכיוון $+\hat z$. בדיקה בחוק אמפר האינטגרלי:
       $B\cdot2\pi s = \mu_0J\pi s^2$ נותן $B = \mu_0Js/2 = Cs$.
-    wrongFeedback: 'בקואורדינטות גליליות הרוטור של $B_\phi(s)\,\hat\phi$ הוא $\dfrac1s\dfrac{d(sB_\phi)}{ds}\,\hat z$, לא $\dfrac{dB_\phi}{ds}$.'
+    wrongFeedback: 'בקואורדינטות גליליות הרוטור של $B_\varphi(s)\,\hat\varphi$ הוא $\dfrac1s\dfrac{d(sB_\varphi)}{ds}\,\hat z$, לא $\dfrac{dB_\varphi}{ds}$.'
     commonWrong:
       - value: 3.979e5
-        feedback: 'גזרתם רק את $B_\phi$, $dB_\phi/ds = C$. ברוטור בקואורדינטות גליליות יש $\dfrac1s\dfrac{d(sB_\phi)}{ds}$, שנותן $2C$.'
+        feedback: 'גזרתם רק את $B_\varphi$, $dB_\varphi/ds = C$. ברוטור בקואורדינטות גליליות יש $\dfrac1s\dfrac{d(sB_\varphi)}{ds}$, שנותן $2C$.'
         misconception: MC-0-curvilinear-basis-fixed
     hints:
-      - 'כתבו את הרכיב $z$ של הרוטור בקואורדינטות גליליות, או עברו לקרטזיות: $Cs\,\hat\phi = C(-y\,\hat x + x\,\hat y)$.'
+      - 'כתבו את הרכיב $z$ של הרוטור בקואורדינטות גליליות, או עברו לקרטזיות: $Cs\,\hat\varphi = C(-y\,\hat x + x\,\hat y)$.'
 
   - id: Q-10.4-j-cartesian
     type: numeric
@@ -234,8 +234,8 @@ questions:
       הוא $3.0 - (-1.0) = 4.0\,\text{mT}$ בכיוון $+x$, ולכן $K = 4.0\cdot10^{-3}/\mu_0 = 3.18\cdot10^{3}\,\text{A/m}$, ומכיוון
       ש-$\hat y\times\hat z = \hat x$, הזרם בכיוון $+y$. המשטח לבדו יוצר $\mu_0K/2 = 2.0\,\text{mT}$ בכל צד; ה-$1.0\,\text{mT}$
       הנוסף בכיוון $+x$ הוא שדה חיצוני אחיד. אותו כלל חל על משטח זרם גלילי ברדיוס $b$ סביב ציר $z$: שם $\hat n = \hat s$
-      (מבפנים החוצה), וזרם משטחי בכיוון $+z$ נותן $\hat z\times\hat s = \hat\phi$, כלומר קפיצה בכיוון $\hat\phi$,
-      $\vec B_{\text{out}} - \vec B_{\text{in}} = \mu_0K\,\hat\phi$, כמו השדה המשיק של תיל.
+      (מבפנים החוצה), וזרם משטחי בכיוון $+z$ נותן $\hat z\times\hat s = \hat\varphi$, כלומר קפיצה בכיוון $\hat\varphi$,
+      $\vec B_{\text{out}} - \vec B_{\text{in}} = \mu_0K\,\hat\varphi$, כמו השדה המשיק של תיל.
     wrongFeedback: 'הקפיצה היא ההפרש בין הווקטורים, עם הסימנים: $B_x$ מעל פחות $B_x$ מתחת.'
     commonWrong:
       - value: 1592
