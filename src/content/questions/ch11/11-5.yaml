@@ -10,7 +10,8 @@
 #   solenoid-two-ways: n = 1000 /m, I = 2.0 A, A = 4.0 cm², ℓ = 0.40 m: B = μ₀nI = 2.51·10⁻³ T, u = 2.51 J/m³,
 #     U = uAℓ = 4.02·10⁻⁴ J = ½LI² with L = μ₀n²Aℓ = 2.01·10⁻⁴ H (no ½: 8.04·10⁻⁴; u·A without ℓ: 1.01·10⁻³);
 #   coax-energy: I = 10 A, a = 1.0 mm, b = 4.0 mm: U/ℓ = (μ₀I²/4π) ln(b/a) = 1.39·10⁻⁵ J/m (Simpson 1.386·10⁻⁵; no ½:
-#     2.77·10⁻⁵; the field taken constant at its value at a: 3.00·10⁻⁵);
+#     2.77·10⁻⁵; the field taken constant at its value at a, u(a)·π(b² − a²): 7.50·10⁻⁵ — reviewer fix, was 3.00·10⁻⁵,
+#     which is (μ₀I²/4π)(b − a)/a and does not follow from that mistake);
 #   internal-L: solid wire, uniform current: U/ℓ = μ₀I²/(16π), L/ℓ = μ₀/(8π) = 5.00·10⁻⁸ H/m (Simpson 2U/I²: 5.000·10⁻⁸;
 #     μ₀/(4π): 1.00·10⁻⁷; μ₀/(16π): 2.50·10⁻⁸).
 
@@ -176,7 +177,7 @@ questions:
     commonWrong:
       - value: 2.77e-5
         feedback: 'שכחתם את ה-2 במכנה של צפיפות האנרגיה, $B^2/(2\mu_0)$.'
-      - value: 3.0e-5
+      - value: 7.5e-5
         feedback: 'לקחתם את השדה כקבוע, בערכו ליד המוליך הפנימי. השדה דועך כמו $1/r$, והאינטגרל נותן לוגריתם.'
     hints:
       - 'אלמנט הנפח הוא $dV = 2\pi r\ell\,dr$. מה נשאר באינטגרנד אחרי ש-$B^2 \propto 1/r^2$ פוגש את ה-$r$ של $dV$?'
