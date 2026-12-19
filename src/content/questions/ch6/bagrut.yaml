@@ -468,7 +468,7 @@ questions:
           - { kind: law, text: 'האנרגיה של B בשדה של A: $U = -\vec p_B\cdot\vec E_A$. B נמצא על הציר של A, ושם בקירוב הדיפולי $\vec E_A = \dfrac{2kp}{r^3}\,\hat x$.' }
           - { kind: manipulation, text: '$\vec p_B = p(\cos\varphi, \sin\varphi)$, ולכן $U(\varphi) = -\dfrac{2kp^2}{r^3}\cos\varphi$. מומנט הכוח סביב ציר $z$ (חיובי נגד כיוון השעון): $\tau = -\dfrac{dU}{d\varphi} = -\dfrac{2kp^2}{r^3}\sin\varphi$. שיווי משקל ב-$\varphi = 0$ (מינימום של $U$, יציב: ראש אל זנב) וב-$\varphi = \pi$ (מקסימום, לא יציב: ראש מול ראש).' }
           - { kind: limit, text: 'ב-$\varphi = 0$: $U = -2kp^2/r^3$, האיבר המוביל של חלק ג. ב-$\varphi = \pi$: $U = +2kp^2/r^3$, ובנוסחה הכללית $\dfrac{k}{r^3}\left[-p^2 - 3(p)(-p)\right] = +\dfrac{2kp^2}{r^3}$: אותו דבר. וכש-$r \to \infty$ מומנט הכוח נעלם כמו $1/r^3$.' }
-          - { kind: units, text: '$kp^2/r^3$ ביחידות ג׳אול, וכך גם מומנט כוח ($\text{N}\cdot\text{m}$ לרדיאן).' }
+          - { kind: units, text: '$kp^2/r^3$ ביחידות ג׳אול. מומנט הכוח $-dU/d\varphi$ ביחידות $\text{N}\cdot\text{m}$, שהן אותן יחידות, כי הזווית חסרת ממד.' }
           - { kind: substitution, text: 'מומנט הכוח המרבי, ב-$\varphi = 90^\circ$: $\dfrac{2kp^2}{r^3} = \dfrac{2\cdot8.99\cdot10^9\cdot\left(10^{-12}\right)^2}{10^{-6}} = 1.80\cdot10^{-8}\,\text{N}\cdot\text{m}$.' }
           - { kind: result, text: '$U(\varphi) = -\dfrac{2kp^2}{r^3}\cos\varphi$ ו-$\tau = -\dfrac{2kp^2}{r^3}\sin\varphi$: B מתיישר ראש אל זנב עם A (יציב), ראש מול ראש לא יציב, ומומנט הכוח המרבי $1.80\cdot10^{-8}\,\text{N}\cdot\text{m}$.' }
         rubric:

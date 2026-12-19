@@ -15,6 +15,9 @@
 #   rod-moment: λ = λ₀(2x/L − 1) on 0 ≤ x ≤ L, λ₀ = 6.0 nC/m, L = 0.50 m: Q = 0, p = λ₀L²/6 = 2.5e-10 C·m about
 #     the end and about the center (midpoint sum of 2e5 elements agrees); without the −1: 2λ₀L²/3 = 1.0e-9;
 #   square-quadrupole: Q = 0, p = 0, V(200)/V(100) along 30° = 0.1250 (1/r³), V = 0 on both axes.
+#   shifted-charge (.scratch/ch6/ped.ts): q = 1.0 nC at z = a = 1.0 cm, on the axis at z = 10 cm: monopole kq/z = 89.9 V,
+#     dipole kqa/z² = 8.99 V, quadrupole kqa²/z³ = 0.899 V, sum 99.79 V; exact kq/(z − a) = 99.89 V (potentialAt agrees).
+# The angle between r and r′ is γ in this lesson (α is the polarizability in 6.3 and chapter 7).
 
 chapter: 6
 questions:
@@ -45,33 +48,6 @@ questions:
     hints:
       - 'רשמו את שלושת האיברים הראשונים של הפיתוח. איזה מהם מתאפס כש-$Q = 0$?'
 
-  - id: Q-6.2-where-valid
-    type: mc
-    objectives: [OBJ-6.2-1]
-    qualitative: true
-    level: basic
-    prompt: >-
-      כל המטענים של התפלגות נמצאים בתוך כדור ברדיוס $a$ סביב הראשית. את הפוטנציאל שלה פותחים בטור
-      $V = \sum_n \dfrac{k}{r^{n+1}}\displaystyle\int r'^{\,n}P_n(\cos\alpha)\,dq$, לפי חזקות של $r'/r$. איפה הטור הזה
-      מתאר את הפוטנציאל?
-    choices:
-      - text: 'בכל נקודה מחוץ לכדור, $r > a$. ככל ש-$r/a$ גדל, מספיקים פחות איברים.'
-        correct: true
-        feedback: >-
-          נכון. הטור בא מפיתוח של $1/|\vec r - \vec r\,'|$ בחזקות של $r'/r$, והוא מתכנס כש-$r' < r$ לכל המטענים. ליד
-          הכדור צריך הרבה איברים; רחוק ממנו, האיבר הראשון שאינו אפס מספיק.
-      - text: בכל מקום, גם בתוך הכדור, אם לוקחים מספיק איברים.
-        feedback: >-
-          בתוך הכדור יש מטענים עם $r' > r$, ושם $r'/r > 1$: החזקות שלו גדלות והטור לא מתכנס. בתוך ההתפלגות מחשבים את
-          הפוטנציאל ישירות, או בפיתוח אחר.
-        misconception: MC-6-expansion-valid-anywhere
-      - text: 'רק כש-$r \gg a$. ב-$r = 2a$, למשל, הטור מתבדר.'
-        feedback: 'ב-$r = 2a$ כל האיברים קטנים לפחות כמו $(1/2)^n$, והטור מתכנס. "רחוק" נחוץ רק כדי שאיבר אחד או שניים יספיקו.'
-      - text: רק על ציר הסימטריה של ההתפלגות.
-        feedback: 'הפיתוח נכון בכל כיוון: הזווית $\alpha$ בין $\vec r$ ל-$\vec r\,''$ נכנסת דרך $P_n(\cos\alpha)$.'
-    hints:
-      - 'פיתוח של $1/(1 - x)$ בחזקות של $x$ מתכנס רק כש-$|x| < 1$. מה תפקיד $x$ כאן?'
-
   - id: Q-6.2-square-quadrupole
     type: multi
     objectives: [OBJ-6.2-1]
@@ -87,9 +63,11 @@ questions:
       - text: 'מומנט הדיפול $\vec p = 0$.'
         correct: true
         feedback: 'נכון. $\sum_i q_i\vec r_i = q\left[(a, a) + (-a, -a) - (-a, a) - (a, -a)\right] = 0$: שני דיפולים הפוכים.'
-      - text: 'ברוב הכיוונים הפוטנציאל דועך כמו $1/r^3$.'
+      - text: 'בכל כיוון שאינו במישור $x = 0$ או במישור $y = 0$, הפוטנציאל דועך כמו $1/r^3$.'
         correct: true
-        feedback: 'נכון. האיבר הראשון שלא מתאפס הוא הקוודרופול, $\propto 1/r^3$. מספרית, הכפלת המרחק מקטינה את $V$ פי 8.'
+        feedback: >-
+          נכון. האיבר הראשון שלא מתאפס הוא הקוודרופול, $\propto xy/r^5$, כלומר $1/r^3$ בכיוון קבוע. מספרית, הכפלת המרחק
+          מקטינה את $V$ פי 8. בשני המישורים האלה, ובהם הצירים $x$ ו-$y$, הפוטנציאל אפס בדיוק.
       - text: 'על הצירים $x$ ו-$y$ הפוטנציאל אפס בדיוק.'
         correct: true
         feedback: >-
@@ -112,14 +90,16 @@ questions:
     prompt: >-
       על ציר $z$ יושבים מטען $+q$ בנקודה $z = a$, מטען $+q$ בנקודה $z = -a$, ומטען $-2q$ בראשית, עם
       $q = 1.0\,\text{nC}$ ו-$a = 1.0\,\text{cm}$. השתמשו באיבר המוביל של פיתוח המולטיפולים,
-      $V_n = \dfrac{k}{r^{n+1}}\sum_i q_i\,r_i^{\,n}P_n(\cos\alpha_i)$ עם $P_2(x) = \tfrac12\left(3x^2 - 1\right)$, ומצאו את
-      הפוטנציאל בנקודה $z = 20\,\text{cm}$ על הציר.
+      $V_n = \dfrac{k}{r^{n+1}}\sum_i q_i\,r_i^{\,n}P_n(\cos\gamma_i)$ עם $P_2(x) = \tfrac12\left(3x^2 - 1\right)$, ומצאו את
+      הפוטנציאל בנקודה $z = 20\,\text{cm}$ על הציר. כאן $r_i \ge 0$ הוא המרחק של המטען $i$ מהראשית, ו-$\gamma_i$ הזווית
+      בין הכיוון מהראשית אל המטען לבין הכיוון אל נקודת השדה.
     answer: 0.2247
     unit: V
     correctFeedback: >-
-      נכון. $Q = 0$ ו-$p_z = qa - qa = 0$, ולכן האיבר המוביל הוא הקוודרופול. על הציר $\alpha_i = 0$ או $180^\circ$,
+      נכון. $Q = 0$ ו-$p_z = qa - qa = 0$, ולכן האיבר המוביל הוא הקוודרופול. על הציר $\gamma_i = 0$ או $180^\circ$,
       ו-$P_2(\pm1) = 1$: $V \approx \dfrac{k}{z^3}\left(qa^2 + qa^2\right) = \dfrac{2kqa^2}{z^3} = 0.225\,\text{V}$. החישוב
-      המדויק עם שלושת המטענים נותן $0.2253\,\text{V}$.
+      המדויק עם שלושת המטענים נותן $0.2253\,\text{V}$. על הציר אפשר לכתוב את אותו איבר עם המקום של כל מטען, $z_i$, עם
+      סימן: $P_1(-1) = -1$ ו-$P_2(-1) = 1$, ובאופן כללי $P_n(-1) = (-1)^n$, ולכן $r_i^{\,n}P_n(\cos\gamma_i) = z_i^{\,n}$ ו-$V_n = \dfrac{k}{z^{n+1}}\sum_i q_iz_i^{\,n}$.
     wrongFeedback: >-
       בדקו קודם ש-$Q$ ו-$p$ מתאפסים. באיבר $n = 2$ כל מטען על הציר תורם $q_ir_i^2$, כי $P_2(\pm1) = 1$, והמטען שבראשית
       לא תורם כי $r_i = 0$.
@@ -136,34 +116,65 @@ questions:
     hints:
       - 'חשבו $Q$ ו-$p_z$. אם שניהם אפס, איזה איבר נשאר?'
 
+  - id: Q-6.2-where-valid
+    type: mc
+    objectives: [OBJ-6.2-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      כל המטענים של התפלגות נמצאים בתוך כדור ברדיוס $a$ סביב הראשית. את הפוטנציאל שלה בנקודה $\vec r$ פותחים בטור
+      $$V(\vec r) = \sum_{n=0}^{\infty}\frac{k}{r^{n+1}}\int r'^{\,n}P_n(\cos\gamma)\,dq$$
+      כאן $\vec r\,'$ הוא המקום של אלמנט המטען $dq$ (נקודת המקור), $r'$ המרחק שלו מהראשית, ו-$\gamma$ הזווית בין
+      $\vec r$ ל-$\vec r\,'$. $P_n$ הם פולינומי לז׳נדר: $P_0(\cos\gamma) = 1$, $P_1(\cos\gamma) = \cos\gamma$
+      ו-$P_2(\cos\gamma) = \tfrac12\left(3\cos^2\gamma - 1\right)$. איפה הטור הזה מתאר את הפוטנציאל?
+    choices:
+      - text: 'בכל נקודה מחוץ לכדור, $r > a$. ככל ש-$r/a$ גדל, מספיקים פחות איברים.'
+        correct: true
+        feedback: >-
+          נכון. הטור בא מפיתוח של $1/|\vec r - \vec r\,'|$ בחזקות של $r'/r$. לכל $n$ מתקיים $|P_n(\cos\gamma)| \le 1$,
+          ולכן האיבר ה-$n$ קטן בגודלו לפחות כמו $(a/r)^n$: כש-$r > a$ זהו טור הנדסי מתכנס. ליד הכדור צריך הרבה
+          איברים; רחוק ממנו, האיבר הראשון שאינו אפס מספיק.
+      - text: בכל מקום, גם בתוך הכדור, אם לוקחים מספיק איברים.
+        feedback: >-
+          בתוך הכדור יש מטענים עם $r' > r$, ושם $r'/r > 1$: החזקות שלו גדלות והטור לא מתכנס. בתוך ההתפלגות מחשבים את
+          הפוטנציאל ישירות, או בפיתוח אחר.
+        misconception: MC-6-expansion-valid-anywhere
+      - text: 'רק כש-$r \gg a$. ב-$r = 2a$, למשל, הטור מתבדר.'
+        feedback: 'ב-$r = 2a$, כי $|P_n(\cos\gamma)| \le 1$, כל איבר קטן לפחות כמו $(1/2)^n$, והטור מתכנס. "רחוק" נחוץ רק כדי שאיבר אחד או שניים יספיקו.'
+      - text: רק על ציר הסימטריה של ההתפלגות.
+        feedback: 'הפיתוח נכון בכל כיוון: הזווית $\gamma$ בין $\vec r$ ל-$\vec r\,''$ נכנסת דרך $P_n(\cos\gamma)$.'
+    hints:
+      - 'פיתוח של $1/(1 - x)$ בחזקות של $x$ מתכנס רק כש-$|x| < 1$. מה תפקיד $x$ כאן?'
+      - 'כמה גדול יכול להיות $|P_n(\cos\gamma)|$? בדקו את $P_0$, $P_1$ ו-$P_2$.'
+
   - id: Q-6.2-legendre
     type: mc
     objectives: [OBJ-6.2-1]
     level: bagrut
     prompt: >-
-      מחוק הקוסינוסים, $|\vec r - \vec r\,'| = r\sqrt{1 + \epsilon}$ עם $\epsilon = \left(\dfrac{r'}{r}\right)^2 - 2\dfrac{r'}{r}\cos\alpha$,
-      כאשר $\alpha$ היא הזווית בין $\vec r$ ל-$\vec r\,'$. מפתחים
+      מחוק הקוסינוסים, $|\vec r - \vec r\,'| = r\sqrt{1 + \epsilon}$ עם $\epsilon = \left(\dfrac{r'}{r}\right)^2 - 2\dfrac{r'}{r}\cos\gamma$,
+      כאשר $\gamma$ היא הזווית בין $\vec r$ ל-$\vec r\,'$. מפתחים
       $(1 + \epsilon)^{-1/2} \approx 1 - \tfrac12\epsilon + \tfrac38\epsilon^2$ וכותבים
       $\dfrac{1}{|\vec r - \vec r\,'|} = \dfrac1r\left[1 + \dfrac{r'}{r}P_1 + \left(\dfrac{r'}{r}\right)^2P_2 + \dots\right]$.
       מהו $P_2$?
     choices:
-      - text: '$P_2 = \tfrac12\left(3\cos^2\alpha - 1\right)$'
+      - text: '$P_2 = \tfrac12\left(3\cos^2\gamma - 1\right)$'
         correct: true
         feedback: >-
-          נכון. מסדר $(r'/r)^2$ יש שתי תרומות: $-\tfrac12\left(r'/r\right)^2$ מהאיבר הליניארי ב-$\epsilon$, ו-$\tfrac38\cdot4\cos^2\alpha\left(r'/r\right)^2$
-          מהריבועי. יחד: $\tfrac32\cos^2\alpha - \tfrac12$. **בדיקת גבולות:** כש-$\alpha = 0$, $\vec r\,'$ באותו כיוון כמו $\vec r$, והמרחק
+          נכון. מסדר $(r'/r)^2$ יש שתי תרומות: $-\tfrac12\left(r'/r\right)^2$ מהאיבר הליניארי ב-$\epsilon$, ו-$\tfrac38\cdot4\cos^2\gamma\left(r'/r\right)^2$
+          מהריבועי. יחד: $\tfrac32\cos^2\gamma - \tfrac12$. **בדיקת גבולות:** כש-$\gamma = 0$, $\vec r\,'$ באותו כיוון כמו $\vec r$, והמרחק
           המדויק הוא $r - r'$; $\dfrac1{r - r'} = \dfrac1r\left(1 + x + x^2 + \dots\right)$ עם $x = r'/r$, ואכן $P_2(1) = 1$.
-      - text: '$P_2 = \tfrac32\cos^2\alpha$'
+      - text: '$P_2 = \tfrac32\cos^2\gamma$'
         feedback: >-
           זו רק התרומה של $\tfrac38\epsilon^2$. גם $-\tfrac12\epsilon$ מכיל איבר מסדר $(r'/r)^2$, $-\tfrac12(r'/r)^2$. בבדיקה
-          ב-$\alpha = 0$ היה יוצא $3/2$ במקום 1.
-      - text: '$P_2 = \tfrac12\left(\cos^2\alpha - 1\right)$'
-        feedback: 'המקדם של $\epsilon^2$ בפיתוח הבינומי הוא $\tfrac{(-1/2)(-3/2)}{2} = \tfrac38$, לא $\tfrac18$. בבדיקה ב-$\alpha = 0$ היה יוצא 0 במקום 1.'
+          ב-$\gamma = 0$ היה יוצא $3/2$ במקום 1.
+      - text: '$P_2 = \tfrac12\left(\cos^2\gamma - 1\right)$'
+        feedback: 'המקדם של $\epsilon^2$ בפיתוח הבינומי הוא $\tfrac{(-1/2)(-3/2)}{2} = \tfrac38$, לא $\tfrac18$. בבדיקה ב-$\gamma = 0$ היה יוצא 0 במקום 1.'
       - text: '$P_2 = -\tfrac12$'
-        feedback: 'זה מה שנשאר בלי האיבר $\tfrac38\epsilon^2$. אבל $\epsilon^2$ מכיל $4(r''/r)^2\cos^2\alpha$, מאותו סדר, ואי אפשר לוותר עליו.'
+        feedback: 'זה מה שנשאר בלי האיבר $\tfrac38\epsilon^2$. אבל $\epsilon^2$ מכיל $4(r''/r)^2\cos^2\gamma$, מאותו סדר, ואי אפשר לוותר עליו.'
     hints:
       - 'אספו את כל האיברים מסדר $(r''/r)^2$: אחד מ-$\epsilon$ ואחד מ-$\epsilon^2$.'
-      - 'בדקו את התשובה ב-$\alpha = 0$, שם המרחק הוא בדיוק $r - r''$.'
+      - 'בדקו את התשובה ב-$\gamma = 0$, שם המרחק הוא בדיוק $r - r''$.'
 
   - id: Q-6.2-ring-quadrupole
     type: numeric
@@ -171,18 +182,18 @@ questions:
     level: bagrut
     prompt: >-
       טבעת דקה ברדיוס $R = 5.0\,\text{cm}$, במישור $xy$ ומרכזה בראשית, טעונה באחידות במטען $Q = 4.0\,\text{nC}$. מה
-      איבר הקוודרופול, $V_2 = \dfrac{k}{z^3}\displaystyle\int r'^{\,2}P_2(\cos\alpha)\,dq$ עם $P_2(x) = \tfrac12\left(3x^2 - 1\right)$,
+      איבר הקוודרופול, $V_2 = \dfrac{k}{z^3}\displaystyle\int r'^{\,2}P_2(\cos\gamma)\,dq$ עם $P_2(x) = \tfrac12\left(3x^2 - 1\right)$,
       של הפוטנציאל בנקודה $z = 15\,\text{cm}$ על ציר הטבעת? (תנו אותו עם הסימן.)
     answer: -13.32
     unit: V
     correctFeedback: >-
-      נכון. כל נקודה על הטבעת במרחק $r' = R$ מהראשית, בזווית $\alpha = 90^\circ$ מציר $z$, ו-$P_2(0) = -\tfrac12$. לכן
+      נכון. כל נקודה על הטבעת במרחק $r' = R$ מהראשית, בזווית $\gamma = 90^\circ$ מציר $z$, ו-$P_2(0) = -\tfrac12$. לכן
       $V_2 = -\dfrac{kQR^2}{2z^3} = -13.3\,\text{V}$. איבר המונופול $kQ/z = 239.7\,\text{V}$ גבוה ב-5.4% מהמדויק,
       $kQ/\sqrt{z^2 + R^2} = 227.4\,\text{V}$, ועם הקוודרופול מתקבל $226.4\,\text{V}$, שגיאה של 0.45%.
       **בדיקת גבולות:** כש-$R \to 0$, $V_2 \to 0$ ונשאר מטען נקודתי. ואותו איבר יוצא מפיתוח הביטוי המדויק:
       $\dfrac{kQ}{z}\left(1 + R^2/z^2\right)^{-1/2} \approx \dfrac{kQ}{z} - \dfrac{kQR^2}{2z^3}$.
     wrongFeedback: >-
-      לכל נקודה על הטבעת $r' = R$ ו-$\alpha = 90^\circ$, ולכן $P_2$ זהה לכולן, והאינטגרל הוא $R^2P_2(0)\,Q$.
+      לכל נקודה על הטבעת $r' = R$ ו-$\gamma = 90^\circ$, ולכן $P_2$ זהה לכולן, והאינטגרל הוא $R^2P_2(0)\,Q$.
     commonWrong:
       - value: 13.32
         feedback: '$P_2(0) = \tfrac12(0 - 1) = -\tfrac12$: הסימן שלילי. הטבעת "פרושה" בניצב לציר, ולכן מהציר היא נראית רחוקה יותר ממטען נקודתי במרכז.'
@@ -278,6 +289,49 @@ questions:
         feedback: 'הזזתם רק את $q_2$. גם $q_1$, שיושב בראשית, נמצא עכשיו במרחק $-1.0\,\text{cm}$ מהנקודה החדשה, ותורם $-4\,\text{nC}\cdot\text{cm}$.'
     hints:
       - 'איפה נמצא $q_1$ ביחס לנקודה $x = 1.0\,\text{cm}$?'
+
+  - id: Q-6.2-shifted-charge
+    type: multi
+    objectives: [OBJ-6.2-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מטען נקודתי $q$ יושב על ציר $z$ בנקודה $z = a$. מפתחים את הפוטנציאל שלו בנקודות רחוקות פעמיים: פעם סביב הראשית,
+      ופעם סביב המקום של המטען עצמו. סמנו את **כל** הטענות הנכונות.
+    choices:
+      - text: 'סביב הראשית יש לו מומנט דיפול $p_z = qa$, וגם איבר קוודרופול: על הציר $\sum_i q_iz_i^{\,2} = qa^2$.'
+        correct: true
+        feedback: >-
+          נכון. על הציר, ב-$z > a$, $\dfrac{kq}{z - a} = \dfrac{kq}{z} + \dfrac{kqa}{z^2} + \dfrac{kqa^2}{z^3} + \dots$: מונופול,
+          דיפול $qa$ וקוודרופול $qa^2$. עם $q = 1.0\,\text{nC}$, $a = 1.0\,\text{cm}$ ו-$z = 10\,\text{cm}$ שלושת האיברים
+          נותנים $89.9 + 8.99 + 0.899 = 99.79\,\text{V}$, לעומת $99.89\,\text{V}$ מדויק.
+      - text: סביב המקום של המטען כל האיברים מלבד המונופול אפס.
+        correct: true
+        feedback: >-
+          נכון. ביחס לנקודה הזו המטען יושב בראשית, $r' = 0$, ולכן כל איבר עם $n \ge 1$ מתאפס. הפוטנציאל הוא מטען נקודתי
+          טהור, בדיוק.
+      - text: 'המקדם של איבר המונופול, המטען הכולל $q$, זהה בשני הפיתוחים.'
+        correct: true
+        feedback: >-
+          נכון. המטען הכולל לא תלוי בראשית. כאן הוא האיבר הראשון שאינו אפס, ובאופן כללי רק האיבר הראשון שאינו אפס לא
+          תלוי בבחירת הראשית.
+      - text: מומנט הדיפול זהה בשני הפיתוחים, כי הוא תכונה של ההתפלגות.
+        feedback: >-
+          הזזת הראשית בווקטור $\vec b$ נותנת $\vec p\,' = \vec p - Q\vec b$: סביב הראשית $qa$, סביב המטען אפס. מומנט הדיפול
+          לא תלוי בראשית רק כש-$Q = 0$.
+        misconception: MC-6-dipole-moment-origin-free
+      - text: הפוטנציאל בנקודה רחוקה יוצא שונה בשני הפיתוחים, כי המקדמים שונים.
+        feedback: >-
+          הפוטנציאל הוא אותה פונקציה; רק החלוקה שלו לאיברים משתנה. הדיפול והקוודרופול סביב הראשית הם בדיוק מה שיוצא
+          מפיתוח $kq/(z - a)$ בחזקות של $a/z$.
+      - text: מקדם הקוודרופול תלוי בראשית רק כשהמטען הכולל שונה מאפס. בהתפלגות נייטרלית הוא לא משתנה.
+        feedback: >-
+          הזזת הראשית ב-$b$ לאורך הציר נותנת $\sum_i q_i(z_i - b)^2 = \sum_i q_iz_i^{\,2} - 2bp_z + b^2Q$. גם כש-$Q = 0$, אם
+          $p_z \ne 0$ המקדם משתנה. רק האיבר הראשון שאינו אפס לא תלוי בראשית.
+        misconception: MC-6-higher-terms-origin-free
+    hints:
+      - 'פתחו $\dfrac{1}{z - a} = \dfrac1z\left(1 + \dfrac az + \dfrac{a^2}{z^2} + \dots\right)$.'
+      - 'כמה שווה $r''$ של המטען כשהראשית במקומו?'
 
   - id: Q-6.2-rod-moment
     type: numeric

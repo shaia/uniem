@@ -10,8 +10,9 @@
 #   field-off-axis: p = 5.0e-12 C·m, r = 0.10 m, θ = 60°: kp/r³ = 44.95 N/C, E_r = 44.95, E_θ = 38.9,
 #     |E| = 59.5 N/C (fieldAt with d = 10 μm: 59.46), angle to r̂ 40.9°; wrongs E_r alone 45.0, E_r + E_θ 83.9,
 #     2kp/r³ = 89.9, kp cosθ/r³ = 22.5;
-#   approx-accuracy: exact/dipole on the axis = (1 − (d/2z)²)⁻², = 1.01 at z/d = 7.10 (fieldAt agrees: 1.0100);
-#     z/(d/2) = 14.2, first-order guess d/(2z) = 0.01 → 50; at z = 5d the ratio is 1.020;
+#   approx-accuracy (.scratch/ch6/ped.ts): relative error (E − E_dip)/E = 1 − (1 − d²/4z²)² = 0.01 at
+#     d²/(4z²) = 1 − √0.99 = 5.01e-3, z/d = 7.06 (the exact formula gives 0.0100 there); z/(d/2) = 14.1,
+#     first-order guess d/(2z) = 0.01 → 50;
 #   rank-points (units kp/r³): D equator r/2 = 8, A axis r = 2, E 45° = √2.5 = 1.58, B equator r = 1, C axis 2r = 0.25;
 #   field-turns: E_z ∝ 3cos²θ − 1 = 0 at θ = 54.7° (fieldAt: E along p / |E| = 8e-11 there); 90 − 54.7 = 35.3.
 
@@ -113,6 +114,7 @@ questions:
     correctFeedback: >-
       נכון. על הציר $V(z) = \dfrac{kp}{z^2}$, ולכן $E_z = -\dfrac{dV}{dz} = \dfrac{2kp}{z^3} = \dfrac{2\cdot8.99\cdot10^9\cdot8.0\cdot10^{-12}}{0.20^3} = 18.0\,\text{N/C}$,
       בכיוון $\vec p$. החישוב המדויק עם שני מטענים במרחק $4\,\text{mm}$ נותן $17.98\,\text{N/C}$: התיקון מסדר $(d/z)^2$ זניח כאן.
+      ושימו לב: על הציר, **משני** צדי הדיפול, גם מאחוריו בצד של $-q$, השדה פונה בכיוון $\vec p$, בגודל $2kp/|z|^3$.
     wrongFeedback: 'על הציר $\theta = 0$, ו-$V = kp/z^2$. גזרו לפי $z$, ושימו לב לחזקה של $z$ במכנה.'
     commonWrong:
       - value: 8.99
@@ -141,7 +143,7 @@ questions:
     correctFeedback: >-
       נכון. $E_r = \dfrac{2kp\cos\theta}{r^3}$ ו-$E_\theta = \dfrac{kp\sin\theta}{r^3}$, ולכן
       $|\vec E| = \dfrac{kp}{r^3}\sqrt{3\cos^2\theta + 1} = 44.95\cdot\sqrt{1.75} = 59.5\,\text{N/C}$. השדה נטוי
-      ב-$40.9^\circ$ מ-$\hat r$, כי $\tan\alpha = E_\theta/E_r = \tfrac12\tan\theta$.
+      ב-$40.9^\circ$ מ-$\hat r$, כי $\tan\psi = E_\theta/E_r = \tfrac12\tan\theta$, כאשר $\psi$ הזווית בין $\vec E$ ל-$\hat r$.
       **בדיקת גבולות:** ב-$\theta = 0$ מתקבל $2kp/r^3$, השדה על הציר, וב-$\theta = 90^\circ$ מתקבל $kp/r^3$, השדה
       במישור הניצב. בשני המקרים הדעיכה $1/r^3$.
     wrongFeedback: >-
@@ -168,20 +170,20 @@ questions:
     prompt: >-
       דיפול בנוי ממטען $+q$ בנקודה $z = d/2$ וממטען $-q$ בנקודה $z = -d/2$. השדה המדויק על הציר, בנקודה $z > d/2$, הוא
       $$E = kq\left[\frac{1}{(z - d/2)^2} - \frac{1}{(z + d/2)^2}\right]$$
-      והקירוב הדיפולי הוא $E_{\text{dip}} = 2kqd/z^3$. מאיזה מרחק $z$ הקירוב הדיפולי נמוך מהשדה המדויק בפחות מ-1%?
-      תנו את התשובה כמנה $z/d$.
-    answer: 7.10
+      והקירוב הדיפולי הוא $E_{\text{dip}} = 2kqd/z^3$. השגיאה היחסית של הקירוב היא $(E - E_{\text{dip}})/E$. מאיזה
+      מרחק $z$ והלאה השגיאה היחסית קטנה מ-1%? תנו את התשובה כמנה $z/d$.
+    answer: 7.06
     unit: ''
     correctFeedback: >-
       נכון. על מכנה משותף $E = \dfrac{2kqd\,z}{\left(z^2 - d^2/4\right)^2}$, ולכן
-      $\dfrac{E}{E_{\text{dip}}} = \left(1 - \dfrac{d^2}{4z^2}\right)^{-2}$. מ-$1.01$ מקבלים
-      $\dfrac{d^2}{4z^2} = 1 - 1.01^{-1/2} = 4.96\cdot10^{-3}$, ו-$z/d = 7.10$.
+      $\dfrac{E_{\text{dip}}}{E} = \left(1 - \dfrac{d^2}{4z^2}\right)^{2}$. השגיאה היחסית היא $1 - E_{\text{dip}}/E$, ומהדרישה
+      $E_{\text{dip}}/E = 0.99$ מקבלים $\dfrac{d^2}{4z^2} = 1 - \sqrt{0.99} = 5.01\cdot10^{-3}$, ו-$z/d = 7.06$.
       **בדיקת גבולות:** כש-$z/d \to \infty$ היחס שואף ל-1. התיקון הוא מסדר $(d/z)^2$ ולא $d/z$: הפיתוח של שני
       האיברים מבטל את כל החזקות הזוגיות של $1/z$, ולכן כבר בכמה אורכי דיפול הקירוב מצוין.
     wrongFeedback: >-
-      כתבו את ההפרש על מכנה משותף, חלקו ב-$E_{\text{dip}}$, ופתרו כשהיחס שווה ל-$1.01$.
+      כתבו את ההפרש על מכנה משותף, חשבו את היחס $E_{\text{dip}}/E$, ופתרו כשהוא שווה ל-$0.99$.
     commonWrong:
-      - value: 14.2
+      - value: 14.1
         feedback: 'זו המנה $z/(d/2)$, המרחק ביחידות של חצי הדיפול. השאלה שואלת על $z/d$.'
       - value: 50
         feedback: >-
@@ -228,7 +230,9 @@ questions:
     choices:
       - text: שמאלה, הפוך ל-$\vec p$.
         correct: true
-        feedback: 'נכון. במישור הניצב לדיפול $\vec E = -k\vec p/r^3$: קווי השדה שיצאו מ-$+q$ חוזרים כאן אל $-q$.'
+        feedback: >-
+          נכון. השדה של דיפול נקודתי, בכתיבה וקטורית, הוא $\vec E = \dfrac{k}{r^3}\left[3(\vec p\cdot\hat r)\hat r - \vec p\right]$.
+          במישור הניצב לדיפול $\vec p\cdot\hat r = 0$, ולכן $\vec E = -k\vec p/r^3$: קווי השדה שיצאו מ-$+q$ חוזרים כאן אל $-q$.
       - text: ימינה, בכיוון $\vec p$.
         feedback: >-
           על הציר, מעבר ל-$+q$, השדה אכן בכיוון $\vec p$. אבל קווי השדה מתעקלים וחוזרים אל $-q$, ובמישור הניצב הם
@@ -266,8 +270,9 @@ questions:
     qualitative: true
     level: mid
     prompt: >-
-      דיפול קטן $\vec p$ נמצא בראשית ופונה בכיוון $+x$. כל המרחקים גדולים בהרבה מגודל הדיפול. דרגו את גודל השדה
-      החשמלי בחמש הנקודות, מהגדול לקטן.
+      דיפול קטן $\vec p$ נמצא בראשית ופונה בכיוון $+x$. כל המרחקים גדולים בהרבה מגודל הדיפול, ושם גודל השדה במרחק $r$
+      ובזווית $\theta$ מ-$\vec p$ הוא $|\vec E| = \dfrac{kp}{r^3}\sqrt{3\cos^2\theta + 1}$ (הוא נגזר מהפוטנציאל בשאלה
+      שבהמשך). דרגו את גודל השדה החשמלי בחמש הנקודות, מהגדול לקטן.
     items:
       - { id: A, label: 'על הציר, במרחק $r$' }
       - { id: B, label: 'במישור הניצב, במרחק $r$' }
