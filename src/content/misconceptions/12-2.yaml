@@ -1,0 +1,20 @@
+# Misconceptions first detected in lesson 12.2. Each is detected by at least one distractor (its
+# `misconception:` tag) and has a remedy: the lesson that refutes it. Anchors are added once the lesson is written.
+
+- id: MC-12-h-is-real-field
+  title: H הוא השדה האמיתי ו-B שדה נגזר
+  belief: השדה הבסיסי הוא H, ו-B הוא רק H כפול קבוע. לכן B ו-H תמיד באותו כיוון, ו-H הוא מה שמפעיל כוח.
+  truth: הכוח על מטען נע הוא qv×B, ו-B הוא השדה שקווי השדה שלו סגורים תמיד. H = B/μ₀ − M הוא שדה עזר שהרוטור שלו הוא הזרם החופשי בלבד. בתוך מגנט קבוע H פונה הפוך ל-B.
+  remedy: { lesson: '12.2', label: 'שיעור 12.2: ההגדרה של H ומה הוא לא' }
+
+- id: MC-12-h-free-current-only
+  title: בלי זרם חופשי H אפס
+  belief: כיוון ש-∮H·dl = I_free, השדה H נקבע תמיד מהזרם החופשי לבדו, ובמקום שאין זרם חופשי H = 0.
+  truth: חוק אמפר עבור H קובע רק את הסירקולציה של H. הדיברגנץ שלו, ∇·H = −∇·M, שונה מאפס בקצוות של גוף ממוגנט, ולכן H תלוי גם בצורת הגוף. רק בסימטריה גבוהה (סליל ארוך, טורואיד, תיל) הסירקולציה לבדה קובעת את H.
+  remedy: { lesson: '12.2', label: 'שיעור 12.2: מתי H לבדו אינו קובע את השדה' }
+
+- id: MC-12-ampere-h-all-current
+  title: בחוק אמפר עבור H נכנס כל הזרם
+  belief: הסירקולציה של H שווה לכל הזרם שעובר דרך המסלול, חופשי וקשור.
+  truth: ∮B·dl = μ₀(I_free + I_bound), אבל ∮H·dl = I_free. ההגדרה H = B/μ₀ − M "מעבירה" את הזרם הקשור לצד של M, וזו כל הסיבה להגדיר את H.
+  remedy: { lesson: '12.2', label: 'שיעור 12.2: חוק אמפר עבור H' }

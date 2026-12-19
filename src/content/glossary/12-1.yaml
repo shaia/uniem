@@ -1,0 +1,26 @@
+# Terms first defined in lesson 12.1. The magnetic moment itself (magnetic-moment) and the surface current
+# (surface-current) are defined in chapter 10. One spelling per concept, course-wide; `reject` lists spellings that
+# must not appear in course text (lint-content enforces it).
+
+- id: magnetization
+  term: מגנטיזציה
+  en: magnetization
+  symbol: '\vec M'
+  unit: A/m
+  definition: המומנט המגנטי ליחידת נפח של חומר, M = dm/dV. בחומר שבו לכל אטום או מולקולה מומנט מגנטי, M הוא סכום המומנטים בנפח קטן חלקי הנפח. המגנטיזציה של חומר מתבטאת בזרמים קשורים, והשדה המגנטי של גוף ממוגנט הוא השדה של הזרמים האלה.
+  lesson: '12.1'
+
+- id: bound-current
+  term: זרם קשור
+  en: bound current
+  symbol: '\vec J_b = \nabla\times\vec M,\ \vec K_b = \vec M\times\hat n'
+  definition: הזרם שנובע מהמגנטיזציה של חומר, לא מנשאי מטען שנעים לאורך החומר. צפיפותו בנפח J_b = ∇×M, ועל פני השטח זרם משטחי K_b = M×n̂, עם n̂ הנורמל החיצוני. הוא יוצר שדה מגנטי בדיוק כמו כל זרם אחר. במגנטיזציה אחידה J_b = 0, ונשאר רק הזרם המשטחי.
+  lesson: '12.1'
+
+- id: free-current
+  term: זרם חופשי
+  en: free current
+  symbol: 'I_{\text{free}},\ \vec J_f'
+  unit: A
+  definition: הזרם של נשאי מטען שנעים לאורך מוליך, הזרם שמודדים באמפרמטר ושולטים בו במקור. הזרם הכולל בחומר מגנטי הוא סכום הזרם החופשי והזרם הקשור.
+  lesson: '12.1'

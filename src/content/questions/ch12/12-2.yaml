@@ -1,0 +1,278 @@
+# Lesson 12.2 question bank: the comprehension ladder of "השדה H".
+# Every objective has ≥ 3 questions, one of them qualitative, and the lesson climbs basic → mid → bagrut (exam
+# level). Material properties are stated in each prompt as representative values for the problem. Free and bound
+# current are always named.
+# Strings may hold $inline$ / $$display$$ TeX and **bold**; lint-content and the build render them.
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed with src/physics/constants.ts (MU0 = 4π·10⁻⁷) by .scratch/ch12/l122.ts:
+#   loop-circulation: free 3.0 A along the normal, 1.0 A against it, bound 50 A: ∮H·dl = 2.0 A (with bound 52, no
+#     signs 4.0, times μ₀ 2.51·10⁻⁶);
+#   h-from-b: B = 0.40 T, μr = 800: H = B/(μ₀μr) = 398 A/m (B/μ₀ 3.18·10⁵, μr B/μ₀ 2.55·10⁸, B/μr 5.0·10⁻⁴);
+#     M = (μr − 1)H = 3.179·10⁵ A/m against B/μ₀ = 3.183·10⁵;
+#   iron-wire: I = 10 A uniform, R = 1.0 mm, μr = 100, s = R/2: H = Is/(2πR²) = 796 A/m, B = 0.100 T (no μr 1.0·10⁻³,
+#     all of I enclosed 0.400, the value at R 0.200); free + bound route μ₀(1 + χ)I_enc/(2πs) agrees exactly;
+#     bound surface current −χI = −990 A;
+#   solenoid-core: n = 1000 /m, I = 0.50 A, μr = 500: H = 500 A/m, B = 0.314 T (no core 6.28·10⁻⁴); the route through
+#     the core's bound surface current K_b = χnI agrees exactly;
+#   toroid-core: N = 400, I = 0.20 A, r = 10 cm, μr = 800: H = 127 A/m, B = 0.128 T (no core 1.60·10⁻⁴, no 2π 0.804,
+#     r taken as the diameter 0.256);
+#   disc-h: t = 1.0 mm, a = 2.0 cm: B/(μ₀M) = t/√(t² + 4a²) = 0.0250, H/M = −0.975.
+
+chapter: 12
+questions:
+  # ---------------------------------------------------------------- OBJ-12.2-1 H and Ampère's law with free current
+  - id: Q-12.2-which-currents
+    type: mc
+    objectives: [OBJ-12.2-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      בחומר מגנטי מגדירים $\vec H = \dfrac{\vec B}{\mu_0} - \vec M$. לפי חוק אמפר עבור $\vec H$, הסירקולציה $\oint\vec H\cdot d\vec l$
+      סביב מסלול סגור שווה ל:
+    choices:
+      - text: 'הזרם **החופשי** שעובר דרך המשטח שהמסלול חוסם, $I_{\text{free,enc}}$.'
+        correct: true
+        feedback: >-
+          נכון. מ-$\nabla\times\vec B = \mu_0\left(\vec J_f + \vec J_b\right)$ ו-$\vec J_b = \nabla\times\vec M$ מקבלים
+          $\nabla\times\left(\vec B/\mu_0 - \vec M\right) = \vec J_f$. הזרם הקשור "נבלע" ב-$\vec M$, וזו בדיוק הסיבה להגדיר את $\vec H$.
+      - text: 'כל הזרם שעובר דרך המשטח, חופשי וקשור.'
+        feedback: >-
+          זה נכון עבור $\oint\vec B\cdot d\vec l/\mu_0$. ההגדרה $\vec H = \vec B/\mu_0 - \vec M$ מחסרת בדיוק את התרומה של
+          הזרם הקשור, $\nabla\times\vec M = \vec J_b$.
+        misconception: MC-12-ampere-h-all-current
+      - text: 'הזרם הקשור בלבד, כי $\vec H$ מתאר את החומר.'
+        feedback: '$\vec M$ הוא שמתאר את החומר, והזרם הקשור הוא הרוטור שלו. ל-$\vec H$ נשאר רק הזרם החופשי.'
+      - text: '$\mu_0$ כפול הזרם החופשי.'
+        feedback: 'היחידות של $\vec H$ הן $\text{A/m}$, ולכן הסירקולציה שלו באמפר, בלי $\mu_0$. ה-$\mu_0$ שייך לחוק אמפר עבור $\vec B$.'
+    hints:
+      - 'קחו רוטור של $\vec B/\mu_0 - \vec M$, וזכרו ש-$\nabla\times\vec M = \vec J_b$.'
+
+  - id: Q-12.2-loop-circulation
+    type: numeric
+    objectives: [OBJ-12.2-1]
+    level: basic
+    prompt: >-
+      מסלול סגור $C$ מכוון כך שהנורמל של המשטח שהוא חוסם, לפי כלל יד ימין, פונה החוצה מהדף. דרך המשטח עוברים תיל עם
+      זרם חופשי $3.0\,\text{A}$ החוצה מהדף, תיל עם זרם חופשי $1.0\,\text{A}$ פנימה, וחלק מגוש ברזל ממוגנט, שהזרם הקשור
+      שלו דרך המשטח הוא $50\,\text{A}$ החוצה מהדף. מה $\oint_C\vec H\cdot d\vec l$?
+    answer: 2.0
+    unit: A
+    correctFeedback: >-
+      נכון. רק הזרם החופשי נכנס, עם סימן לפי הנורמל: $3.0 - 1.0 = 2.0\,\text{A}$. הזרם הקשור כן משנה את $\vec B$:
+      $\oint\vec B\cdot d\vec l = \mu_0\left(2.0 + 50\right)\,\text{A}$.
+    wrongFeedback: 'אילו זרמים נכנסים לחוק אמפר עבור $\vec H$? ואיזה סימן מקבל זרם שעובר נגד הנורמל?'
+    commonWrong:
+      - value: 52
+        feedback: 'הוספתם את הזרם הקשור. הוא נכנס ל-$\oint\vec B\cdot d\vec l/\mu_0$, אבל לא ל-$\oint\vec H\cdot d\vec l$.'
+        misconception: MC-12-ampere-h-all-current
+      - value: 4.0
+        feedback: 'חיברתם את שני הזרמים החופשיים בלי סימן. זרם שעובר נגד הנורמל, פנימה לדף, נספר עם מינוס.'
+      - value: 2.51e-6
+        feedback: 'כפלתם ב-$\mu_0$. הסירקולציה של $\vec H$, ביחידות $\text{A/m}\cdot\text{m}$, היא באמפר.'
+    hints:
+      - 'הנורמל פונה החוצה מהדף. איזה סימן מקבל כל זרם?'
+
+  - id: Q-12.2-h-from-b
+    type: numeric
+    objectives: [OBJ-12.2-1]
+    level: mid
+    prompt: >-
+      בסליל ארוך עם ליבה של חומר מגנטי ליניארי, שהחדירות היחסית שלו $\mu_r = 800$ (ערך מייצג שנתון לבעיה), מודדים
+      שדה מגנטי $B = 0.40\,\text{T}$ בתוך הליבה. מה גודל השדה $H$ בליבה?
+    answer: 398
+    unit: A/m
+    correctFeedback: >-
+      נכון. בחומר ליניארי $\vec B = \mu_0\mu_r\vec H$, ולכן $H = \dfrac{0.40}{4\pi\cdot10^{-7}\cdot800} = 398\,\text{A/m}$. המגנטיזציה
+      $M = \left(\mu_r - 1\right)H = 3.18\cdot10^{5}\,\text{A/m}$, כמעט כל $B/\mu_0$: בברזל רוב השדה בא מהזרם הקשור,
+      ו-$\vec H$ הוא רק תיקון קטן.
+    wrongFeedback: '$\vec H = \vec B/\mu_0 - \vec M$, ובחומר ליניארי זה $\vec B/(\mu_0\mu_r)$.'
+    commonWrong:
+      - value: 3.18e5
+        feedback: 'זה $B/\mu_0$, השדה $H$ שהיה בריק עם אותו $B$. בליבה רוב $B/\mu_0$ הוא המגנטיזציה, ו-$H$ קטן פי $\mu_r$.'
+      - value: 2.55e8
+        feedback: 'כפלתם ב-$\mu_r$ במקום לחלק. החומר מגדיל את $B$ ביחס ל-$H$, ולכן $H = B/(\mu_0\mu_r)$.'
+      - value: 5.0e-4
+        feedback: 'חילקתם ב-$\mu_r$ בלבד, בלי $\mu_0$. בדקו יחידות: $\text{T}$ חלקי מספר הוא עדיין טסלה, ו-$H$ נמדד ב-$\text{A/m}$.'
+    hints:
+      - 'מה הקשר בין $\vec B$ ל-$\vec H$ בחומר ליניארי?'
+
+  - id: Q-12.2-iron-wire
+    type: numeric
+    objectives: [OBJ-12.2-1]
+    level: bagrut
+    prompt: >-
+      תיל ישר וארוך עשוי ברזל, ברדיוס $R = 1.0\,\text{mm}$, נושא זרם חופשי $I = 10\,\text{A}$ שמתפזר באחידות על החתך.
+      התייחסו לברזל כאל חומר ליניארי עם $\mu_r = 100$ (ערך מייצג שנתון לבעיה). מה גודל השדה המגנטי $B$ בתוך התיל,
+      במרחק $s = R/2$ מהציר?
+    answer: 0.1
+    unit: T
+    correctFeedback: >-
+      נכון. מסימטריה $\vec H = H(s)\,\hat\varphi$. חוק אמפר עבור $\vec H$ על מעגל ברדיוס $s$ מקיף רק את הזרם החופשי
+      $I\,s^2/R^2$, ולכן $H = \dfrac{Is}{2\pi R^2} = 796\,\text{A/m}$ ו-$B = \mu_0\mu_rH = 0.100\,\text{T}$. אותו דבר מהזרם הכולל: בחומר
+      ליניארי הומוגני $\vec J_b = \chi_m\vec J_f$, והזרם שבתוך המעגל גדל פי $1 + \chi_m = \mu_r$; על פני התיל זורם זרם
+      קשור בכיוון ההפוך, בגודל $\chi_mI = 990\,\text{A}$, כך שמבחוץ רואים רק את $I$.
+      **בדיקת גבולות:** כש-$\mu_r \to 1$ מתקבל השדה של תיל רגיל, $\mu_0Is/(2\pi R^2)$; כש-$s \to 0$, $B \to 0$; וב-$s = R$
+      הערך $H = I/(2\pi R)$ מתחבר בלי קפיצה לשדה שמחוץ לתיל.
+    wrongFeedback: 'מצאו קודם את $H(s)$ מחוק אמפר עבור $\vec H$, עם הזרם החופשי שבתוך המעגל ברדיוס $s$ בלבד. אחר כך $B = \mu_0\mu_rH$.'
+    commonWrong:
+      - value: 1.0e-3
+        feedback: 'זה השדה בלי החומר, $\mu_0H$. בתוך הברזל הזרם הקשור מגדיל את $B$ פי $\mu_r$.'
+        misconception: MC-12-bound-current-fictitious
+      - value: 0.4
+        feedback: 'לקחתם את כל הזרם $I$ כמוקף. מעגל ברדיוס $R/2$ מקיף רק רבע מהחתך, $I/4$.'
+      - value: 0.2
+        feedback: 'הצבתם את הנוסחה $I/(2\pi s)$ שמתאימה **מחוץ** לתיל. בפנים הזרם המוקף גדל כמו $s^2$.'
+    hints:
+      - 'איזה חלק מהזרם החופשי עובר בתוך מעגל ברדיוס $s = R/2$?'
+
+  # ---------------------------------------------------------------- OBJ-12.2-2 cored solenoid and toroid; when H is not enough
+  - id: Q-12.2-solenoid-core
+    type: numeric
+    objectives: [OBJ-12.2-2]
+    level: basic
+    prompt: >-
+      סליל ארוך עם $n = 1000$ כריכות למטר נושא זרם $I = 0.50\,\text{A}$, ובתוכו ליבה של חומר ליניארי עם $\mu_r = 500$
+      (ערך מייצג שנתון לבעיה). מה גודל השדה המגנטי $B$ בליבה, רחוק מהקצוות?
+    answer: 0.314
+    unit: T
+    correctFeedback: >-
+      נכון. חוק אמפר עבור $\vec H$ על מלבן שצלע אחת שלו בליבה והשנייה בחוץ נותן $H = nI = 500\,\text{A/m}$, כמו בסליל
+      ריק. לכן $B = \mu_0\mu_rnI = 4\pi\cdot10^{-7}\cdot500\cdot500 = 0.314\,\text{T}$, פי 500 מבסליל ריק.
+    wrongFeedback: 'מצאו את $H$ מהזרם החופשי, ואחר כך $B = \mu_0\mu_rH$.'
+    commonWrong:
+      - value: 6.28e-4
+        feedback: 'זה $\mu_0nI$, השדה בלי ליבה. הליבה ממוגנטת, והזרם הקשור על פניה מוסיף שדה.'
+        misconception: MC-12-bound-current-fictitious
+      - value: 500
+        feedback: 'זה $H = nI$, ביחידות $\text{A/m}$. השאלה שואלת על $B$, בטסלה: $B = \mu_0\mu_rH$.'
+    hints:
+      - 'מה $H$ בסליל ארוך, לפי חוק אמפר עבור $\vec H$?'
+
+  - id: Q-12.2-two-solenoids
+    type: twotier
+    objectives: [OBJ-12.2-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      שני סלילים ארוכים זהים נושאים אותו זרם. אחד ריק, ובשני ליבה של חומר ליניארי עם $\mu_r \gg 1$. השוו את $H$ ואת $B$
+      בתוך שני הסלילים, רחוק מהקצוות.
+    choices:
+      - text: '$H$ שווה בשניהם, ו-$B$ בסליל עם הליבה גדול פי $\mu_r$.'
+        correct: true
+        feedback: 'נכון. $H = nI$ בשניהם, ו-$B = \mu_0\mu_rnI$ עם הליבה. בחרו את הנימוק.'
+      - text: '$H$ ו-$B$ שווים בשניהם, כי הזרם זהה.'
+        feedback: >-
+          $H$ אכן שווה, אבל הליבה ממוגנטת ונושאת על פניה זרם קשור $\chi_mnI$ באותו כיוון כמו הכריכות. $B$ הוא השדה של
+          **כל** הזרם, והוא גדל.
+        misconception: MC-12-bound-current-fictitious
+      - text: '$H$ בסליל עם הליבה גדול פי $\mu_r$, ו-$B$ שווה.'
+        feedback: >-
+          הפכתם את התפקידים. $H$ נקבע כאן מהזרם החופשי בלבד, והוא לא משתנה. מה שהחומר מגדיל הוא $B$, השדה שמפעיל
+          כוח על מטען נע.
+        misconception: MC-12-h-is-real-field
+      - text: 'גם $H$ וגם $B$ גדלים פי $\mu_r$.'
+        feedback: 'הסירקולציה של $\vec H$ סופרת רק זרם חופשי, והוא זהה בשני הסלילים. לכן $H$ זהה.'
+        misconception: MC-12-ampere-h-all-current
+    reasons:
+      - text: 'מחוק אמפר עבור $\vec H$ והסימטריה של סליל ארוך, $H = nI$ בלי קשר לחומר. הזרם הקשור על פני הליבה, $\chi_mnI$, מוסיף ל-$B$.'
+        correct: true
+        feedback: 'זה הנימוק. $B = \mu_0\left(nI + \chi_mnI\right) = \mu_0\mu_rnI$: שני הזרמים המשטחיים, החופשי והקשור, יחד.'
+      - text: 'השדה המגנטי נקבע רק על ידי הזרם החופשי, והחומר רק "מעביר" אותו.'
+        feedback: 'אילו כך, ליבת ברזל לא הייתה משנה דבר בשנאי או באלקטרומגנט. הזרם הקשור יוצר שדה כמו כל זרם.'
+        misconception: MC-12-bound-current-fictitious
+      - text: '$\vec H$ סופר את כל הזרם שעובר דרך המסלול, ולכן גם הוא גדל עם המגנטיזציה.'
+        feedback: '$\oint\vec H\cdot d\vec l = I_{\text{free,enc}}$. הזרם הקשור נכנס רק ל-$\oint\vec B\cdot d\vec l$.'
+        misconception: MC-12-ampere-h-all-current
+    hints:
+      - 'כתבו את חוק אמפר עבור $\vec H$ לשני הסלילים. מה שונה ביניהם?'
+
+  - id: Q-12.2-bar-magnet-h
+    type: mc
+    objectives: [OBJ-12.2-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מגנט מוט קבוע מונח על שולחן, ואין בשום מקום זרם חופשי. לכן $\oint\vec H\cdot d\vec l = 0$ על כל מסלול סגור. האם
+      מכאן ש-$\vec H = 0$ בכל מקום?
+    choices:
+      - text: 'לא. $\nabla\times\vec H = 0$, אבל $\nabla\cdot\vec H = -\nabla\cdot\vec M$ שונה מאפס בקצוות המגנט, ושם יש ל-$\vec H$ "מקורות". בחוץ $\vec H = \vec B/\mu_0 \ne 0$, ובפנים, ליד הקצוות, $\vec H$ פונה הפוך ל-$\vec M$.'
+        correct: true
+        feedback: >-
+          נכון. שדה נקבע על ידי הרוטור **וגם** הדיברגנץ שלו. ל-$\vec B$ הדיברגנץ תמיד אפס, אבל ל-$\vec H$ לא, בכל מקום
+          ש-$\vec M$ משתנה או נקטע. רק בסימטריה גבוהה, כמו בסליל ארוך או בטורואיד, הסירקולציה לבדה קובעת את $\vec H$.
+      - text: 'כן. $\vec H$ נקבע מהזרם החופשי, ואין כאן זרם חופשי. כל השדה של המגנט הוא $\vec B = \mu_0\vec M$.'
+        feedback: >-
+          מחוץ למגנט $\vec M = 0$, ושם $\vec B = \mu_0\vec H$. אם $\vec H = 0$ בחוץ, גם $\vec B = 0$ בחוץ, והמגנט לא היה מסובב
+          מצפן. סירקולציה אפס לא מספיקה כדי לקבוע שדה.
+        misconception: MC-12-h-free-current-only
+      - text: 'בפנים כן, ובחוץ לא.'
+        feedback: >-
+          בתוך מוט **אינסופי** אכן $\vec H = 0$. במוט סופי, ליד הקצוות $\vec B$ קטן מ-$\mu_0M$, ולכן $\vec H = \vec B/\mu_0 - \vec M$
+          שלילי: הוא פונה הפוך ל-$\vec M$.
+        misconception: MC-12-h-free-current-only
+      - text: 'לא, כי $\vec H$ ו-$\vec B$ הם אותו שדה, ו-$\vec B$ של מגנט שונה מאפס.'
+        feedback: >-
+          $\vec H$ ו-$\vec B$ אינם אותו שדה: הם נבדלים ב-$\mu_0\vec M$, ובתוך המגנט הם יכולים אפילו לפנות לכיוונים
+          הפוכים. המסקנה נכונה, אבל הנימוק לא.
+        misconception: MC-12-h-is-real-field
+    hints:
+      - 'כדי לקבוע שדה וקטורי צריך את הרוטור שלו ואת הדיברגנץ שלו. מה $\nabla\cdot\vec H$?'
+
+  - id: Q-12.2-toroid-core
+    type: numeric
+    objectives: [OBJ-12.2-2]
+    level: bagrut
+    prompt: >-
+      טורואיד עם $N = 400$ כריכות נושא זרם $I = 0.20\,\text{A}$. הליבה טבעת של חומר ליניארי עם $\mu_r = 800$ (ערך
+      מייצג שנתון לבעיה), ברדיוס ממוצע $r = 10\,\text{cm}$ ועם חתך קטן בהרבה מ-$r$. מה גודל השדה המגנטי $B$ בליבה?
+    answer: 0.128
+    unit: T
+    correctFeedback: >-
+      נכון. מסימטריה $\vec H = H\,\hat\varphi$, ומעגל אמפר ברדיוס $r$ בתוך הליבה מקיף את הזרם החופשי $NI$:
+      $H = \dfrac{NI}{2\pi r} = 127\,\text{A/m}$, ו-$B = \mu_0\mu_rH = 0.128\,\text{T}$.
+      **בדיקת גבולות:** כש-$\mu_r \to 1$ מתקבל הטורואיד הריק, $\mu_0NI/(2\pi r) = 1.6\cdot10^{-4}\,\text{T}$; וכש-$r$ גדל
+      והחתך נשאר קטן, הטורואיד הופך לסליל ארוך עם $n = N/(2\pi r)$, ו-$B = \mu_0\mu_rnI$.
+    wrongFeedback: 'בחרו מעגל אמפר ברדיוס $r$ בתוך הליבה. איזה זרם חופשי הוא מקיף?'
+    commonWrong:
+      - value: 1.6e-4
+        feedback: 'זה הטורואיד בלי הליבה, $\mu_0H$. הליבה מגדילה את $B$ פי $\mu_r$.'
+        misconception: MC-12-bound-current-fictitious
+      - value: 0.804
+        feedback: 'חילקתם ב-$r$ במקום בהיקף $2\pi r$. אורך מעגל אמפר הוא $2\pi r$.'
+      - value: 0.256
+        feedback: 'הצבתם $r = 5\,\text{cm}$, כאילו $10\,\text{cm}$ הוא הקוטר. הרדיוס הממוצע נתון: $10\,\text{cm}$.'
+    hints:
+      - '$\oint\vec H\cdot d\vec l = H\cdot2\pi r = NI$.'
+
+  - id: Q-12.2-disc-h
+    type: vector
+    objectives: [OBJ-12.2-2]
+    qualitative: true
+    level: bagrut
+    allowOutIn: true
+    prompt: >-
+      מגנט קבוע הוא דסקה דקה, בעובי $t = 1.0\,\text{mm}$ וברדיוס $a = 2.0\,\text{cm}$, ממוגנטת באחידות בניצב לפאות
+      שלה. בדף, $\vec M$ פונה כלפי מעלה. השדה המגנטי במרכז הדסקה, מסכום הזרם הקשור על המעטפת, הוא
+      $B = \mu_0M\,\dfrac{t}{\sqrt{t^2 + 4a^2}}$, כלומר $0.025\,\mu_0M$, באותו כיוון כמו $\vec M$. לאיזה כיוון פונה $\vec H$
+      במרכז הדסקה?
+    answer: s
+    correctFeedback: >-
+      נכון. $\vec H = \vec B/\mu_0 - \vec M = \left(0.025 - 1\right)\vec M = -0.975\,\vec M$: כלפי מטה, הפוך ל-$\vec M$ ול-$\vec B$.
+      אין כאן שום זרם חופשי, ובכל זאת $\vec H$ כמעט שווה בגודלו ל-$\vec M$ והפוך לו.
+      **בדיקת גבולות:** כש-$t \gg a$ (מוט ארוך) $B \to \mu_0M$ ו-$\vec H \to 0$; כש-$t \ll a$ (דסקה דקה מאוד) $B \to 0$
+      ו-$\vec H \to -\vec M$. הצורה של הגוף, ולא הזרם החופשי, קובעת את $\vec H$.
+    wrong:
+      - dir: n
+        feedback: >-
+          $\vec B$ אכן פונה כלפי מעלה, אבל $\vec H$ אינו $\vec B$ חלקי קבוע. $\vec H = \vec B/\mu_0 - \vec M$, ו-$B/\mu_0$ כאן רק
+          2.5% מ-$M$.
+        misconception: MC-12-h-is-real-field
+      - dir: zero
+        feedback: >-
+          אין זרם חופשי, ולכן $\nabla\times\vec H = 0$, אבל $\vec H$ לא חייב להתאפס: בפאות של הדסקה $\nabla\cdot\vec H = -\nabla\cdot\vec M \ne 0$.
+          חשבו ישירות $\vec B/\mu_0 - \vec M$.
+        misconception: MC-12-h-free-current-only
+    wrongFeedback: 'הציבו בהגדרה $\vec H = \vec B/\mu_0 - \vec M$, עם $B/\mu_0 = 0.025\,M$.'
+    hints:
+      - 'מה גדול יותר בדסקה הזו, $B/\mu_0$ או $M$?'

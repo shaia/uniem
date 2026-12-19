@@ -1,0 +1,267 @@
+# Lesson 12.1 question bank: the comprehension ladder of "מגנטיזציה וזרמים קשורים".
+# Every objective has ≥ 3 questions, one of them qualitative, and the lesson climbs basic → mid → bagrut (exam
+# level). The magnetic moment of a loop (m = IA) and the on-axis field of a circular loop are chapter-10 results:
+# the prompts state them. Free and bound current are always named.
+# Strings may hold $inline$ / $$display$$ TeX and **bold**; lint-content and the build render them.
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed with src/physics/constants.ts (MU0 = 4π·10⁻⁷) by .scratch/ch12/l121.ts:
+#   cube-moment: m = 0.80 A·m² in a 1.0 cm cube: M = 8.0·10⁵ A/m (m/side² 8000, m/side 80, cm as m 0.80);
+#   nonuniform-jb: M = M₀ s/R ẑ, M₀ = 6.0·10⁵ A/m, R = 2.0 cm: |J_b| = M₀/R = 3.0·10⁷ A/m² (M₀/R² 1.5·10⁹, M₀R 1.2·10⁴,
+#     R in cm 3.0·10⁵); surface K_b = M₀ = 6.0·10⁵ A/m and volume current per length −6.0·10⁵ A/m: net zero;
+#   nonuniform-field: B(R/2) = μ₀[M₀ − (M₀/R)(R − s)] = 0.377 T, equal to μ₀M(s) (surface only 0.754, volume with the
+#     wrong sign 1.13);
+#   rod-inside: μ₀M = 1.01 T for M = 8.0·10⁵ A/m (sphere ⅔ 0.670, end face ½ 0.503); a ring sum of the bound surface
+#     current over a rod 200a long gives 1.00526 at the centre and 0.50265 at the end (relative error < 10⁻⁴);
+#   finite-cylinder: L = 4.0 cm, a = 1.0 cm: μ₀ML/√(L² + 4a²) = 0.899 T (ring sum agrees to 10⁻¹²; factor 0.894;
+#     thin-disc formula μ₀ML/(2a) misapplied 2.01; H at the centre −8.4·10⁴ A/m).
+
+chapter: 12
+questions:
+  # ---------------------------------------------------------------- OBJ-12.1-1 magnetization and bound current densities
+  - id: Q-12.1-cube-moment
+    type: numeric
+    objectives: [OBJ-12.1-1]
+    level: basic
+    prompt: >-
+      קובייה קטנה של חומר מגנטי, בעלת צלע $1.0\,\text{cm}$, ממוגנטת באחידות. המומנט המגנטי הכולל שלה, סכום המומנטים
+      של כל האטומים, הוא $0.80\,\text{A}\cdot\text{m}^2$. מה גודל המגנטיזציה $M$ שלה?
+    answer: 8.0e5
+    unit: A/m
+    correctFeedback: >-
+      נכון. המגנטיזציה היא מומנט מגנטי ליחידת נפח: $M = \dfrac{m}{V} = \dfrac{0.80}{\left(1.0\cdot10^{-2}\right)^3} = 8.0\cdot10^{5}\,\text{A/m}$.
+      היחידות: $\text{A}\cdot\text{m}^2/\text{m}^3 = \text{A/m}$, כמו של זרם משטחי, ולא במקרה: מגנטיזציה מתבטאת בזרם
+      משטחי קשור שגודלו $M$.
+    wrongFeedback: 'מגנטיזציה היא מומנט ליחידת **נפח**. חשבו את נפח הקובייה במטר מעוקב וחלקו.'
+    commonWrong:
+      - value: 8000
+        feedback: 'חילקתם בשטח של פאה, $\left(10^{-2}\right)^2\,\text{m}^2$. המגנטיזציה היא מומנט חלקי **נפח**: צריך $\left(10^{-2}\right)^3\,\text{m}^3$.'
+      - value: 80
+        feedback: 'חילקתם באורך הצלע בלבד. בדקו יחידות: $\text{A}\cdot\text{m}^2/\text{m} = \text{A}\cdot\text{m}$, לא $\text{A/m}$.'
+      - value: 0.8
+        feedback: 'הצבתם את הצלע בסנטימטרים, $V = 1$. ביחידות SI, $V = 10^{-6}\,\text{m}^3$.'
+    hints:
+      - 'מה הנפח של הקובייה, ב-$\text{m}^3$?'
+
+  - id: Q-12.1-surface-current-direction
+    type: vector
+    objectives: [OBJ-12.1-1]
+    qualitative: true
+    level: basic
+    allowOutIn: true
+    prompt: >-
+      גליל ארוך ממוגנט באחידות לאורך הציר שלו, והציר ניצב לדף. המגנטיזציה $\vec M$ פונה החוצה מהדף (⊙). מסתכלים על
+      החתך של הגליל, עיגול בדף. בנקודה הימנית ביותר של שפת העיגול הנורמל החיצוני $\hat n$ פונה ימינה. מה כיוון הזרם
+      המשטחי הקשור $\vec K_b = \vec M\times\hat n$ בנקודה הזו?
+    answer: n
+    correctFeedback: >-
+      נכון. עם $\hat z$ החוצה מהדף ו-$\hat x$ ימינה, $\vec K_b = M\,\hat z\times\hat x = M\,\hat y$: כלפי מעלה בדף. בכל
+      השפה הזרם מקיף את הציר נגד כיוון השעון, כפי שרואים מצד ה-⊙, ולפי כלל יד ימין זרם כזה יוצר בפנים שדה החוצה
+      מהדף, בכיוון $\vec M$. כך בדיוק נראה סליל שהשדה שלו פונה כמו $\vec M$.
+    wrong:
+      - dir: s
+        feedback: 'זה $\hat n\times\vec M$, הסדר ההפוך במכפלה הווקטורית. $\vec K_b = \vec M\times\hat n$, ו-$\hat z\times\hat x = +\hat y$.'
+      - dir: out
+        feedback: 'הזרם המשטחי זורם **לאורך** פני השטח ובניצב ל-$\vec M$, כי הוא מכפלה וקטורית של $\vec M$. הוא לא יכול להיות מקביל ל-$\vec M$.'
+      - dir: e
+        feedback: 'זה כיוון הנורמל. מכפלה וקטורית ניצבת לשני הגורמים שלה, ולכן $\vec K_b$ ניצב גם ל-$\hat n$: הוא משיק לשפה.'
+      - dir: zero
+        feedback: >-
+          המגנטיזציה אחידה, ולכן בתוך הגליל $\nabla\times\vec M = 0$ ואין זרם קשור **בנפח**. אבל על השפה $\vec M$ קופץ
+          לאפס, ושם יש זרם משטחי, $\vec M\times\hat n$.
+        misconception: MC-12-uniform-m-no-current
+    wrongFeedback: 'כתבו $\vec M = M\hat z$ (החוצה מהדף) ו-$\hat n = \hat x$ (ימינה), וחשבו את המכפלה הווקטורית.'
+    hints:
+      - 'במערכת ימנית $\hat x\times\hat y = \hat z$, $\hat y\times\hat z = \hat x$, $\hat z\times\hat x = \hat y$.'
+
+  - id: Q-12.1-where-bound-current
+    type: multi
+    objectives: [OBJ-12.1-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מוט גלילי ארוך ממוגנט באחידות לאורך הציר שלו, ואין בו שום זרם חופשי. סמנו את **כל** המשפטים הנכונים על הזרם
+      הקשור במוט.
+    choices:
+      - text: 'בתוך המוט צפיפות הזרם הקשור בנפח אפס, $\vec J_b = \nabla\times\vec M = 0$.'
+        correct: true
+        feedback: 'נכון. $\vec M$ קבוע, וכל הנגזרות שלו אפס. בתוך המוט הזרמים האטומיים של שכנים מבטלים זה את זה.'
+      - text: 'על המעטפת זורם זרם משטחי קשור בגודל $K_b = M$, שמקיף את הציר כמו הכריכות של סליל.'
+        correct: true
+        feedback: 'נכון. על המעטפת $\hat n$ ניצב ל-$\vec M$, ולכן $|\vec M\times\hat n| = M$, והכיוון משיק לשפה ומקיף את הציר.'
+      - text: 'גם על שתי הפאות השטוחות בקצות המוט זורם זרם משטחי בגודל $M$.'
+        feedback: 'על הפאות השטוחות הנורמל מקביל ל-$\vec M$ או הפוך לו, ולכן $\vec M\times\hat n = 0$. אין שם זרם קשור.'
+      - text: אין במוט זרם קשור בכלל, כי המגנטיזציה אחידה.
+        feedback: >-
+          המגנטיזציה אחידה רק בפנים. על המעטפת היא קופצת מ-$M$ לאפס, ושם הזרמים האטומיים לא מתבטלים: אין שכן מבחוץ
+          שיבטל אותם. זה הזרם המשטחי $\vec M\times\hat n$.
+        misconception: MC-12-uniform-m-no-current
+      - text: הזרם הקשור לא יוצר שדה מגנטי, כי אף מטען לא נע לאורך המוט.
+        feedback: >-
+          אף נשא מטען לא עובר מקצה לקצה, אבל כל אטום הוא לולאת זרם זעירה, וסכום הלולאות הוא זרם אמיתי לגמרי על
+          המעטפת. השדה של מגנט קבוע הוא בדיוק השדה של הזרם הזה.
+        misconception: MC-12-bound-current-fictitious
+    hints:
+      - 'חשבו את $\nabla\times\vec M$ בפנים, ואת $\vec M\times\hat n$ על כל אחד משלושת חלקי פני השטח.'
+
+  - id: Q-12.1-nonuniform-jb
+    type: numeric
+    objectives: [OBJ-12.1-1]
+    level: mid
+    prompt: >-
+      גליל ארוך מאוד ברדיוס $R = 2.0\,\text{cm}$ ממוגנט לאורך הציר שלו, $\hat z$, אבל לא באחידות: $\vec M = M_0\dfrac{s}{R}\,\hat z$,
+      כאשר $s$ הוא המרחק מהציר ו-$M_0 = 6.0\cdot10^{5}\,\text{A/m}$. מה גודל צפיפות הזרם הקשור בנפח, $|\vec J_b|$, בתוך
+      הגליל?
+    answer: 3.0e7
+    unit: A/m²
+    correctFeedback: >-
+      נכון. לשדה מהצורה $M_z(s)\,\hat z$ בקואורדינטות גליליות $\nabla\times\vec M = -\dfrac{dM_z}{ds}\,\hat\varphi$, ולכן
+      $\vec J_b = -\dfrac{M_0}{R}\,\hat\varphi$, בגודל $\dfrac{6.0\cdot10^{5}}{0.020} = 3.0\cdot10^{7}\,\text{A/m}^2$, אחיד בכל הגליל
+      ובכיוון $\hat\varphi$ ההפוך. על המעטפת יש גם זרם משטחי, $K_b = M(R) = M_0$, בכיוון $\hat\varphi$. לכל יחידת אורך,
+      הזרם בנפח הוא $\dfrac{M_0}{R}\cdot R = M_0$ בכיוון ההפוך: הזרם הקשור הכולל דרך חצי מישור שמכיל את הציר אפס, כמו
+      שצריך לסכום של לולאות אטומיות סגורות.
+    wrongFeedback: 'גזרו את $M_z(s)$ לפי $s$. בקואורדינטות גליליות $\left(\nabla\times\vec M\right)_\varphi = \dfrac{\partial M_s}{\partial z} - \dfrac{\partial M_z}{\partial s}$.'
+    commonWrong:
+      - value: 1.5e9
+        feedback: 'חילקתם ב-$R^2$. הנגזרת של $M_0s/R$ לפי $s$ היא $M_0/R$, וביחידות: $\text{A/m}$ חלקי $\text{m}$ נותן $\text{A/m}^2$.'
+      - value: 1.2e4
+        feedback: 'כפלתם ב-$R$ במקום לחלק. צפיפות זרם בנפח היא $\text{A/m}^2$: מגנטיזציה ($\text{A/m}$) חלקי אורך.'
+      - value: 3.0e5
+        feedback: 'הצבתם את $R$ בסנטימטרים. ב-SI, $R = 0.020\,\text{m}$.'
+    hints:
+      - 'רק רכיב $\varphi$ של הרוטור שונה מאפס. איזו נגזרת של $M_z$ נכנסת אליו?'
+
+  - id: Q-12.1-nonuniform-field
+    type: numeric
+    objectives: [OBJ-12.1-1, OBJ-12.1-2]
+    level: bagrut
+    prompt: >-
+      בגליל של השאלה הקודמת, ארוך מאוד, ברדיוס $R = 2.0\,\text{cm}$ ועם $\vec M = M_0\dfrac{s}{R}\,\hat z$, $M_0 = 6.0\cdot10^{5}\,\text{A/m}$,
+      יש זרם קשור בנפח, $\vec J_b = -\dfrac{M_0}{R}\,\hat\varphi$, וזרם משטחי קשור על המעטפת, $\vec K_b = M_0\,\hat\varphi$.
+      אין זרם חופשי. כמו בסליל ארוך, השדה מחוץ לגליל אפס והשדה בתוכו בכיוון $\hat z$. מה גודל השדה המגנטי $B$ במרחק
+      $s = R/2$ מהציר?
+    answer: 0.377
+    unit: T
+    correctFeedback: >-
+      נכון. מסלול אמפר מלבני, צלע אחת באורך $\ell$ במרחק $s$ מהציר והצלע שמולה מחוץ לגליל, מקיף את הזרם הקשור שבין
+      $s$ ל-$R$: הזרם המשטחי $M_0\ell$ והזרם בנפח, בכיוון ההפוך, $\dfrac{M_0}{R}(R - s)\ell$. לכן
+      $B = \mu_0\left[M_0 - \dfrac{M_0}{R}(R - s)\right] = \mu_0M_0\dfrac sR = 4\pi\cdot10^{-7}\cdot6.0\cdot10^{5}\cdot0.5 = 0.377\,\text{T}$.
+      **בדיקת גבולות:** כש-$s \to R$ מתקבל $\mu_0M_0$, השדה של סליל עם זרם משטחי $M_0$; כש-$s \to 0$ מתקבל אפס, כי שני
+      הזרמים מתבטלים. בכל נקודה $B = \mu_0M(s)$: בגליל ארוך בלי זרם חופשי $\vec H = 0$, ו-$\vec B = \mu_0\vec M$.
+    wrongFeedback: >-
+      בחרו מסלול אמפר מלבני שצלע אחת שלו במרחק $s$ מהציר והשנייה בחוץ. ספרו את **כל** הזרם הקשור שהוא מקיף, משטחי
+      ובנפח, עם הסימנים.
+    commonWrong:
+      - value: 0.754
+        feedback: 'ספרתם רק את הזרם המשטחי, $\mu_0M_0$. גם הזרם הקשור בנפח שבין $s$ ל-$R$ עובר דרך המסלול, והוא בכיוון ההפוך.'
+      - value: 1.13
+        feedback: 'הוספתם את הזרם בנפח באותו סימן כמו הזרם המשטחי. $\vec J_b$ פונה ב-$\hat\varphi$ ההפוך, ולכן הוא מחסר.'
+    hints:
+      - 'השדה מחוץ לגליל אפס. מה הזרם הכולל, משטחי ובנפח, שעובר בין $s$ ל-$R$ לכל יחידת אורך?'
+      - 'בדקו את התוצאה מול $\mu_0M(s)$.'
+
+  # ---------------------------------------------------------------- OBJ-12.1-2 the field of a uniformly magnetized body
+  - id: Q-12.1-rod-inside
+    type: numeric
+    objectives: [OBJ-12.1-2]
+    level: basic
+    prompt: >-
+      מוט גלילי ארוך ודק ממוגנט באחידות לאורך הציר שלו, עם $M = 8.0\cdot10^{5}\,\text{A/m}$. מה גודל השדה המגנטי $B$
+      בתוך המוט, רחוק מהקצוות?
+    answer: 1.01
+    unit: T
+    correctFeedback: >-
+      נכון. על המעטפת זורם זרם משטחי קשור $K_b = M$, כמו בסליל ארוך עם $nI = M$. השדה בתוך סליל ארוך הוא $\mu_0nI$,
+      ולכן $B = \mu_0M = 4\pi\cdot10^{-7}\cdot8.0\cdot10^{5} = 1.01\,\text{T}$, בכיוון $\vec M$.
+    wrongFeedback: 'איזה זרם קשור זורם על המעטפת, ולאיזה סליל המוט שקול?'
+    commonWrong:
+      - value: 0.67
+        feedback: 'זה $\tfrac23\mu_0M$, השדה בתוך **כדור** ממוגנט באחידות. במוט ארוך הזרם המשטחי מקיף את כל האורך, כמו סליל ארוך, והשדה $\mu_0M$.'
+      - value: 0.503
+        feedback: 'זה $\tfrac12\mu_0M$, השדה במרכז הפאה בקצה המוט. רחוק מהקצוות השדה כפול.'
+    hints:
+      - 'הזרם המשטחי הקשור על המעטפת הוא $K_b = M$ אמפר למטר אורך.'
+
+  - id: Q-12.1-rod-vs-solenoid
+    type: twotier
+    objectives: [OBJ-12.1-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מוט ארוך ממוגנט באחידות, עם מגנטיזציה $M$ לאורך הציר, וסליל ארוך ריק באותו קוטר, עם $n$ כריכות למטר וזרם חופשי
+      $I$, כך ש-$nI = M$ והשדה של הסליל בכיוון $\vec M$. איך משתווה השדה המגנטי $B$ בתוך המוט, רחוק מהקצוות, לשדה בתוך הסליל?
+    choices:
+      - text: הם שווים.
+        correct: true
+        feedback: 'נכון. שני הגופים נושאים אותו זרם משטחי, $M$ או $nI$ אמפר למטר, באותו כיוון סיבוב, ולכן השדה בתוכם זהה, $\mu_0M$.'
+      - text: השדה במוט קטן בהרבה, כי בסליל זורם זרם אמיתי ובמוט רק זרם קשור.
+        feedback: >-
+          הזרם הקשור הוא זרם אמיתי: הסכום של לולאות זרם אטומיות. חוק ביו־סבר לא שואל מאיפה בא הזרם, ולכן אותו זרם
+          משטחי נותן אותו שדה.
+        misconception: MC-12-bound-current-fictitious
+      - text: השדה במוט גדול פי $\mu_r$, כי בתוך חומר השדה תמיד מוגבר.
+        feedback: >-
+          כאן אין זרם חופשי שהחומר מגביר: כל השדה במוט הוא השדה של הזרם הקשור שלו. $\mu_r$ שייך לחומר ליניארי שמגיב
+          לשדה חיצוני, ולא למגנט קבוע.
+    reasons:
+      - text: 'בשני המקרים יש על המעטפת זרם משטחי של $M$ אמפר למטר, וחוק ביו־סבר נותן לו את השדה $\mu_0M$, בלי קשר למקורו.'
+        correct: true
+        feedback: זה הנימוק. מוט ממוגנט אחיד הוא "סליל" של זרם קשור, $\vec K_b = \vec M\times\hat n$.
+      - text: 'השדה בחומר נקבע רק על ידי הזרם החופשי, ולכן הוא תלוי ב-$nI$ בלבד.'
+        feedback: 'במוט אין זרם חופשי בכלל, ובכל זאת יש בו שדה של יותר מטסלה. השדה המגנטי נקבע על ידי **כל** הזרם, חופשי וקשור.'
+        misconception: MC-12-bound-current-fictitious
+      - text: 'במגנטיזציה אחידה $\nabla\times\vec M = 0$, ולכן אין במוט זרם, ואת השדה יוצרים האטומים ישירות.'
+        feedback: '$\nabla\times\vec M = 0$ רק בנפח. על המעטפת יש זרם משטחי, והוא בדיוק הדרך שבה האטומים יוצרים את השדה.'
+        misconception: MC-12-uniform-m-no-current
+    hints:
+      - 'מהו הזרם המשטחי הקשור על המעטפת של המוט?'
+
+  - id: Q-12.1-end-face
+    type: numeric
+    objectives: [OBJ-12.1-2]
+    level: mid
+    prompt: >-
+      מוט גלילי ארוך מאוד ממוגנט באחידות לאורך הציר שלו, עם $M = 8.0\cdot10^{5}\,\text{A/m}$. מה גודל השדה המגנטי
+      במרכז הפאה השטוחה שבקצה המוט?
+    answer: 0.503
+    unit: T
+    correctFeedback: >-
+      נכון. שני מוטות חצי־אינסופיים שמוצמדים בקצותיהם הם מוט אינסופי, שהשדה בו $\mu_0M$. מסימטריה, כל אחד מהחצאים
+      תורם בנקודת המגע מחצית, ולכן בקצה של מוט אחד $B = \tfrac12\mu_0M = 0.503\,\text{T}$. הקווים לא נעלמים בקצה:
+      הם מתפזרים החוצה, ולכן השדה שם חלש יותר.
+    wrongFeedback: 'חשבו על מוט אינסופי כשני חצאים. כמה מהשדה בנקודת המגע בא מכל חצי?'
+    commonWrong:
+      - value: 1.01
+        feedback: 'זה $\mu_0M$, השדה רחוק מהקצוות. בקצה יש זרם קשור רק מצד אחד של הנקודה, ולכן השדה קטן.'
+      - value: 0.67
+        feedback: 'זה $\tfrac23\mu_0M$, השדה בתוך כדור ממוגנט. כאן מדובר בקצה של מוט ארוך.'
+    hints:
+      - 'עקרון הסופרפוזיציה: מוט אינסופי = שני מוטות חצי־אינסופיים.'
+
+  - id: Q-12.1-finite-cylinder
+    type: numeric
+    objectives: [OBJ-12.1-2]
+    level: bagrut
+    prompt: >-
+      מגנט קבוע הוא גליל באורך $L = 4.0\,\text{cm}$ וברדיוס $a = 1.0\,\text{cm}$, ממוגנט באחידות לאורך הציר עם
+      $M = 8.0\cdot10^{5}\,\text{A/m}$. השדה על הציר של לולאה מעגלית ברדיוס $a$ עם זרם $I$, במרחק $z$ ממישור הלולאה, הוא
+      $$B = \frac{\mu_0Ia^2}{2\left(a^2 + z^2\right)^{3/2}}$$
+      חשבו את השדה המגנטי במרכז הגליל.
+    answer: 0.899
+    unit: T
+    correctFeedback: >-
+      נכון. הזרם הקשור הוא זרם משטחי $K_b = M$ על המעטפת, ולכן פרוסה ברוחב $dz$ היא לולאה עם $dI = M\,dz$. סכום הלולאות
+      מ-$z = -L/2$ עד $L/2$:
+      $$B = \frac{\mu_0Ma^2}{2}\int_{-L/2}^{L/2}\frac{dz}{\left(a^2 + z^2\right)^{3/2}} = \frac{\mu_0ML}{\sqrt{L^2 + 4a^2}} = 1.005\cdot\frac{4.0}{\sqrt{20}} = 0.899\,\text{T}$$
+      **בדיקת גבולות:** כש-$L \gg a$ השורש שואף ל-$L$ ו-$B \to \mu_0M$, המוט הארוך. כש-$L \ll a$ (דסקה דקה)
+      $B \approx \mu_0M\,\dfrac{L}{2a} \to 0$: קווי השדה של דסקה דקה מתפזרים מהר החוצה.
+    wrongFeedback: 'כתבו כל פרוסה של המעטפת כלולאה עם זרם $M\,dz$, ובצעו אינטגרציה על כל האורך.'
+    commonWrong:
+      - value: 1.01
+        feedback: 'זה $\mu_0M$, הגבול של מוט ארוך מאוד. כאן $L$ רק פי 2 מהקוטר, והקצוות קרובים מספיק כדי להחליש את השדה.'
+      - value: 0.503
+        feedback: 'זה השדה בקצה של מוט **ארוך**. במרכז של גליל קצר תורמות שתי המחציות, כל אחת פחות מ-$\tfrac12\mu_0M$.'
+      - value: 2.01
+        feedback: 'השתמשתם בקירוב של דסקה דקה, $\mu_0ML/(2a)$, שתקף רק כש-$L \ll a$. כאן $L = 4a$, והקירוב נותן אפילו יותר מ-$\mu_0M$.'
+    hints:
+      - '$\displaystyle\int\frac{dz}{\left(a^2 + z^2\right)^{3/2}} = \frac{z}{a^2\sqrt{a^2 + z^2}}$.'

@@ -1,0 +1,270 @@
+# Lesson 12.4 question bank: the comprehension ladder of "תנאי שפה ומעגלים מגנטיים".
+# Every objective has ≥ 3 questions, one of them qualitative, and the lesson climbs basic → mid → bagrut (exam
+# level). Every material is linear with a μr stated in the prompt as a representative value; fringing at a gap is
+# neglected and said so. Angles of field lines are measured from the normal to the interface.
+# Strings may hold $inline$ / $$display$$ TeX and **bold**; lint-content and the build render them.
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed with src/physics/constants.ts (MU0 = 4π·10⁻⁷) by .scratch/ch12/l124.ts and
+# .scratch/ch12/review.ts (first block):
+#   normal-incidence: B = 0.60 T, μr = 1500: H_iron = 318 A/m (H⊥ taken as continuous 4.77·10⁵, μr times 7.16·10⁸);
+#   sheet-jump: H_below = 1000 A/m east, K_f = 400 A/m out of the page: H_above,x = 600 A/m (wrong sign 1400,
+#     continuous 1000);
+#   oblique: B_air = 0.10 T at 10° from the normal, μr = 50: B⊥ = 0.0985 T, B∥,iron = 50·0.01736 = 0.868 T,
+#     |B_iron| = 0.874 T at 83.5° (unchanged 0.100, μr B 5.00); tanθ₂/tanθ₁ = 50 to 10⁻¹⁵;
+#   refraction-angle: μr = 500, 60° in iron: θ_air = arctan(tan60°/500) = 0.198° (multiplied 89.93°, sine law
+#     0.0992°); rebuilt from B⊥ and H∥ components: same to 10⁻¹⁵;
+#   gap-width: L_i = 0.30 m, μr = 4000, g 1 → 2 mm at fixed NI: B ratio 0.518;
+#   current-for-gap: B = 1.0 T, g = 1.0 mm, L_i = 0.30 m, μr = 4000, N = 300: I = B(g + L_i/μr)/(μ₀N) = 2.85 A, the
+#     same from H_g g + H_i L_i = NI (gap only 2.65, iron only 0.199, whole path as air 798); 93% of NI on the gap.
+
+chapter: 12
+questions:
+  # ---------------------------------------------------------------- OBJ-12.4-1 boundary conditions on B and H
+  - id: Q-12.4-which-continuous
+    type: multi
+    objectives: [OBJ-12.4-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      משטח שטוח מפריד בין שני חומרים מגנטיים ליניאריים עם $\mu_1 \ne \mu_2$, ועל המשטח אין זרם חופשי. סמנו את **כל**
+      הרכיבים שרציפים במעבר דרך המשטח.
+    choices:
+      - text: 'הרכיב של $\vec B$ שניצב למשטח, $B_\perp$.'
+        correct: true
+        feedback: 'נכון. $\nabla\cdot\vec B = 0$: השטף דרך "קופסת גלולה" דקה שחוצה את המשטח אפס, ולכן $B_\perp$ זהה משני הצדדים.'
+      - text: 'הרכיב של $\vec H$ שמקביל למשטח, $H_\parallel$.'
+        correct: true
+        feedback: 'נכון. חוק אמפר עבור $\vec H$ על מלבן דק שחוצה את המשטח: אין זרם **חופשי** בתוכו, ולכן $H_\parallel$ זהה משני הצדדים.'
+      - text: 'הרכיב של $\vec H$ שניצב למשטח, $H_\perp$.'
+        feedback: >-
+          $H_\perp = B_\perp/\mu$, ו-$B_\perp$ רציף, ולכן $H_\perp$ קופץ פי $\mu_1/\mu_2$. ל-$\vec H$ יש "מקורות" על המשטח,
+          $\nabla\cdot\vec H = -\nabla\cdot\vec M \ne 0$.
+        misconception: MC-12-h-normal-continuous
+      - text: 'הרכיב של $\vec B$ שמקביל למשטח, $B_\parallel$.'
+        feedback: >-
+          אין על המשטח זרם חופשי, אבל יש זרם **קשור**: המגנטיזציה קופצת, ו-$\vec K_b = \left(\vec M_1 - \vec M_2\right)\times\hat n$
+          לא אפס. $B_\parallel = \mu H_\parallel$, והוא קופץ פי $\mu_1/\mu_2$.
+        misconception: MC-12-bound-current-fictitious
+    hints:
+      - 'איזה חוק נותן תנאי על הרכיב הניצב, ואיזה על הרכיב המקביל?'
+
+  - id: Q-12.4-normal-incidence
+    type: numeric
+    objectives: [OBJ-12.4-1]
+    level: basic
+    prompt: >-
+      שדה מגנטי $B = 0.60\,\text{T}$ באוויר פוגע בניצב בפאה שטוחה של גוש ברזל, שאותו מתארים כחומר ליניארי עם
+      $\mu_r = 1500$ (ערך מייצג שנתון לבעיה). מה גודל $H$ בברזל, ממש מתחת לפאה?
+    answer: 318
+    unit: A/m
+    correctFeedback: >-
+      נכון. השדה ניצב למשטח, ו-$B_\perp$ רציף: גם בברזל $B = 0.60\,\text{T}$. לכן $H = \dfrac{B}{\mu_0\mu_r} = \dfrac{0.60}{4\pi\cdot10^{-7}\cdot1500} = 318\,\text{A/m}$,
+      לעומת $4.77\cdot10^{5}\,\text{A/m}$ באוויר: $H_\perp$ קופץ פי $\mu_r$.
+    wrongFeedback: 'איזה רכיב רציף כשהשדה ניצב למשטח: $B_\perp$ או $H_\perp$?'
+    commonWrong:
+      - value: 4.77e5
+        feedback: 'זה $H$ באוויר, $B/\mu_0$. הנחתם ש-$H_\perp$ רציף, אבל הרציף הוא $B_\perp$. בברזל $H$ קטן פי $\mu_r$.'
+        misconception: MC-12-h-normal-continuous
+      - value: 7.16e8
+        feedback: 'כפלתם ב-$\mu_r$ במקום לחלק. בחומר עם $\mu_r$ גדול, אותו $B$ דורש $H$ קטן.'
+    hints:
+      - '$\nabla\cdot\vec B = 0$ אומר ש-$B_\perp$ רציף.'
+
+  - id: Q-12.4-b-tangential
+    type: twotier
+    objectives: [OBJ-12.4-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      קווי שדה מגנטי עוברים במקביל למשטח שטוח שמפריד בין אוויר (למעלה) לבין ברזל ליניארי עם $\mu_r = 1000$ (למטה), ואין
+      על המשטח זרם חופשי. השוו את גודל השדה המגנטי $B$ ממש מעל המשטח וממש מתחתיו.
+    choices:
+      - text: 'בברזל $B$ גדול פי $\mu_r$.'
+        correct: true
+        feedback: 'נכון. $H_\parallel$ רציף, ו-$B = \mu H$, ולכן $B_\parallel$ קופץ פי $\mu_r$. בחרו את הנימוק.'
+      - text: 'הם שווים, כי אין על המשטח זרם.'
+        feedback: >-
+          אין זרם **חופשי**, אבל המגנטיזציה של הברזל נקטעת על המשטח, ושם זורם זרם קשור משטחי, $\vec K_b = \vec M\times\hat n$.
+          הוא בדיוק מה שיוצר את ההבדל ב-$B_\parallel$.
+        misconception: MC-12-bound-current-fictitious
+      - text: 'באוויר $B$ גדול פי $\mu_r$.'
+        feedback: 'הפכתם את התפקידים. $H_\parallel$ שווה משני הצדדים, ו-$B = \mu_0\mu_rH$ גדול בצד של הברזל.'
+    reasons:
+      - text: 'חוק אמפר עבור $\vec H$ על מלבן דק שחוצה את המשטח: אין זרם חופשי, ולכן $H_\parallel$ רציף, ו-$B = \mu H$ גדול יותר בברזל.'
+        correct: true
+        feedback: 'זה הנימוק. ובמונחי $\vec B$: הזרם הקשור על פני הברזל, $K_b = \chi_mH_\parallel$, נותן קפיצה $\mu_0K_b$ ב-$B_\parallel$.'
+      - text: 'חוק אמפר עבור $\vec B$ על מלבן דק: המלבן לא מקיף זרם, ולכן $B_\parallel$ רציף.'
+        feedback: 'בחוק אמפר עבור $\vec B$ נכנס **כל** הזרם, גם הקשור. המלבן מקיף את הזרם הקשור המשטחי שעל פני הברזל.'
+        misconception: MC-12-bound-current-fictitious
+      - text: '$B_\perp$ רציף, ולכן כל $\vec B$ רציף.'
+        feedback: 'התנאי על $B_\perp$ בא מ-$\nabla\cdot\vec B = 0$, והוא לא אומר דבר על הרכיב המקביל. כאן אין בכלל רכיב ניצב.'
+    hints:
+      - 'איזה שדה, $\vec B$ או $\vec H$, מרגיש רק זרם חופשי בחוק אמפר?'
+
+  - id: Q-12.4-sheet-jump
+    type: numeric
+    objectives: [OBJ-12.4-1]
+    level: mid
+    prompt: >-
+      משטח אופקי ($y = 0$) נושא זרם חופשי משטחי $K_f = 400\,\text{A/m}$ שזורם החוצה מהדף. ממש מתחת למשטח השדה הוא
+      $\vec H = 1000\,\text{A/m}$ ימינה ($+x$), במקביל למשטח. מה הרכיב $H_x$ ממש מעל המשטח (חיובי ימינה)?
+    answer: 600
+    unit: A/m
+    correctFeedback: >-
+      נכון. מלבן אמפר דק שחוצה את המשטח, מכוון נגד כיוון השעון כך שהנורמל שלו פונה החוצה מהדף: ימינה מתחת למשטח, שמאלה
+      מעליו. $\oint\vec H\cdot d\vec l = \left(H_x^{\text{below}} - H_x^{\text{above}}\right)\ell = K_f\ell$, ולכן
+      $H_x^{\text{above}} = 1000 - 400 = 600\,\text{A/m}$. בצורה וקטורית: $\vec H_{\text{above}} - \vec H_{\text{below}} = \vec K_f\times\hat n$, עם $\hat n$ מלמטה למעלה.
+    wrongFeedback: >-
+      כתבו את חוק אמפר עבור $\vec H$ על מלבן דק ברוחב $\ell$ שחוצה את המשטח, מכוון כך שהנורמל שלו בכיוון הזרם, וקבעו
+      את הסימן של כל צלע.
+    commonWrong:
+      - value: 1400
+        feedback: 'הסימן הפוך. עם הנורמל החוצה מהדף המלבן מכוון נגד כיוון השעון: הצלע התחתונה ימינה והעליונה שמאלה, ולכן $H_x^{\text{below}} - H_x^{\text{above}} = K_f$.'
+      - value: 1000
+        feedback: '$H_\parallel$ רציף רק כשאין זרם **חופשי** על המשטח. כאן יש, והוא קופץ ב-$K_f$.'
+    hints:
+      - 'בזרם החוצה מהדף, איזה כיוון סיבוב של המלבן נותן נורמל בכיוון הזרם?'
+
+  - id: Q-12.4-oblique
+    type: numeric
+    objectives: [OBJ-12.4-1]
+    level: bagrut
+    prompt: >-
+      שדה מגנטי אחיד באוויר, $B = 0.10\,\text{T}$, פוגע במשטח שטוח של חומר ליניארי עם $\mu_r = 50$ (ערך מייצג שנתון
+      לבעיה), בזווית $10^\circ$ מהנורמל. על המשטח אין זרם חופשי. מה גודל השדה המגנטי בחומר, ממש מתחת למשטח?
+    answer: 0.874
+    unit: T
+    correctFeedback: >-
+      נכון. $B_\perp = 0.10\cos10^\circ = 0.0985\,\text{T}$ רציף. $H_\parallel$ רציף, ולכן
+      $B_\parallel^{\text{mat}} = \mu_rB_\parallel^{\text{air}} = 50\cdot0.10\sin10^\circ = 0.868\,\text{T}$. יחד
+      $B = \sqrt{0.0985^2 + 0.868^2} = 0.874\,\text{T}$, בזווית $83.5^\circ$ מהנורמל: $\tan\theta_2 = \mu_r\tan\theta_1$.
+      **בדיקת גבולות:** כש-$\mu_r \to 1$ השדה עובר בלי שינוי; וכש-$\theta_1 = 0$ (פגיעה ניצבת) $B$ לא משתנה לכל $\mu_r$.
+      רק הרכיב המקביל מוגבר.
+    wrongFeedback: 'פרקו את השדה באוויר לרכיב ניצב ולרכיב מקביל. איזה מהם עובר כמו שהוא, ואיזה גדל פי $\mu_r$?'
+    commonWrong:
+      - value: 0.1
+        feedback: 'הנחתם ש-$\vec B$ כולו רציף. רציפים רק $B_\perp$ ו-$H_\parallel$; $B_\parallel$ גדל פי $\mu_r$.'
+        misconception: MC-12-bound-current-fictitious
+      - value: 5.0
+        feedback: 'הגדלתם פי $\mu_r$ את כל השדה. הרכיב הניצב, $B_\perp$, נשאר $0.0985\,\text{T}$; רק המקביל גדל.'
+        misconception: MC-12-h-normal-continuous
+    hints:
+      - '$B_\perp^{\text{mat}} = B_\perp^{\text{air}}$, ו-$B_\parallel^{\text{mat}}/\mu_r = B_\parallel^{\text{air}}$.'
+
+  # ---------------------------------------------------------------- OBJ-12.4-2 gapped toroid; why iron guides field lines
+  - id: Q-12.4-why-guide
+    type: mc
+    objectives: [OBJ-12.4-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      טבעת ברזל עם $\mu_r$ גדול מאוד עוברת דרך סליל קצר. כמעט כל קווי השדה שהסליל יוצר עוברים לאורך הטבעת, גם רחוק
+      מהסליל, כמו זרם בתיל. למה?
+    choices:
+      - text: 'בשפת הברזל $\tan\theta_{\text{air}} = \tan\theta_{\text{iron}}/\mu_r$: קו שיוצא לאוויר יוצא כמעט ניצב לשפה. ומסלול דרך הברזל דורש $H$ קטן פי $\mu_r$, כך שה-$NI$ של הסליל "מספיק" לשטף גדול רק לאורך הטבעת.'
+        correct: true
+        feedback: >-
+          נכון. חוק אמפר עבור $\vec H$ קובע כמה $\oint H\,dl$ יש לרשות השטף, $NI$, ובברזל כל מטר עולה פי $\mu_r$ פחות
+          מבאוויר. כמו זרם שבוחר בתיל ולא באוויר, השטף בוחר בברזל. זה הרעיון של מעגל מגנטי.
+      - text: 'אוויר הוא מבודד מגנטי: שדה מגנטי לא יכול לעבור בו.'
+        feedback: 'שדה מגנטי עובר בריק ובאוויר בלי קושי, $\mu = \mu_0$. האוויר רק "יקר" פי $\mu_r$ מהברזל, ולכן מעט שטף בוחר בו.'
+      - text: 'קווי שדה שנכנסים לברזל נשברים לכיוון הנורמל, כמו אור שנכנס לזכוכית, ולכן הם מתרכזים בו.'
+        feedback: >-
+          ההפך: $\tan\theta_{\text{iron}} = \mu_r\tan\theta_{\text{air}}$, ולכן בברזל הקו נשבר **הרחק** מהנורמל, כמעט משיק לשפה.
+          כך הוא ממשיך לאורך הטבעת ולא חוצה אותה.
+        misconception: MC-12-refraction-toward-normal
+      - text: 'הברזל מוליך חשמלי, והשדה המגנטי זורם במוליכים כמו זרם.'
+        feedback: 'מוליכות חשמלית לא קשורה לכך: גם פריט, שהוא מבודד חשמלי עם $\mu_r$ גדול, מוביל שטף. מה שקובע הוא $\mu_r$.'
+    hints:
+      - 'כמה $H\,dl$ "עולה" מטר של ברזל לעומת מטר של אוויר, עבור אותו $B$?'
+
+  - id: Q-12.4-refraction-angle
+    type: numeric
+    objectives: [OBJ-12.4-1, OBJ-12.4-2]
+    level: mid
+    prompt: >-
+      קו שדה מגנטי בתוך ברזל ליניארי עם $\mu_r = 500$ (ערך מייצג שנתון לבעיה) פוגע בשפה השטוחה של הברזל בזווית $60^\circ$
+      מהנורמל, ויוצא לאוויר. אין זרם חופשי על השפה. באיזו זווית מהנורמל הוא ממשיך באוויר, במעלות?
+    answer: 0.198
+    unit: °
+    correctFeedback: >-
+      נכון. $B_\perp$ ו-$H_\parallel$ רציפים, ולכן $\dfrac{\tan\theta_{\text{iron}}}{\tan\theta_{\text{air}}} = \dfrac{\mu_{\text{iron}}}{\mu_{\text{air}}} = 500$,
+      ו-$\theta_{\text{air}} = \arctan\dfrac{\tan60^\circ}{500} = 0.198^\circ$. הקו יוצא מהברזל כמעט ניצב לשפה, ובתוך
+      הברזל הוא נוטה לרוץ לאורכה.
+    wrongFeedback: 'כתבו $\tan\theta = B_\parallel/B_\perp$ בכל צד, והשתמשו בכך ש-$B_\perp$ ו-$B_\parallel/\mu$ רציפים.'
+    commonWrong:
+      - value: 60
+        feedback: 'הקו לא נשבר רק אם $\mu$ שווה משני הצדדים. כאן $B_\parallel$ קטן פי 500 ביציאה לאוויר, ו-$B_\perp$ לא משתנה.'
+      - value: 89.9
+        feedback: >-
+          כפלתם ב-$\mu_r$ במקום לחלק, כאילו הקו מתקרב לנורמל בברזל ומתרחק ממנו באוויר. בצד של ה-$\mu$ הגדול הזווית
+          מהנורמל גדולה יותר.
+        misconception: MC-12-refraction-toward-normal
+      - value: 0.0992
+        feedback: 'השתמשתם ביחס של סינוסים, כמו בחוק סנל לאור. תנאי השפה נותנים יחס של **טנגנסים**, $\tan\theta_1/\tan\theta_2 = \mu_1/\mu_2$.'
+    hints:
+      - '$\tan\theta = B_\parallel/B_\perp$. מה קורה ל-$B_\parallel$ ביציאה מהברזל, ומה ל-$B_\perp$?'
+
+  - id: Q-12.4-gap-width
+    type: twotier
+    objectives: [OBJ-12.4-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בטורואיד עם ליבת ברזל ליניארי ($\mu_r = 4000$, אורך המסלול בברזל $0.30\,\text{m}$) יש מרווח אוויר צר ברוחב
+      $1.0\,\text{mm}$, והזרם קבוע. מרחיבים את המרווח ל-$2.0\,\text{mm}$. מה קורה ל-$B$ במרווח? (הזניחו את התפשטות
+      השדה בשולי המרווח.)
+    choices:
+      - text: 'הוא קטן בערך פי 2.'
+        correct: true
+        feedback: 'נכון. $B = \dfrac{\mu_0NI}{g + L_i/\mu_r}$, ו-$L_i/\mu_r = 0.075\,\text{mm}$ קטן לעומת $g$. היחס המדויק 0.52. בחרו את הנימוק.'
+      - text: 'הוא לא משתנה, כי $H$ בטורואיד נקבע מ-$NI/L$, ו-$B$ במרווח הוא $\mu_0H$.'
+        feedback: >-
+          $H$ אינו אחיד לאורך הטבעת כשיש מרווח: במרווח הוא גדול פי $\mu_r$ מבברזל. הרציף על פני המרווח הוא $B$, ולא $H$,
+          ולכן $B$ במרווח שווה ל-$B$ בברזל, לא ל-$\mu_0H_{\text{iron}}$.
+        misconception: MC-12-gap-h-equals-iron
+      - text: 'הוא לא משתנה, כי את $B$ קובע הברזל, והמרווח זניח לעומת $0.30\,\text{m}$.'
+        feedback: 'המרווח קצר, אבל כל מילימטר אוויר "עולה" כמו $4\,\text{m}$ של ברזל. הוא שולט בתוצאה.'
+    reasons:
+      - text: 'חוק אמפר עבור $\vec H$: $H_gg + H_iL_i = NI$. $B$ רציף על פני המרווח, $H_i = B/(\mu_0\mu_r)$ זניח, ולכן $B \approx \mu_0NI/g$.'
+        correct: true
+        feedback: 'זה הנימוק. כמעט כל ה-$NI$ "נופל" על המרווח, ולכן $B$ הפוך בערך לרוחב שלו.'
+      - text: '$H$ זהה בכל המעגל, כמו בטורואיד בלי מרווח, ולכן הרחבה של המרווח לא משנה אותו.'
+        feedback: 'בלי מרווח $H$ אחיד מסימטריה. עם מרווח הסימטריה נשברת: $B$ אחיד לאורך המעגל, ו-$H = B/\mu$ קופץ.'
+        misconception: MC-12-gap-h-equals-iron
+      - text: 'השטף נקבע על ידי הסליל בלבד, כמו זרם שנקבע על ידי הסוללה.'
+        feedback: 'גם זרם תלוי בהתנגדות של המעגל. כאן ה"התנגדות" של המרווח, $g/(\mu_0A)$, גדלה, והשטף קטן.'
+    hints:
+      - 'כתבו את חוק אמפר עבור $\vec H$ על המעגל, חלק בברזל וחלק במרווח, עם אותו $B$ בשניהם.'
+
+  - id: Q-12.4-current-for-gap
+    type: numeric
+    objectives: [OBJ-12.4-2]
+    level: bagrut
+    prompt: >-
+      אלקטרומגנט הוא ליבת ברזל ליניארי עם $\mu_r = 4000$ (ערך מייצג שנתון לבעיה), באורך מסלול $L_i = 0.30\,\text{m}$, עם
+      מרווח אוויר ברוחב $g = 1.0\,\text{mm}$ ו-$N = 300$ כריכות. הזניחו את התפשטות השדה בשולי המרווח. איזה זרם צריך
+      כדי לקבל $B = 1.0\,\text{T}$ במרווח?
+    answer: 2.85
+    unit: A
+    correctFeedback: >-
+      נכון. $B$ זהה בברזל ובמרווח ($B_\perp$ רציף). חוק אמפר עבור $\vec H$:
+      $\dfrac{B}{\mu_0}g + \dfrac{B}{\mu_0\mu_r}L_i = NI$, ולכן
+      $I = \dfrac{B\left(g + L_i/\mu_r\right)}{\mu_0N} = \dfrac{1.0\cdot\left(1.0\cdot10^{-3} + 7.5\cdot10^{-5}\right)}{4\pi\cdot10^{-7}\cdot300} = 2.85\,\text{A}$.
+      93% מה-$NI$ הולך על המרווח.
+      **בדיקת גבולות:** כש-$\mu_r \to \infty$, $I \to Bg/(\mu_0N) = 2.65\,\text{A}$: רק המרווח נחשב; כש-$g \to 0$,
+      $I \to BL_i/(\mu_0\mu_rN) = 0.199\,\text{A}$, הטורואיד הסגור.
+    wrongFeedback: 'כתבו $\oint\vec H\cdot d\vec l = NI$ כסכום של שני קטעים, עם $H = B/\mu_0$ במרווח ו-$H = B/(\mu_0\mu_r)$ בברזל.'
+    commonWrong:
+      - value: 2.65
+        feedback: 'השמטתם את חלק הברזל. הוא קטן, $L_i/\mu_r = 0.075\,\text{mm}$ לעומת $1.0\,\text{mm}$, אבל מוסיף 7.5%.'
+      - value: 0.199
+        feedback: >-
+          זה הזרם בלי מרווח. הנחתם ש-$H$ במרווח שווה ל-$H$ בברזל, אבל $B$ הוא שרציף, ו-$H$ במרווח גדול פי $\mu_r$: המילימטר
+          של אוויר "עולה" יותר מכל הברזל.
+        misconception: MC-12-gap-h-equals-iron
+      - value: 798
+        feedback: 'חישבתם כאילו כל המסלול אוויר, $B(g + L_i)/(\mu_0N)$. בברזל $H$ קטן פי $\mu_r$.'
+    hints:
+      - 'מה $H$ במרווח, ומה $H$ בברזל, כש-$B = 1.0\,\text{T}$ בשניהם?'

@@ -1,0 +1,8 @@
+# Terms first defined in lesson 12.4. The boundary condition itself (boundary-condition, תנאי שפה) is defined in
+# chapter 4. One spelling per concept, course-wide.
+
+- id: c12-magnetic-circuit
+  term: מעגל מגנטי
+  en: magnetic circuit
+  definition: מסלול סגור של חומר בעל חדירות גבוהה, לפעמים עם מרווח אוויר, שמוביל את השטף המגנטי כמו שתיל מוביל זרם. השטף כמעט שווה בכל חתך, ומחוק אמפר עבור H, סכום H·ℓ על חלקי המסלול שווה ל-NI. כשיש מרווח אוויר, רוב ה-NI "נופל" על המרווח.
+  lesson: '12.4'

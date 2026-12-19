@@ -1,0 +1,20 @@
+# Misconceptions first detected in lesson 12.4. Each is detected by at least one distractor (its
+# `misconception:` tag) and has a remedy: the lesson that refutes it. Anchors are added once the lesson is written.
+
+- id: MC-12-h-normal-continuous
+  title: הרכיב הניצב של H רציף על השפה
+  belief: במעבר בין שני חומרים מגנטיים, הרכיב הניצב למשטח של H נשאר אותו דבר משני הצדדים.
+  truth: הרכיב הניצב של B רציף, כי ∇·B = 0. לכן H⊥ = B⊥/μ קופץ פי μ₁/μ₂. מה שרציף ב-H, כשאין זרם חופשי על המשטח, הוא הרכיב המשיק.
+  remedy: { lesson: '12.4', label: 'שיעור 12.4: תנאי השפה של B ושל H' }
+
+- id: MC-12-refraction-toward-normal
+  title: קווי שדה שנכנסים לברזל מתקרבים לנורמל
+  belief: כמו אור שנכנס לזכוכית, קו שדה מגנטי שנכנס לחומר בעל חדירות גבוהה נשבר לכיוון הנורמל.
+  truth: tan θ₁/tan θ₂ = μ₁/μ₂, עם הזוויות נמדדות מהנורמל. בחומר בעל μ גדול הזווית גדולה. הקו נשבר הרחק מהנורמל, כמעט משיק למשטח, ובצד האוויר הוא יוצא כמעט ניצב למשטח. לכן הברזל "מוביל" את קווי השדה לאורכו.
+  remedy: { lesson: '12.4', label: 'שיעור 12.4: שבירה של קווי שדה' }
+
+- id: MC-12-gap-h-equals-iron
+  title: השדה במרווח האוויר שווה ל-H בברזל
+  belief: במרווח צר בטורואיד H זהה ל-H בברזל, ולכן B במרווח הוא μ₀H_iron, קטן פי μ_r מ-B בברזל.
+  truth: על פני המרווח השדה ניצב למשטח, ו-B⊥ רציף, ולכן B במרווח שווה ל-B בברזל (בלי השוליים). H במרווח גדול פי μ_r מ-H בברזל, ולכן רוב ה-NI "נופל" על המרווח.
+  remedy: { lesson: '12.4', label: 'שיעור 12.4: טורואיד עם מרווח אוויר' }

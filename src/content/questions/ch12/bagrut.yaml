@@ -1,0 +1,503 @@
+# Chapter 12 review problems (שאלות חזרה): a scenario with lettered parts (א, ב, ג…), 25 points each, climbing
+# basic → mid → bagrut (exam level). Each problem joins objectives from at least two lessons, and the four together
+# touch every lesson: 1 (12.1, 12.2, 12.4), 2 (12.1, 12.2, 12.4), 3 (12.2, 12.3, 12.4), 4 (12.1, 12.3, 12.4). Open parts
+# carry ≥ 13 of the 25 points, the first part is auto-graded, and the last part is a symbolic result with a limit
+# check. Open parts follow the course format: law → manipulation → limit → units → substitution → result.
+#   1: mc 4, numeric 4, open 8, open 9: open 17
+#   2: numeric 4, mc 4, open 8, open 9: open 17
+#   3: mc 4, numeric 4, open 9, open 8: open 17
+#   4: numeric 4, mc 4, open 8, open 9: open 17
+# Material properties are representative values stated in each scenario. Results of chapter 10 (the field on the axis
+# of a loop, the dipole field) are stated where used. Free and bound current are always named.
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed with src/physics/constants.ts (MU0 = 4π·10⁻⁷) by .scratch/ch12/review.ts, each closed
+# form checked by a second route:
+#   1: M = 9.0·10⁵ A/m, a = 1.0 cm, L = 10 cm: bound current on the side ML = 9.0·10⁴ A (Ma 9000, 2πaM 5.65·10⁴);
+#      μ₀M = 1.13 T, end face μ₀M/2 = 0.565 T (ring sum over the 10 cm rod: 0.563 at the end, 1.109 at the centre,
+#      corrections of order (a/L)²); H at the end face −M/2 = −4.5·10⁵ A/m inside, +4.5·10⁵ outside; cavities: disc
+#      μ₀M = 1.13 T (H = M), needle 0 (H = 0), sphere μ₀M/3 = 0.377 T (H = M/3);
+#   2: I = 20 A, a = 1.0 cm, b = 3.0 cm, μr = 50: H(2 cm) = 159 A/m (μr H 7960, s in cm 1.59, B typed 0.0100),
+#      B(2 cm) = 0.0100 T, M = 7.80·10³ A/m, bound currents ±χI = ±980 A (K_b 1.56·10⁴ A/m at a, 5.20·10³ A/m at b);
+#      μ₀(I + χI)/(2πs) agrees exactly; at s = b B = 6.67·10⁻³ T inside, 1.33·10⁻⁴ T outside, jump μ₀K_b = 6.53·10⁻³ T;
+#      flux per length μ₀μr I ln(b/a)/(2π) = 2.20·10⁻⁴ Wb/m (midpoint integral agrees to 10⁻¹¹);
+#   3: N = 200, I = 0.50 A, L = 0.50 m, μr = 1500: no gap B = 0.377 T (no core 2.51·10⁻⁴, L as a radius 0.0600,
+#      H typed 200); g = 1.0 mm, L_i = 0.499 m: B = μ₀NI/(g + L_i/μr) = 0.0943 T, the 2×2 solve of H_g g + H_i L_i = NI
+#      with μ₀H_g = μ₀μr H_i agrees; H_g = 7.50·10⁴ A/m, H_i = 50.0 A/m, 75% of NI on the gap; μ₀NI/g = 0.126 T;
+#      remanence with the gap, second quadrant B = B_r(1 + H/H_c), load line H_i = −Bg/(μ₀L_i) (1595 A/m per T):
+#      B_r = 1.2 T, H_c = 50 A/m: 0.0306 T (H_i = −48.7 A/m); H_c = 5.0·10⁴ A/m: 1.16 T (H_i = −1.84·10³ A/m);
+#      bisection on the line agrees to 10⁻¹⁵;
+#   4: n = 8.5·10²⁸ m⁻³, 2.2 μ_B, μ_B = 9.27·10⁻²⁴ A·m² (eħ/2mₑ from the constants: 9.266·10⁻²⁴): M = 1.73·10⁶ A/m
+#      (no 2.2: 7.88·10⁵, μ₀M 2.18 T); R = 5.0 mm: V = 5.24·10⁻⁷ m³, m = MV = 0.908 A·m² (∫ π(R sinθ)² M sinθ R dθ
+#      agrees to 10⁻¹⁴); on the axis at 10 cm μ₀m/(2πz³) = 1.82·10⁻⁴ T (ring sum of the surface current agrees);
+#      centre (ring sum, also at z = R/2) ⅔μ₀M = 1.45 T, H = −M/3 = −5.78·10⁵ A/m; the dipole field at the pole
+#      μ₀m/(2πR³) = ⅔μ₀M.
+
+chapter: 12
+questions:
+  # ------------------------------------------------------------ 1: a bar magnet, its H, and cavities inside it
+  - id: Q-12-bagrut-1
+    type: bagrut
+    title: מוט ממוגנט, השדה H וחללים בתוכו
+    prompt: >-
+      מגנט קבוע הוא מוט גלילי ברדיוס $a = 1.0\,\text{cm}$ ובאורך $L = 10\,\text{cm}$, ממוגנט באחידות לאורך הציר שלו,
+      $\vec M = M\hat z$ עם $M = 9.0\cdot10^{5}\,\text{A/m}$. אין בשום מקום זרם חופשי. "רחוק מהקצוות" פירושו שמתייחסים למוט
+      כאל ארוך מאוד ומזניחים תיקונים מסדר $a/L$.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        level: basic
+        qualitative: true
+        objectives: [OBJ-12.1-1]
+        prompt: איפה זורם הזרם הקשור של המוט?
+        choices:
+          - text: 'רק על המעטפת, כזרם משטחי $K_b = M$ שמקיף את הציר. בנפח ועל הפאות השטוחות אין זרם קשור.'
+            correct: true
+            feedback: >-
+              נכון. $\vec J_b = \nabla\times\vec M = 0$ כי $\vec M$ אחיד. על המעטפת $\hat n = \hat s$ ו-$\vec K_b = M\hat z\times\hat s = M\hat\varphi$;
+              על הפאות $\hat n = \pm\hat z$, מקביל ל-$\vec M$, ו-$\vec K_b = 0$.
+          - text: 'אין זרם קשור, כי המגנטיזציה אחידה.'
+            feedback: 'בנפח אין, אבל על המעטפת $\vec M$ נקטע, והזרמים האטומיים לא מתבטלים: נשאר $\vec M\times\hat n$.'
+            misconception: MC-12-uniform-m-no-current
+          - text: 'על המעטפת ועל שתי הפאות השטוחות, $K_b = M$ בכל מקום.'
+            feedback: 'על הפאות $\hat n$ מקביל ל-$\vec M$, והמכפלה הווקטורית מתאפסת.'
+          - text: 'בכל הנפח, בצפיפות $J_b = M/a$.'
+            feedback: 'צפיפות זרם בנפח היא הרוטור של $\vec M$, וכש-$\vec M$ קבוע כל הנגזרות שלו אפס.'
+        hints:
+          - 'חשבו $\nabla\times\vec M$ בנפח, ו-$\vec M\times\hat n$ על כל חלק של פני השטח.'
+
+      - label: ב
+        type: numeric
+        points: 4
+        level: mid
+        objectives: [OBJ-12.1-1]
+        prompt: מה הזרם הקשור הכולל שמקיף את הציר על כל המעטפת, לאורך כל המוט?
+        answer: 9.0e4
+        unit: A
+        correctFeedback: >-
+          נכון. זרם משטחי של $M$ אמפר לכל מטר אורך, על אורך $L$: $I_b = ML = 9.0\cdot10^{5}\cdot0.10 = 9.0\cdot10^{4}\,\text{A}$.
+          סליל באותו גודל היה צריך $9.0\cdot10^{4}$ אמפר־כריכות כדי ליצור אותו שדה בפנים.
+        wrongFeedback: 'הזרם המשטחי $K_b$ הוא זרם ליחידת אורך **בניצב לכיוון הזרימה**. כאן הזרם מקיף את הציר, ואורך החתך הוא לאורך הציר.'
+        commonWrong:
+          - value: 9000
+            feedback: 'כפלתם ברדיוס $a$. הזרם מקיף את הציר, ולכן סופרים אותו לאורך הציר: $K_b\cdot L$.'
+          - value: 5.65e4
+            feedback: 'כפלתם בהיקף $2\pi a$, כלומר לאורך כיוון הזרימה. זרם משטחי כופלים ברוחב שבניצב לזרימה, כאן $L$.'
+        hints:
+          - '$K_b$ נמדד באמפר למטר. איזה אורך ניצב לכיוון שבו הזרם זורם?'
+
+      - label: ג
+        type: open
+        points: 8
+        level: bagrut
+        objectives: [OBJ-12.2-1, OBJ-12.2-2, OBJ-12.1-2]
+        prompt: >-
+          (1) מצאו את $\vec B$ ואת $\vec H$ בתוך המוט, רחוק מהקצוות.
+
+          (2) הראו, בעזרת סופרפוזיציה של שני מוטות חצי־אינסופיים, שבמרכז הפאה השטוחה $B = \tfrac12\mu_0M$. מצאו את $\vec H$ ממש
+          בתוך הפאה וממש מחוץ לה, ובדקו אילו רכיבים רציפים.
+
+          (3) אין במוט זרם חופשי, ובכל זאת $\vec H \ne 0$ ליד הקצה. הסבירו. השוו לסליל ארוך עם $nI = M$, ובדקו יחידות.
+        hints:
+          - 'מוט ארוך ממוגנט אחיד שקול לסליל עם זרם משטחי $M$.'
+          - 'בכל נקודה $\vec H = \vec B/\mu_0 - \vec M$, ומחוץ למוט $\vec M = 0$.'
+        solution:
+          - { kind: law, text: 'המוט שקול לזרם משטחי קשור $\vec K_b = M\hat\varphi$ על המעטפת, ו-$\vec H = \vec B/\mu_0 - \vec M$ עם $\vec M = 0$ בחוץ. ציר $z$ בכיוון $\vec M$, והנורמל של הפאה העליונה $+\hat z$.' }
+          - { kind: manipulation, text: 'רחוק מהקצוות: סליל ארוך עם זרם משטחי $M$ נותן $\vec B = \mu_0M\hat z$ בפנים ואפס בחוץ, ולכן $\vec H = \mu_0M\hat z/\mu_0 - M\hat z = 0$.' }
+          - { kind: manipulation, text: 'בקצה: שני מוטות חצי־אינסופיים שמוצמדים בפאות הם מוט אינסופי. מסימטריה כל אחד תורם בנקודת המגע אותו שדה, ולכן כל אחד $\tfrac12\mu_0M$. ממש בתוך הפאה $\vec H = \tfrac12M\hat z - M\hat z = -\tfrac12M\hat z$, ממש מחוץ לה $\vec H = \tfrac12M\hat z$. $B_z$ רציף ($B_\perp$), ו-$H_z$ קופץ ב-$M$: הפאה היא "מקור" של $\vec H$, $\nabla\cdot\vec H = -\nabla\cdot\vec M$.' }
+          - { kind: manipulation, text: 'חוק אמפר עבור $\vec H$ קובע רק את הרוטור, $\nabla\times\vec H = 0$. הדיברגנץ שלו שונה מאפס בפאות, שם $\vec M$ נקטע, ולכן $\vec H$ לא חייב להתאפס. בסליל עם $nI = M$ ו-$\vec M = 0$: אותו $\vec B = \mu_0M\hat z$, אבל $\vec H = nI\,\hat z$. אותו $\vec B$, $\vec H$ שונה לגמרי.' }
+          - { kind: limit, text: 'במוט אינסופי אין קצוות ואין מקורות, ו-$\vec H = 0$ בכל מקום. כש-$M \to 0$ כל השדות מתאפסים. בכל מקרה $\vec H$ בתוך המגנט ליד הקצה הפוך ל-$\vec M$, ולכן הוא נוטה להחליש את המגנטיזציה.' }
+          - { kind: units, text: '$\mu_0M$ ביחידות $\text{T}\cdot\text{m/A}\cdot\text{A/m} = \text{T}$; $\vec H$ ו-$\vec M$ ביחידות $\text{A/m}$.' }
+          - { kind: substitution, text: '$\mu_0M = 4\pi\cdot10^{-7}\cdot9.0\cdot10^{5} = 1.13\,\text{T}$, בקצה $0.565\,\text{T}$; $H_z = \mp4.5\cdot10^{5}\,\text{A/m}$ בתוך הפאה ומחוצה לה.' }
+          - { kind: result, text: 'רחוק מהקצוות $\vec B = \mu_0\vec M$ ($1.13\,\text{T}$) ו-$\vec H = 0$. במרכז הפאה $\vec B = \tfrac12\mu_0\vec M$ ($0.565\,\text{T}$) משני הצדדים, ו-$\vec H = -\tfrac12\vec M$ בפנים, $+\tfrac12\vec M$ בחוץ.' }
+        rubric:
+          - text: 'מצאתי $\vec B = \mu_0\vec M$ ו-$\vec H = 0$ רחוק מהקצוות, מהזרם הקשור על המעטפת.'
+          - text: 'הראיתי בסופרפוזיציה ש-$B = \tfrac12\mu_0M$ בקצה, ומצאתי $\vec H = -\tfrac12\vec M$ בפנים ו-$+\tfrac12\vec M$ בחוץ.'
+          - text: 'קבעתי ש-$B_\perp$ רציף על הפאה ו-$H_\perp$ קופץ ב-$M$.'
+          - text: 'הסברתי ש-$\vec H$ שונה מאפס כי הדיברגנץ שלו שונה מאפס, והשוויתי לסליל עם $nI = M$.'
+
+      - label: ד
+        type: open
+        points: 9
+        level: bagrut
+        objectives: [OBJ-12.4-1, OBJ-12.1-2]
+        prompt: >-
+          קודחים באמצע המוט, רחוק מהקצוות, חלל ריק קטן. מצאו את $\vec B$ ואת $\vec H$ במרכז החלל כשהוא:
+
+          (1) דסקה דקה שהפאות שלה ניצבות לציר;
+
+          (2) מחט דקה לאורך הציר;
+
+          (3) כדור קטן. השתמשו בכך שבתוך כדור ממוגנט אחיד $\vec B = \tfrac23\mu_0\vec M$.
+
+          בדקו את התוצאות בגבולות ובדקו יחידות.
+        hints:
+          - 'בדסקה ובמחט השתמשו בתנאי השפה: איזה רכיב רציף על הפאות של הדסקה, ואיזה על הדפנות של המחט?'
+          - 'חלל כדורי = המוט השלם ועוד כדור עם מגנטיזציה $-\vec M$ באותו מקום.'
+        solution:
+          - { kind: law, text: 'תנאי השפה בלי זרם חופשי: $B_\perp$ ו-$H_\parallel$ רציפים. מחוץ לחלל, רחוק מהקצוות, $\vec B = \mu_0\vec M$ ו-$\vec H = 0$ (חלק ג). בתוך החלל $\vec M = 0$, ולכן $\vec B = \mu_0\vec H$.' }
+          - { kind: manipulation, text: 'דסקה: השדה ניצב לפאות שלה, ו-$B_\perp$ רציף: $\vec B = \mu_0\vec M$, ו-$\vec H = \vec B/\mu_0 = \vec M$.' }
+          - { kind: manipulation, text: 'מחט: השדה מקביל לדפנות שלה, ו-$H_\parallel$ רציף: $\vec H = 0$, ולכן $\vec B = 0$.' }
+          - { kind: manipulation, text: 'כדור: המוט עם החלל = המוט השלם ($\vec B = \mu_0\vec M$) ועוד כדור עם מגנטיזציה $-\vec M$, שהשדה בתוכו $-\tfrac23\mu_0\vec M$. יחד $\vec B = \tfrac13\mu_0\vec M$, ו-$\vec H = \tfrac13\vec M$.' }
+          - { kind: limit, text: 'הכדור נמצא בין שני הגבולות של צורת החלל: חלל שמשתטח לדסקה ניצבת נותן $\mu_0M$, וחלל שמתארך למחט נותן אפס; $\tfrac13\mu_0M$ ביניהם. בכל המקרים $M \to 0$ נותן אפס.' }
+          - { kind: units, text: '$\mu_0M$ בטסלה, ו-$\vec H = \vec B/\mu_0$ ב-$\text{A/m}$, כמו $\vec M$.' }
+          - { kind: substitution, text: 'דסקה $1.13\,\text{T}$ ($H = 9.0\cdot10^{5}\,\text{A/m}$), מחט $0$, כדור $0.377\,\text{T}$ ($H = 3.0\cdot10^{5}\,\text{A/m}$), כולם בכיוון $\vec M$.' }
+          - { kind: result, text: 'דסקה: $\vec B = \mu_0\vec M$, $\vec H = \vec M$. מחט: $\vec B = \vec H = 0$. כדור: $\vec B = \tfrac13\mu_0\vec M$, $\vec H = \tfrac13\vec M$.' }
+        rubric:
+          - text: 'השתמשתי ברציפות של $B_\perp$ לדסקה ושל $H_\parallel$ למחט, עם $\vec H = 0$ ו-$\vec B = \mu_0\vec M$ בחומר.'
+          - text: 'מצאתי לכדור $\vec B = \tfrac13\mu_0\vec M$ בסופרפוזיציה עם כדור של $-\vec M$.'
+          - text: 'מצאתי את $\vec H$ בכל חלל מ-$\vec B/\mu_0$.'
+          - text: 'בדקתי שתוצאת הכדור נמצאת בין המחט לדסקה, ובדקתי יחידות.'
+
+  # ------------------------------------------------------------ 2: a straight wire inside a magnetic sleeve
+  - id: Q-12-bagrut-2
+    type: bagrut
+    title: תיל בתוך שרוול מגנטי
+    prompt: >-
+      תיל ישר, ארוך ודק נושא זרם חופשי $I = 20\,\text{A}$ בכיוון $+\hat z$ (החוצה מהדף). סביבו, באותו ציר, שרוול עבה של
+      חומר מגנטי ליניארי עם $\mu_r = 50$ (ערך מייצג שנתון לבעיה), ברדיוס פנימי $a = 1.0\,\text{cm}$ וברדיוס חיצוני
+      $b = 3.0\,\text{cm}$. אין זרמים חופשיים אחרים. $s$ הוא המרחק מהציר.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        level: basic
+        objectives: [OBJ-12.2-1]
+        prompt: 'מה גודל $H$ בתוך השרוול, במרחק $s = 2.0\,\text{cm}$ מהציר?'
+        answer: 159
+        unit: A/m
+        correctFeedback: >-
+          נכון. מסימטריה $\vec H = H(s)\hat\varphi$, וחוק אמפר עבור $\vec H$ על מעגל ברדיוס $s$ מקיף רק את הזרם החופשי
+          $I$: $H = \dfrac{I}{2\pi s} = \dfrac{20}{2\pi\cdot0.020} = 159\,\text{A/m}$, בדיוק כמו בלי השרוול.
+        wrongFeedback: 'איזה זרם נכנס לחוק אמפר עבור $\vec H$? ומה אורך המעגל ברדיוס $s$?'
+        commonWrong:
+          - value: 7960
+            feedback: 'כפלתם ב-$\mu_r$. החומר משפיע על $\vec B$, אבל $\vec H$ כאן נקבע מהזרם החופשי והסימטריה בלבד.'
+            misconception: MC-12-ampere-h-all-current
+          - value: 1.59
+            feedback: 'הצבתם $s = 2$, בסנטימטרים. ב-SI, $s = 0.020\,\text{m}$.'
+          - value: 0.01
+            feedback: 'זה $B = \mu_0\mu_rH$, בטסלה. השאלה שואלת על $H$, ביחידות $\text{A/m}$.'
+        hints:
+          - '$\oint\vec H\cdot d\vec l = H\cdot2\pi s = I_{\text{free,enc}}$.'
+
+      - label: ב
+        type: mc
+        points: 4
+        level: mid
+        qualitative: true
+        objectives: [OBJ-12.1-1, OBJ-12.2-1]
+        prompt: איפה זורמים הזרמים הקשורים של השרוול, ובאיזה כיוון?
+        choices:
+          - text: 'על הדופן הפנימית, $s = a$, בכיוון $+\hat z$ כמו $I$; על הדופן החיצונית, $s = b$, בכיוון $-\hat z$. בנפח אין זרם קשור.'
+            correct: true
+            feedback: >-
+              נכון. $\vec M = \chi_mH\hat\varphi = \dfrac{\chi_mI}{2\pi s}\hat\varphi$, ו-$\nabla\times\vec M = \dfrac1s\dfrac{d(sM_\varphi)}{ds}\hat z = 0$
+              כי $sM_\varphi$ קבוע. על הדופן הפנימית $\hat n = -\hat s$ ו-$\vec K_b = M\hat\varphi\times(-\hat s) = +M\hat z$; על החיצונית
+              $\hat n = +\hat s$ ו-$\vec K_b = -M\hat z$.
+          - text: 'על הדופן הפנימית בכיוון $-\hat z$, נגד $I$, כי החומר מתנגד לשדה; ועל החיצונית בכיוון $+\hat z$.'
+            feedback: >-
+              זה מה שהיה קורה בחומר **דיאמגנטי**, $\chi_m \lt 0$. כאן $\chi_m = 49 \gt 0$: $\vec M$ בכיוון $\vec H$, והזרם הקשור
+              הפנימי מחזק את $I$.
+          - text: 'אין זרם קשור, כי בשרוול עצמו לא זורם זרם.'
+            feedback: >-
+              לא זורם בו זרם **חופשי**. השרוול ממוגנט, והמגנטיזציה שלו נקטעת בשתי הדפנות, ושם יש זרם משטחי קשור, $\vec M\times\hat n$.
+            misconception: MC-12-bound-current-fictitious
+          - text: 'בכל הנפח, בכיוון $+\hat z$, כי $M$ משתנה עם $s$.'
+            feedback: 'בדקו את הרוטור בקואורדינטות גליליות: $\left(\nabla\times\vec M\right)_z = \dfrac1s\dfrac{d(sM_\varphi)}{ds}$, ו-$sM_\varphi$ קבוע.'
+        hints:
+          - 'מה הכיוון של $\hat n$, הנורמל החיצוני של החומר, על הדופן הפנימית?'
+
+      - label: ג
+        type: open
+        points: 8
+        level: bagrut
+        objectives: [OBJ-12.2-1, OBJ-12.1-1]
+        prompt: >-
+          (1) מצאו את $B(s)$ ואת $M(s)$ בשלושת האזורים: $s \lt a$, $a \lt s \lt b$ ו-$s \gt b$.
+
+          (2) חשבו את הזרם הקשור הכולל על כל אחת משתי הדפנות, והראו ש-$\oint\vec B\cdot d\vec l = \mu_0\left(I_{\text{free}} + I_{\text{bound}}\right)$ נותן
+          את אותו $B$.
+
+          (3) בדקו את התוצאות בגבול $\mu_r \to 1$ ובדקו יחידות. חשבו את $B$ ב-$s = 2.0\,\text{cm}$ ואת הזרם הקשור על הדופן
+          הפנימית.
+        hints:
+          - 'מחלק א, $H = I/(2\pi s)$ בכל מקום. מה $\mu$ בכל אזור?'
+        solution:
+          - { kind: law, text: 'חוק אמפר עבור $\vec H$ עם הזרם החופשי בלבד, ובחומר ליניארי $\vec B = \mu_0\mu_r\vec H$, $\vec M = \chi_m\vec H$ עם $\chi_m = \mu_r - 1$. כיוון $\hat\varphi$ לפי כלל יד ימין סביב $+\hat z$.' }
+          - { kind: manipulation, text: '$H = \dfrac{I}{2\pi s}$ בכל האזורים. לכן $B = \dfrac{\mu_0I}{2\pi s}$ ו-$M = 0$ ב-$s \lt a$ וב-$s \gt b$, ו-$B = \dfrac{\mu_0\mu_rI}{2\pi s}$, $M = \dfrac{\chi_mI}{2\pi s}$ בשרוול.' }
+          - { kind: manipulation, text: 'הזרם הקשור: על $s = a$, $K_b = M(a) = \dfrac{\chi_mI}{2\pi a}$ בכיוון $+\hat z$, ובסך הכול $K_b\cdot2\pi a = \chi_mI$. על $s = b$ באותו אופן $\chi_mI$ בכיוון $-\hat z$. בתוך השרוול, מעגל ברדיוס $s$ מקיף $I + \chi_mI = \mu_rI$, ולכן $B = \mu_0\mu_rI/(2\pi s)$; מחוץ לשרוול שני הזרמים הקשורים מתבטלים.' }
+          - { kind: limit, text: 'כש-$\mu_r \to 1$: $\chi_m \to 0$, הזרמים הקשורים נעלמים, ו-$B = \mu_0I/(2\pi s)$ בכל מקום, התיל לבדו. וב-$s \gt b$ השדה זהה לשדה של התיל בלי שרוול לכל $\mu_r$: השרוול לא ממסך את התיל ולא מגביר את השדה בחוץ.' }
+          - { kind: units, text: '$\mu_0I/(2\pi s)$ ביחידות $\text{T}\cdot\text{m/A}\cdot\text{A/m} = \text{T}$; $M$ ו-$H$ ב-$\text{A/m}$; $\chi_mI$ באמפר.' }
+          - { kind: substitution, text: 'ב-$s = 2.0\,\text{cm}$: $B = 4\pi\cdot10^{-7}\cdot50\cdot159 = 0.0100\,\text{T}$, $M = 49\cdot159 = 7.80\cdot10^{3}\,\text{A/m}$. הזרם הקשור על הדופן הפנימית $\chi_mI = 49\cdot20 = 980\,\text{A}$.' }
+          - { kind: result, text: '$B = \mu_0I/(2\pi s)$ מחוץ לשרוול ו-$\mu_0\mu_rI/(2\pi s)$ בתוכו ($0.0100\,\text{T}$ ב-$2.0\,\text{cm}$). זרם קשור $+980\,\text{A}$ על הדופן הפנימית ו-$-980\,\text{A}$ על החיצונית.' }
+        rubric:
+          - text: 'מצאתי $B$ ו-$M$ בשלושת האזורים מ-$H = I/(2\pi s)$.'
+          - text: 'חישבתי זרם קשור $\chi_mI$ על כל דופן, עם הכיוונים הנכונים.'
+          - text: 'הראיתי שחוק אמפר עבור $\vec B$ עם הזרם הכולל נותן אותו שדה.'
+          - text: 'בדקתי את הגבול $\mu_r \to 1$ ואת היחידות, וחישבתי $0.0100\,\text{T}$ ו-$980\,\text{A}$.'
+
+      - label: ד
+        type: open
+        points: 9
+        level: bagrut
+        standalone: false
+        objectives: [OBJ-12.4-1, OBJ-12.2-2]
+        prompt: >-
+          (1) על הדופן החיצונית, $s = b$, הראו ש-$H_\parallel$ רציף ושהקפיצה ב-$B_\parallel$ שווה ל-$\mu_0K_b$. חשבו את $B$
+          ממש בפנים וממש בחוץ.
+
+          (2) מצאו ביטוי לשטף המגנטי ליחידת אורך דרך השרוול, דרך מלבן במישור שמכיל את הציר, מ-$s = a$ עד $s = b$.
+
+          (3) בדקו את הביטוי בגבולות $b \to a$ ו-$\mu_r \to 1$, ובדקו יחידות. חשבו את השטף ליחידת אורך.
+        hints:
+          - 'על הדופן אין זרם חופשי, ולכן $H_\varphi$ זהה משני צדיה.'
+          - '$\Phi/\ell = \displaystyle\int_a^b B(s)\,ds$.'
+        solution:
+          - { kind: law, text: 'תנאי השפה בלי זרם חופשי: $H_\parallel$ רציף. בחוק אמפר עבור $\vec B$, הקפיצה ב-$B_\parallel$ היא $\mu_0K$, עם $K$ הזרם המשטחי הכולל, כאן הקשור. השטף: $\Phi = \int\vec B\cdot d\vec A$ עם הנורמל $\hat\varphi$.' }
+          - { kind: manipulation, text: 'על $s = b$ השדה משיק לדופן, $\hat\varphi$. $H_\varphi = I/(2\pi b)$ משני הצדדים. $B$ בפנים $\mu_0\mu_rI/(2\pi b)$, בחוץ $\mu_0I/(2\pi b)$, וההפרש $\mu_0\chi_mI/(2\pi b) = \mu_0K_b(b)$.' }
+          - { kind: manipulation, text: 'שטף ליחידת אורך: $$\frac{\Phi}{\ell} = \int_a^b\frac{\mu_0\mu_rI}{2\pi s}\,ds = \frac{\mu_0\mu_rI}{2\pi}\ln\frac ba$$' }
+          - { kind: limit, text: 'כש-$b \to a$: $\ln(b/a) \to 0$ והשטף מתאפס, אין שרוול. כש-$\mu_r \to 1$: $\dfrac{\mu_0I}{2\pi}\ln\dfrac ba$, השטף של תיל בריק דרך אותו מלבן. השרוול מגדיל את השטף שעובר בתוכו פי $\mu_r$.' }
+          - { kind: units, text: '$\mu_0I$ ביחידות $\text{T}\cdot\text{m}$, והלוגריתם חסר ממדים: $\text{T}\cdot\text{m} = \text{Wb/m}$, שטף ליחידת אורך.' }
+          - { kind: substitution, text: 'על $s = b$: $B_{\text{in}} = \dfrac{4\pi\cdot10^{-7}\cdot50\cdot20}{2\pi\cdot0.030} = 6.67\cdot10^{-3}\,\text{T}$, $B_{\text{out}} = 1.33\cdot10^{-4}\,\text{T}$. השטף: $\dfrac{4\pi\cdot10^{-7}\cdot50\cdot20}{2\pi}\ln3 = 2.20\cdot10^{-4}\,\text{Wb/m}$.' }
+          - { kind: result, text: '$H_\parallel$ רציף ו-$B_\parallel$ קופץ פי $\mu_r$, מ-$6.67\cdot10^{-3}\,\text{T}$ ל-$1.33\cdot10^{-4}\,\text{T}$. $\Phi/\ell = \dfrac{\mu_0\mu_rI}{2\pi}\ln\dfrac ba = 2.20\cdot10^{-4}\,\text{Wb/m}$.' }
+        rubric:
+          - text: 'הראיתי ש-$H_\parallel$ רציף על $s = b$ ושהקפיצה ב-$B_\parallel$ היא $\mu_0K_b$.'
+          - text: 'חישבתי $B$ ממש בפנים וממש בחוץ.'
+          - text: 'מצאתי $\Phi/\ell = \mu_0\mu_rI\ln(b/a)/(2\pi)$.'
+          - text: 'בדקתי את הגבולות $b \to a$ ו-$\mu_r \to 1$ ואת היחידות, וחישבתי $2.20\cdot10^{-4}\,\text{Wb/m}$.'
+
+  # ------------------------------------------------------------ 3: a toroid with an air gap, linear and with hysteresis
+  - id: Q-12-bagrut-3
+    type: bagrut
+    title: טורואיד עם ליבת ברזל ומרווח אוויר
+    prompt: >-
+      טורואיד עם $N = 200$ כריכות נושא זרם $I = 0.50\,\text{A}$. הליבה טבעת ברזל עם חתך קטן, שאורך המסלול הממוצע בה
+      $L = 0.50\,\text{m}$. בחלקים ב ו-ג התייחסו לברזל כאל חומר ליניארי עם $\mu_r = 1500$ (ערך מייצג של השיפוע של עקומת
+      המגנוט בתחום הזה). בחלקים ג ו-ד חותכים בטבעת מרווח אוויר ברוחב $g = 1.0\,\text{mm}$, כך שאורך המסלול בברזל
+      $L_i = L - g$. הזניחו את התפשטות השדה בשולי המרווח.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        level: basic
+        qualitative: true
+        objectives: [OBJ-12.4-1]
+        prompt: איך משתווים $B$ במרווח האוויר ו-$B$ בברזל שליד המרווח?
+        choices:
+          - text: 'הם שווים, כי השדה ניצב לפאות המרווח ו-$B_\perp$ רציף.'
+            correct: true
+            feedback: >-
+              נכון. קווי השדה עוברים לאורך הטבעת, ניצב לפאות של המרווח. $\nabla\cdot\vec B = 0$ אומר ש-$B_\perp$ רציף, ולכן
+              אותו $B$ בברזל ובאוויר. מה שקופץ הוא $H$: במרווח הוא גדול פי $\mu_r$.
+          - text: 'במרווח $B$ קטן פי $\mu_r$, כי $H$ זהה בברזל ובאוויר, ובאוויר $B = \mu_0H$.'
+            feedback: '$H$ אינו זהה: בכיוון הניצב לפאות רציף $B$, לא $H$. לכן $H$ במרווח גדול פי $\mu_r$, ו-$B$ שווה.'
+            misconception: MC-12-gap-h-equals-iron
+          - text: 'במרווח $B$ גדול פי $\mu_r$, כי השדה "נדחס" לאוויר.'
+            feedback: 'השטף עובר דרך אותו חתך בברזל ובמרווח, ו-$B_\perp$ רציף. אין דחיסה; $H$ הוא שגדל במרווח.'
+          - text: '$B$ במרווח אפס, כי האוויר לא מגנטי.'
+            feedback: 'שדה מגנטי קיים באוויר ובריק; רק $\vec M = 0$ שם. השטף שיוצא מפאה אחת של הברזל נכנס לפאה השנייה.'
+        hints:
+          - 'מה הכיוון של השדה ביחס לפאות המרווח, ואיזה רכיב רציף?'
+
+      - label: ב
+        type: numeric
+        points: 4
+        level: mid
+        objectives: [OBJ-12.2-2]
+        prompt: 'לפני שחותכים את המרווח, כשהטבעת סגורה: מה גודל $B$ בברזל?'
+        answer: 0.377
+        unit: T
+        correctFeedback: >-
+          נכון. חוק אמפר עבור $\vec H$ לאורך הטבעת: $HL = NI$, ולכן $H = 200\,\text{A/m}$, ו-$B = \mu_0\mu_rH = 4\pi\cdot10^{-7}\cdot1500\cdot200 = 0.377\,\text{T}$.
+        wrongFeedback: 'מצאו את $H$ מ-$\oint\vec H\cdot d\vec l = NI$ לאורך המסלול באורך $L$, ואחר כך $B = \mu_0\mu_rH$.'
+        commonWrong:
+          - value: 2.51e-4
+            feedback: 'זה הטורואיד בלי ברזל, $\mu_0NI/L$. הברזל מגדיל את $B$ פי $\mu_r$.'
+            misconception: MC-12-bound-current-fictitious
+          - value: 0.06
+            feedback: '$L$ הוא כבר אורך המסלול, ההיקף. חילקתם ב-$2\pi L$ כאילו $L$ הוא רדיוס.'
+          - value: 200
+            feedback: 'זה $H$, ב-$\text{A/m}$. כפלו ב-$\mu_0\mu_r$ כדי לקבל $B$ בטסלה.'
+        hints:
+          - '$\oint\vec H\cdot d\vec l = HL = NI$.'
+
+      - label: ג
+        type: open
+        points: 9
+        level: bagrut
+        objectives: [OBJ-12.4-2, OBJ-12.2-1]
+        prompt: >-
+          חותכים את המרווח, והזרם לא משתנה.
+
+          (1) מצאו ביטוי ל-$B$ במרווח בעזרת $N$, $I$, $g$, $L_i$ ו-$\mu_r$, ואת $H$ בברזל ובמרווח.
+
+          (2) בדקו את הביטוי בגבולות $g \to 0$ ו-$\mu_r \to \infty$, ובדקו יחידות.
+
+          (3) חשבו את $B$, וקבעו איזה חלק מה-$NI$ "נופל" על המרווח.
+        hints:
+          - 'חוק אמפר עבור $\vec H$ על המסלול: קטע בברזל וקטע במרווח, עם אותו $B$ בשניהם.'
+        solution:
+          - { kind: law, text: 'חוק אמפר עבור $\vec H$ לאורך המסלול, $\oint\vec H\cdot d\vec l = NI$, ותנאי השפה על פאות המרווח: $B_\perp$ רציף, כך ש-$B$ זהה בברזל ובמרווח (בלי השוליים).' }
+          - { kind: manipulation, text: 'בברזל $H_i = \dfrac{B}{\mu_0\mu_r}$, במרווח $H_g = \dfrac{B}{\mu_0}$. לכן $\dfrac{B}{\mu_0}g + \dfrac{B}{\mu_0\mu_r}L_i = NI$, ו- $$B = \frac{\mu_0NI}{g + L_i/\mu_r}$$' }
+          - { kind: limit, text: 'כש-$g \to 0$: $B \to \mu_0\mu_rNI/L$, התוצאה של חלק ב. כש-$\mu_r \to \infty$: $B \to \mu_0NI/g$, כל ה-$NI$ על המרווח, כאילו הברזל מוליך מושלם של שטף. המרווח שקול לקטע ברזל באורך $\mu_rg$.' }
+          - { kind: units, text: '$\mu_0NI$ ביחידות $\text{T}\cdot\text{m/A}\cdot\text{A} = \text{T}\cdot\text{m}$, והמכנה במטרים, ולכן $B$ בטסלה.' }
+          - { kind: substitution, text: '$L_i/\mu_r = 0.499/1500 = 3.33\cdot10^{-4}\,\text{m}$. $B = \dfrac{4\pi\cdot10^{-7}\cdot200\cdot0.50}{1.0\cdot10^{-3} + 3.33\cdot10^{-4}} = 0.0943\,\text{T}$. $H_g = B/\mu_0 = 7.50\cdot10^{4}\,\text{A/m}$, $H_i = 50.0\,\text{A/m}$. על המרווח $H_gg/(NI) = 75/100 = 75\%$.' }
+          - { kind: result, text: '$B = \dfrac{\mu_0NI}{g + L_i/\mu_r} = 0.0943\,\text{T}$, פי 4 פחות מבלי המרווח; 75% מה-$NI$ על מילימטר האוויר.' }
+        rubric:
+          - text: 'כתבתי חוק אמפר עבור $\vec H$ כסכום של שני קטעים, עם $B$ רציף על פאות המרווח.'
+          - text: 'קיבלתי $B = \mu_0NI/(g + L_i/\mu_r)$.'
+          - text: 'בדקתי את הגבולות $g \to 0$ (חלק ב) ו-$\mu_r \to \infty$, ואת היחידות.'
+          - text: 'חישבתי $B \approx 0.094\,\text{T}$ ומצאתי שכ-75% מה-$NI$ על המרווח.'
+
+      - label: ד
+        type: open
+        points: 8
+        level: bagrut
+        standalone: false
+        objectives: [OBJ-12.3-2, OBJ-12.4-2]
+        prompt: >-
+          ברזל אמיתי אינו ליניארי. מגנטים את הטבעת עם המרווח עד רוויה ומכבים את הזרם. ברביע השני של לולאת ההיסטרזיס
+          ($H \lt 0$, $B \gt 0$) קרבו את הענף בקו ישר מ-$(0, B_r)$ ל-$(-H_c, 0)$: $B = B_r\left(1 + H/H_c\right)$.
+
+          (1) מחוק אמפר עבור $\vec H$ בלי זרם, מצאו את הקשר בין $H$ בברזל ל-$B$, ומצאו ביטוי ל-$B$ שנשאר במרווח.
+
+          (2) בדקו את הביטוי בגבולות $g \to 0$ ו-$H_c \to \infty$, ובדקו יחידות.
+
+          (3) חשבו את $B$ במרווח לשני חומרים עם $B_r = 1.2\,\text{T}$: ברזל רך, $H_c = 50\,\text{A/m}$, וסגסוגת למגנט קבוע,
+          $H_c = 5.0\cdot10^{4}\,\text{A/m}$. הסבירו מה ההבדל אומר על בחירת חומר למגנט קבוע עם מרווח.
+        hints:
+          - 'בלי זרם, $H_gg + H_iL_i = 0$, ו-$H_g = B/\mu_0$. לאיזה סימן של $H_i$ זה מוביל?'
+          - 'הציבו את $H_i$ בקו הישר של הלולאה ופתרו עבור $B$.'
+        solution:
+          - { kind: law, text: 'חוק אמפר עבור $\vec H$ בלי זרם חופשי: $H_gg + H_iL_i = 0$. $B_\perp$ רציף על פאות המרווח, ולכן $H_g = B/\mu_0$ עם אותו $B$ כמו בברזל. הברזל נמצא על הענף $B = B_r(1 + H_i/H_c)$.' }
+          - { kind: manipulation, text: 'מחוק אמפר $H_i = -\dfrac{Bg}{\mu_0L_i}$: שלילי, הפוך ל-$\vec B$. המרווח "מנסה" למחוק את המגנטיזציה של הברזל. מציבים בקו: $B = B_r\left(1 - \dfrac{Bg}{\mu_0L_iH_c}\right)$, ולכן $$B = \frac{B_r}{1 + \dfrac{B_rg}{\mu_0H_cL_i}}$$' }
+          - { kind: limit, text: 'כש-$g \to 0$: $B \to B_r$, הטבעת הסגורה שומרת על כל המגנטיות השארית. כש-$H_c \to \infty$: $B \to B_r$, חומר שאי אפשר לבטל את המגנטיזציה שלו לא מושפע מהמרווח.' }
+          - { kind: units, text: '$\dfrac{B_rg}{\mu_0H_cL_i}$ ביחידות $\dfrac{\text{T}\cdot\text{m}}{\text{T}\cdot\text{m/A}\cdot\text{A/m}\cdot\text{m}} = 1$: חסר ממדים, כמו שצריך.' }
+          - { kind: substitution, text: '$\dfrac{g}{\mu_0L_i} = \dfrac{1.0\cdot10^{-3}}{4\pi\cdot10^{-7}\cdot0.499} = 1595\,\text{A/m}$ לכל טסלה. ברזל רך: $B = \dfrac{1.2}{1 + 1.2\cdot1595/50} = 0.0306\,\text{T}$ ($H_i = -48.7\,\text{A/m}$). סגסוגת: $B = \dfrac{1.2}{1 + 1.2\cdot1595/5.0\cdot10^{4}} = 1.16\,\text{T}$ ($H_i = -1.84\cdot10^{3}\,\text{A/m}$).' }
+          - { kind: result, text: '$B = \dfrac{B_r}{1 + B_rg/(\mu_0H_cL_i)}$: בברזל רך נשאר רק $0.031\,\text{T}$, כ-3% מ-$B_r$, ובסגסוגת $1.16\,\text{T}$, 96%. מגנט קבוע עם מרווח, כמו בכל מנוע או רמקול, חייב שדה כופה גדול, כי המרווח עצמו יוצר בברזל $H$ הפוך.' }
+        rubric:
+          - text: 'מצאתי מחוק אמפר בלי זרם ש-$H_i = -Bg/(\mu_0L_i)$, הפוך ל-$\vec B$.'
+          - text: 'פתרתי עם הקו הישר של הלולאה וקיבלתי $B = B_r/(1 + B_rg/(\mu_0H_cL_i))$.'
+          - text: 'בדקתי את הגבולות $g \to 0$ ו-$H_c \to \infty$ ושהמנה חסרת ממדים.'
+          - text: 'חישבתי כ-$0.031\,\text{T}$ לברזל רך וכ-$1.16\,\text{T}$ לסגסוגת, והסברתי למה מגנט קבוע צריך $H_c$ גדול.'
+
+  # ------------------------------------------------------------ 4: a sphere magnetized to saturation
+  - id: Q-12-bagrut-4
+    type: bagrut
+    title: כדור ברזל ממוגנט עד רוויה
+    prompt: >-
+      בברזל $n = 8.5\cdot10^{28}$ אטומים במטר מעוקב, ולכל אטום מומנט מגנטי של $2.2$ מגנטוני בוהר, עם
+      $\mu_B = 9.27\cdot10^{-24}\,\text{A}\cdot\text{m}^2$. כדור ברדיוס $R = 5.0\,\text{mm}$ ממוגנט באחידות, בכיוון $+\hat z$, כאילו
+      כל המומנטים שלו מיושרים (רוויה).
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        level: basic
+        objectives: [OBJ-12.3-1]
+        prompt: מה המגנטיזציה $M$ של הכדור?
+        answer: 1.73e6
+        unit: A/m
+        correctFeedback: >-
+          נכון. מומנט ליחידת נפח: $M = n\cdot2.2\,\mu_B = 8.5\cdot10^{28}\cdot2.2\cdot9.27\cdot10^{-24} = 1.73\cdot10^{6}\,\text{A/m}$.
+          $\mu_0M = 2.18\,\text{T}$, קרוב לשדה הרוויה של ברזל אמיתי. לשם השוואה, בחומר פראמגנטי בשדה של טסלה $M$
+          קטן ממנו פי $10^5$ ויותר.
+        wrongFeedback: 'מגנטיזציה היא מספר האטומים ליחידת נפח כפול המומנט של כל אטום.'
+        commonWrong:
+          - value: 7.88e5
+            feedback: 'השתמשתם במגנטון בוהר אחד לאטום. לכל אטום ברזל $2.2\,\mu_B$.'
+          - value: 2.18
+            feedback: 'זה $\mu_0M$, בטסלה. $M$ עצמו נמדד ב-$\text{A/m}$.'
+        hints:
+          - '$M = n\cdot m_{\text{atom}}$.'
+
+      - label: ב
+        type: mc
+        points: 4
+        level: mid
+        qualitative: true
+        objectives: [OBJ-12.3-1, OBJ-12.3-2]
+        prompt: >-
+          כדור ברזל שהתקרר מעל טמפרטורת קירי בלי שדה חיצוני אינו מגנט, אף שלכל אטום בו יש מומנט של $2.2\,\mu_B$, והמומנטים
+          של אטומים שכנים מיושרים זה עם זה. איך זה ייתכן?
+        choices:
+          - text: 'הכדור מחולק לתחומים מגנטיים, כל אחד ממוגנט כמעט עד רוויה, אבל בכיוונים שונים. הממוצע על הכדור כמעט אפס.'
+            correct: true
+            feedback: >-
+              נכון. החלוקה לתחומים מקטינה את אנרגיית השדה שמחוץ לגוף. שדה חיצוני מגדיל את התחומים שמיושרים איתו על ידי
+              הזזת הדפנות, וכשמסירים אותו, חלק מההזזות לא חוזרות: זו המגנטיות השארית.
+          - text: 'בלי שדה חיצוני התנועה התרמית מפזרת את המומנטים של כל אטום בנפרד, כמו בחומר פראמגנטי.'
+            feedback: >-
+              בטמפרטורת החדר, הרבה מתחת לטמפרטורת קירי, האינטראקציה בין שכנים מנצחת את התנועה התרמית, והמומנטים בכל
+              תחום מיושרים. אילו כל אטום היה חופשי, הברזל היה פראמגנט חלש.
+            misconception: MC-12-ferro-is-strong-para
+          - text: 'למומנטים של האטומים יש ערך רק כשיש שדה חיצוני; בלי שדה הם אפס.'
+            feedback: 'המומנט של אטום ברזל נובע מהספין של האלקטרונים שלו, והוא קיים גם בלי שדה. מה שהשדה משנה הוא הכיוונים.'
+          - text: 'הכדור כן מגנט, אבל השדה שלו חלש מכדי למדוד, כי הוא קטן.'
+            feedback: 'כדור ממוגנט עד רוויה ברדיוס $5\,\text{mm}$ יוצר ליד הקטבים שדה של יותר מטסלה, כפי שיתברר בחלק ד. אין כאן בעיה של מדידה.'
+        hints:
+          - 'מה קורה לשדה מחוץ לגוף אם כל המומנטים בו מיושרים לאותו כיוון?'
+
+      - label: ג
+        type: open
+        points: 8
+        level: bagrut
+        objectives: [OBJ-12.1-1, OBJ-12.1-2]
+        prompt: >-
+          (1) מצאו את צפיפויות הזרם הקשור של הכדור, בנפח ועל פני השטח, כפונקציה של הזווית $\theta$ מציר $z$.
+
+          (2) כל טבעת של הזרם המשטחי היא לולאה עם מומנט $dm = dI\cdot A$. סכמו אותן והראו שהמומנט המגנטי של הכדור הוא
+          $m = \tfrac43\pi R^3M$. למה זה צפוי?
+
+          (3) על הציר, רחוק מהכדור, השדה הוא שדה של דיפול, $B = \dfrac{\mu_0m}{2\pi z^3}$. בדקו יחידות וחשבו $m$ ואת $B$
+          במרחק $z = 10\,\text{cm}$ מהמרכז.
+        hints:
+          - '$\hat n = \hat r$ על פני הכדור, ו-$|\hat z\times\hat r| = \sin\theta$.'
+          - 'טבעת ברוחב $R\,d\theta$ נושאת $dI = K_bR\,d\theta$, והשטח שהיא חוסמת $\pi(R\sin\theta)^2$.'
+        solution:
+          - { kind: law, text: '$\vec J_b = \nabla\times\vec M$ ו-$\vec K_b = \vec M\times\hat n$, עם $\hat n = \hat r$ החוצה. מומנט של לולאה: זרם כפול השטח שהיא חוסמת, בכיוון לפי כלל יד ימין.' }
+          - { kind: manipulation, text: '$\vec M$ אחיד, ולכן $\vec J_b = 0$. על פני הכדור $\vec K_b = M\hat z\times\hat r = M\sin\theta\,\hat\varphi$: מרבי בקו המשווה, אפס בקטבים.' }
+          - { kind: manipulation, text: 'טבעת בין $\theta$ ל-$\theta + d\theta$: $dI = M\sin\theta\,R\,d\theta$, ושטח $\pi R^2\sin^2\theta$. $$m = \pi R^3M\int_0^\pi\sin^3\theta\,d\theta = \pi R^3M\cdot\frac43 = \frac43\pi R^3M$$ בכיוון $+\hat z$. זה צפוי: $M$ הוא מומנט ליחידת נפח, ולכן בגוף ממוגנט אחיד $m = MV$.' }
+          - { kind: limit, text: 'כש-$R \to 0$ עם $m$ קבוע, הכדור הופך לדיפול נקודתי, והשדה של דיפול מדויק בכל מרחק. ובקו המשווה, שם $\sin\theta = 1$, $K_b = M$, כמו על המעטפת של מוט ארוך.' }
+          - { kind: units, text: '$R^3M$ ביחידות $\text{m}^3\cdot\text{A/m} = \text{A}\cdot\text{m}^2$, יחידות של מומנט מגנטי. $\mu_0m/z^3$ ביחידות $\text{T}\cdot\text{m/A}\cdot\text{A}\cdot\text{m}^2/\text{m}^3 = \text{T}$.' }
+          - { kind: substitution, text: '$V = \tfrac43\pi\left(5.0\cdot10^{-3}\right)^3 = 5.24\cdot10^{-7}\,\text{m}^3$, $m = 1.73\cdot10^{6}\cdot5.24\cdot10^{-7} = 0.908\,\text{A}\cdot\text{m}^2$. $B = \dfrac{4\pi\cdot10^{-7}\cdot0.908}{2\pi\cdot0.10^3} = 1.82\cdot10^{-4}\,\text{T}$.' }
+          - { kind: result, text: '$\vec J_b = 0$, $\vec K_b = M\sin\theta\,\hat\varphi$, $m = \tfrac43\pi R^3M = 0.908\,\text{A}\cdot\text{m}^2$, ו-$B = 1.82\cdot10^{-4}\,\text{T}$ על הציר ב-$10\,\text{cm}$, כמעט פי 4 משדה כדור הארץ.' }
+        rubric:
+          - text: 'מצאתי $\vec J_b = 0$ ו-$\vec K_b = M\sin\theta\,\hat\varphi$.'
+          - text: 'סכמתי את הטבעות וקיבלתי $m = \tfrac43\pi R^3M = MV$.'
+          - text: 'בדקתי יחידות של $m$ ושל $B$.'
+          - text: 'חישבתי $m \approx 0.91\,\text{A}\cdot\text{m}^2$ ו-$B \approx 1.8\cdot10^{-4}\,\text{T}$.'
+
+      - label: ד
+        type: open
+        points: 9
+        level: bagrut
+        standalone: false
+        objectives: [OBJ-12.1-2, OBJ-12.4-1]
+        prompt: >-
+          השדה על הציר של לולאה מעגלית ברדיוס $\rho$ עם זרם $I$, במרחק $d$ ממישור הלולאה, הוא $\dfrac{\mu_0I\rho^2}{2\left(\rho^2 + d^2\right)^{3/2}}$.
+
+          (1) סכמו את הטבעות של חלק ג ומצאו את $\vec B$ במרכז הכדור. מצאו גם את $\vec H$ שם.
+
+          (2) מחוץ לכדור השדה הוא בדיוק שדה הדיפול של חלק ג. בדקו את התוצאה מול תנאי השפה בקוטב, $\theta = 0$, והשוו לשני
+          הגבולות של צורת הגוף: מוט ארוך ודסקה דקה, ממוגנטים לאורך הציר. בדקו יחידות.
+
+          (3) חשבו את $B$ ואת $H$ במרכז.
+        hints:
+          - 'במרכז, לטבעת בזווית $\theta$: $\rho = R\sin\theta$ ו-$\rho^2 + d^2 = R^2$.'
+          - 'בקוטב השדה ניצב לפני הכדור. איזה רכיב רציף שם?'
+        solution:
+          - { kind: law, text: 'סופרפוזיציה של השדות של טבעות הזרם המשטחי, $dI = M\sin\theta\,R\,d\theta$, ו-$\vec H = \vec B/\mu_0 - \vec M$. תנאי השפה: $B_\perp$ רציף.' }
+          - { kind: manipulation, text: 'במרכז, $\rho^2 + d^2 = R^2$: $$B_z = \int_0^\pi\frac{\mu_0\,M\sin\theta\,R\,d\theta\;R^2\sin^2\theta}{2R^3} = \frac{\mu_0M}{2}\int_0^\pi\sin^3\theta\,d\theta = \frac23\mu_0M$$ ולכן $\vec B = \tfrac23\mu_0\vec M$ ו-$\vec H = \tfrac23\vec M - \vec M = -\tfrac13\vec M$, הפוך ל-$\vec M$, בלי שום זרם חופשי. (השדה בפנים אחיד; סכום דומה בכל נקודה על הציר נותן אותו ערך.)' }
+          - { kind: limit, text: 'בקוטב השדה ניצב לפני הכדור. מבחוץ, שדה הדיפול בקוטב: $\dfrac{\mu_0m}{2\pi R^3} = \dfrac{\mu_0\cdot\tfrac43\pi R^3M}{2\pi R^3} = \tfrac23\mu_0M$, בדיוק השדה בפנים: $B_\perp$ רציף. וצורת הגוף: מוט ארוך נותן $\vec B = \mu_0\vec M$, $\vec H = 0$; דסקה דקה $\vec B \to 0$, $\vec H \to -\vec M$. הכדור, $\tfrac23$ ו-$-\tfrac13$, ביניהם.' }
+          - { kind: units, text: '$\mu_0M$ בטסלה; $\vec H$ ו-$\vec M$ ב-$\text{A/m}$.' }
+          - { kind: substitution, text: '$B = \tfrac23\cdot4\pi\cdot10^{-7}\cdot1.73\cdot10^{6} = 1.45\,\text{T}$, $H = -\tfrac13\cdot1.73\cdot10^{6} = -5.78\cdot10^{5}\,\text{A/m}$.' }
+          - { kind: result, text: 'במרכז $\vec B = \tfrac23\mu_0\vec M = 1.45\,\text{T}$ ב-$+\hat z$, ו-$\vec H = -\tfrac13\vec M$, $5.78\cdot10^{5}\,\text{A/m}$ ב-$-\hat z$. התוצאה רציפה עם שדה הדיפול בקוטב ונמצאת בין המוט לדסקה.' }
+        rubric:
+          - text: 'סכמתי את הטבעות וקיבלתי $\vec B = \tfrac23\mu_0\vec M$ במרכז.'
+          - text: 'מצאתי $\vec H = -\tfrac13\vec M$, והערתי שהוא הפוך ל-$\vec B$.'
+          - text: 'בדקתי ש-$B_\perp$ בקוטב שווה מבפנים ומבחוץ, $\tfrac23\mu_0M$.'
+          - text: 'השוויתי לגבולות של מוט ודסקה ובדקתי יחידות.'
+          - text: 'חישבתי $B \approx 1.45\,\text{T}$ ו-$H \approx -5.8\cdot10^{5}\,\text{A/m}$.'

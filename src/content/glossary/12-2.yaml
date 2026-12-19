@@ -1,0 +1,33 @@
+# Terms first defined in lesson 12.2. One spelling per concept, course-wide; `reject` lists spellings that must not
+# appear in course text (lint-content enforces it).
+
+- id: h-field
+  term: השדה H
+  en: the H field (auxiliary field)
+  symbol: '\vec H = \vec B/\mu_0 - \vec M'
+  unit: A/m
+  definition: שדה עזר שמוגדר H = B/μ₀ − M. הרוטור שלו הוא צפיפות הזרם החופשי בלבד, ולכן ∮H·dl = I_free,enc. הכוח על מטען נע נקבע על ידי B, לא על ידי H. H לבדו נקבע מהזרם החופשי רק כשהסימטריה מאפשרת; בגוף ממוגנט בלי זרם חופשי H יכול להיות שונה מאפס, ואף הפוך ל-B.
+  lesson: '12.2'
+
+- id: magnetic-susceptibility
+  term: סוספטיביליות מגנטית
+  en: magnetic susceptibility
+  symbol: '\chi_m'
+  definition: המקדם חסר הממדים בחומר מגנטי ליניארי, M = χ_m H. שלילי וקטן בחומר דיאמגנטי (כ-−10⁻⁵), חיובי וקטן בחומר פראמגנטי (10⁻⁵ עד 10⁻³). בחומר פרומגנטי המגנטיזציה אינה ליניארית ב-H, ו-χ_m אינו קבוע.
+  lesson: '12.2'
+
+- id: permeability
+  term: חדירות מגנטית
+  en: permeability
+  symbol: '\mu = \mu_0(1 + \chi_m)'
+  unit: T·m/A
+  definition: המקדם בחומר מגנטי ליניארי שבו B = μH, כאשר μ = μ₀(1 + χ_m). בריק μ = μ₀.
+  reject: [פרמאביליות, פרמיאביליות]
+  lesson: '12.2'
+
+- id: relative-permeability
+  term: חדירות יחסית
+  en: relative permeability
+  symbol: '\mu_r = \mu/\mu_0 = 1 + \chi_m'
+  definition: היחס μ/μ₀ = 1 + χ_m, חסר ממדים. בחומרים דיאמגנטיים ופראמגנטיים הוא שונה מ-1 בפחות מאלפית; בברזל רך, באזור הליניארי של עקומת המגנוט, ערכים מייצגים הם 10² עד 10⁴.
+  lesson: '12.2'
