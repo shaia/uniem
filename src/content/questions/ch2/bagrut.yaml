@@ -262,7 +262,7 @@ questions:
     title: לוח טעון ומשטח טעון לידו
     prompt: >-
       לוח עבה ואינסופי ממלא את התחום $|x| \le d$, עם $d = 1.0\,\text{cm}$, וטעון באופן אחיד בצפיפות נפחית
-      $\rho = 2.0\,\mu\text{C/m}^3$. ציר $x$ ניצב ללוח ופונה ימינה (e). עד חלק ד אין מטענים אחרים.
+      $\rho = 2.0\,\mu\text{C/m}^3$. ציר $x$ ניצב ללוח ופונה ימינה. עד חלק ד אין מטענים אחרים.
     parts:
       - label: א
         type: vector
@@ -344,10 +344,10 @@ questions:
         level: bagrut
         objectives: [OBJ-2.4-1, OBJ-2.4-2]
         prompt: >-
-          מוסיפים במישור $x = 2d$ משטח טעון אינסופי בצפיפות $\sigma' = -2\rho d$, כך שהמטען הכולל ליחידת שטח של המערכת
+          מוסיפים במישור $x = L$, עם $L = 2.0\,\text{cm}$ (כלומר $L \gt d$), משטח טעון אינסופי בצפיפות $\sigma' = -2\rho d$, כך שהמטען הכולל ליחידת שטח של המערכת
           אפס.
 
-          (1) מצאו את השדה בכל אחד מארבעת האזורים: $x \lt -d$, בתוך הלוח, $d \lt x \lt 2d$ ו-$x \gt 2d$.
+          (1) מצאו את השדה בכל אחד מארבעת האזורים: $x \lt -d$, בתוך הלוח, $d \lt x \lt L$ ו-$x \gt L$.
 
           (2) הראו שהקפיצה של השדה במעבר דרך המשטח היא $\sigma'/\varepsilon_0$. בדקו את הגבול $d \to 0$ (עם $\sigma = 2\rho d$
           קבוע) ובדקו יחידות.
@@ -357,16 +357,16 @@ questions:
           - 'סופרפוזיציה: לשדה של הלוח מחלק ג מוסיפים את השדה של המשטח, $|\sigma''|/(2\varepsilon_0)$, שפונה אל המשטח השלילי.'
         solution:
           - { kind: law, text: 'עיקרון הסופרפוזיציה: השדה של הלוח (חלק ג) ועוד השדה של משטח טעון אינסופי, $\sigma''/(2\varepsilon_0)$ בכל צד, הרחק ממנו כש-$\sigma'' \gt 0$ ואליו כש-$\sigma'' \lt 0$. ציר $x$ ימינה.' }
-          - { kind: manipulation, text: 'המשטח, $\sigma'' = -2\rho d$, נותן $+\rho d/\varepsilon_0$ (ימינה, אליו) משמאל לו, ו-$(-\rho d/\varepsilon_0)$ מימין לו. לכן: ב-$x \lt -d$, $E_x = -\rho d/\varepsilon_0 + \rho d/\varepsilon_0 = 0$; בתוך הלוח, $E_x = \rho(x + d)/\varepsilon_0$; ב-$d \lt x \lt 2d$, $E_x = 2\rho d/\varepsilon_0$; ב-$x \gt 2d$, $E_x = \rho d/\varepsilon_0 - \rho d/\varepsilon_0 = 0$.' }
-          - { kind: manipulation, text: 'הקפיצה במעבר דרך המשטח: $E_x(2d^+) - E_x(2d^-) = 0 - 2\rho d/\varepsilon_0 = \sigma''/\varepsilon_0$, כמו שקופסת גאוס דקה שחוצה את המשטח מחייבת. ב-$x = \pm d$ השדה רציף: שם אין משטח טעון.' }
-          - { kind: limit, text: 'כש-$d \to 0$ עם $\sigma = 2\rho d$ קבוע, הלוח הופך למשטח $+\sigma$ ב-$x = 0$, ולידו משטח בצפיפות $\sigma'' = -\sigma$: השדה ביניהם $\sigma/\varepsilon_0$ ובחוץ אפס, השדה של שני לוחות במטענים מנוגדים. המטען הכולל אפס, ולכן מבחוץ אין שדה.' }
+          - { kind: manipulation, text: 'המשטח, $\sigma'' = -2\rho d$, נותן $+\rho d/\varepsilon_0$ (ימינה, אליו) משמאל לו, ו-$(-\rho d/\varepsilon_0)$ מימין לו. לכן: ב-$x \lt -d$, $E_x = -\rho d/\varepsilon_0 + \rho d/\varepsilon_0 = 0$; בתוך הלוח, $E_x = \rho(x + d)/\varepsilon_0$; ב-$d \lt x \lt L$, $E_x = 2\rho d/\varepsilon_0$; ב-$x \gt L$, $E_x = \rho d/\varepsilon_0 - \rho d/\varepsilon_0 = 0$.' }
+          - { kind: manipulation, text: 'הקפיצה במעבר דרך המשטח: $E_x(L^+) - E_x(L^-) = 0 - 2\rho d/\varepsilon_0 = \sigma''/\varepsilon_0$, כמו שקופסת גאוס דקה שחוצה את המשטח מחייבת. ב-$x = \pm d$ השדה רציף: שם אין משטח טעון.' }
+          - { kind: limit, text: 'כש-$d \to 0$ עם $\sigma = 2\rho d$ קבוע, הלוח הופך למשטח $+\sigma$ ב-$x = 0$, ובמרחק $L$ ממנו משטח בצפיפות $\sigma'' = -\sigma$: השדה ביניהם $\sigma/\varepsilon_0$ ובחוץ אפס, השדה של קבל לוחות במרווח $L$. המטען הכולל אפס, ולכן מבחוץ אין שדה.' }
           - { kind: units, text: '$\sigma''$ ביחידות $\text{C/m}^3\cdot\text{m} = \text{C/m}^2$, ו-$\sigma''/\varepsilon_0$ ביחידות $\text{N/C}$.' }
           - { kind: substitution, text: '$\sigma'' = -2\cdot2.0\cdot10^{-6}\cdot0.010 = -4.0\cdot10^{-8}\,\text{C/m}^2$. בין הלוח למשטח: $E_x = \dfrac{2\rho d}{\varepsilon_0} = 4520\,\text{N/C}$.' }
-          - { kind: result, text: '$E_x = 0$ משמאל ללוח ומימין למשטח, $\rho(x + d)/\varepsilon_0$ בתוך הלוח, ו-$2\rho d/\varepsilon_0 = 4520\,\text{N/C}$ ימינה בין הלוח למשטח; הקפיצה ב-$x = 2d$ היא $\sigma''/\varepsilon_0$.' }
+          - { kind: result, text: '$E_x = 0$ משמאל ללוח ומימין למשטח, $\rho(x + d)/\varepsilon_0$ בתוך הלוח, ו-$2\rho d/\varepsilon_0 = 4520\,\text{N/C}$ ימינה בין הלוח למשטח; הקפיצה ב-$x = L$ היא $\sigma''/\varepsilon_0$.' }
         rubric:
           - text: 'כתבתי את השדה של המשטח בכל צד, עם הכיוון שלו אל המשטח השלילי, וחיברתי לשדה של הלוח.'
           - text: 'קיבלתי שדה אפס בשני האזורים החיצוניים, $\rho(x + d)/\varepsilon_0$ בלוח ו-$2\rho d/\varepsilon_0$ בין הלוח למשטח.'
-          - text: 'הראיתי שהקפיצה ב-$x = 2d$ היא $\sigma''/\varepsilon_0$, ושהשדה רציף ב-$x = \pm d$.'
+          - text: 'הראיתי שהקפיצה ב-$x = L$ היא $\sigma''/\varepsilon_0$, ושהשדה רציף ב-$x = \pm d$.'
           - text: 'בדקתי את הגבול $d \to 0$ (שני לוחות במטענים מנוגדים) ואת היחידות, וחישבתי $4520\,\text{N/C}$.'
 
   # ------------------------------------------------------------ 4: a uniformly charged cylinder, from its field
