@@ -95,7 +95,7 @@ questions:
         prompt: >-
           (1) מצאו פוטנציאל $V(x, y)$ של $\vec E_1$, עם נקודת ייחוס בראשית, $V(0, 0) = 0$, ובדקו ש-$-\nabla V = \vec E_1$.
 
-          (2) תארו את המשטחים שווי הפוטנציאל במישור, והראו שהשדה ניצב להם. מה הפוטנציאל על הצירים?
+          (2) תארו את הקווים שווי הפוטנציאל במישור, והראו שהשדה ניצב להם. מה הפוטנציאל על הצירים?
 
           (3) חשבו את $V(P)$, ובדקו שהוא מתאים לעבודה של חלק ב.
         hints:
@@ -103,15 +103,15 @@ questions:
         solution:
           - { kind: law, text: 'לפי חלק א $\vec E_1$ משמר, ולכן $V(x, y) = -\displaystyle\int_O^{(x, y)}\vec E_1\cdot d\vec l$ לא תלוי במסלול. בוחרים את המסלול של חלק ב: לאורך ציר $x$ ואז במקביל לציר $y$.' }
           - { kind: manipulation, text: 'על ציר $x$ התרומה אפס, ובקטע האנכי $\int_0^y Ax\,dy'' = Axy$. לכן $V(x, y) = -Axy$. בדיקה: $-\nabla(-Axy) = (Ay,\; Ax) = \vec E_1$.' }
-          - { kind: manipulation, text: 'המשטחים שווי הפוטנציאל הם $xy = \text{const}$: היפרבולות במישור, שהאסימפטוטות שלהן הצירים. הנורמל להיפרבולה הוא $\nabla(xy) = (y,\; x)$, מקביל ל-$\vec E_1$, ולכן השדה ניצב למשטחים שווי הפוטנציאל.' }
-          - { kind: limit, text: 'על שני הצירים, $x = 0$ או $y = 0$, הפוטנציאל אפס: הצירים הם המשטח שווה הפוטנציאל $V = 0$. בראשית גם השדה אפס, נקודת אוכף של $V$. בכל נקודה אחרת על הצירים $V = 0$ אבל $\vec E_1 \ne 0$: ערך הפוטנציאל לא קובע את השדה.' }
+          - { kind: manipulation, text: 'הקווים שווי הפוטנציאל במישור הם $xy = \text{const}$: היפרבולות שהאסימפטוטות שלהן הצירים. הנורמל להיפרבולה הוא $\nabla(xy) = (y,\; x)$, מקביל ל-$\vec E_1$, ולכן השדה ניצב לקווים שווי הפוטנציאל.' }
+          - { kind: limit, text: 'על שני הצירים, $x = 0$ או $y = 0$, הפוטנציאל אפס: הצירים הם הקו שווה הפוטנציאל $V = 0$. בראשית גם השדה אפס, והיא נקודת אוכף של $V$: לאורך הישר $y = -x$ הפוטנציאל בה מינימלי, ולאורך הישר $y = x$ מקסימלי. בכל נקודה אחרת על הצירים $V = 0$ אבל $\vec E_1 \ne 0$: ערך הפוטנציאל לא קובע את השדה.' }
           - { kind: units, text: '$A$ ביחידות $\text{V/m}^2$, ו-$xy$ ב-$\text{m}^2$, ולכן $V$ בוולט.' }
           - { kind: substitution, text: '$V(P) = -Aab = -2.0\cdot10^4\cdot0.10\cdot0.30 = -600\,\text{V}$. העבודה של השדה מ-$O$ ל-$P$: $q\left(V(O) - V(P)\right) = 5.0\cdot10^{-9}\cdot600 = 3.0\cdot10^{-6}\,\text{J}$, כמו בחלק ב.' }
-          - { kind: result, text: '$V(x, y) = -Axy$; המשטחים שווי הפוטנציאל הם ההיפרבולות $xy = \text{const}$, ניצבים לשדה; $V(P) = -600\,\text{V}$.' }
+          - { kind: result, text: '$V(x, y) = -Axy$; הקווים שווי הפוטנציאל הם ההיפרבולות $xy = \text{const}$, ניצבים לשדה; $V(P) = -600\,\text{V}$.' }
         rubric:
           - text: 'השתמשתי בכך ש-$\vec E_1$ משמר, ובחרתי מסלול נוח לאינטגרל.'
           - text: 'קיבלתי $V = -Axy$, עם המינוס, ובדקתי ש-$-\nabla V = \vec E_1$.'
-          - text: 'הראיתי שהמשטחים שווי הפוטנציאל הם היפרבולות $xy = \text{const}$ ושהשדה מקביל לנורמל שלהן.'
+          - text: 'הראיתי שהקווים שווי הפוטנציאל הם היפרבולות $xy = \text{const}$ ושהשדה מקביל לנורמל שלהן.'
           - text: 'חישבתי $V(P) = -600\,\text{V}$ ובדקתי שהעבודה $q(V_O - V_P)$ מתאימה לחלק ב.'
 
       - label: ד
@@ -133,7 +133,7 @@ questions:
           - 'בכל קטע, איזה רכיב של $\vec F_2$ מקביל לתזוזה, ומה ערכו על הקטע?'
           - 'ההקפה נגד כיוון השעון היא המסלול הראשון ועוד המסלול השני בכיוון ההפוך.'
         solution:
-          - { kind: law, text: 'העבודה היא $q\int\vec F_2\cdot d\vec l$ לאורך המסלול. משפט סטוקס: $\oint\vec F_2\cdot d\vec l = \int(\nabla\times\vec F_2)\cdot d\vec a$, עם נורמל $+z$ להקפה נגד כיוון השעון (כלל יד ימין).' }
+          - { kind: law, text: 'העבודה היא $q\int\vec F_2\cdot d\vec l$ לאורך המסלול. משפט סטוקס: $\oint\vec F_2\cdot d\vec l = \int(\nabla\times\vec F_2)\cdot d\vec A$, עם נורמל $+z$ להקפה נגד כיוון השעון (כלל יד ימין).' }
           - { kind: manipulation, text: 'מסלול 1: על ציר $x$, $y = 0$ ו-$F_{2x} = 0$; בקטע האנכי $x = a$ ו-$F_{2y} = -Aa$, ולכן $W_1 = -qAab$. מסלול 2: על ציר $y$, $x = 0$ ו-$F_{2y} = 0$; בקטע האופקי $y = b$ ו-$F_{2x} = Ab$, ולכן $W_2 = +qAab$. העבודה תלויה במסלול.' }
           - { kind: manipulation, text: 'ההקפה נגד כיוון השעון היא מסלול 1 ואחריו מסלול 2 בכיוון ההפוך: $\oint\vec F_2\cdot d\vec l = W_1/q - W_2/q = -2Aab$. בסטוקס: $(\nabla\times\vec F_2)_z = -2A$, קבוע, כפול השטח $ab$: $-2Aab$. שתי הדרכים מסכימות.' }
           - { kind: limit, text: 'כש-$a \to 0$ או $b \to 0$ המלבן מתנוון לקטע, והסירקולציה וההפרש בין המסלולים מתאפסים. המנה סירקולציה חלקי שטח, $-2Aab/(ab) = -2A$, לא תלויה בגודל המלבן, וזה בדיוק הרוטור: סירקולציה ליחידת שטח בגבול של לולאה קטנה. ל-$\vec E_1$ אותו חישוב נותן אפס.' }
@@ -206,12 +206,12 @@ questions:
         level: mid
         objectives: [OBJ-3.6-1]
         prompt: >-
-          האנרגיה האלקטרוסטטית של הכדור היא $\int\tfrac12\varepsilon_0E^2\,d\tau$ על כל המרחב. איזה חלק ממנה אגור **בתוך** הכדור,
+          האנרגיה האלקטרוסטטית של הכדור היא $\int\tfrac12\varepsilon_0E^2\,dV$ על כל המרחב ($dV$ הוא אלמנט נפח). איזה חלק ממנה אגור **בתוך** הכדור,
           $r \lt R$?
         answer: 0.167
         unit: ''
         correctFeedback: >-
-          נכון. עם $d\tau = 4\pi r^2dr$ ו-$\varepsilon_0 = 1/(4\pi k)$: בפנים $E^2\cdot r^2 \propto r^4$, והאינטגרל נותן
+          נכון. עם אלמנט הנפח $dV = 4\pi r^2dr$ ו-$\varepsilon_0 = 1/(4\pi k)$: בפנים $E^2\cdot r^2 \propto r^4$, והאינטגרל נותן
           $U_{\text{in}} = \dfrac{kQ^2}{10R}$; בחוץ $E^2\cdot r^2 \propto 1/r^2$, ו-$U_{\text{out}} = \dfrac{kQ^2}{2R}$. החלק הפנימי
           $\dfrac{1/10}{1/10 + 1/2} = \dfrac16$.
         wrongFeedback: 'חשבו בנפרד את $\int\tfrac12\varepsilon_0E^2\,4\pi r^2dr$ בתוך הכדור ומחוצה לו, וחלקו את הפנימי בסכום.'
@@ -231,7 +231,7 @@ questions:
         prompt: >-
           (1) חשבו את אנרגיית ההרכבה של הכדור, כשבונים אותו שכבה אחר שכבה ומביאים כל שכבה $dq$ מאינסוף.
 
-          (2) הראו שאותה תוצאה מתקבלת מאינטגרל צפיפות האנרגיה, $\int\tfrac12\varepsilon_0E^2\,d\tau$ על כל המרחב.
+          (2) הראו שאותה תוצאה מתקבלת מאינטגרל צפיפות האנרגיה, $\int\tfrac12\varepsilon_0E^2\,dV$ על כל המרחב ($dV$ הוא אלמנט נפח).
 
           (3) השוו לקליפה דקה באותו $Q$ ו-$R$, בדקו מה קורה כש-$R \to 0$ ובדקו יחידות.
 
@@ -240,7 +240,7 @@ questions:
           - 'כשהכדור ברדיוס $r$ ומטענו $q(r) = Qr^3/R^3$, הבאת $dq$ אל פניו דורשת $\dfrac{kq(r)}{r}\,dq$.'
           - '$\varepsilon_0 = 1/(4\pi k)$.'
         solution:
-          - { kind: law, text: 'הרכבה: הבאת שכבה $dq$ אל פני כדור ברדיוס $r$ שמטענו $q(r)$ דורשת $dW = V(r)\,dq = \dfrac{kq(r)}{r}\,dq$. שדה: $U = \displaystyle\int\tfrac12\varepsilon_0E^2\,d\tau$ על כל המרחב.' }
+          - { kind: law, text: 'הרכבה: הבאת שכבה $dq$ אל פני כדור ברדיוס $r$ שמטענו $q(r)$ דורשת $dW = V(r)\,dq = \dfrac{kq(r)}{r}\,dq$. שדה: $U = \displaystyle\int\tfrac12\varepsilon_0E^2\,dV$ על כל המרחב, כאשר $dV$ הוא אלמנט נפח ולא שינוי בפוטנציאל.' }
           - { kind: manipulation, text: 'עם $q(r) = Q\dfrac{r^3}{R^3}$ ו-$dq = 3Q\dfrac{r^2}{R^3}dr$: $U = \displaystyle\int_0^R\frac{kQr^3}{R^3r}\cdot\frac{3Qr^2}{R^3}\,dr = \frac{3kQ^2}{R^6}\cdot\frac{R^5}{5} = \frac{3}{5}\frac{kQ^2}{R}$.' }
           - { kind: manipulation, text: 'בשדה, עם $\varepsilon_0 = 1/(4\pi k)$: בפנים $\displaystyle\int_0^R\frac{\varepsilon_0}{2}\frac{k^2Q^2r^2}{R^6}\,4\pi r^2dr = \frac{kQ^2}{10R}$, ובחוץ $\displaystyle\int_R^\infty\frac{\varepsilon_0}{2}\frac{k^2Q^2}{r^4}\,4\pi r^2dr = \frac{kQ^2}{2R}$. הסכום $\dfrac{kQ^2}{10R} + \dfrac{5kQ^2}{10R} = \dfrac35\dfrac{kQ^2}{R}$, כמו בהרכבה.' }
           - { kind: limit, text: 'לקליפה אין שדה בפנים, ולכן רק החלק החיצוני, $\dfrac{kQ^2}{2R}$, פחות מ-$\dfrac35\dfrac{kQ^2}{R}$: בכדור המלא המטען צפוף יותר. כש-$R \to 0$ באותו $Q$ האנרגיה מתבדרת כמו $1/R$: זו האנרגיה העצמית של מטען נקודתי, שאין לה ערך סופי.' }
@@ -327,7 +327,7 @@ questions:
         hints:
           - 'באורך $L$, קליפה גלילית דקה ברדיוס $s$ ובעובי $ds$ היא נפח $2\pi sL\,ds$.'
         solution:
-          - { kind: law, text: '$U = \displaystyle\int\tfrac12\varepsilon_0E^2\,d\tau$, והשדה שונה מאפס רק ב-$a \lt s \lt b$. באורך $L$: $d\tau = 2\pi sL\,ds$.' }
+          - { kind: law, text: '$U = \displaystyle\int\tfrac12\varepsilon_0E^2\,dV$, כאשר $dV$ הוא אלמנט נפח, והשדה שונה מאפס רק ב-$a \lt s \lt b$. באורך $L$ אלמנט הנפח $dV = 2\pi sL\,ds$.' }
           - { kind: manipulation, text: '$\dfrac{U}{L} = \displaystyle\int_a^b\frac{\varepsilon_0}{2}\frac{4k^2\lambda^2}{s^2}\,2\pi s\,ds = 4\pi\varepsilon_0k^2\lambda^2\ln\frac ba = k\lambda^2\ln\frac ba$, עם $4\pi\varepsilon_0 = 1/k$.' }
           - { kind: manipulation, text: 'מחלק ב, $V(a) - V(b) = 2k\lambda\ln(b/a)$, ולכן $\tfrac12\lambda\left(V(a) - V(b)\right) = k\lambda^2\ln(b/a)$: אותו דבר. זו הנוסחה $\tfrac12\sum qV$ ליחידת אורך, $\tfrac12\left(\lambda V(a) - \lambda V(b)\right)$.' }
           - { kind: limit, text: 'כש-$b \to a$: $\ln(b/a) \approx (b - a)/a$, ו-$U/L \approx \dfrac{k\lambda^2}{a}(b - a) = \tfrac12\varepsilon_0E(a)^2\cdot2\pi a(b - a)$, צפיפות האנרגיה כפול נפח של שכבה דקה, כמו שצריך; והאנרגיה מתאפסת. כש-$a \to 0$, $\ln(b/a) \to \infty$: לתיל דק באמת אנרגיה עצמית אינסופית ליחידת אורך.' }

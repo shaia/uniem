@@ -10,6 +10,6 @@
 - id: stokes-theorem
   term: משפט סטוקס
   en: Stokes' theorem
-  symbol: '\oint_C\vec F\cdot d\vec l = \int_S(\nabla\times\vec F)\cdot d\vec a'
+  symbol: '\oint_C\vec F\cdot d\vec l = \int_S(\nabla\times\vec F)\cdot d\vec A'
   definition: הסירקולציה של שדה חלק סביב מסלול סגור C שווה לשטף של הרוטור שלו דרך כל משטח S ש-C חוסם, כשכיוון ההקפה והנורמל קשורים בכלל יד ימין. ממנו נובע ששדה שהרוטור שלו אפס בכל המרחב הוא שדה משמר.
   lesson: '3.2'

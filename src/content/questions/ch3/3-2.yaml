@@ -10,6 +10,8 @@
 #     direct line integral and by squareCirculation (curl at x = L times area: 80; clockwise: −40);
 #   vortex κφ̂/s: circulation 2πκ around the axis, 0 (to 1e-10) around a square beside it, curl 0 off the axis;
 #   E = a(2xy, x²): curl 0 (numerically 1e-13), V = −ax²y.
+# The pedagogy pass added Q-3.2-build-potential (qualitative, no numbers) and moved no numbers; the vortex distractor
+#   is the symbolic slip ∂(κ/s)/∂s = −κ/s².
 
 chapter: 3
 questions:
@@ -25,7 +27,7 @@ questions:
     unit: V/m²
     correctFeedback: >-
       נכון. $(\nabla\times\vec F)_z = \dfrac{\partial F_y}{\partial x} - \dfrac{\partial F_x}{\partial y} = c - (-c) = 2c = 6.0\,\text{V/m}^2$,
-      בכל נקודה במישור. שני האיברים תורמים: $F_y$ גדל ימינה, ו-$F_x$ קטן כלפי מעלה, ושניהם מסובבים גלגל משוטים קטן נגד כיוון השעון.
+      בכל נקודה במישור. שני האיברים תורמים: $F_y$ גדל ימינה, ו-$F_x$ קטן כלפי מעלה, ושניהם מסובבים נגד כיוון השעון גלגל משוטים קטן: גלגל זעיר עם להבים שמונח בשדה, ומסתובב אם השדה דוחף צד אחד שלו חזק יותר מהצד שמולו.
     wrongFeedback: 'השתמשו ב-$(\nabla\times\vec F)_z = \partial F_y/\partial x - \partial F_x/\partial y$, וגזרו כל רכיב לפי המשתנה הנכון.'
     commonWrong:
       - value: 3.0
@@ -37,6 +39,7 @@ questions:
           חישבתם את הדיברגנץ, $\partial F_x/\partial x + \partial F_y/\partial y = 0$. הרוטור גוזר כל רכיב לפי הקואורדינטה
           **האחרת**: $\partial F_y/\partial x - \partial F_x/\partial y$.
     hints:
+      - 'בקרטזיות $\nabla\times\vec F = \left(\partial_yF_z - \partial_zF_y,\; \partial_zF_x - \partial_xF_z,\; \partial_xF_y - \partial_yF_x\right)$, כלומר הדטרמיננטה ששורותיה $\hat x, \hat y, \hat z$, אחריהן $\partial_x, \partial_y, \partial_z$, ואחריהן $F_x, F_y, F_z$.'
       - '$F_x = -cy$ ו-$F_y = cx$. מה $\partial F_y/\partial x$, ומה $\partial F_x/\partial y$?'
 
   - id: Q-3.2-small-loop
@@ -91,7 +94,7 @@ questions:
       - text: הרוטור שונה מאפס בכל מקום שבו גודל השדה משתנה.
         feedback: 'השדה של מטען נקודתי משתנה בגודלו, ובכל זאת הרוטור שלו אפס. מה שקובע הוא איך הרכיב **המקביל** לצלע משתנה בכיוון **הניצב** לה.'
     hints:
-      - 'דמיינו גלגל משוטים קטן בשדה. האם הדחיפה על הצד העליון שלו שווה לדחיפה על הצד התחתון?'
+      - 'דמיינו גלגל משוטים קטן בשדה: גלגל זעיר עם להבים, שמסתובב אם השדה דוחף צד אחד שלו חזק יותר מהצד שמולו. האם הדחיפה על הצד העליון שלו שווה לדחיפה על הצד התחתון?'
 
   - id: Q-3.2-vortex
     type: mc
@@ -113,8 +116,8 @@ questions:
           קווים מעגליים לא מבטיחים רוטור. הרוטור הוא הסירקולציה ליחידת שטח סביב לולאה **קטנה** בנקודה, וכאן היא אפס בכל
           נקודה מחוץ לציר.
         misconception: MC-3-curl-means-curved-lines
-      - text: 'שונה מאפס, $\kappa/s^2$ בכיוון $z$.'
-        feedback: 'גזרתם את $F_\phi = \kappa/s$ לבד ושכחתם את ה-$s$ שבתוך הנגזרת. בגליליות גוזרים את $sF_\phi$, והוא קבוע.'
+      - text: 'שונה מאפס: $(\nabla\times\vec F)_z = -\kappa/s^2$.'
+        feedback: 'גזרתם את $F_\phi = \kappa/s$ לבד, $\partial F_\phi/\partial s = -\kappa/s^2$, כמו בקרטזיות. בגליליות גוזרים את $sF_\phi$ ומחלקים ב-$s$, ו-$sF_\phi = \kappa$ קבוע.'
       - text: אפס רק רחוק מהציר, ושונה מאפס ליד הציר.
         feedback: 'החישוב נותן אפס בכל $s \gt 0$, קרוב ככל שנרצה. רק על הציר עצמו השדה לא מוגדר.'
     hints:
@@ -127,24 +130,22 @@ questions:
     qualitative: true
     level: basic
     prompt: >-
-      $\vec E$ הוא שדה חלק המוגדר בכל המרחב, ו-$\nabla\times\vec E = 0$ בכל נקודה. סמנו את **כל** הטענות שנובעות מכך.
+      $\vec E$ הוא שדה חלק המוגדר בכל המרחב, ו-$\nabla\times\vec E = 0$ בכל נקודה. לפי משפט סטוקס, הסירקולציה סביב מסלול
+      סגור שווה לשטף של הרוטור דרך משטח שהמסלול חוסם. סמנו את **כל** הטענות שנובעות מכך.
     choices:
       - text: '$\oint_C\vec E\cdot d\vec l = 0$ סביב כל מסלול סגור $C$.'
         correct: true
         feedback: 'נכון. לפי משפט סטוקס הסירקולציה שווה לשטף של הרוטור דרך משטח ש-$C$ חוסם, והרוטור אפס על כל משטח כזה.'
-      - text: 'יש פונקציה $V$ כך ש-$\vec E = -\nabla V$.'
-        correct: true
-        feedback: 'נכון. כיוון שהאינטגרל הקווי לא תלוי במסלול, $V(P) = -\int_O^P\vec E\cdot d\vec l$ מוגדר היטב, והגרדיאנט שלו מחזיר את השדה.'
       - text: העבודה של השדה על מטען בין שתי נקודות לא תלויה במסלול.
         correct: true
-        feedback: 'נכון. סירקולציה אפס סביב כל לולאה שקולה לאי־תלות במסלול.'
+        feedback: 'נכון. שני מסלולים בין אותן נקודות, אחד הלוך והשני בכיוון ההפוך, יוצרים מסלול סגור, והסירקולציה סביבו אפס. לכן העבודה בשניהם שווה.'
       - text: '$\nabla\cdot\vec E = 0$ בכל נקודה.'
         feedback: 'הדיברגנץ והרוטור הם שני דברים שונים. לשדה של כדור טעון באופן אחיד רוטור אפס בכל מקום, ובתוך הכדור הדיברגנץ שלו $\rho/\varepsilon_0 \ne 0$.'
       - text: קווי השדה ישרים.
         feedback: 'לשדה של דיפול רוטור אפס, וקוויו מתעקלים. הרוטור לא אומר דבר על צורת הקווים.'
         misconception: MC-3-curl-means-curved-lines
     hints:
-      - 'משפט סטוקס: $\oint_C\vec E\cdot d\vec l = \int_S(\nabla\times\vec E)\cdot d\vec a$.'
+      - 'משפט סטוקס: $\oint_C\vec E\cdot d\vec l = \int_S(\nabla\times\vec E)\cdot d\vec A$, על משטח $S$ ש-$C$ חוסם.'
 
   - id: Q-3.2-stokes-square
     type: numeric
@@ -172,6 +173,44 @@ questions:
         misconception: MC-3-curl-means-curved-lines
     hints:
       - '$(\nabla\times\vec F)_z = \partial F_y/\partial x - \partial F_x/\partial y$, ו-$F_x = 0$.'
+
+  - id: Q-3.2-build-potential
+    type: twotier
+    objectives: [OBJ-3.2-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $\vec E$ הוא שדה חלק המוגדר בכל המרחב, ו-$\nabla\times\vec E = 0$ בכל נקודה. בוחרים נקודה קבועה $O$, ולכל נקודה $P$
+      מגדירים $V(P) = -\int_O^P\vec E\cdot d\vec l$, לאורך מסלול כלשהו מ-$O$ ל-$P$. האם ההגדרה הזו נותנת לכל $P$ ערך אחד
+      בלבד, ומה הקשר בין $V$ ל-$\vec E$?
+    choices:
+      - text: 'כן: כל המסלולים מ-$O$ ל-$P$ נותנים אותו ערך, ו-$\vec E = -\nabla V$.'
+        correct: true
+        feedback: 'נכון. בחרו את הנימוק.'
+      - text: 'לא: כל מסלול נותן ערך אחר, ולכן $V$ תלוי גם בבחירת המסלול.'
+        feedback: >-
+          כשהרוטור אפס בכל המרחב, שני מסלולים מ-$O$ ל-$P$ יוצרים יחד מסלול סגור שהסירקולציה סביבו אפס, ולכן שני האינטגרלים
+          שווים.
+        misconception: MC-3-work-depends-on-path
+      - text: 'כן, אבל רק אם בוחרים את $O$ באינסוף.'
+        feedback: 'כל נקודה קבועה מתאימה. החלפת $O$ מוסיפה ל-$V$ קבוע, האינטגרל בין שתי נקודות הייחוס, ולא משנה את $\nabla V$.'
+    reasons:
+      - text: 'שני מסלולים מ-$O$ ל-$P$, אחד הלוך והשני בכיוון ההפוך, יוצרים מסלול סגור. לפי סטוקס הסירקולציה סביבו היא שטף הרוטור דרך משטח שהוא חוסם, והרוטור אפס, ולכן שני האינטגרלים שווים.'
+        correct: true
+        feedback: >-
+          זה הנימוק. ו-$\vec E = -\nabla V$: כשמזיזים את $P$ בקטע קטן $d\vec l$, ההגדרה נותנת $dV = -\vec E\cdot d\vec l$, ובכל
+          פונקציה $dV = \nabla V\cdot d\vec l$, ולכן $\nabla V = -\vec E$. שימו לב: המשטח שהמסלול הסגור חוסם חייב להיות כולו
+          באזור שבו השדה מוגדר והרוטור שלו אפס. כאן השדה מוגדר בכל המרחב, ולכן תמיד יש משטח כזה.
+      - text: 'לכל שדה וקטורי יש פונקציה כזו, ולכן ההגדרה תמיד עובדת.'
+        feedback: >-
+          לא לכל שדה. לשדה $c\left(-y\,\hat x + x\,\hat y\right)$ הרוטור $2c\,\hat z$, והסירקולציה סביב מעגל שונה מאפס, ולכן שני
+          מסלולים שמקיפים יחד את המעגל נותנים ערכים שונים. הרוטור האפס הוא מה שמאפשר את ההגדרה.
+        misconception: MC-3-every-field-conservative
+      - text: 'מספיק שהרוטור אפס על המסלול שבחרנו מ-$O$ ל-$P$.'
+        feedback: 'משפט סטוקס משווה את הסירקולציה לשטף הרוטור דרך **משטח** שהמסלול הסגור חוסם. ערכי הרוטור על המסלול עצמו לא מספיקים.'
+        misconception: MC-3-curl-zero-on-path-enough
+    hints:
+      - 'קחו שני מסלולים שונים מ-$O$ ל-$P$. מה מקבלים כשהולכים באחד ל-$P$ וחוזרים בשני ל-$O$?'
 
   - id: Q-3.2-hole
     type: twotier
