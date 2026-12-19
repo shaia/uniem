@@ -8,7 +8,8 @@
 #     θ = 60°: 5.00 V (radially constant V0 cos θ: 10.0; the outside form V0 (R/r)² cos θ: 40.0); E = V0/R = 200 V/m
 #     along −z;
 #   shells: solid conducting sphere a = 0.05 m with Q1 = +3.0 nC, thin concentric conducting shell b = 0.10 m with
-#     total Q2 = −1.0 nC, V(∞) = 0: V(b) = k(Q1 + Q2)/b = 180 V, V(a) = V(b) + kQ1(1/a − 1/b) = 180 + 270 = 449 V
+#     total Q2 = −1.0 nC, V(∞) = 0: V(b) = k(Q1 + Q2)/b = 180 V, V(a) = V(b) + kQ1(1/a − 1/b) = 179.8 + 269.7 = 449.5 ≈ 450 V
+#     (review .scratch/review/ch4/nums.ts: 449.50; 3 s.f. is 450, as 180 + 270)
 #     (kQ1/a = 539; the difference alone 270; k(Q1 + Q2)/a = 360; Q2 taken as +1.0 nC: 629).
 
 chapter: 4
@@ -204,13 +205,13 @@ questions:
       כדור מוליך מלא ברדיוס $a = 5.0\,\text{cm}$ נושא מטען כולל $Q_1 = +3.0\,\text{nC}$. סביבו, באותו מרכז, קליפה כדורית
       מוליכה ודקה ברדיוס $b = 10\,\text{cm}$ עם מטען כולל $Q_2 = -1.0\,\text{nC}$. נתונים רק המטענים הכוללים. מה הפוטנציאל
       של הכדור הפנימי? (נקודת הייחוס באינסוף.)
-    answer: 449
+    answer: 450
     unit: V
     correctFeedback: >-
       נכון. ניחוש: $Q_1$ מפוזר באחידות על הכדור, $-Q_1$ על הצד הפנימי של הקליפה ו-$Q_1 + Q_2$ על הצד החיצוני. השדה של
       הניחוש מקיים את משוואת לפלאס בין המוליכים ומחוץ להם, כל מוליך שווה פוטנציאל, והמטענים הכוללים נכונים, ולכן לפי
       משפט היחידות השני זה השדה. מכאן $V(b) = \dfrac{k(Q_1 + Q_2)}{b} = 180\,\text{V}$ ו-
-      $$V(a) = V(b) + kQ_1\left(\frac1a - \frac1b\right) = 180 + 270 = 449\,\text{V}$$
+      $$V(a) = V(b) + kQ_1\left(\frac1a - \frac1b\right) = 180 + 270 = 450\,\text{V}$$
       **בדיקת גבולות:** כש-$Q_2 = -Q_1$ הקליפה בפוטנציאל אפס, ונשאר רק ההפרש $kQ_1(1/a - 1/b)$; וכש-$b \to \infty$ הקליפה
       נעלמת ונשאר $kQ_1/a$.
     wrongFeedback: >-
