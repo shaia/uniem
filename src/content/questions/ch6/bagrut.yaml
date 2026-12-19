@@ -397,6 +397,7 @@ questions:
 
       - label: ב
         type: mc
+        standalone: false
         points: 4
         level: mid
         qualitative: true
