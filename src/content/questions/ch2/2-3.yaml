@@ -5,11 +5,12 @@
 #
 # Every number was computed with src/physics/constants.ts by .scratch/ch2/numbers.ts, with powerBallField and
 # powerCylinderField (surfaceflux.ts) as independent checks:
-#   line-field: λ = 4.0 nC/m, r = 0.20 m: 2kλ/r = 360 N/C (kλ/r² = 899, kλ/r = 180);
+#   (s = distance from an axis or a line, lesson 0.2)
+#   line-field: λ = 4.0 nC/m, s = 0.20 m: 2kλ/s = 360 N/C (kλ/s² = 899, kλ/s = 180);
 #   ball-inside: Q = 6.0 nC, R = 0.10 m, r = 0.040 m: kQr/R³ = 2160 N/C (kQ/r² = 33 700, kQ/R² = 5390);
 #   power-ball: ρ = ρ0 r/R, Q = 5.0 nC, R = 0.20 m, r = 0.10 m: Q_enc = Q(r/R)⁴ = Q/16, E = kQr²/R⁴ = 281 N/C
 #     (uniform-ball formula 562, kQ/r² = 4500);
-#   cylinder-outside: R = 0.020 m, ρ = 3.0 µC/m³, r = 0.050 m: λ = ρπR² = 3.77 nC/m, ρR²/(2ε0 r) = 1360 N/C
+#   cylinder-outside: R = 0.020 m, ρ = 3.0 µC/m³, s = 0.050 m: λ = ρπR² = 3.77 nC/m, ρR²/(2ε0 s) = 1360 N/C
 #     (inside formula extended 8470, lost factor 2: 2710, sphere formula 362); at r = R: ρR/(2ε0) = 3390 N/C.
 #   finite-rod (.scratch/ch2/ped.ts): the cap rim is 2 cm from the middle of the 10 cm rod along the axis: 7 cm of rod
 #     on one side, 3 cm on the other. .scratch/ch2/2-3/lesson.ts (rodBisectorField, rodField of continuous.ts): at 2 cm
@@ -26,17 +27,17 @@ questions:
     level: basic
     prompt: >-
       קו ישר ואינסופי טעון בצפיפות מטען קווית אחידה $\lambda$. איזה משטח גאוס מאפשר למצוא בעזרת חוק גאוס את השדה
-      במרחק $r$ מהקו?
+      במרחק $s$ מהקו?
     choices:
-      - text: גליל שהקו הוא הציר שלו, ברדיוס $r$ ובאורך $\ell$ כלשהו.
+      - text: גליל שהקו הוא הציר שלו, ברדיוס $s$ ובאורך $\ell$ כלשהו.
         correct: true
         feedback: >-
-          נכון. מהסימטריה, השדה רדיאלי מהקו וגודלו תלוי רק ב-$r$: הקו נראה אותו דבר אחרי הזזה לאורכו ואחרי סיבוב סביבו.
-          על דופן הגליל השדה ניצב לדופן וקבוע, ולכן השטף דרכה $E\cdot2\pi r\ell$. על המכסים השדה מקביל למשטח, והשטף אפס.
-          מכאן $E\cdot2\pi r\ell = \lambda\ell/\varepsilon_0$.
-      - text: כדור שמרכזו על הקו, ברדיוס $r$.
+          נכון. מהסימטריה, השדה רדיאלי מהקו וגודלו תלוי רק ב-$s$: הקו נראה אותו דבר אחרי הזזה לאורכו ואחרי סיבוב סביבו.
+          על דופן הגליל השדה ניצב לדופן וקבוע, ולכן השטף דרכה $E\cdot2\pi s\ell$. על המכסים השדה מקביל למשטח, והשטף אפס.
+          מכאן $E\cdot2\pi s\ell = \lambda\ell/\varepsilon_0$.
+      - text: כדור שמרכזו על הקו, ברדיוס $s$.
         feedback: >-
-          חוק גאוס מתקיים גם על הכדור, $\Phi = \lambda\cdot2r/\varepsilon_0$, אבל ממנו לא יוצא השדה: השדה רדיאלי מ**הקו**,
+          חוק גאוס מתקיים גם על הכדור, $\Phi = \lambda\cdot2s/\varepsilon_0$, אבל ממנו לא יוצא השדה: השדה רדיאלי מ**הקו**,
           ולא מהמרכז של הכדור. על הכדור הוא לא ניצב למשטח, וגודלו משתנה מנקודה לנקודה.
         misconception: MC-2-gauss-always-gives-field
       - text: כל משטח סגור שמקיף קטע של הקו מתאים, כי השטף תמיד $\lambda\ell/\varepsilon_0$.
@@ -58,12 +59,12 @@ questions:
     prompt: >-
       מוט דק באורך $10\,\text{cm}$ טעון באופן אחיד, בצפיפות קווית $\lambda$. רוצים את השדה בנקודה במרחק $2\,\text{cm}$
       מאמצע המוט. בוחרים גליל ברדיוס $2\,\text{cm}$ ובאורך $4\,\text{cm}$, שהמוט הוא הציר שלו ואמצע המוט במרכזו.
-      האם חוק גאוס על הגליל הזה נותן **בדיוק** את השדה $E = \dfrac{\lambda}{2\pi\varepsilon_0r}$ בנקודה הזו?
+      האם חוק גאוס על הגליל הזה נותן **בדיוק** את השדה $E = \dfrac{\lambda}{2\pi\varepsilon_0s}$ בנקודה הזו?
     choices:
       - text: לא. החוק מתקיים על הגליל, אבל הוא לא נותן את השדה, כי השדה לא קבוע על הדופן ולא מקביל למכסים.
         correct: true
         feedback: נכון. בחרו את הנימוק.
-      - text: כן, בדיוק. השטף $\lambda\ell/\varepsilon_0$ מתחלק בשטח הדופן $2\pi r\ell$.
+      - text: כן, בדיוק. השטף $\lambda\ell/\varepsilon_0$ מתחלק בשטח הדופן $2\pi s\ell$.
         feedback: >-
           החלוקה הזו מניחה ש-$\vec E\cdot\hat n$ קבוע על הדופן ואפס על המכסים. במוט סופי זה לא נכון, ולכן החלוקה
           נותנת רק ממוצע של הרכיב הניצב, לא את השדה בנקודה.
@@ -72,7 +73,7 @@ questions:
         feedback: >-
           חוק גאוס נכון לכל התפלגות ולכל משטח סגור: השטף דרך הגליל הוא $\lambda\cdot4\,\text{cm}/\varepsilon_0$. מה
           שחסר הוא סימטריה שתאפשר לחלץ מהשטף את השדה.
-      - text: 'כן, אבל עם המטען של כל המוט: $E = \dfrac{\lambda\cdot10\,\text{cm}}{2\pi\varepsilon_0r\cdot4\,\text{cm}}$.'
+      - text: 'כן, אבל עם המטען של כל המוט: $E = \dfrac{\lambda\cdot10\,\text{cm}}{2\pi\varepsilon_0s\cdot4\,\text{cm}}$.'
         feedback: 'למטען הכלוא נכנס רק הקטע שבתוך הגליל, $4\,\text{cm}$. וגם איתו, השדה לא יוצא מחלוקה בשטח.'
         misconception: MC-2-enclosed-is-total-charge
     reasons:
@@ -83,14 +84,14 @@ questions:
         correct: true
         feedback: >-
           זה הנימוק. חישוב מדויק, באינטגרל של שיעור 1.4, נותן באמצע הדופן, $2\,\text{cm}$ מאמצע המוט, $0.928$
-          מ־$\lambda/(2\pi\varepsilon_0r)$: הנוסחה של הקו גבוהה בכ־$8\%$. בשולי המכסה לשדה יש גם רכיב לאורך הציר, $14\%$
+          מ־$\lambda/(2\pi\varepsilon_0s)$: הנוסחה של הקו גבוהה בכ־$8\%$. בשולי המכסה לשדה יש גם רכיב לאורך הציר, $14\%$
           מהערך הזה, והוא חוצה את המכסה. רק כשהמרחק קטן בהרבה מאורך המוט, ורחוק מהקצוות, המוט נראה כמו קו
           אינסופי, והנוסחה טובה; כאן $2\,\text{cm}$ מול מוט של $10\,\text{cm}$ נותן כבר שגיאה של $8\%$.
       - text: הגליל קצר מהמוט, ולכן הוא לא מקיף את כל המטען.
         feedback: >-
           משטח גאוס מותר לו לחתוך התפלגות, ואז נכנס רק החלק שבפנים. הבעיה היא לא החיתוך אלא שהשדה לא קבוע על הדופן.
         misconception: MC-2-enclosed-is-total-charge
-      - text: 'השטף ידוע, $\lambda\ell/\varepsilon_0$, ושטח הדופן ידוע, $2\pi r\ell$, ולכן חלוקה ביניהם תמיד נותנת את השדה.'
+      - text: 'השטף ידוע, $\lambda\ell/\varepsilon_0$, ושטח הדופן ידוע, $2\pi s\ell$, ולכן חלוקה ביניהם תמיד נותנת את השדה.'
         feedback: 'החלוקה נותנת את השדה רק כשהשדה קבוע על הדופן וניצב לה. אחרת היא נותנת ממוצע, לא ערך בנקודה.'
         misconception: MC-2-gauss-always-gives-field
     hints:
@@ -148,8 +149,8 @@ questions:
       - text: 'מטען נקודתי $E_0/4$, קו $E_0/2$, מישור $E_0$.'
         correct: true
         feedback: >-
-          נכון. מחוק גאוס: למטען נקודתי $E \propto 1/r^2$, כי השטח של הכדור גדל כמו $r^2$; לקו $E \propto 1/r$, כי השטח
-          של דופן הגליל גדל כמו $r$. למישור בוחרים קופסת גאוס: קופסה ששני מכסיה מקבילים למישור, אחד מכל צד שלו. השטף
+          נכון. מחוק גאוס: למטען נקודתי $E \propto 1/r^2$, כי השטח של הכדור גדל כמו $r^2$; לקו $E \propto 1/s$, כאשר $s$ המרחק מהקו, כי
+          השטח של דופן הגליל גדל כמו $s$. למישור בוחרים קופסת גאוס: קופסה ששני מכסיה מקבילים למישור, אחד מכל צד שלו. השטף
           עובר רק דרך המכסים, והשטח שלהם לא גדל כלל כשמרחיקים אותם, ולכן $E = \sigma/(2\varepsilon_0)$ בכל מרחק.
       - text: 'כולם $E_0/4$: מרחוק כל התפלגות נראית כמו מטען נקודתי.'
         feedback: >-
@@ -157,7 +158,7 @@ questions:
           גדולים בהרבה מהמרחק.
         misconception: MC-2-plane-field-decays
       - text: 'מטען נקודתי $E_0/4$, קו $E_0/4$, מישור $E_0/2$.'
-        feedback: 'השדה של קו לא דועך כמו $1/r^2$. משטח גאוס גלילי ברדיוס $r$ נותן $E\cdot2\pi r\ell = \lambda\ell/\varepsilon_0$, כלומר $E \propto 1/r$.'
+        feedback: 'השדה של קו לא דועך כמו $1/r^2$ של מטען נקודתי. משטח גאוס גלילי ברדיוס $s$ נותן $E\cdot2\pi s\ell = \lambda\ell/\varepsilon_0$, כלומר $E \propto 1/s$.'
         misconception: MC-2-line-field-inverse-square
       - text: 'מטען נקודתי $E_0/4$, קו $E_0/2$, מישור $E_0/2$.'
         feedback: >-
@@ -177,15 +178,15 @@ questions:
     answer: 360
     unit: N/C
     correctFeedback: >-
-      נכון. גליל גאוס ברדיוס $r$ ובאורך $\ell$: $E\cdot2\pi r\ell = \lambda\ell/\varepsilon_0$, ולכן
-      $E = \dfrac{\lambda}{2\pi\varepsilon_0r} = \dfrac{2k\lambda}{r} = \dfrac{2\cdot8.99\cdot10^9\cdot4.0\cdot10^{-9}}{0.20} = 360\,\text{N/C}$.
-    wrongFeedback: 'בחרו גליל גאוס שהתיל הוא הציר שלו. השטף עובר רק דרך הדופן, ששטחה $2\pi r\ell$.'
+      נכון. גליל גאוס ברדיוס $s$ ובאורך $\ell$: $E\cdot2\pi s\ell = \lambda\ell/\varepsilon_0$, ולכן
+      $E = \dfrac{\lambda}{2\pi\varepsilon_0s} = \dfrac{2k\lambda}{s} = \dfrac{2\cdot8.99\cdot10^9\cdot4.0\cdot10^{-9}}{0.20} = 360\,\text{N/C}$.
+    wrongFeedback: 'בחרו גליל גאוס שהתיל הוא הציר שלו. השטף עובר רק דרך הדופן, ששטחה $2\pi s\ell$.'
     commonWrong:
       - value: 899
-        feedback: 'זה $k\lambda/r^2$, כאילו התיל הוא מטען נקודתי. השדה של קו ארוך דועך כמו $1/r$: $E = 2k\lambda/r$.'
+        feedback: 'זה $k\lambda/s^2$, כאילו התיל הוא מטען נקודתי. השדה של קו ארוך דועך כמו $1/s$: $E = 2k\lambda/s$.'
         misconception: MC-2-line-field-inverse-square
       - value: 180
-        feedback: 'זה $k\lambda/r$, חצי מהתשובה. $\dfrac{1}{2\pi\varepsilon_0} = \dfrac{4\pi k}{2\pi} = 2k$.'
+        feedback: 'זה $k\lambda/s$, חצי מהתשובה. $\dfrac{1}{2\pi\varepsilon_0} = \dfrac{4\pi k}{2\pi} = 2k$.'
     hints:
       - 'כתבו את חוק גאוס על גליל באורך $\ell$. ה-$\ell$ מצטמצם.'
 
@@ -285,26 +286,26 @@ questions:
     level: bagrut
     prompt: >-
       גליל ארוך מאוד ברדיוס $R = 2.0\,\text{cm}$ טעון באופן אחיד בכל נפחו, בצפיפות $\rho = 3.0\,\mu\text{C/m}^3$. מה
-      גודל השדה החשמלי במרחק $r = 5.0\,\text{cm}$ מהציר?
+      גודל השדה החשמלי במרחק $s = 5.0\,\text{cm}$ מהציר?
     answer: 1360
     unit: N/C
     correctFeedback: >-
-      נכון. גליל גאוס קואקסיאלי (הציר שלו הוא ציר הגליל הטעון) ברדיוס $r \gt R$ ובאורך $\ell$ מקיף $Q_{\text{enc}} = \rho\pi R^2\ell$, ולכן
-      $E\cdot2\pi r\ell = \rho\pi R^2\ell/\varepsilon_0$ ו-
-      $$E = \frac{\rho R^2}{2\varepsilon_0r} = \frac{3.0\cdot10^{-6}\cdot0.020^2}{2\cdot8.85\cdot10^{-12}\cdot0.050} = 1360\,\text{N/C}$$
-      **בדיקת גבולות:** עם $\lambda = \rho\pi R^2$ זה $\lambda/(2\pi\varepsilon_0r)$, השדה של קו טעון: מבחוץ הגליל נראה
-      כמו קו. וב-$r = R$ זה $\rho R/(2\varepsilon_0) = 3390\,\text{N/C}$, בדיוק השדה מבפנים, $\rho r/(2\varepsilon_0)$, ב-$r = R$.
-    wrongFeedback: 'נקודה מחוץ לגליל: גליל גאוס ברדיוס $r$ מקיף את כל החתך של הגליל הטעון, $\pi R^2$, ולא $\pi r^2$.'
+      נכון. גליל גאוס קואקסיאלי (הציר שלו הוא ציר הגליל הטעון) ברדיוס $s \gt R$ ובאורך $\ell$ מקיף $Q_{\text{enc}} = \rho\pi R^2\ell$, ולכן
+      $E\cdot2\pi s\ell = \rho\pi R^2\ell/\varepsilon_0$ ו-
+      $$E = \frac{\rho R^2}{2\varepsilon_0s} = \frac{3.0\cdot10^{-6}\cdot0.020^2}{2\cdot8.85\cdot10^{-12}\cdot0.050} = 1360\,\text{N/C}$$
+      **בדיקת גבולות:** עם $\lambda = \rho\pi R^2$ זה $\lambda/(2\pi\varepsilon_0s)$, השדה של קו טעון: מבחוץ הגליל נראה
+      כמו קו. וב-$s = R$ זה $\rho R/(2\varepsilon_0) = 3390\,\text{N/C}$, בדיוק השדה מבפנים, $\rho s/(2\varepsilon_0)$, ב-$s = R$.
+    wrongFeedback: 'נקודה מחוץ לגליל: גליל גאוס ברדיוס $s$ מקיף את כל החתך של הגליל הטעון, $\pi R^2$, ולא $\pi s^2$.'
     commonWrong:
       - value: 8470
         feedback: >-
-          זה $\rho r/(2\varepsilon_0)$, הנוסחה של **פנים** הגליל, עם $r = 5\,\text{cm}$. מחוץ לגליל אין מטען בין $R$ ל-$r$,
+          זה $\rho s/(2\varepsilon_0)$, הנוסחה של **פנים** הגליל, עם $s = 5\,\text{cm}$. מחוץ לגליל אין מטען בין $R$ ל-$s$,
           והמטען הכלוא נשאר $\rho\pi R^2\ell$.
         misconception: MC-2-enclosed-is-total-charge
       - value: 2710
-        feedback: 'חסר הגורם 2: השטח של דופן גליל גאוס הוא $2\pi r\ell$, ולכן $E = \rho R^2/(2\varepsilon_0r)$.'
+        feedback: 'חסר הגורם 2: השטח של דופן גליל גאוס הוא $2\pi s\ell$, ולכן $E = \rho R^2/(2\varepsilon_0s)$.'
       - value: 362
-        feedback: 'זה $\rho R^3/(3\varepsilon_0r^2)$, השדה של **כדור** ברדיוס $R$. לגליל אינסופי משטח גאוס גלילי, והשדה דועך כמו $1/r$.'
+        feedback: 'זה $\rho R^3/(3\varepsilon_0r^2)$ עם $r = 5\,\text{cm}$, השדה של **כדור** ברדיוס $R$. לגליל אינסופי משטח גאוס גלילי, והשדה דועך כמו $1/s$.'
         misconception: MC-2-line-field-inverse-square
     hints:
       - 'כמה מטען יש בגליל הטעון לאורך $\ell$?'

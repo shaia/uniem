@@ -2,7 +2,8 @@
  * Gauss radial: a charged ball, an infinite charged cylinder or an infinite charged slab whose density
  * depends only on the distance r from the centre (from the axis, from the mid-plane), ρ ∝ (r/R)ⁿ, a
  * Gaussian surface of the same symmetry the learner resizes, and the graph of E against r. Built for
- * emlab 6.5; in uniem, lesson 2.3, which added the slab.
+ * emlab 6.5; in uniem, lesson 2.3, which added the slab. The state key r is that distance in every scene; on
+ * screen it is r for the ball, s for the cylinder (the course's notation, lesson 0.2) and z for the slab.
  *
  * Every profile carries the same total charge (Q for the ball, λ per metre for the cylinder, σ per square
  * metre for the slab), so outside the body the curves coincide and inside they differ. Left: a
@@ -52,7 +53,7 @@ export type Scene = 'ball' | 'cylinder' | 'slab';
 export type Profile = 0 | 1 | -1;
 /** ρ ∝ 1/|z| in a slab holds an infinite charge (∫dz/z diverges), so the slab has two profiles */
 const profilesOf = (scene: Scene): Profile[] => (scene === 'slab' ? [0, 1] : [0, 1, -1]);
-const profileLabel = (scene: Scene, n: Profile) => (n === 0 ? 'אחידה' : scene === 'slab' ? 'ρ ∝ |z|' : n === 1 ? 'ρ ∝ r' : 'ρ ∝ 1/r');
+const profileLabel = (scene: Scene, n: Profile) => (n === 0 ? 'אחידה' : scene === 'slab' ? 'ρ ∝ |z|' : scene === 'cylinder' ? (n === 1 ? 'ρ ∝ s' : 'ρ ∝ 1/s') : n === 1 ? 'ρ ∝ r' : 'ρ ∝ 1/r');
 const SCENE_LABEL: Record<Scene, string> = { ball: 'כדור', cylinder: 'גליל אינסופי', slab: 'לוח עבה' };
 
 /**
@@ -63,7 +64,7 @@ const slabEnclosed = (sigma: number, R: number, n: number, z: number) => (z >= R
 const slabDensity = (sigma: number, R: number, n: number, z: number) => (z > R ? 0 : (((n + 1) * sigma) / (2 * R)) * (z / R) ** n);
 
 const TASK_LABEL: Record<string, string> = {
-  'cyl-inside': 'בגליל: הקטינו את גליל גאוס עד שהוא בתוך הגליל הטעון. איך השדה תלוי ב-r שם?',
+  'cyl-inside': 'בגליל: הקטינו את גליל גאוס עד שהוא בתוך הגליל הטעון. איך השדה תלוי ב-s שם?',
   'ball-peak': 'בכדור עם ρ ∝ r: מצאו את המרחק מהמרכז שבו השדה הכי חזק.',
   'same-outside': 'הגדילו את משטח גאוס אל מחוץ לגוף, והחליפו את פרופיל הצפיפות. מה קורה לשדה שם?',
   'slab-outside': 'בלוח: הרחיקו את שני המכסים של קופסת גאוס הרבה מחוץ ללוח. איך השדה תלוי במרחק שם?',
@@ -322,7 +323,7 @@ export default function GaussRadial(props: GaussRadialProps) {
     // graph of E against r
     let emax = 0;
     for (const n of profilesOf(s.scene)) for (let i = 1; i <= 100; i++) emax = Math.max(emax, fieldOf(s.scene, n, (R_MAX * i) / 100));
-    const plot = makePlot(graph, { min: 0, max: R_MAX, label: s.scene === 'slab' ? 'z (m)' : 'r (m)', ticks: [0, 0.1, 0.2, 0.3, 0.4, 0.5], format: (v) => String(v) }, { min: 0, max: emax * 1.12, label: 'E (N/C)' });
+    const plot = makePlot(graph, { min: 0, max: R_MAX, label: s.scene === 'slab' ? 'z (m)' : s.scene === 'cylinder' ? 's (m)' : 'r (m)', ticks: [0, 0.1, 0.2, 0.3, 0.4, 0.5], format: (v) => String(v) }, { min: 0, max: emax * 1.12, label: 'E (N/C)' });
     drawAxes(ctx, plot, p);
     ctx.save();
     ctx.setLineDash([3, 4]);
@@ -416,7 +417,7 @@ export default function GaussRadial(props: GaussRadialProps) {
           </span>
           {s.scene === 'cylinder' ? (
             <span>
-              שטף דרך הדופן: <b class="q">E·2πrL = {sci(pieces.side)}</b> · דרך הבסיסים: <b class="q">0</b> · <b class="q">Q<sub>in</sub>/ε₀ = {sci(qIn / EPS0)} N·m²/C</b>
+              שטף דרך הדופן: <b class="q">E·2πsL = {sci(pieces.side)}</b> · דרך המכסים: <b class="q">0</b> · <b class="q">Q<sub>in</sub>/ε₀ = {sci(qIn / EPS0)} N·m²/C</b>
             </span>
           ) : s.scene === 'slab' ? (
             <span>
@@ -434,7 +435,7 @@ export default function GaussRadial(props: GaussRadialProps) {
       }
       controls={
         <>
-          <Slider label={s.scene === 'slab' ? 'המרחק של מכסי הקופסה ממישור האמצע, z' : 'רדיוס משטח גאוס, r'} value={s.r} min={R_MIN} max={R_MAX} step={0.01} format={(v) => `${sci(v)} m`} onChange={(v) => setS({ ...s, r: clampR(v) })} />
+          <Slider label={s.scene === 'slab' ? 'המרחק של מכסי הקופסה ממישור האמצע, z' : s.scene === 'cylinder' ? 'רדיוס גליל גאוס (המרחק מהציר), s' : 'רדיוס משטח גאוס, r'} value={s.r} min={R_MIN} max={R_MAX} step={0.01} format={(v) => `${sci(v)} m`} onChange={(v) => setS({ ...s, r: clampR(v) })} />
           <div class="group" role="group" aria-label="הגוף הטעון">
             {(Object.keys(SCENE_LABEL) as Scene[]).map((k) => (
               <button type="button" key={k} class={`toggle ${s.scene === k ? 'on' : ''}`} aria-pressed={s.scene === k} onClick={() => setS(fit({ ...s, scene: k }))}>

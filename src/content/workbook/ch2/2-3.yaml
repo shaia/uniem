@@ -3,7 +3,7 @@
 # independent check where one exists:
 #   W01 1 m × 1 m square plate, on its axis E/(σ/2ε0) = Ω/2π (rectSolidAngle): 0.910 at 5 cm, 0.0172 at 3 m;
 #       point-charge estimate at 3 m 0.0177;
-#   W02 E(0.10 m) = 540 N/C: λ = Er/(2k) = 3.00e-9 C/m; E(0.30 m) = 180 N/C (powerCylinderField);
+#   W02 (s = distance from the axis, lesson 0.2) E(0.10 m) = 540 N/C: λ = Es/(2k) = 3.00e-9 C/m; E(0.30 m) = 180 N/C (powerCylinderField);
 #   W03 E(0.20 m) = 900 N/C: Q = Er²/k = 4.00e-9 C; E(R+) = 3600, E(5 cm) = 0 (shellField), E(40 cm) = 225;
 #   W05 ρ = 5 μC/m³, R = 4 cm: E(R/2) = E(2R) = 5.65e3, E(R) = 1.13e4 N/C, λ = 2.51e-8 C/m (powerCylinderField);
 #   W06 ρ = 2 μC/m³, a = 5, b = 10 cm: E(3) = 0, E(7.5) = 3.98e3, E(10) = 6.59e3, E(15) = 2.93e3 N/C, Q = 7.33e-9 C;
@@ -66,26 +66,26 @@ practice:
     solution:
       - kind: given
         text: >-
-          $E(r_1) = 540\,\text{N/C}$ ב־$r_1 = 0.10\,\text{m}$, החוצה מהתיל; $r_2 = 0.30\,\text{m}$; $r$ המרחק מהתיל.
+          $E(s_1) = 540\,\text{N/C}$ ב־$s_1 = 0.10\,\text{m}$, החוצה מהתיל; $s_2 = 0.30\,\text{m}$; $s$ המרחק מהתיל.
       - kind: law
         text: >-
-          גליל גאוס קואקסיאלי ברדיוס $r$ ובאורך $\ell$, עם נורמל החוצה: על הדופן הנורמל מצביע הרחק מהציר, ושם
+          גליל גאוס קואקסיאלי ברדיוס $s$ ובאורך $\ell$, עם נורמל החוצה: על הדופן הנורמל מצביע הרחק מהציר, ושם
           $\vec E$ מקביל לו; על המכסים השדה מקביל למשטח, והשטף שם אפס. לכן
-          $E\cdot2\pi r\ell = \lambda\ell/\varepsilon_0$, ו־$E = 2k\lambda/r$.
+          $E\cdot2\pi s\ell = \lambda\ell/\varepsilon_0$, ו־$E = 2k\lambda/s$.
       - kind: manipulation
         text: >-
-          $\lambda = E r/(2k)$. מכיוון ש־$E \propto 1/r$, $E(r_2) = E(r_1)\,r_1/r_2$. השדה מצביע החוצה, ולכן $\lambda > 0$.
+          $\lambda = E s/(2k)$. מכיוון ש־$E \propto 1/s$, $E(s_2) = E(s_1)\,s_1/s_2$. השדה מצביע החוצה, ולכן $\lambda > 0$.
       - kind: limit
         text: >-
-          כש־$r \to 0$ השדה גדל בלי גבול, כמו ליד כל מטען שמרוכז בקו דק. בכיוון השני, התיל האמיתי סופי: כשהמרחק גדל
-          הרבה מעבר לאורכו, הוא נראה כמו מטען נקודתי, והשדה דועך כמו $1/r^2$ ולא כמו $1/r$. הנוסחה $2k\lambda/r$
-          טובה רק כש־$r$ קטן בהרבה מאורך התיל.
+          כש־$s \to 0$ השדה גדל בלי גבול, כמו ליד כל מטען שמרוכז בקו דק. בכיוון השני, התיל האמיתי סופי: כשהמרחק גדל
+          הרבה מעבר לאורכו, הוא נראה כמו מטען נקודתי, והשדה דועך כמו $1/r^2$, כאשר $r$ המרחק ממרכז התיל, ולא כמו $1/s$. הנוסחה $2k\lambda/s$
+          טובה רק כש־$s$ קטן בהרבה מאורך התיל.
       - kind: units
         text: >-
           $Er/k$: $(\text{N/C})\cdot\text{m}\big/(\text{N}\cdot\text{m}^2/\text{C}^2) = \text{C/m}$.
       - kind: substitution
         text: >-
-          $\lambda = 540\cdot0.10/(2\cdot8.99\cdot10^{9}) = 3.00\cdot10^{-9}\,\text{C/m}$; $E(r_2) = 540\cdot0.10/0.30 = 180\,\text{N/C}$.
+          $\lambda = 540\cdot0.10/(2\cdot8.99\cdot10^{9}) = 3.00\cdot10^{-9}\,\text{C/m}$; $E(s_2) = 540\cdot0.10/0.30 = 180\,\text{N/C}$.
       - kind: result
         text: >-
           $\lambda = 3.00\,\text{nC/m}$, ו־$E = 180\,\text{N/C}$ ב־$30\,\text{cm}$.
@@ -187,22 +187,22 @@ practice:
     solution:
       - kind: given
         text: >-
-          $\rho = 5.0\cdot10^{-6}\,\text{C/m}^3$, $R = 0.040\,\text{m}$; $r$ המרחק מהציר.
+          $\rho = 5.0\cdot10^{-6}\,\text{C/m}^3$, $R = 0.040\,\text{m}$; $s$ המרחק מהציר.
       - kind: law
         text: >-
-          גליל גאוס קואקסיאלי ברדיוס $r$ ובאורך $\ell$, נורמל החוצה (על המכסים השטף אפס):
-          $E\cdot2\pi r\ell = \lambda_{\text{enc}}\ell/\varepsilon_0$.
+          גליל גאוס קואקסיאלי ברדיוס $s$ ובאורך $\ell$, נורמל החוצה (על המכסים השטף אפס):
+          $E\cdot2\pi s\ell = \lambda_{\text{enc}}\ell/\varepsilon_0$.
       - kind: manipulation
         text: >-
-          בפנים $\lambda_{\text{enc}} = \rho\pi r^2$ ו־$E = \rho r/(2\varepsilon_0)$; בחוץ $\lambda_{\text{enc}} = \rho\pi R^2$ ו־$E = \rho R^2/(2\varepsilon_0 r)$.
-          השוויון $\rho r_1/(2\varepsilon_0) = \rho R^2/(2\varepsilon_0 r_2)$ נותן $r_1r_2 = R^2$: עם $r_1 = R/2$, $r_2 = 2R$.
+          בפנים $\lambda_{\text{enc}} = \rho\pi s^2$ ו־$E = \rho s/(2\varepsilon_0)$; בחוץ $\lambda_{\text{enc}} = \rho\pi R^2$ ו־$E = \rho R^2/(2\varepsilon_0 s)$.
+          השוויון $\rho s_1/(2\varepsilon_0) = \rho R^2/(2\varepsilon_0 s_2)$ נותן $s_1s_2 = R^2$: עם $s_1 = R/2$, $s_2 = 2R$.
       - kind: limit
         text: >-
-          כש־$r \to 0$, $E \to 0$: על הציר אין כיוון מועדף. כש־$r_1 \to R$ גם $r_2 = R^2/r_1 \to R$: שתי הנקודות נפגשות על
+          כש־$s \to 0$, $E \to 0$: על הציר אין כיוון מועדף. כש־$s_1 \to R$ גם $s_2 = R^2/s_1 \to R$: שתי הנקודות נפגשות על
           פני הגליל, שם שני הביטויים נותנים $\rho R/(2\varepsilon_0)$ והשדה מרבי.
       - kind: units
         text: >-
-          $\rho r/\varepsilon_0$: $(\text{C/m}^3)\cdot\text{m}\big/\left(\text{C}^2/(\text{N}\cdot\text{m}^2)\right) = \text{N/C}$.
+          $\rho s/\varepsilon_0$: $(\text{C/m}^3)\cdot\text{m}\big/\left(\text{C}^2/(\text{N}\cdot\text{m}^2)\right) = \text{N/C}$.
       - kind: substitution
         text: >-
           $E(R/2) = 5.0\cdot10^{-6}\cdot0.020/(2\cdot8.85\cdot10^{-12}) = 5.65\cdot10^{3}\,\text{N/C}$; $E(R) = 1.13\cdot10^{4}\,\text{N/C}$.
@@ -296,13 +296,13 @@ practice:
     objectives: [OBJ-2.3-2]
     prompt: >-
       גליל מבודד וארוך מאוד ברדיוס $R = 5.0\,\text{cm}$ טעון בצפיפות שיורדת ליניארית מהציר לשפה,
-      $\rho(r) = \rho_0\left(1 - r/R\right)$, עם $\rho_0 = 6.0\,\mu\text{C/m}^3$; $r$ המרחק מהציר.
+      $\rho(s) = \rho_0\left(1 - s/R\right)$, עם $\rho_0 = 6.0\,\mu\text{C/m}^3$; $s$ המרחק מהציר.
 
       א. מצאו את השדה בתוך הגליל ומחוצה לו.
 
       ב. באיזה מרחק מהציר השדה מרבי, ומה ערכו?
     answer: >-
-      א. $E = \dfrac{\rho_0}{\varepsilon_0}\left(\dfrac r2 - \dfrac{r^2}{3R}\right)$ בפנים, $\dfrac{\rho_0R^2}{6\varepsilon_0r}$ בחוץ. ב. ב־$3R/4 = 3.75\,\text{cm}$: $6.35\cdot10^{3}\,\text{N/C}$.
+      א. $E = \dfrac{\rho_0}{\varepsilon_0}\left(\dfrac s2 - \dfrac{s^2}{3R}\right)$ בפנים, $\dfrac{\rho_0R^2}{6\varepsilon_0s}$ בחוץ. ב. ב־$3R/4 = 3.75\,\text{cm}$: $6.35\cdot10^{3}\,\text{N/C}$.
     solution:
       - kind: given
         text: >-
@@ -310,20 +310,20 @@ practice:
           השטף אפס); $E$ חיובי כשהשדה מצביע הרחק מהציר.
       - kind: law
         text: >-
-          גליל גאוס קואקסיאלי: $E = \lambda_{\text{enc}}(r)/(2\pi\varepsilon_0r)$, עם $\lambda_{\text{enc}}(r) = \int_0^r\rho(s)\,2\pi s\,ds$: טבעות
-          דקות ברדיוס $s$ וברוחב $ds$, בשטח $2\pi s\,ds$ כל אחת.
+          גליל גאוס קואקסיאלי: $E = \lambda_{\text{enc}}(s)/(2\pi\varepsilon_0s)$, עם $\lambda_{\text{enc}}(s) = \int_0^s\rho(s')\,2\pi s'\,ds'$: טבעות
+          דקות ברדיוס $s'$ וברוחב $ds'$, בשטח $2\pi s'\,ds'$ כל אחת.
       - kind: manipulation
         text: >-
-          $\lambda_{\text{enc}}(r) = 2\pi\rho_0\left(\dfrac{r^2}{2} - \dfrac{r^3}{3R}\right)$ בפנים, ובחוץ $\lambda = \pi\rho_0R^2/3$. לכן
-          $E = \dfrac{\rho_0}{\varepsilon_0}\left(\dfrac r2 - \dfrac{r^2}{3R}\right)$ בפנים ו־$E = \dfrac{\rho_0R^2}{6\varepsilon_0r}$ בחוץ.
-          הנגזרת בפנים, $\tfrac12 - \tfrac{2r}{3R}$, מתאפסת ב־$r = 3R/4$, ושם $E = \dfrac{3\rho_0R}{16\varepsilon_0}$.
+          $\lambda_{\text{enc}}(s) = 2\pi\rho_0\left(\dfrac{s^2}{2} - \dfrac{s^3}{3R}\right)$ בפנים, ובחוץ $\lambda = \pi\rho_0R^2/3$. לכן
+          $E = \dfrac{\rho_0}{\varepsilon_0}\left(\dfrac s2 - \dfrac{s^2}{3R}\right)$ בפנים ו־$E = \dfrac{\rho_0R^2}{6\varepsilon_0s}$ בחוץ.
+          הנגזרת בפנים, $\tfrac12 - \tfrac{2s}{3R}$, מתאפסת ב־$s = 3R/4$, ושם $E = \dfrac{3\rho_0R}{16\varepsilon_0}$.
       - kind: limit
         text: >-
-          ב־$r = R$ שני הביטויים נותנים $\rho_0R/(6\varepsilon_0)$, והשדה רציף. כש־$r \to 0$, $E \approx \rho_0r/(2\varepsilon_0)$:
-          ליד הציר הצפיפות כמעט $\rho_0$, כמו בגליל אחיד. מבחוץ $E = 2k\lambda/r$: קו טעון.
+          ב־$s = R$ שני הביטויים נותנים $\rho_0R/(6\varepsilon_0)$, והשדה רציף. כש־$s \to 0$, $E \approx \rho_0s/(2\varepsilon_0)$:
+          ליד הציר הצפיפות כמעט $\rho_0$, כמו בגליל אחיד. מבחוץ $E = 2k\lambda/s$: קו טעון.
       - kind: units
         text: >-
-          $\rho_0r/\varepsilon_0$: $\text{N/C}$.
+          $\rho_0s/\varepsilon_0$: $\text{N/C}$.
       - kind: substitution
         text: >-
           $E_{\max} = 3\cdot6.0\cdot10^{-6}\cdot0.050/(16\cdot8.85\cdot10^{-12}) = 6.35\cdot10^{3}\,\text{N/C}$; $E(R) = 5.65\cdot10^{3}\,\text{N/C}$;
@@ -338,33 +338,33 @@ practice:
     objectives: [OBJ-2.3-2]
     prompt: >-
       בתוך גליל מבודד וארוך מאוד ברדיוס $R = 2.0\,\text{cm}$ מודדים שדה רדיאלי, שמצביע הרחק מהציר וגודלו
-      $E(r) = E_0\left(r/R\right)^2$, עם $E_0 = 2000\,\text{N/C}$; $r$ המרחק מהציר. מחוץ לגליל אין מטען.
+      $E(s) = E_0\left(s/R\right)^2$, עם $E_0 = 2000\,\text{N/C}$; $s$ המרחק מהציר. מחוץ לגליל אין מטען.
 
-      א. מצאו את צפיפות המטען $\rho(r)$ בתוך הגליל ואת המטען ליחידת אורך.
+      א. מצאו את צפיפות המטען $\rho(s)$ בתוך הגליל ואת המטען ליחידת אורך.
 
       ב. מה השדה מחוץ לגליל? חשבו אותו ב־$4.0\,\text{cm}$ מהציר.
     answer: >-
-      א. $\rho = 3\varepsilon_0E_0r/R^2$ ($2.66\cdot10^{-6}\,\text{C/m}^3$ על פני הגליל), $\lambda = 2\pi\varepsilon_0RE_0 = 2.22\cdot10^{-9}\,\text{C/m}$.
-      ב. $E = E_0R/r$; $1000\,\text{N/C}$.
+      א. $\rho = 3\varepsilon_0E_0s/R^2$ ($2.66\cdot10^{-6}\,\text{C/m}^3$ על פני הגליל), $\lambda = 2\pi\varepsilon_0RE_0 = 2.22\cdot10^{-9}\,\text{C/m}$.
+      ב. $E = E_0R/s$; $1000\,\text{N/C}$.
     solution:
       - kind: given
         text: >-
           $E_0 = 2000\,\text{N/C}$, $R = 0.020\,\text{m}$. גליל גאוס קואקסיאלי, נורמל החוצה (על המכסים השטף אפס).
       - kind: law
         text: >-
-          גליל גאוס קואקסיאלי ברדיוס $r$: $\lambda_{\text{enc}}(r) = 2\pi\varepsilon_0rE(r)$. המטען ליחידת אורך בטבעת דקה ברדיוס $r$ ובעובי $dr$ הוא
-          $\rho\,2\pi r\,dr$, ולכן $\rho = \dfrac{1}{2\pi r}\dfrac{d\lambda_{\text{enc}}}{dr}$, כמו בדוגמה 6 בשיעור, עם טבעת במקום קליפה כדורית.
+          גליל גאוס קואקסיאלי ברדיוס $s$: $\lambda_{\text{enc}}(s) = 2\pi\varepsilon_0sE(s)$. המטען ליחידת אורך בטבעת דקה ברדיוס $s$ ובעובי $ds$ הוא
+          $\rho\,2\pi s\,ds$, ולכן $\rho = \dfrac{1}{2\pi s}\dfrac{d\lambda_{\text{enc}}}{ds}$, כמו בדוגמה 6 בשיעור, עם טבעת במקום קליפה כדורית.
       - kind: manipulation
         text: >-
-          $\lambda_{\text{enc}} = 2\pi\varepsilon_0E_0r^3/R^2$, $d\lambda_{\text{enc}}/dr = 6\pi\varepsilon_0E_0r^2/R^2$, ולכן $\rho = 3\varepsilon_0E_0r/R^2$.
-          ב־$r = R$: $\lambda = 2\pi\varepsilon_0RE_0$. בחוץ $\lambda_{\text{enc}} = \lambda$, ו־$E = \lambda/(2\pi\varepsilon_0r) = E_0R/r$.
+          $\lambda_{\text{enc}} = 2\pi\varepsilon_0E_0s^3/R^2$, $d\lambda_{\text{enc}}/ds = 6\pi\varepsilon_0E_0s^2/R^2$, ולכן $\rho = 3\varepsilon_0E_0s/R^2$.
+          ב־$s = R$: $\lambda = 2\pi\varepsilon_0RE_0$. בחוץ $\lambda_{\text{enc}} = \lambda$, ו־$E = \lambda/(2\pi\varepsilon_0s) = E_0R/s$.
       - kind: reasoning
         text: >-
-          בדיקה: $\int_0^R\rho\,2\pi r\,dr = 6\pi\varepsilon_0E_0R^3/(3R^2) = 2\pi\varepsilon_0E_0R$: אותו $\lambda$. ב־$r = R$ השדה רציף,
-          $E_0$ משני הצדדים, ולכן אין על פני הגליל שכבה דקה של מטען. זה הפרופיל $\rho \propto r$ של איור 2.3ב, בגליל.
+          בדיקה: $\int_0^R\rho\,2\pi s\,ds = 6\pi\varepsilon_0E_0R^3/(3R^2) = 2\pi\varepsilon_0E_0R$: אותו $\lambda$. ב־$s = R$ השדה רציף,
+          $E_0$ משני הצדדים, ולכן אין על פני הגליל שכבה דקה של מטען. זה הפרופיל $\rho \propto s$ של איור 2.3ב, בגליל.
       - kind: limit
         text: >-
-          כש־$r \to 0$ גם $\rho$ וגם $E$ שואפים לאפס: ליד הציר כמעט אין מטען. כש־$r \gg R$, $E = E_0R/r = 2k\lambda/r$: מרחוק
+          כש־$s \to 0$ גם $\rho$ וגם $E$ שואפים לאפס: ליד הציר כמעט אין מטען. כש־$s \gg R$, $E = E_0R/s = 2k\lambda/s$: מרחוק
           רואים רק קו טעון, ולא את הפרופיל שבפנים.
       - kind: units
         text: >-
@@ -375,7 +375,7 @@ practice:
           $E(0.040\,\text{m}) = 2000\cdot0.020/0.040 = 1000\,\text{N/C}$.
       - kind: result
         text: >-
-          $\rho = 3\varepsilon_0E_0r/R^2$, $\lambda = 2.22\,\text{nC/m}$; בחוץ $E = E_0R/r$, $1000\,\text{N/C}$ ב־$4.0\,\text{cm}$.
+          $\rho = 3\varepsilon_0E_0s/R^2$, $\lambda = 2.22\,\text{nC/m}$; בחוץ $E = E_0R/s$, $1000\,\text{N/C}$ ב־$4.0\,\text{cm}$.
 
   - id: W-2.3-10
     level: bagrut

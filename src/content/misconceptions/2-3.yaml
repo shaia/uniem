@@ -2,9 +2,9 @@
 # tag) and has a remedy: the element of lesson 2.3 that refutes it (`anchor`).
 
 - id: MC-2-line-field-inverse-square
-  title: השדה של קו טעון דועך כמו 1/r²
+  title: השדה של קו טעון דועך כמו ריבוע המרחק
   belief: השדה של קו טעון ארוך דועך עם המרחק כמו השדה של מטען נקודתי, 1/r².
-  truth: משטח גאוס גלילי סביב הקו נותן E·2πrℓ = λℓ/ε₀, ולכן E = λ/(2πε₀r). השדה של קו אינסופי דועך כמו 1/r בלבד.
+  truth: משטח גאוס גלילי ברדיוס s סביב הקו (s המרחק מהקו) נותן E·2πsℓ = λℓ/ε₀, ולכן E = λ/(2πε₀s). השדה של קו אינסופי דועך כמו 1/s בלבד.
   remedy: { lesson: '2.3', label: 'שיעור 2.3: משטח גאוס גלילי סביב קו טעון', anchor: cylinder }
 
 - id: MC-2-plane-field-decays
