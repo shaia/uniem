@@ -23,7 +23,7 @@
 #      4.10e-16 J (2.56 keV); a proton with that K: v = 7.01e5 m/s and Y = 9.66 mm; an alpha: 19.3 mm;
 #   4: q = 3.0 nC, d = 2.0 cm, E = 5.0e4 N/C, m = 2.0 g: τ_max = qdE = 3.00e-6 N·m (1.50e-6; 6.00e-6);
 #      qE = 1.5e-4 N, kq²/d² = 2.02e-4 N; ω = √(2qE/(md)) = 2.74 rad/s, T = 2.29 s; ד Q = 50 nC at r = 50 cm:
-#      F = kQq[1/(r − d/2)² − 1/(r + d/2)²] = 4.32e-7 N, 2kQqd/r³ = 4.31e-7 N (0.08% apart), one charge alone
+#      F = kQq[1/(r − d/2)² − 1/(r + d/2)²] = 4.32e-7 N, 2kQqd/r³ = 4.3152e-7 → 4.32e-7 N (0.08% apart), one charge alone
 #      kQq/r² = 5.39e-6 N, ratio 2d/r = 0.08.
 
 chapter: 1
@@ -252,7 +252,7 @@ questions:
     type: bagrut
     title: הסטה של אלקטרון בין לוחות
     prompt: >-
-      בין שני לוחות אופקיים באורך $L = 3.0\,\text{cm}$ יש שדה אחיד $E = 1.0\cdot10^4\,\text{N/C}$, מכוון כלפי מעלה
+      בין שני לוחות אופקיים באורך $L = 3.0\,\text{cm}$, במרווח $1.0\,\text{cm}$ זה מזה, יש שדה אחיד $E = 1.0\cdot10^4\,\text{N/C}$, מכוון כלפי מעלה
       ($+y$); מחוץ ללוחות אין שדה. אלקטרון נכנס בין הלוחות, באמצע המרווח, במהירות $v_0 = 3.0\cdot10^7\,\text{m/s}$
       בכיוון $+x$, במקביל ללוחות. מסך ניצב לציר $x$ עומד במרחק $D = 15\,\text{cm}$ מקצה הלוחות. הזניחו את הכובד.
     parts:
@@ -458,7 +458,7 @@ questions:
           - { kind: manipulation, text: '$$F_x = kQq\left[\frac{1}{(r + d/2)^2} - \frac{1}{(r - d/2)^2}\right] \lt 0$$ המשיכה על הכדור הקרוב חזקה מהדחייה על הרחוק, והמוט נמשך אל $Q$. כש-$d \ll r$: $\dfrac{1}{(r \mp d/2)^2} \approx \dfrac{1}{r^2}\left(1 \pm \dfrac dr\right)$, ולכן $F_x \approx -\dfrac{2kQqd}{r^3} = -\dfrac{2kQp}{r^3}$ עם $p = qd$.' }
           - { kind: limit, text: 'כש-$d \to 0$ עם $q$ קבוע: $F \to 0$, שני המטענים באותו מקום והזוג נייטרלי לגמרי. כש-$r \to \infty$: $F \propto 1/r^3$, דועך מהר יותר מהכוח על מטען בודד ($1/r^2$). הכוח קיים כי השדה של $Q$ **אינו אחיד**: הוא חזק יותר ליד $-q$ מאשר ליד $+q$. בשדה אחיד, כמו בחלק א, ההפרש הזה אפס, והכוח השקול אפס.' }
           - { kind: units, text: '$\dfrac{kQqd}{r^3}$ ביחידות $\text{N}\cdot\text{m}^2/\text{C}^2\cdot\text{C}^2\cdot\text{m}/\text{m}^3 = \text{N}$.' }
-          - { kind: substitution, text: 'מדויק: $F = 8.99\cdot10^9\cdot5.0\cdot10^{-8}\cdot3.0\cdot10^{-9}\left[\dfrac{1}{0.49^2} - \dfrac{1}{0.51^2}\right] = 4.32\cdot10^{-7}\,\text{N}$; הקירוב $2kQqd/r^3 = 4.31\cdot10^{-7}\,\text{N}$. על כדור אחד לבדו: $kQq/r^2 = 5.39\cdot10^{-6}\,\text{N}$, גדול פי $r/(2d) = 12.5$.' }
+          - { kind: substitution, text: 'מדויק: $F = 8.99\cdot10^9\cdot5.0\cdot10^{-8}\cdot3.0\cdot10^{-9}\left[\dfrac{1}{0.49^2} - \dfrac{1}{0.51^2}\right] = 4.32\cdot10^{-7}\,\text{N}$; הקירוב $2kQqd/r^3 = 4.32\cdot10^{-7}\,\text{N}$. על כדור אחד לבדו: $kQq/r^2 = 5.39\cdot10^{-6}\,\text{N}$, גדול פי $r/(2d) = 12.5$.' }
           - { kind: result, text: '$F = kQq\left[\dfrac{1}{(r - d/2)^2} - \dfrac{1}{(r + d/2)^2}\right] \approx \dfrac{2kQqd}{r^3} = 4.32\cdot10^{-7}\,\text{N}$, אל $Q$: הזוג הנייטרלי נמשך למטען, כי השדה של מטען נקודתי אינו אחיד.' }
         rubric:
           - text: 'כתבתי את חוק קולון לכל כדור עם הכיוון הנכון, וחיברתי את הכוחות עם סימנים.'

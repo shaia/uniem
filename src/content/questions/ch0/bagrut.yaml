@@ -296,7 +296,7 @@ questions:
         unit: mm
         correctFeedback: >-
           נכון. $a = \dfrac{qE}{m} = \dfrac{3.2\cdot10^{-19}\cdot5.0\cdot10^3}{6.68\cdot10^{-27}} = 2.40\cdot10^{11}\,\text{m/s}^2$ ו-$\Delta t = 5.0\cdot10^{-8}\,\text{s}$.
-          המהירויות $v_n = na\Delta t$, ו-$x_4 = (0 + 1 + 2 + 3)\,a\Delta t^2 = 6\cdot2.40\cdot10^{11}\cdot2.5\cdot10^{-15} = 3.59\,\text{mm}$, לעומת
+          המהירויות $v_n = na\Delta t$, ו-$x_4 = (0 + 1 + 2 + 3)\,a\Delta t^2 = 6\cdot2.395\cdot10^{11}\cdot2.5\cdot10^{-15} = 3.59\,\text{mm}$, לעומת
           $aT^2/2 = 4.79\,\text{mm}$ המדויק.
         wrongFeedback: >-
           חשבו את $a$ ואת $\Delta t$, ובצעו ארבעה צעדים בטבלה: בכל צעד המיקום מתקדם במהירות של **תחילת** הצעד.

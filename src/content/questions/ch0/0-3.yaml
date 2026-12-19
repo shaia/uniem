@@ -117,7 +117,7 @@ questions:
         misconception: MC-0-line-integral-path-independent
       - text: אפס, כי על הקטע הישר השדה ניצב למסלול.
         feedback: >-
-          השדה ניצב לקטע רק באמצע שלו, לא בכל נקודה. חשבו: על הקטע $\vec F\cdot d\vec l$ קבוע ושונה מאפס.
+          השדה לא ניצב לקטע באף נקודה: הוא ניצב לווקטור המקום, לא למיתר, ובאמצע הקטע הוא אפילו מקביל לו. חשבו: לאורך כל הקטע $\vec F\cdot d\vec l$ קבוע ושונה מאפס.
     reasons:
       - text: 'בפרמטריזציה $(x, y) = R(1 - t,\,t)$: $\vec F\cdot d\vec l = cR^2\,dt$, והאינטגרל מ-0 עד 1 הוא $cR^2$.'
         correct: true
