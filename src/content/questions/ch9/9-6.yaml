@@ -4,6 +4,7 @@
 # along x; γ = 1/√(1 − β²). A line charge of proper density λ₀ (measured where its charges are at rest) has density
 # γλ₀ in a frame where its charges move. The transverse force on a body at rest in S′ is F = F′/γ in S (Δp_y is
 # the same in both frames and Δt = γΔt′). The field of a long line charge, E = λ/(2πε₀r), is chapter 2's.
+# Speeds, stated once per question: u is the electrons' drift speed in the lab, v the test charge's speed.
 # YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
 #
 # Every number was computed by .scratch/ch9/numbers.ts with src/physics/constants.ts (K = 8.99e9, EPS0 = 1/(4πK),
@@ -18,6 +19,11 @@
 #   frame-force: I = 10 A, proton v = 1.0·10⁶ m/s at r = 2.0 cm: λ′ = Iv/c² = 1.11·10⁻¹⁰ C/m (γ − 1 = 5.6·10⁻⁶),
 #     F′ = eλ′/(2πε₀r) = 1.60·10⁻¹⁷ N; lab evμ₀I/(2πr) = 1.60·10⁻¹⁷ N (the two differ by 0.1%, the gap between
 #     C_LIGHT and 1/√(μ₀ε₀) = 2.998·10⁸); no factor 2: 7.99·10⁻¹⁸.
+# Pedagogy fixes, computed by .scratch/ch9/ped.ts with gammaOf:
+#   proper-density: λ₀ = 3.0 nC/m, u = 0.80c, γ = 5/3: lab density γλ₀ = 5.0·10⁻⁹ C/m (÷γ: 1.8·10⁻⁹; unchanged: 3.0·10⁻⁹;
+#     γ²: 8.33·10⁻⁹);
+#   frame-force hint: with net-density's numbers (λ₀ = 2.0 nC/m, u = v = 0.60c, I = λ₀u = 0.36 A),
+#     γβ²λ₀ = γIv/c² = 9.0·10⁻¹⁰ C/m.
 
 chapter: 9
 questions:
@@ -51,15 +57,45 @@ questions:
     hints:
       - 'מה קורה למספר האלקטרונים בקטע של תיל כשבכל שנייה נכנסים אליו ויוצאים ממנו אותם מספר אלקטרונים?'
 
+  - id: Q-9.6-proper-density
+    type: numeric
+    objectives: [OBJ-9.6-1]
+    level: basic
+    prompt: >-
+      שורה ארוכה של מטענים שווים, במרווחים שווים, נעה לאורך ציר $x$. במערכת שבה המטענים במנוחה, הצפיפות הקווית שלהם היא
+      $\lambda_0 = 3.0\,\text{nC/m}$. זו **הצפיפות העצמית** של השורה: הצפיפות הקווית במערכת שבה המטענים שלה במנוחה. במעבדה
+      השורה נעה במהירות $u = 0.80c$. מה הצפיפות הקווית של השורה במעבדה?
+    answer: 5.0e-9
+    unit: C/m
+    correctFeedback: >-
+      נכון. $\gamma_u = 1/\sqrt{1 - 0.64} = 5/3$. המטען של כל מטען אינווריאנטי (זהה בכל המערכות), אבל המרווח בין שני
+      מטענים שכנים מתקצר במעבדה פי $\gamma_u$, כמו כל אורך לאורך התנועה. אותו מטען על אורך קצר יותר:
+      $\lambda = \gamma_u\lambda_0 = 5.0\,\text{nC/m}$. **בדיקת גבולות:** כש-$u \to 0$, $\gamma_u \to 1$ והצפיפות היא
+      הצפיפות העצמית.
+    wrongFeedback: 'איך משתנה המרווח בין שני מטענים שכנים כשעוברים ממערכת המנוחה שלהם למעבדה? והמטען שלהם?'
+    commonWrong:
+      - value: 1.8e-9
+        feedback: >-
+          חילקתם ב-$\gamma_u$. במעבדה המרווחים **קצרים** יותר מבמערכת המנוחה, ולכן באותו מטר יש יותר מטענים, והצפיפות
+          גדולה יותר: $\gamma_u\lambda_0$.
+      - value: 3.0e-9
+        feedback: >-
+          המטען אכן לא משתנה, אבל צפיפות היא מטען חלקי אורך, והאורך מתקצר במעבדה. לכן הצפיפות לא אינווריאנטית.
+        misconception: MC-9-density-invariant
+      - value: 8.33e-9
+        feedback: 'זה $\gamma_u^2\lambda_0$. ההתקצרות היא פי $\gamma_u$ אחד, ולכן גם הצפיפות גדלה פי $\gamma_u$ אחד.'
+    hints:
+      - 'התקצרות אורך: מרווח שאורכו $\ell_0$ במערכת המנוחה נמדד במעבדה $\ell_0/\gamma_u$.'
+
   - id: Q-9.6-which-contracts
     type: twotier
     objectives: [OBJ-9.6-1]
     qualitative: true
     level: mid
     prompt: >-
-      מודל של תיל: במערכת המעבדה $S$, יונים חיוביים במנוחה עם צפיפות קווית $+\lambda_0$, ואלקטרונים שנעים במהירות $v$
-      בכיוון $+x$ עם צפיפות $-\lambda_0$, כך שהתיל נייטרלי. מטען בוחן נע לצד התיל באותה מהירות $v$. מה צפיפות המטען
-      הכוללת של התיל במערכת $S'$ של מטען הבוחן?
+      מודל של תיל: במערכת המעבדה $S$, יונים חיוביים במנוחה עם צפיפות קווית $+\lambda_0$, ואלקטרונים שנעים במהירות $u$
+      בכיוון $+x$ עם צפיפות $-\lambda_0$, כך שהתיל נייטרלי. מטען בוחן נע לצד התיל יחד עם האלקטרונים, במהירות $v = u$.
+      מה צפיפות המטען הכוללת של התיל במערכת $S'$ של מטען הבוחן? ($\gamma = 1/\sqrt{1 - u^2/c^2}$.)
     choices:
       - text: 'חיובית: $\lambda'' = \gamma\lambda_0 - \lambda_0/\gamma$.'
         correct: true
@@ -99,8 +135,9 @@ questions:
     objectives: [OBJ-9.6-1]
     level: mid
     prompt: >-
-      בתיל ניסוי מחשבתי, היונים נחים במעבדה עם צפיפות $\lambda_0 = 2.0\,\text{nC/m}$, והאלקטרונים נעים במהירות $v = 0.60c$
-      עם צפיפות $-\lambda_0$ (במעבדה). מה צפיפות המטען הכוללת של התיל במערכת שנעה עם האלקטרונים?
+      בתיל ניסוי מחשבתי, היונים נחים במעבדה עם צפיפות $\lambda_0 = 2.0\,\text{nC/m}$, והאלקטרונים נעים במהירות $u = 0.60c$
+      עם צפיפות $-\lambda_0$ (במעבדה). מה צפיפות המטען הכוללת של התיל במערכת שנעה עם האלקטרונים (המערכת של מטען בוחן
+      שמהירותו $v = u$)?
     answer: 9.0e-10
     unit: C/m
     correctFeedback: >-
@@ -154,7 +191,7 @@ questions:
     level: bagrut
     prompt: >-
       תיל נחושת ששטח החתך שלו $1.0\,\text{mm}^2$, עם $8.5\cdot10^{28}$ אלקטרונים חופשיים במטר מעוקב, נושא זרם שבו מהירות
-      הסחיפה היא $1.0\cdot10^{-4}\,\text{m/s}$. מה צפיפות המטען הכוללת של התיל במערכת שנעה עם האלקטרונים? (הניחו
+      הסחיפה היא $u = 1.0\cdot10^{-4}\,\text{m/s}$. מה צפיפות המטען הכוללת של התיל במערכת שנעה עם האלקטרונים? (הניחו
       $\gamma\beta^2 \approx \beta^2$.)
     answer: 1.51e-21
     unit: C/m
@@ -171,7 +208,7 @@ questions:
       - value: 1.11e-25
         feedback: 'זה $\beta^2$ לבדו, בלי הצפיפות. $\lambda''$ הוא $\beta^2$ **כפול** $\lambda_0 = neA$.'
     hints:
-      - '$\lambda_0 = neA$, ו-$\beta = v/c$.'
+      - '$\lambda_0 = neA$, ו-$\beta = u/c$.'
 
   # ---------------------------------------------------------------- OBJ-9.6-2 magnetic force in one frame = electric in another
   - id: Q-9.6-force-agree
@@ -228,9 +265,10 @@ questions:
     objectives: [OBJ-9.6-2]
     level: bagrut
     prompt: >-
-      תיל ארוך נושא זרם $I = 10\,\text{A}$. פרוטון נע במקביל לתיל, בכיוון הזרם, במהירות $v = 1.0\cdot10^6\,\text{m/s}$,
-      במרחק $r = 2.0\,\text{cm}$ ממנו. במערכת שבה הפרוטון במנוחה, צפיפות המטען הכוללת של התיל היא $\lambda'$ שגודלה
-      $\gamma Iv/c^2$, והשדה של קו טעון הוא $\lambda'/(2\pi\varepsilon_0r)$. מה גודל הכוח החשמלי $F'$ על הפרוטון במערכת הזו?
+      תיל ארוך נושא זרם $I = 10\,\text{A}$. פרוטון נע במקביל לתיל, בכיוון הזרם, כלומר נגד כיוון התנועה של האלקטרונים,
+      במהירות $v = 1.0\cdot10^6\,\text{m/s}$, במרחק $r = 2.0\,\text{cm}$ ממנו. במערכת שבה הפרוטון במנוחה, צפיפות המטען
+      הכוללת של התיל היא $\lambda'$ שגודלה $\gamma Iv/c^2$ (עם $\gamma$ של הפרוטון), והשדה של קו טעון הוא
+      $\lambda'/(2\pi\varepsilon_0r)$. מה גודל הכוח החשמלי $F'$ על הפרוטון במערכת הזו?
     answer: 1.60e-17
     unit: N
     correctFeedback: >-
@@ -246,6 +284,10 @@ questions:
       - value: 4.80e-15
         feedback: 'הצבתם $\lambda'' = I/c$, בלי מהירות הפרוטון. הצפיפות נטו נוצרת רק כי הפרוטון נע, ולכן היא פרופורציונית ל-$v$: $Iv/c^2$.'
     hints:
+      - >-
+        מאיפה $\gamma Iv/c^2$? בשאלה על צפיפות המטען נטו, מטען הבוחן נע **עם** האלקטרונים, $v = u$, ויצא
+        $\lambda' = \gamma\beta^2\lambda_0 = \gamma(\lambda_0u)v/c^2 = \gamma Iv/c^2$, כי הזרם הוא $I = \lambda_0u$. כאן הפרוטון נע
+        **נגד** האלקטרונים: החישוב המלא (שאלת החזרה 3 של הפרק) נותן אותו גודל, בסימן הפוך.
       - '$1/(2\pi\varepsilon_0) = 2k$.'
 
   - id: Q-9.6-attract-or-repel
@@ -254,8 +296,9 @@ questions:
     qualitative: true
     level: bagrut
     prompt: >-
-      בתיל ארוך עובר זרם בכיוון $+x$, כלומר האלקטרונים נסחפים בכיוון $-x$. פרוטון נע לצד התיל בכיוון $+x$. במערכת שבה
-      הפרוטון במנוחה, האם התיל מושך אותו או דוחה אותו?
+      בתיל ארוך עובר זרם בכיוון $+x$: במעבדה היונים נחים עם צפיפות $+\lambda_0$, והאלקטרונים, עם צפיפות $-\lambda_0$,
+      נסחפים במהירות $u$ בכיוון $-x$. פרוטון נע לצד התיל במהירות $v$ בכיוון $+x$. במערכת שבה הפרוטון במנוחה, האם התיל
+      מושך אותו או דוחה אותו?
     choices:
       - text: מושך.
         correct: true

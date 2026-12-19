@@ -1,0 +1,16 @@
+# Terms first defined in lesson 9.6. One spelling per concept, course-wide; `reject` lists spellings that must not
+# appear in course text (lint-content enforces it).
+
+- id: c9-proper-density
+  term: צפיפות עצמית
+  en: proper (rest-frame) line density
+  symbol: '\lambda_0'
+  unit: C/m
+  definition: הצפיפות הקווית של שורת מטענים במערכת שבה המטענים שלה במנוחה. במערכת שבה השורה נעה במהירות u, המרווחים מתקצרים פי γ_u, והצפיפות היא γ_u כפול הצפיפות העצמית.
+  lesson: '9.6'
+
+- id: c9-invariant
+  term: אינווריאנטי
+  en: invariant
+  definition: גודל שערכו זהה בכל מערכות הייחוס האינרציאליות, כמו מטען חשמלי, מהירות האור, או B² − E²/c². צפיפות מטען, אורך, השדה החשמלי והשדה המגנטי אינם אינווריאנטיים.
+  lesson: '9.6'

@@ -18,7 +18,7 @@
 - id: pitch
   term: פסיעה
   en: pitch (of a helix)
-  symbol: 'p = v_\parallel T'
+  symbol: 'h = v_\parallel T'
   unit: m
   definition: המרחק שמטען בתנועה סלילית מתקדם לאורך השדה בזמן מחזור אחד, רכיב המהירות המקביל לשדה כפול 2πm/(|q|B).
   lesson: '9.2'
