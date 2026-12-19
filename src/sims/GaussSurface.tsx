@@ -1,11 +1,11 @@
 /**
  * Gauss surface: a closed surface the learner reshapes and moves, point charges they move
- * in and out, and a live readout of what passes through the surface. Built for lesson 1.7.
+ * in and out, and a live readout of what passes through the surface. Built for emlab 1.7; in uniem, lesson 2.2.
  *
  * Model: the plane shows a slice of 3D point charges. Each field line stands for a fixed
  * amount of charge (LINE_UC), so counting lines that leave and enter the surface is counting
  * flux: one line stands for the flux of 0.25 μC, so the net count tracks the enclosed charge.
- * The readout gives the enclosed charge and the line counts; the formula is named later, in 1.7c.
+ * The readout gives the enclosed charge and the line counts; the formula is named later, in the text.
  * The count is exact when all charges are single or come in a symmetric pair; with several
  * unequal charges the finite number of lines can be one off, which is why the readout labels
  * the line counts as counts, not as the flux itself.

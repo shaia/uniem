@@ -1,0 +1,494 @@
+# Workbook, lesson 2.2 (Gauss's law, integral form). Format: CLAUDE.md, "The solution format".
+# Every number was recomputed by .scratch/ch2/2-2/workbook.ts against src/physics (K = 8.99e9, EPS0 = 1/(4πK)), with an
+# independent check where one exists:
+#   W02 Q = Φε0 = −1.13e3 · 8.85e-12 = −1.00e-8 C;
+#   W03 cubeFaceFluxes with the charge 1e-4 a inside a corner: near faces 0.2917 = 7/24 each, far faces 0.0417 = 1/24;
+#       halfway to the corner 0.2478 and 0.0855; at the centre 1/6 each;
+#   W04 ρ = 5 μC/m³, b = 1 cm: a = 4 cm Q = 1.60e-10 C, Φ = 18.1; a = 1 cm Q = 5.00e-12 C, Φ = 0.565;
+#   W05 q = 4 nC, R = 5 cm, h = 10 cm: cos α = 0.7071, cap 0.1464 q/ε0 = 66.2 (∫E_z dA over rings: 66.2), side 0.7071 q/ε0 = 320;
+#   W07 R = 10 cm, Q = 6 nC (Q/ε0 = 678): zero for a ≤ 2R/√3 = 11.5 cm, all for a ≥ 2R = 20 cm, fraction 3a/(2R) − 2 for
+#       √2R ≤ a ≤ 2R; a = 16 cm: 0.400 (Monte Carlo area fraction 0.4001), Φ = 271;
+#   W08 λ = 6 nC/m, R = 2 cm, r = 5 cm: V = (4π/3)(r³ − (r² − R²)^{3/2}) = 1.205e-4 m³ (slices: same), Q = 5.75e-10 C,
+#       Φ = 65.0; large-r limit 2rλ/ε0 = 67.8; r = 1.5 cm (inside): 4λr³/(3R²ε0) = 7.63;
+#   W09 a = 5.29e-11 m: Q_enc/e = e^{−2r/a}(1 + 2r/a + 2r²/a²) = 0.6767 at r = a (ballEnclosed: same), 0.2381 at 2a; e/ε0 = 1.81e-8,
+#       Φ(a) = 1.22e-8 N·m²/C;
+#   W10 σ = 3 nC/m², R = 10 cm, h = 6 cm: Q = σπ(R² − h²) = 6.03e-11 C, Φ = 6.81 (by projections of the two caps: 6.81);
+#   c1 Q = 10 nC, L = 1 m, R₂ = 2 cm: 2QR₂/(Lε0) = 45.2; with −Q on the shell: 0;
+#   c2 kσΩ at height a/2 above a square: Ω = 2π/3 (rectSolidAngle; 2000² quadrature: same), E_z = σ/(6ε0) = 0.1667 σ/ε0;
+#      the official linear estimate 0.119 σ/ε0 is 0.714 of it; disk axis kσΩ/(σ/ε0) = 0.2764, 0.1464, 0.0528 at z/R = 0.5, 1, 2.
+# In a >- block consecutive lines fold into one paragraph: every part (א, ב, …) starts after a blank line.
+
+lesson: '2.2'
+practice:
+  - id: W-2.2-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-2.2-1]
+    prompt: >-
+      שלושה מטענים נקודתיים: $+3q$ בנקודה A, $(-q)$ בנקודה B ו־$+q$ בנקודה C. ארבעה משטחים סגורים: $S_1$ מקיף רק את A;
+      $S_2$ מקיף את A ואת B; $S_3$ מקיף את B ואת C; $S_4$ לא מקיף אף מטען, אבל עובר צמוד לשלושתם.
+
+      א. מצאו את השטף דרך כל משטח, ביחידות של $q/\varepsilon_0$, ודרגו את המשטחים מהשטף הגדול לקטן.
+
+      ב. תלמיד טוען שהשטף דרך $S_4$ גדול, כי השדה עליו חזק מאוד. קבעו ונמקו.
+    answer: >-
+      א. $\Phi_1 = 3$, $\Phi_2 = 2$, $\Phi_3 = 0$, $\Phi_4 = 0$ (ביחידות $q/\varepsilon_0$); הסדר $S_1 > S_2 > S_3 = S_4$. ב. לא:
+      השטף דרך $S_4$ אפס.
+    solution:
+      - kind: law
+        text: >-
+          חוק גאוס, $\Phi = Q_{\text{enc}}/\varepsilon_0$, עם נורמל חיצוני; המטען הכלוא נסכם עם הסימנים.
+      - kind: manipulation
+        text: >-
+          $S_1$: $+3q$. $S_2$: $3q - q = 2q$. $S_3$: $(-q) + q = 0$. $S_4$: אין מטען בפנים.
+      - kind: reasoning
+        text: >-
+          ב: השדה על $S_4$ אכן חזק, אבל הוא השדה של מטענים שבחוץ. כל קונוס צר מכל מטען כזה שנכנס ל־$S_4$ גם יוצא ממנו,
+          והתרומות מתבטלות. גם $S_3$ מקבל שטף אפס, אף שיש בו מטענים.
+      - kind: limit
+        text: >-
+          אילו מקרבים את C עד שהוא חוצה את $S_4$ ונכנס אליו, $\Phi_4$ קופץ מ־0 ל־$q/\varepsilon_0$, ורק ברגע החציה.
+      - kind: units
+        text: >-
+          $q/\varepsilon_0$ ב־$\text{N}\cdot\text{m}^2/\text{C}$, היחידה של שטף.
+      - kind: result
+        text: >-
+          $3, 2, 0, 0$ ביחידות $q/\varepsilon_0$; הטענה של התלמיד שגויה.
+
+  - id: W-2.2-02
+    level: basic
+    objectives: [OBJ-2.2-2]
+    prompt: >-
+      מודדים את השדה החשמלי בכל נקודה של משטח סגור, ומחשבים ממנו את השטף, עם נורמל חיצוני: $(-1.13\cdot10^{3}\,\text{N}\cdot\text{m}^2/\text{C})$.
+      מה המטען הכלוא? האם אפשר לדעת ממה הוא מורכב?
+    answer: >-
+      $Q_{\text{enc}} = -1.00\cdot10^{-8}\,\text{C} = -10.0\,\text{nC}$. לא: זה רק הסכום.
+    solution:
+      - kind: given
+        text: >-
+          $\Phi = -1.13\cdot10^{3}\,\text{N}\cdot\text{m}^2/\text{C}$, נורמל חיצוני, $\varepsilon_0 = 8.85\cdot10^{-12}\,\text{C}^2/(\text{N}\cdot\text{m}^2)$.
+      - kind: law
+        text: >-
+          חוק גאוס: $\Phi = Q_{\text{enc}}/\varepsilon_0$, ולכן $Q_{\text{enc}} = \varepsilon_0\Phi$.
+      - kind: limit
+        text: >-
+          אם השטף היה אפס, המטען הכלוא היה אפס, אבל לא בהכרח שאין מטענים בפנים: $+5\,\text{nC}$ ו־$(-5\,\text{nC})$ נותנים אפס.
+      - kind: units
+        text: >-
+          $\text{C}^2/(\text{N}\cdot\text{m}^2)\cdot\text{N}\cdot\text{m}^2/\text{C} = \text{C}$.
+      - kind: substitution
+        text: >-
+          $Q_{\text{enc}} = 8.85\cdot10^{-12}\cdot(-1.13\cdot10^{3}) = -1.00\cdot10^{-8}\,\text{C}$. הסימן שלילי: נטו, השטף נכנס.
+      - kind: result
+        text: >-
+          $(-10.0\,\text{nC})$. זה הסכום של כל המטענים בפנים, עם הסימנים; מספרם, מקומם וגודל כל אחד מהם לא נקבעים מהשטף.
+
+  - id: W-2.2-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-2.2-1]
+    prompt: >-
+      משטח גאוס בצורת קובייה. מניחים בתוכו מטען $q$ פעמיים: פעם במרכז הקובייה, ופעם קרוב מאוד לאחת הפינות, עדיין
+      בפנים.
+
+      א. באיזה מקרה השטף דרך כל הקובייה גדול יותר?
+
+      ב. באיזה מקרה השטף דרך אחת משלוש הפאות שנפגשות בפינה הזו גדול יותר?
+    answer: >-
+      א. אותו שטף, $q/\varepsilon_0$. ב. כשהמטען ליד הפינה: כל אחת משלוש הפאות הקרובות מקבלת קרוב ל־$\tfrac{7}{24}q/\varepsilon_0$,
+      לעומת $\tfrac16 q/\varepsilon_0$ במרכז.
+    solution:
+      - kind: law
+        text: >-
+          חוק גאוס לכל המשטח; ולחלק ממנו, השטף של מטען נקודתי הוא $kq\Omega$, עם $\Omega$ הזווית המרחבית שבה החלק נראה מהמטען.
+      - kind: reasoning
+        text: >-
+          א: המטען בתוך הקובייה בשני המקרים, ולכן השטף הכולל $q/\varepsilon_0$, בלי קשר למקום.
+          ב: מהמרכז כל פאה נראית ב־$4\pi/6$. מטען שצמוד לפינה רואה את שלוש הפאות הרחוקות כמו שרואים אותן מהפינה עצמה,
+          $4\pi/24$ כל אחת (שמונה קוביות סביב פינה, ובכל אחת שלוש פאות רחוקות). מה שנשאר, $4\pi - 3\cdot4\pi/24 = 4\pi\cdot\tfrac78$,
+          מתחלק שווה בין שלוש הפאות הקרובות: $4\pi\cdot\tfrac{7}{24}$ כל אחת.
+      - kind: limit
+        text: >-
+          בדרך מהמרכז לפינה, החלק של כל פאה קרובה גדל ברציפות מ־$\tfrac16$ ל־$\tfrac{7}{24}$ (באמצע הדרך: $0.248$), והסכום של
+          כל שש הפאות נשאר $1$ לאורך כל הדרך.
+      - kind: units
+        text: >-
+          הזווית המרחבית חסרת ממדים, ו־$kq\Omega$ ב־$\text{N}\cdot\text{m}^2/\text{C}$.
+      - kind: result
+        text: >-
+          השטף הכולל לא תלוי במקום המטען בפנים; החלוקה שלו בין הפאות כן.
+
+  - id: W-2.2-04
+    level: mid
+    objectives: [OBJ-2.2-2]
+    prompt: >-
+      לוח אינסופי בעובי $2b = 2\,\text{cm}$ טעון באופן אחיד בצפיפות נפחית $\rho = 5\,\mu\text{C/m}^3$. משטח גאוס בצורת
+      קובייה שצלעה $a$, שמרכזה במישור האמצע של הלוח ושתי פאות שלה מקבילות ללוח.
+
+      א. מצאו את השטף דרך הקובייה כפונקציה של $a$.
+
+      ב. חשבו אותו עבור $a = 4\,\text{cm}$ ועבור $a = 1\,\text{cm}$.
+    answer: >-
+      $\Phi = \rho a^3/\varepsilon_0$ כש־$a \le 2b$, ו־$\Phi = 2b\rho a^2/\varepsilon_0$ כש־$a \ge 2b$. $18.1\,\text{N}\cdot\text{m}^2/\text{C}$ ו־$0.565\,\text{N}\cdot\text{m}^2/\text{C}$.
+    solution:
+      - kind: given
+        text: >-
+          ציר $x$ ניצב ללוח, הראשית במישור האמצע; הלוח $|x| \le b$, $b = 0.01\,\text{m}$, $\rho = 5\cdot10^{-6}\,\text{C/m}^3$.
+          הקובייה $|x|, |y|, |z| \le a/2$, נורמל חיצוני.
+      - kind: law
+        text: >-
+          $\Phi = Q_{\text{enc}}/\varepsilon_0$, ו־$Q_{\text{enc}} = \rho\cdot$ (נפח החיתוך של הקובייה עם הלוח).
+      - kind: manipulation
+        text: >-
+          אם $a/2 \le b$, כל הקובייה בתוך הלוח: נפח $a^3$. אם $a/2 \ge b$, הקובייה חותכת מהלוח תיבה בעובי $2b$ ובשטח $a^2$: נפח $2ba^2$.
+      - kind: limit
+        text: >-
+          ב־$a = 2b$ שני הביטויים נותנים $8b^3\rho/\varepsilon_0$, והשטף רציף. כש־$a \to \infty$ השטף גדל כמו $a^2$, כמו השטח
+          שהקובייה חותכת מהלוח; כש־$a \to 0$ הוא נעלם כמו $a^3$.
+      - kind: units
+        text: >-
+          $\rho a^3/\varepsilon_0$: $(\text{C/m}^3)\cdot\text{m}^3/\left(\text{C}^2/(\text{N}\cdot\text{m}^2)\right) = \text{N}\cdot\text{m}^2/\text{C}$.
+      - kind: substitution
+        text: >-
+          $a = 0.04\,\text{m} > 2b$: $Q = 5\cdot10^{-6}\cdot0.02\cdot0.0016 = 1.60\cdot10^{-10}\,\text{C}$, $\Phi = 18.1\,\text{N}\cdot\text{m}^2/\text{C}$.
+          $a = 0.01\,\text{m} < 2b$: $Q = 5\cdot10^{-6}\cdot10^{-6} = 5.00\cdot10^{-12}\,\text{C}$, $\Phi = 0.565\,\text{N}\cdot\text{m}^2/\text{C}$.
+      - kind: result
+        text: >-
+          $18.1$ ו־$0.565\,\text{N}\cdot\text{m}^2/\text{C}$. המטען של הלוח שמחוץ לקובייה, אינסופי, לא תורם כלום.
+
+  - id: W-2.2-05
+    level: mid
+    objectives: [OBJ-2.2-2]
+    prompt: >-
+      מטען $q = 4\,\text{nC}$ נמצא במרכז של גליל סגור (פחית) ברדיוס $R = 5\,\text{cm}$ ובגובה $h = 10\,\text{cm}$. חשבו את
+      השטף דרך כל אחד מהמכסים ודרך הדופן.
+    answer: >-
+      כל מכסה $66.2\,\text{N}\cdot\text{m}^2/\text{C}$ ($0.146\,q/\varepsilon_0$), הדופן $320\,\text{N}\cdot\text{m}^2/\text{C}$ ($0.707\,q/\varepsilon_0$).
+    solution:
+      - kind: given
+        text: >-
+          $q = 4\cdot10^{-9}\,\text{C}$, $R = 0.05\,\text{m}$, כל מכסה במרחק $d = h/2 = 0.05\,\text{m}$ מהמטען, על הציר שלו. נורמל חיצוני.
+      - kind: law
+        text: >-
+          לכל המשטח: $q/\varepsilon_0$. למכסה, דסקה שהמטען על הציר שלה (דוגמה 4 בשיעור): $\Phi_{\text{cap}} = \dfrac{q}{2\varepsilon_0}\left(1 - \dfrac{d}{\sqrt{d^2 + R^2}}\right)$.
+      - kind: manipulation
+        text: >-
+          את הדופן לא צריך לחשב באינטגרל: $\Phi_{\text{side}} = q/\varepsilon_0 - 2\Phi_{\text{cap}} = \dfrac{q}{\varepsilon_0}\dfrac{d}{\sqrt{d^2 + R^2}}$.
+      - kind: limit
+        text: >-
+          כש־$h \to 0$ ($d \to 0$) הדופן נעלמת ולכל מכסה חצי מהשטף. כש־$h \to \infty$ המכסים רחוקים ונראים קטנים, וכל
+          השטף עובר דרך הדופן.
+      - kind: units
+        text: >-
+          היחס $d/\sqrt{d^2 + R^2}$ חסר ממדים, ו־$q/\varepsilon_0$ ב־$\text{N}\cdot\text{m}^2/\text{C}$.
+      - kind: substitution
+        text: >-
+          $q/\varepsilon_0 = 452$; $d/\sqrt{d^2 + R^2} = 0.05/0.0707 = 0.707$; $\Phi_{\text{cap}} = 0.5\cdot452\cdot0.293 = 66.2$,
+          $\Phi_{\text{side}} = 0.707\cdot452 = 320$ (ב־$\text{N}\cdot\text{m}^2/\text{C}$).
+      - kind: result
+        text: >-
+          כל מכסה $66.2$, הדופן $320\,\text{N}\cdot\text{m}^2/\text{C}$; הסכום $66.2\cdot2 + 320 = 452 = q/\varepsilon_0$.
+
+  - id: W-2.2-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.2-1]
+    prompt: >-
+      באזור מסוים של המרחב אין מטענים. האם ייתכן משטח סגור באזור הזה שבכל נקודה שלו השדה החשמלי מצביע החוצה (או
+      משיק למשטח), ובחלק מהנקודות לפחות יוצא ממנו ממש? נמקו. מה זה אומר על קווי שדה באזור בלי מטענים?
+    answer: >-
+      לא. השטף דרך משטח כזה היה חיובי, וחוק גאוס דורש אפס. קווי שדה לא מתחילים ולא נגמרים באזור בלי מטענים.
+    solution:
+      - kind: law
+        text: >-
+          חוק גאוס: אין מטען בפנים, ולכן $\oint \vec E\cdot\hat n\,dA = 0$.
+      - kind: reasoning
+        text: >-
+          אם $\vec E\cdot\hat n \ge 0$ בכל נקודה, ובחלק מהמשטח $\vec E\cdot\hat n > 0$, האינטגרל חיובי: סכום של איברים לא
+          שליליים, שחלקם חיוביים. זו סתירה. לכן או ש־$\vec E\cdot\hat n = 0$ בכל מקום, או שיש נקודות שבהן השדה נכנס.
+      - kind: reasoning
+        text: >-
+          קו שדה שהיה מתחיל בנקודה באזור היה יוצא מכל כדור זעיר סביבה, ושוב השטף היה חיובי. לכן קווי שדה מתחילים רק
+          במטענים חיוביים ונגמרים רק בשליליים, או באינסוף.
+      - kind: limit
+        text: >-
+          הטענה לא נכונה כשיש מטען בפנים: סביב מטען חיובי השדה מצביע החוצה בכל נקודה של כדור, והשטף $q/\varepsilon_0 > 0$.
+      - kind: units
+        text: >-
+          אין חישוב: כל האיברים בסכום הם שטפים, ב־$\text{N}\cdot\text{m}^2/\text{C}$.
+      - kind: result
+        text: >-
+          אי אפשר. באזור בלי מטענים, מה שיוצא ממשטח סגור חייב להיכנס אליו במקום אחר. (בפרק 4 תראו שמכאן נובע שאין
+          באזור כזה נקודה שבה מטען בוחן נמצא בשיווי משקל יציב.)
+
+  - id: W-2.2-07
+    level: mid
+    objectives: [OBJ-2.2-2]
+    prompt: >-
+      קליפה כדורית דקה ברדיוס $R = 10\,\text{cm}$ טעונה באופן אחיד במטען $Q = 6\,\text{nC}$. משטח גאוס בצורת קובייה שצלעה
+      $a$, שמרכזה במרכז הקליפה.
+
+      א. לאילו ערכים של $a$ השטף דרך הקובייה אפס, ולאילו הוא $Q/\varepsilon_0$?
+
+      ב. בין שני התחומים הקובייה חותכת את הקליפה. כש־$\sqrt2R \le a \le 2R$, החלק מהקליפה שמחוץ לקובייה הוא שש כיפות
+      נפרדות, וכל כיפה בגובה $H$ היא בשטח $2\pi RH$. מצאו את השטף עבור $a = 16\,\text{cm}$.
+    answer: >-
+      א. אפס כש־$a \le 2R/\sqrt3 = 11.5\,\text{cm}$; $Q/\varepsilon_0 = 678\,\text{N}\cdot\text{m}^2/\text{C}$ כש־$a \ge 2R = 20\,\text{cm}$.
+      ב. $271\,\text{N}\cdot\text{m}^2/\text{C}$.
+    solution:
+      - kind: given
+        text: >-
+          $R = 0.10\,\text{m}$, $Q = 6\cdot10^{-9}\,\text{C}$, צפיפות משטחית אחידה $\sigma = Q/(4\pi R^2)$. נורמל חיצוני לקובייה.
+      - kind: law
+        text: >-
+          $\Phi = Q_{\text{enc}}/\varepsilon_0$, ו־$Q_{\text{enc}} = \sigma\cdot$ (שטח הקליפה שבתוך הקובייה).
+      - kind: manipulation
+        text: >-
+          א: הנקודה הרחוקה ביותר של הקובייה מהמרכז היא פינה, במרחק $a\sqrt3/2$; אם היא בתוך הקליפה, $a\sqrt3/2 \le R$, אין
+          מטען בפנים. הנקודה הקרובה ביותר היא מרכז פאה, במרחק $a/2$; אם $a/2 \ge R$, כל הקליפה בפנים.
+          ב: כל פאה חותכת כיפה בגובה $H = R - a/2$. שטח הקליפה בפנים $4\pi R^2 - 6\cdot2\pi R(R - a/2)$, ולכן החלק הכלוא
+          $f = 1 - 3\left(1 - \dfrac{a}{2R}\right) = \dfrac{3a}{2R} - 2$.
+      - kind: limit
+        text: >-
+          ב־$a = 2R$, $f = 1$: כל הקליפה בפנים, בהתאמה לסעיף א. ב־$a = \sqrt2R$, $f = 0.121$: שם הכיפות השכנות נוגעות זו בזו,
+          ומתחת לערך הזה הנוסחה כבר לא נכונה, כי הכיפות חופפות.
+      - kind: units
+        text: >-
+          $f$ חסר ממדים (יחס שטחים), ו־$Q/\varepsilon_0$ ב־$\text{N}\cdot\text{m}^2/\text{C}$.
+      - kind: substitution
+        text: >-
+          $Q/\varepsilon_0 = 6\cdot10^{-9}/8.85\cdot10^{-12} = 678$. ב־$a = 0.16\,\text{m}$: $f = 3\cdot0.16/0.20 - 2 = 0.400$,
+          ו־$\Phi = 0.400\cdot678 = 271\,\text{N}\cdot\text{m}^2/\text{C}$.
+      - kind: result
+        text: >-
+          א: $a \le 11.5\,\text{cm}$ אפס, $a \ge 20\,\text{cm}$ $678$. ב: $271\,\text{N}\cdot\text{m}^2/\text{C}$.
+
+  - id: W-2.2-08
+    level: bagrut
+    objectives: [OBJ-2.2-2]
+    prompt: >-
+      גליל אינסופי ברדיוס $R = 2\,\text{cm}$ טעון באופן אחיד בנפחו, $\lambda = 6\,\text{nC/m}$ ליחידת אורך. משטח גאוס
+      כדורי ברדיוס $r$, שמרכזו על ציר הגליל.
+
+      א. מצאו את השטף כש־$r \le R$.
+
+      ב. מצאו את השטף כש־$r > R$. (היעזרו בנפח של כדור שקדחו דרכו חור גלילי ברדיוס $R$ לאורך קוטר: $\tfrac43\pi\left(r^2 - R^2\right)^{3/2}$.)
+
+      ג. חשבו את השטף עבור $r = 5\,\text{cm}$, והשוו לגבול $r \gg R$.
+    answer: >-
+      א. $\Phi = \dfrac{4\lambda r^3}{3R^2\varepsilon_0}$. ב. $\Phi = \dfrac{4\lambda}{3R^2\varepsilon_0}\left[r^3 - \left(r^2 - R^2\right)^{3/2}\right]$.
+      ג. $65.0\,\text{N}\cdot\text{m}^2/\text{C}$; הגבול $2r\lambda/\varepsilon_0 = 67.8$.
+    solution:
+      - kind: given
+        text: >-
+          $\rho = \lambda/(\pi R^2)$, $R = 0.02\,\text{m}$, $\lambda = 6\cdot10^{-9}\,\text{C/m}$. נורמל חיצוני לכדור.
+      - kind: law
+        text: >-
+          $\Phi = Q_{\text{enc}}/\varepsilon_0$, ו־$Q_{\text{enc}} = \rho V_{\text{in}}$, כאשר $V_{\text{in}}$ נפח החלק של הכדור שבתוך הגליל.
+      - kind: manipulation
+        text: >-
+          א: כש־$r \le R$ כל הכדור בתוך הגליל, $V_{\text{in}} = \tfrac43\pi r^3$, ו־$Q_{\text{enc}} = \dfrac{\lambda}{\pi R^2}\cdot\tfrac43\pi r^3 = \dfrac{4\lambda r^3}{3R^2}$.
+          ב: החלק שבתוך הגליל הוא הכדור פחות הכדור המחורר: $V_{\text{in}} = \tfrac43\pi\left[r^3 - \left(r^2 - R^2\right)^{3/2}\right]$.
+      - kind: limit
+        text: >-
+          ב־$r = R$ שני הביטויים שווים, $4\lambda R/(3\varepsilon_0)$. כש־$r \gg R$: $\left(r^2 - R^2\right)^{3/2} \approx r^3 - \tfrac32R^2r$,
+          ו־$\Phi \to 2r\lambda/\varepsilon_0$: המטען שעל קטע באורך $2r$ של הציר, כאילו הגליל היה קו דק.
+      - kind: units
+        text: >-
+          $\lambda r^3/(R^2\varepsilon_0)$: $(\text{C/m})\cdot\text{m}/\left(\text{C}^2/(\text{N}\cdot\text{m}^2)\right) = \text{N}\cdot\text{m}^2/\text{C}$.
+      - kind: substitution
+        text: >-
+          $r = 0.05$: $r^3 = 1.25\cdot10^{-4}$, $\left(r^2 - R^2\right)^{3/2} = (0.0021)^{3/2} = 9.62\cdot10^{-5}$, ולכן
+          $V_{\text{in}} = \tfrac43\pi\cdot2.88\cdot10^{-5} = 1.205\cdot10^{-4}\,\text{m}^3$, $Q_{\text{enc}} = 5.75\cdot10^{-10}\,\text{C}$, $\Phi = 65.0$.
+          הגבול: $2\cdot0.05\cdot6\cdot10^{-9}/8.85\cdot10^{-12} = 67.8$.
+      - kind: result
+        text: >-
+          $65.0\,\text{N}\cdot\text{m}^2/\text{C}$, כ־$4\%$ מתחת לגבול של קו דק: כש־$r/R = 2.5$ העובי של הגליל עדיין מורגש.
+
+  - id: W-2.2-09
+    level: bagrut
+    objectives: [OBJ-2.2-2]
+    prompt: >-
+      במודל קוונטי של אטום המימן במצב היסוד, הפרוטון $+e$ נמצא במרכז, והאלקטרון הוא ענן מטען בצפיפות
+      $\rho(r) = -\dfrac{e}{\pi a^3}e^{-2r/a}$, עם $a = 5.29\cdot10^{-11}\,\text{m}$.
+
+      א. מצאו את המטען הכלוא בכדור ברדיוס $r$ סביב המרכז, כולל הפרוטון.
+
+      ב. חשבו את השטף דרך כדור ברדיוס $a$ ודרך כדור ברדיוס $2a$.
+
+      ג. בדקו את התשובה בשני גבולות: $r \to 0$ ו־$r \to \infty$.
+    answer: >-
+      א. $Q_{\text{enc}} = e\,e^{-2r/a}\left(1 + \dfrac{2r}{a} + \dfrac{2r^2}{a^2}\right)$. ב. $1.22\cdot10^{-8}$ ו־$4.30\cdot10^{-9}\,\text{N}\cdot\text{m}^2/\text{C}$.
+    solution:
+      - kind: given
+        text: >-
+          $e = 1.6\cdot10^{-19}\,\text{C}$, $a = 5.29\cdot10^{-11}\,\text{m}$. נורמל חיצוני; משטחי גאוס כדוריים קונצנטריים.
+      - kind: law
+        text: >-
+          $\Phi = Q_{\text{enc}}/\varepsilon_0$, עם $Q_{\text{enc}}(r) = e + \int_0^r\rho(s)\,4\pi s^2\,ds$.
+      - kind: manipulation
+        text: >-
+          עם $u = 2s/a$: $\int_0^r\rho\,4\pi s^2\,ds = -\dfrac{e}{2}\int_0^{2r/a}u^2e^{-u}\,du$. בשתי אינטגרציות בחלקים,
+          $\int_0^x u^2e^{-u}du = 2 - e^{-x}\left(x^2 + 2x + 2\right)$. לכן $Q_{\text{enc}} = e - e + \tfrac e2e^{-x}\left(x^2 + 2x + 2\right)$
+          עם $x = 2r/a$, כלומר $Q_{\text{enc}} = e\,e^{-2r/a}\left(1 + 2r/a + 2r^2/a^2\right)$.
+      - kind: limit
+        text: >-
+          $r \to 0$: $Q_{\text{enc}} \to e$, רק הפרוטון. $r \to \infty$: $Q_{\text{enc}} \to 0$, האטום ניטרלי, ובחוץ השטף מתאפס
+          מהר מאוד, אקספוננציאלית. לכן אטום מימן כמעט לא מפעיל כוח על מטען רחוק.
+      - kind: units
+        text: >-
+          $\rho\cdot a^3$ ב־$\text{C}$, ו־$Q/\varepsilon_0$ ב־$\text{N}\cdot\text{m}^2/\text{C}$.
+      - kind: substitution
+        text: >-
+          $e/\varepsilon_0 = 1.81\cdot10^{-8}$. ב־$r = a$: $e^{-2}\cdot5 = 0.677$, $\Phi = 1.22\cdot10^{-8}$. ב־$r = 2a$:
+          $e^{-4}\cdot13 = 0.238$, $\Phi = 4.30\cdot10^{-9}\,\text{N}\cdot\text{m}^2/\text{C}$.
+      - kind: result
+        text: >-
+          $1.22\cdot10^{-8}$ ו־$4.30\cdot10^{-9}\,\text{N}\cdot\text{m}^2/\text{C}$: בכדור ברדיוס $a$ הענן מבטל רק כשליש
+          ממטען הפרוטון.
+
+  - id: W-2.2-10
+    level: bagrut
+    objectives: [OBJ-2.2-2, OBJ-2.2-1]
+    prompt: >-
+      מישור אינסופי טעון בצפיפות משטחית אחידה $\sigma = 3\,\text{nC/m}^2$. משטח גאוס כדורי ברדיוס $R = 10\,\text{cm}$
+      שמרכזו במרחק $h = 6\,\text{cm}$ מהמישור.
+
+      א. מצאו את השטף דרך הכדור בעזרת חוק גאוס.
+
+      ב. השדה של המישור אחיד בכל צד שלו, $\sigma/(2\varepsilon_0)$, ומצביע הרחק ממנו (שיעור 2.4). חשבו את השטף שוב, ישירות
+      מהשדה, בלי חוק גאוס. רמז: מה השטף של שדה אחיד דרך משטח פתוח, בהשוואה לשטף דרך הדסקה שסוגרת אותו (דוגמה 2 בשיעור)?
+    answer: >-
+      א. $\Phi = \sigma\pi\left(R^2 - h^2\right)/\varepsilon_0 = 6.81\,\text{N}\cdot\text{m}^2/\text{C}$. ב. אותה תוצאה.
+    solution:
+      - kind: given
+        text: >-
+          $\sigma = 3\cdot10^{-9}\,\text{C/m}^2$, $R = 0.10\,\text{m}$, $h = 0.06\,\text{m}$. ציר $z$ ניצב למישור, הראשית
+          במישור; נורמל חיצוני לכדור.
+      - kind: law
+        text: >-
+          חוק גאוס עם $Q_{\text{enc}} = \sigma A_{\text{in}}$, כאשר $A_{\text{in}}$ השטח של המישור שבתוך הכדור: דסקה
+          ברדיוס $\sqrt{R^2 - h^2}$.
+      - kind: manipulation
+        text: >-
+          א: $Q_{\text{enc}} = \sigma\pi\left(R^2 - h^2\right)$.
+          ב: המישור חותך את הכדור לשתי כיפות, ושתיהן נשענות על אותה דסקה. בשדה אחיד, השטף דרך כיפה שווה לשטף דרך הדסקה
+          שסוגרת אותה, כי השטף של שדה אחיד דרך המשטח הסגור (כיפה ודסקה) אפס. מעל המישור השדה $+\sigma/(2\varepsilon_0)\,\hat z$ והכיפה
+          העליונה "פונה" החוצה כמו $+\hat z$: $\Phi_{\text{top}} = \tfrac{\sigma}{2\varepsilon_0}\pi\left(R^2 - h^2\right)$. מתחת למישור השדה
+          $(-\hat z)$ והכיפה פונה כמו $(-\hat z)$: אותו שטף, חיובי. יחד $\sigma\pi\left(R^2 - h^2\right)/\varepsilon_0$.
+      - kind: limit
+        text: >-
+          $h \to R$: הכדור רק נוגע במישור, והשטף אפס. $h = 0$: הדסקה בשטח המרבי $\pi R^2$. ו־$h > R$: אין חיתוך ואין שטף,
+          אף שהשדה $\sigma/(2\varepsilon_0)$ עובר דרך כל הכדור.
+      - kind: units
+        text: >-
+          $\sigma\cdot\text{m}^2/\varepsilon_0$: $\text{C}/\left(\text{C}^2/(\text{N}\cdot\text{m}^2)\right) = \text{N}\cdot\text{m}^2/\text{C}$.
+      - kind: substitution
+        text: >-
+          $R^2 - h^2 = 0.0064\,\text{m}^2$, $Q_{\text{enc}} = 3\cdot10^{-9}\cdot\pi\cdot0.0064 = 6.03\cdot10^{-11}\,\text{C}$,
+          $\Phi = 6.81\,\text{N}\cdot\text{m}^2/\text{C}$.
+      - kind: result
+        text: >-
+          $6.81\,\text{N}\cdot\text{m}^2/\text{C}$, בשתי הדרכים. חוק גאוס חסך את החישוב, אבל התוצאה היא אותה תוצאה של השדה עצמו.
+
+challenge:
+  - id: W-2.2-c1
+    stars: 1
+    objectives: [OBJ-2.2-2]
+    prompt: >-
+      על תיל מוליך דק באורך $L$ שמים מטען $+Q$, מפוזר עליו באופן אחיד. סביבו, באותו ציר ובאותו אורך, קליפה גלילית מוליכה
+      וניטרלית, ברדיוס פנימי $R_1$ וברדיוס חיצוני $R_2$, עם $R_2 \ll L$. כל פרוסה של הקליפה ניטרלית: על פניה הפנימיים
+      מושרה מטען $(-Q/L)$ ליחידת אורך, ועל החיצוניים $+Q/L$ (פרק 5).
+
+      א. מה השטף דרך קובייה דמיונית שצלעה $2R_2$, שמרכזה במרכז התיל ושתי פאות שלה ניצבות לתיל?
+
+      ב. עכשיו שמים על הקליפה מטען נוסף, $(-Q)$. מה השטף דרך אותה קובייה?
+
+      ג. חשבו את התשובה של א עבור $Q = 10\,\text{nC}$, $L = 1\,\text{m}$ ו־$R_2 = 2\,\text{cm}$.
+    answer: >-
+      א. $\Phi = \dfrac{2QR_2}{L\varepsilon_0}$. ב. $0$. ג. $45.2\,\text{N}\cdot\text{m}^2/\text{C}$.
+    solution:
+      - kind: given
+        text: >-
+          צפיפות התיל $\lambda = Q/L$. הקובייה כוללת קטע באורך $2R_2$ של התיל ושל הקליפה; החתך שלה, ריבוע שצלעו $2R_2$,
+          חוסם את המעגל ברדיוס $R_2$. נורמל חיצוני.
+      - kind: law
+        text: >-
+          $\Phi = Q_{\text{enc}}/\varepsilon_0$; הקליפה, כגוף מוליך, לא משנה את חוק גאוס: סופרים את כל המטען שבפנים, גם המושרה.
+      - kind: manipulation
+        text: >-
+          א: התיל תורם $\lambda\cdot2R_2 = 2QR_2/L$. פרוסת הקליפה באורך $2R_2$ תורמת $(-2QR_2/L)$ מהפנים ו־$+2QR_2/L$ מהחוץ, כלומר
+          אפס. הקובייה נוגעת בפני הקליפה החיצוניים רק לאורך ארבעה קווים, שאין עליהם מטען סופי. ב: עכשיו פרוסת הקליפה נושאת
+          $(-Q\cdot2R_2/L)$, ומבטלת בדיוק את קטע התיל.
+      - kind: limit
+        text: >-
+          אם הקובייה הייתה ארוכה כמו כל המערכת (ולא קובייה), השטף בא' היה $Q/\varepsilon_0$, כל המטען. אם $R_2 \to 0$, השטף
+          מתאפס: הקובייה כוללת קטע אפסי של התיל. ב־ב' השטף אפס לכל גודל של הקובייה שמכילה פרוסה שלמה.
+      - kind: units
+        text: >-
+          $QR_2/(L\varepsilon_0)$: $\text{C}\cdot\text{m}/\left(\text{m}\cdot\text{C}^2/(\text{N}\cdot\text{m}^2)\right) = \text{N}\cdot\text{m}^2/\text{C}$.
+      - kind: substitution
+        text: >-
+          $\Phi = 2\cdot10^{-8}\cdot0.02/\left(1\cdot8.85\cdot10^{-12}\right) = 45.2\,\text{N}\cdot\text{m}^2/\text{C}$.
+      - kind: result
+        text: >-
+          א. $2QR_2/(L\varepsilon_0) = 45.2\,\text{N}\cdot\text{m}^2/\text{C}$; ב. אפס.
+    source:
+      name: MIT OpenCourseWare, 8.022 Physics II (Fall 2004), Quiz 1
+      year: 2004
+      problem: 'Problem 3 (cylindrical capacitor), parts d–f'
+      url: https://ocw.mit.edu/courses/8-022-physics-ii-electricity-and-magnetism-fall-2004/resources/f04_q1/
+      verified: '2026-12-19'
+      adapted: true
+
+  - id: W-2.2-c2
+    stars: 2
+    objectives: [OBJ-2.2-2, OBJ-2.2-1]
+    prompt: >-
+      ריבוע דק שצלעו $a$ טעון באופן אחיד בצפיפות משטחית $\sigma$. $P$ היא נקודה בגובה $a/2$ מעל מרכז הריבוע.
+
+      א. הראו שהרכיב של השדה ב־$P$ שניצב לריבוע הוא $E_\perp = \dfrac{\sigma}{4\pi\varepsilon_0}\,\Omega$, כאשר $\Omega$ הזווית
+      המרחבית שבה הריבוע נראה מ־$P$. רמז: השוו את האינטגרל של $E_\perp$ לאינטגרל של השטף של מטען נקודתי שיושב ב־$P$ דרך הריבוע.
+
+      ב. בלי לחשב אף אינטגרל, מצאו את $\Omega$, והסיקו ש־$E_\perp(P) = \sigma/(6\varepsilon_0)$ בדיוק.
+
+      ג. במקור הבעיה העריכו את השדה ב־$P$ בקירוב ליניארי וקיבלו $0.119\,\sigma/\varepsilon_0$. בכמה אחוזים הקירוב טועה? בדקו
+      את התשובה של א בגבול שבו $P$ מתקרבת לריבוע, ובגבול שבו היא רחוקה ממנו.
+    answer: >-
+      ב. $\Omega = 4\pi/6$ ו־$E_\perp = \sigma/(6\varepsilon_0) = 0.167\,\sigma/\varepsilon_0$. ג. הקירוב נמוך ב־$29\%$.
+    solution:
+      - kind: given
+        text: >-
+          הראשית במרכז הריבוע, הציר $z$ ניצב לו, ו־$P = (0, 0, h)$ עם $h = a/2$.
+      - kind: law
+        text: >-
+          חוק קולון וסופרפוזיציה: $E_z(P) = \dfrac{1}{4\pi\varepsilon_0}\displaystyle\int\frac{\sigma\,dA}{r^2}\cos\theta$, כאשר $r$ המרחק מ־$P$
+          לאלמנט $dA$ ו־$\theta$ הזווית בין הקו מהאלמנט ל־$P$ לבין $\hat z$.
+      - kind: manipulation
+        text: >-
+          א: $\cos\theta\,dA/r^2$ הוא בדיוק $d\Omega$, הזווית המרחבית שבה האלמנט נראה מ־$P$ (אותו ביטוי שמופיע בשטף של מטען
+          נקודתי ב־$P$ דרך הריבוע). לכן $E_z = \dfrac{\sigma}{4\pi\varepsilon_0}\Omega$; הרכיבים המקבילים לריבוע מתבטלים בזוגות מסימטריה.
+          ב: $P$ הוא מרכז של קובייה שצלעה $a$, והריבוע הוא אחת מפאותיה. שש הפאות שקולות ומכסות יחד את כל $4\pi$, ולכן $\Omega = 4\pi/6$,
+          ו־$E_z = \sigma/(6\varepsilon_0)$.
+      - kind: limit
+        text: >-
+          $h \to 0$: הריבוע נראה כמו חצי מרחב, $\Omega \to 2\pi$, ו־$E_z \to \sigma/(2\varepsilon_0)$, השדה של מישור אינסופי.
+          $h \gg a$: $\Omega \approx a^2/h^2$, ו־$E_z \approx \sigma a^2/(4\pi\varepsilon_0h^2)$, השדה של מטען נקודתי $\sigma a^2$.
+          אותה נוסחה לדסקה ברדיוס $R$ נותנת $\tfrac{\sigma}{2\varepsilon_0}\left(1 - z/\sqrt{z^2 + R^2}\right)$, השדה על הציר של דסקה מ־1.4.
+      - kind: units
+        text: >-
+          $\sigma/\varepsilon_0$: $(\text{C/m}^2)/\left(\text{C}^2/(\text{N}\cdot\text{m}^2)\right) = \text{N/C}$, ו־$\Omega$ חסרת ממדים.
+      - kind: substitution
+        text: >-
+          $1/6 = 0.1667$; $0.119/0.1667 = 0.714$, כלומר הקירוב הליניארי נמוך ב־$29\%$. חישוב נומרי של האינטגרל על הריבוע
+          נותן $0.1667\,\sigma/\varepsilon_0$.
+      - kind: result
+        text: >-
+          $E_\perp(P) = \sigma/(6\varepsilon_0)$, שליש מהשדה של מישור אינסופי, והקירוב הליניארי טועה ב־$29\%$.
+    source:
+      name: USA Physics Olympiad (USAPhO)
+      year: 2018
+      problem: 'Part B, Question B1, part d'
+      url: https://www.aapt.org/physicsteam/2018/upload/USAPhO-2018-Solutions.pdf
+      verified: '2026-12-19'
+      adapted: true

@@ -1,7 +1,7 @@
 /**
  * Gauss radial: a charged ball or an infinite charged cylinder whose density depends only on the
  * distance r from the centre (or axis), ρ ∝ (r/R)ⁿ, a coaxial Gaussian surface the learner resizes,
- * and the graph of E against r. Built for lesson 6.5.
+ * and the graph of E against r. Built for emlab 6.5; in uniem, lesson 2.3.
  *
  * Every profile carries the same total charge (Q for the ball, λ per metre for the cylinder), so
  * outside the body the three curves coincide and inside they differ. Left: a cross-section of the ball,

@@ -1,0 +1,30 @@
+# Videos of lesson 2.2 (Gauss's law, integral form). Every id was checked on 2026-12-19 against YouTube oEmbed
+# (exists; title and channel exactly as returned) and its watch page was read for the player data (lengthSeconds,
+# playableInEmbed, captionTracks, shortDescription). `captions` lists only tracks the channel uploaded, not
+# auto-generated ones. `why` claims only what the title and the description support.
+#   Zu2gomaDqnM: 3011 s, embeddable; English uploaded; description "Electric Flux, Gauss's Law, Examples" plus links
+#     to assignments. The MIT 8.02 lecture of Walter Lewin on the same topic as this lesson.
+#   jCuWaC0Oibw: 735 s, embeddable; auto-generated English only (so captions: []); description "Using geometry let's
+#     prove that the Gauss law of electricity holds true for not just spheres, but any random closed surface."
+
+- id: v-2-2-lewin-gauss
+  youtubeId: Zu2gomaDqnM
+  title: "8.02x - Lect 3 - Electric Flux, Gauss' Law, Examples"
+  channel: 'Lectures by Walter Lewin. They will make you ♥ Physics.'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 50
+  why: 'הרצאה שלמה מקורס 8.02 של MIT, על שטף חשמלי, חוק גאוס ודוגמאות. השוו את הדרך שבה הוא מגיע לחוק לדרך של השיעור: מכדור סביב מטען נקודתי אל משטח סגור כלשהו.'
+  verified: '2026-12-19'
+
+- id: v-2-2-khan-any-surface
+  youtubeId: jCuWaC0Oibw
+  title: 'Gauss law logical proof (any closed surface) | Electric charges & fields | Physics | Khan Academy'
+  channel: Khan Academy India - English
+  lang: en
+  captions: []
+  start: 0
+  minutes: 12
+  why: 'לפי התיאור: הוכחה גאומטרית שחוק גאוס נכון לא רק לכדור אלא לכל משטח סגור. השוו את ההוכחה לטיעון של הזווית המרחבית בשיעור: האם היא משתמשת באותו רעיון, שכל קונוס צר מהמטען חוצה את המשטח ונושא דרכו אותו שטף?'
+  verified: '2026-12-19'

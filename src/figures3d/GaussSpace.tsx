@@ -1,5 +1,5 @@
 /**
- * The Gauss figure in space (lesson 1.7): a point charge, a closed surface (sphere or cube) and
+ * The Gauss figure in space (emlab 1.7; uniem 2.2): a point charge, a closed surface (sphere or cube) and
  * the rays of the field flowing through it. The course's first 3D figure.
  *
  * 3D (three.js, ink shader) is used only when WebGL exists and motion is allowed. Otherwise, and
