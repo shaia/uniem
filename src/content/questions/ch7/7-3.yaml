@@ -10,9 +10,12 @@
 #     outside at the pole ε₀·2kp/R³ = 2.0e-7 (D⊥ continuous);
 #   wire-d: λ = 4.0 nC/m, s = 1.0 cm: D = λ/(2πs) = 6.37e-8 C/m² (λ/(2πε₀s) = 7192 N/C; λ/(4πs²) = 3.18e-6;
 #     /εr: 2.12e-8);
-#   wire-e-inside: εr = 3.0: E = 7192/3 = 2397 N/C (×εr: 2.16e4; /χe: 3596); outside the sleeve at 2.0 cm 3596 N/C;
+#   wire-e-inside: εr = 3.0: E = 7192/3 = 2397 N/C (×εr: 2.16e4; εr in D and in E: 799, .scratch/ch7/ped.ts);
+#     outside the sleeve at 2.0 cm 3596 N/C;
 #   half-immersed: Q = 10 nC, εr = 3.0, r = 20 cm: E = Q/(2πε₀(1 + εr)r²) = 1124 N/C (vacuum 2248, fully immersed
-#     749, average 1498); free charge on the upper half 2.5 nC, lower half 7.5 nC;
+#     749, average 1498); free charge on the upper half 2.5 nC, lower half 7.5 nC; bound on the oil at the lower
+#     half −5.0 nC, net 2.5 nC on each half, k·5.0 nC/r² = 1124 N/C (ped.ts);
+# The relation D = εrε₀E (lesson 7.4) and the continuity of E∥ are stated as givens where 7.3 needs them.
 #   shell-bound: Q = 6.0 nC, εr = 3.0: inner-surface bound −Q(1 − 1/εr) = −4.0e-9 C; check by Gauss on E just
 #     outside the conductor: Q_enc = Q/εr = 2.0 nC = Q + Q_b.
 
@@ -56,15 +59,17 @@ questions:
     objectives: [OBJ-7.3-1]
     level: basic
     prompt: >-
-      מטען חופשי נקודתי $q = 5.0\,\text{nC}$ נמצא בתוך גוש גדול של חומר דיאלקטרי, שבו $\varepsilon_r = 4.0$. משטח גאוס
-      כדורי ברדיוס $2.0\,\text{cm}$ סביב המטען נמצא כולו בתוך החומר. מה השטף של שדה ההעתקה $\vec D$ דרך המשטח, עם נורמל
-      חיצוני?
+      מטען חופשי נקודתי $q = 5.0\,\text{nC}$ נמצא בתוך גוש גדול של חומר דיאלקטרי ליניארי. בחומר כזה
+      $\vec D = \varepsilon_r\varepsilon_0\vec E$, ו-$\varepsilon_r$, הקבוע הדיאלקטרי (שיעור 7.4), הוא כאן $4.0$. משטח
+      גאוס כדורי ברדיוס $2.0\,\text{cm}$ סביב המטען נמצא כולו בתוך החומר. מה השטף של שדה ההעתקה $\vec D$ דרך המשטח, עם
+      נורמל חיצוני?
     answer: 5.0e-9
     unit: C
     correctFeedback: >-
       נכון. $\oint\vec D\cdot d\vec A = Q_{f,\text{enc}} = q = 5.0\cdot10^{-9}\,\text{C}$, בלי שום חישוב על החומר: לא
-      הרדיוס ולא $\varepsilon_r$ משנים את התשובה. החומר כן משנה את השטף של $\vec E$: סביב המטען מצטבר מטען קשור
-      $-q(1 - 1/\varepsilon_r) = -3.75\,\text{nC}$, והמטען הכולל הכלוא הוא רק $1.25\,\text{nC}$.
+      הרדיוס ולא $\varepsilon_r$ משנים את התשובה. החומר כן משנה את השטף של $\vec E$: השטף של $\varepsilon_0\vec E$ הוא
+      השטף של $\vec D$ חלקי $\varepsilon_r$, כלומר $1.25\,\text{nC}$, וזה המטען הכולל הכלוא. לכן סביב המטען מצטבר מטען
+      קשור $q/\varepsilon_r - q = -3.75\,\text{nC}$.
     wrongFeedback: 'חוק גאוס לשדה ההעתקה: השטף שווה למטען **החופשי** הכלוא.'
     commonWrong:
       - value: 565
@@ -98,11 +103,12 @@ questions:
         correct: true
         feedback: >-
           נכון. היכן שאין מטען חופשי $\nabla\cdot\vec D = 0$, וקווי $\vec D$ לא יכולים להתחיל או להסתיים. שימו לב שהם
-          **יכולים** להיסגר על עצמם, כי הרוטור של $\vec D$ לא חייב להתאפס.
+          **יכולים** להיסגר על עצמם, כי הרוטור של $\vec D$ לא חייב להתאפס: $\nabla\times\vec D = \nabla\times\vec P$, ובשולי
+          לוח מקוטב, שם הרכיב של $\vec P$ שמקביל לגבול קופץ ל-0, הוא שונה מאפס.
       - text: '$\nabla\times\vec D = 0$ בכל נקודה, כמו $\nabla\times\vec E$.'
         feedback: >-
           $\nabla\times\vec D = \varepsilon_0\nabla\times\vec E + \nabla\times\vec P = \nabla\times\vec P$. על הגבול של גוף
-          מקוטב, למשל בשולי לוח מקוטב, $\vec P$ קופץ ל-0 בכיוון שמקביל לגבול, והרוטור שלו שונה מאפס.
+          מקוטב, למשל בשולי לוח מקוטב, הרכיב של $\vec P$ שמקביל לגבול קופץ ל-0, והרוטור של $\vec P$ שונה מאפס.
         misconception: MC-7-d-from-free-charge-only
       - text: 'באזור שאין בו מטען חופשי בכלל, $\vec D = 0$.'
         feedback: >-
@@ -115,15 +121,17 @@ questions:
           הכוח על מטען הוא $q\vec E$, לא $q\vec D$.
         misconception: MC-7-d-is-the-field
     hints:
-      - 'כדי לקבוע שדה וקטורי צריך גם את הדיברגנץ וגם את הרוטור שלו. מה הרוטור של $\vec D$?'
+      - >-
+        המטען החופשי קובע רק את הדיברגנץ של $\vec D$. כתבו גם את הרוטור שלו מההגדרה, עם $\nabla\times\vec E = 0$: האם
+        הוא חייב להתאפס?
 
   - id: Q-7.3-electret-d
     type: numeric
     objectives: [OBJ-7.3-1]
     level: bagrut
     prompt: >-
-      כדור שהקיטוב שלו "קפוא" בתוכו מקוטב באופן אחיד, $P = 3.0\cdot10^{-7}\,\text{C/m}^2$. אין מטען חופשי בשום מקום ואין
-      שדה חיצוני. השדה בתוך כדור מקוטב אחיד הוא $\vec E = -\vec P/(3\varepsilon_0)$. מה גודל שדה ההעתקה $\vec D$ בתוך
+      כדור עשוי אלקטרט מקוטב באופן אחיד, $P = 3.0\cdot10^{-7}\,\text{C/m}^2$. אין מטען חופשי בשום מקום ואין שדה חיצוני.
+      השדה בתוך כדור מקוטב אחיד הוא $\vec E = -\vec P/(3\varepsilon_0)$ (שיעור 7.2). מה גודל שדה ההעתקה $\vec D$ בתוך
       הכדור?
     answer: 2.0e-7
     unit: C/m²
@@ -157,8 +165,9 @@ questions:
     objectives: [OBJ-7.3-2]
     level: basic
     prompt: >-
-      תיל ארוך וישר טעון במטען חופשי $\lambda = 4.0\,\text{nC/m}$, ועטוף בשרוול גומי גלילי שבו $\varepsilon_r = 3.0$.
-      מה גודל שדה ההעתקה $\vec D$ בתוך הגומי, במרחק $s = 1.0\,\text{cm}$ מציר התיל?
+      תיל ארוך וישר טעון במטען חופשי $\lambda = 4.0\,\text{nC/m}$, ועטוף בשרוול גומי גלילי. הגומי חומר דיאלקטרי ליניארי,
+      שבו $\vec D = \varepsilon_r\varepsilon_0\vec E$ עם $\varepsilon_r = 3.0$ (שיעור 7.4). מה גודל שדה ההעתקה $\vec D$
+      בתוך הגומי, במרחק $s = 1.0\,\text{cm}$ מציר התיל?
     answer: 6.37e-8
     unit: C/m²
     correctFeedback: >-
@@ -189,7 +198,7 @@ questions:
     level: mid
     prompt: >-
       תיל ארוך וישר טעון במטען חופשי $\lambda = 4.0\,\text{nC/m}$, ועטוף בשרוול גומי גלילי שרדיוסו החיצוני
-      $1.5\,\text{cm}$. הגומי ליניארי, $\vec D = \varepsilon_r\varepsilon_0\vec E$ עם $\varepsilon_r = 3.0$. מה גודל השדה
+      $1.5\,\text{cm}$. הגומי ליניארי, $\vec D = \varepsilon_r\varepsilon_0\vec E$ עם $\varepsilon_r = 3.0$ (שיעור 7.4). מה גודל השדה
       החשמלי בתוך הגומי, במרחק $s = 1.0\,\text{cm}$ מציר התיל?
       ($\varepsilon_0 = 8.85\cdot10^{-12}\,\text{C}^2/(\text{N}\cdot\text{m}^2)$)
     answer: 2400
@@ -209,11 +218,11 @@ questions:
         feedback: >-
           כפלתם ב-$\varepsilon_r$ במקום לחלק. החומר הדיאלקטרי מחליש את השדה בתוכו: $E = D/(\varepsilon_r\varepsilon_0)$.
         misconception: MC-7-dielectric-increases-field
-      - value: 3600
+      - value: 799
         feedback: >-
-          חילקתם ב-$\varepsilon_r - 1 = 2.0$, שהוא הסוספטיביליות $\chi_e$. בקשר $\vec D = \varepsilon\vec E$ מופיע
-          $\varepsilon = \varepsilon_0\varepsilon_r = \varepsilon_0(1 + \chi_e)$.
-        misconception: MC-7-chi-equals-epsr
+          חילקתם ב-$\varepsilon_r$ פעמיים: פעם ב-$D$, כאילו החומר מקטין גם אותו, ופעם במעבר מ-$D$ ל-$E$. את $D$ קובע רק
+          המטען החופשי, $D = \lambda/(2\pi s)$, ורק את $E$ מקטין החומר.
+        misconception: MC-7-gauss-d-includes-bound
     hints:
       - 'בבעיה סימטרית כמו זו, מוצאים קודם את $D$ מהמטען החופשי, ורק אחר כך את $E$.'
 
@@ -246,8 +255,10 @@ questions:
           $\nabla\times\vec D = \nabla\times\vec P \ne 0$ על פני הגוש.
         correct: true
         feedback: >-
-          זה הנימוק. חוק גאוס לשדה ההעתקה שימושי בדיוק כמו חוק גאוס לשדה החשמלי: רק כשהסימטריה של **כל** הבעיה, מטען
-          וחומר יחד, כדורית, גלילית או מישורית.
+          זה הנימוק. המטען החופשי קובע רק את הדיברגנץ של $\vec D$, ושני שדות שונים יכולים להיות בעלי אותו דיברגנץ. כאן
+          ההבדל בא מהרוטור: על הפאה של הגוש הרכיב של $\vec P$ שמקביל לפאה קופץ ל-0, ולכן שם
+          $\nabla\times\vec D = \nabla\times\vec P \ne 0$, כמו בשולי לוח מקוטב. חוק גאוס לשדה ההעתקה שימושי בדיוק כמו
+          חוק גאוס לשדה החשמלי: רק כשהסימטריה של **כל** הבעיה, מטען וחומר יחד, כדורית, גלילית או מישורית.
       - text: חוק גאוס לשדה ההעתקה לא תקף כשיש באזור גם אוויר וגם חומר.
         feedback: >-
           החוק תקף תמיד, לכל משטח סגור: השטף של $\vec D$ דרך הכדור הוא בדיוק $q$. מה שחסר הוא הדרך מהשטף אל השדה בכל
@@ -258,28 +269,35 @@ questions:
           אותו.
         misconception: MC-7-d-from-free-charge-only
     hints:
-      - 'מה צריך לדעת על שדה וקטורי כדי לקבוע אותו, מלבד הדיברגנץ שלו?'
+      - >-
+        המטען החופשי קובע את הדיברגנץ של $\vec D$. האם זה מספיק? חשבו מה עוד ב-$\vec D = \varepsilon_0\vec E + \vec P$
+        משתנה כשמקרבים את הגוש, ומה הרוטור של $\vec D$ על הפאה שלו.
 
   - id: Q-7.3-half-immersed
     type: numeric
     objectives: [OBJ-7.3-2]
     level: bagrut
     prompt: >-
-      כדור מוליך ברדיוס $5.0\,\text{cm}$, טעון במטען $Q = 10\,\text{nC}$, שקוע עד חציו בשמן, שבו $\varepsilon_r = 3.0$: פני השמן הם מישור שעובר
-      במרכז הכדור, ומעליו אוויר. השמן והאוויר ממלאים את כל המרחב. מה גודל השדה החשמלי במרחק $r = 20\,\text{cm}$ ממרכז
-      הכדור? ($\varepsilon_0 = 8.85\cdot10^{-12}\,\text{C}^2/(\text{N}\cdot\text{m}^2)$)
+      כדור מוליך ברדיוס $5.0\,\text{cm}$, טעון במטען חופשי $Q = 10\,\text{nC}$, שקוע עד חציו בשמן: פני השמן הם מישור
+      שעובר במרכז הכדור, ומעליו אוויר. השמן והאוויר ממלאים את כל המרחב. השמן חומר דיאלקטרי ליניארי, שבו
+      $\vec D = \varepsilon_r\varepsilon_0\vec E$ עם $\varepsilon_r = 3.0$. שתי עובדות נתונות משיעור 7.4: על משטח בין
+      שני חומרים הרכיב של $\vec E$ שמקביל למשטח רציף, ולכן שדה רדיאלי, שמקביל לפני השמן השטוחים, חייב להיות באותו גודל
+      משני צדיהם. לכן ננחש שהשדה רדיאלי וגודלו $E(r)$ זהה בשמן ובאוויר; הניחוש מקיים את כל התנאים, ולפי משפט היחידות
+      (פרק 4) הוא הפתרון. מה גודל השדה החשמלי במרחק $r = 20\,\text{cm}$ ממרכז הכדור?
+      ($\varepsilon_0 = 8.85\cdot10^{-12}\,\text{C}^2/(\text{N}\cdot\text{m}^2)$)
     answer: 1124
     unit: N/C
     correctFeedback: >-
-      נכון. ננחש שדה רדיאלי $E(r)$, **אותו** שדה בשמן ובאוויר. הוא מקבל את תנאי השפה על פני השמן: שם השדה מקביל לפני
-      השמן, והרכיב המקביל של $\vec E$ רציף. הוא גם ניצב לפני המוליך. ב-$\vec D$, לעומת זאת, יש קפיצה: $\varepsilon_0E$
-      באוויר ו-$\varepsilon_r\varepsilon_0E$ בשמן. חוק גאוס לשדה ההעתקה על כדור ברדיוס $r$:
+      נכון. השדה $E(r)$ זהה בשני החצאים, אבל $\vec D$ לא: $\varepsilon_0E$ באוויר ו-$\varepsilon_r\varepsilon_0E$ בשמן.
+      חוק גאוס לשדה ההעתקה על כדור ברדיוס $r$, חצי בכל חומר:
       $$2\pi r^2\varepsilon_0E + 2\pi r^2\varepsilon_r\varepsilon_0E = Q \quad\Rightarrow\quad E = \frac{Q}{2\pi\varepsilon_0(1 + \varepsilon_r)r^2} = 1124\,\text{N/C}$$
-      המטען החופשי על המוליך לא מתחלק שווה: $2.5\,\text{nC}$ על החצי העליון ו-$7.5\,\text{nC}$ על התחתון.
+      חופשי וקשור: על פני המוליך $\sigma_f = D$, ולכן המטען החופשי לא מתחלק שווה, $2.5\,\text{nC}$ על החצי העליון
+      ו-$7.5\,\text{nC}$ על התחתון. על פני השמן שצמודים לחצי התחתון יושב מטען קשור $-5.0\,\text{nC}$, ולכן המטען נטו בכל
+      חצי $2.5\,\text{nC}$: המטען הכולל, $5.0\,\text{nC}$, מפוזר באחידות, וזו הסיבה שהשדה רדיאלי וסימטרי.
       **בדיקת גבולות:** כש-$\varepsilon_r \to 1$ מקבלים $kQ/r^2 = 2248\,\text{N/C}$, השדה בלי שמן.
     wrongFeedback: >-
-      $\vec D$ לא קבוע על כדור סביב המוליך, כי חציו בשמן. מה רציף על פני השמן, $\vec E$ המקביל לפני השמן או $\vec D$?
-      נחשו שדה רדיאלי משותף, וכתבו את חוק גאוס לשדה ההעתקה לשני החצאים.
+      $\vec D$ לא קבוע על כדור סביב המוליך, כי חציו בשמן. השתמשו בשדה הרדיאלי המשותף הנתון, כתבו את $D$ בכל חצי,
+      וחברו את השטף של $\vec D$ דרך שני החצאים.
     commonWrong:
       - value: 2248
         feedback: 'זה $kQ/r^2$, השדה בלי שמן. המטען הקשור על פני השמן שליד המוליך מקטין את השדה בכל המרחב.'
@@ -293,23 +311,25 @@ questions:
           בשמן ובאוויר, והיא סותרת את הרציפות של $\vec E$ המקביל על פני השמן. ממצעים את $\varepsilon$, לא את $E$.
         misconception: MC-7-d-from-free-charge-only
     hints:
-      - 'על פני השמן, שדה רדיאלי מקביל לפני השמן. איזה רכיב רציף שם?'
-      - 'בשמן $D = \varepsilon_r\varepsilon_0E$ ובאוויר $D = \varepsilon_0E$. חברו את השטף דרך שני חצאי הכדור.'
+      - 'בשמן $D = \varepsilon_r\varepsilon_0E$ ובאוויר $D = \varepsilon_0E$, עם אותו $E(r)$.'
+      - 'השטף של $\vec D$ דרך כדור ברדיוס $r$ הוא סכום של שני חצאים. למה הוא שווה?'
 
   - id: Q-7.3-shell-bound
     type: numeric
     objectives: [OBJ-7.3-2, OBJ-7.3-1]
     level: bagrut
     prompt: >-
-      כדור מוליך טעון במטען חופשי $Q = 6.0\,\text{nC}$ מצופה בשכבה עבה של חומר דיאלקטרי ליניארי שבו
-      $\varepsilon_r = 3.0$, ומחוץ לשכבה אוויר. מה המטען הקשור הכולל על פני השכבה הדיאלקטרית **הפנימיים**, אלה שצמודים
-      למוליך?
+      כדור מוליך ברדיוס $a$, טעון במטען חופשי $Q = 6.0\,\text{nC}$, מצופה בשכבה עבה של חומר דיאלקטרי ליניארי, שבו
+      $\vec D = \varepsilon_r\varepsilon_0\vec E$ עם $\varepsilon_r = 3.0$ (שיעור 7.4), ומחוץ לשכבה אוויר. מה המטען
+      הקשור הכולל על פני השכבה הדיאלקטרית **הפנימיים**, אלה שצמודים למוליך?
     answer: -4.0e-9
     unit: C
     correctFeedback: >-
-      נכון. לפי חוק גאוס לשדה ההעתקה, בשכבה $D = \dfrac{Q}{4\pi r^2}$, ולכן
-      $P = \varepsilon_0\chi_eE = \left(1 - \dfrac{1}{\varepsilon_r}\right)\dfrac{Q}{4\pi r^2}$, רדיאלי החוצה. על הדופן
-      הפנימית הנורמל החיצוני של החומר פונה **אל המרכז**, ולכן $\sigma_b = \vec P\cdot\hat n = -P$, וכפול השטח $4\pi a^2$:
+      נכון. לפי חוק גאוס לשדה ההעתקה, בשכבה $D = \dfrac{Q}{4\pi r^2}$, רדיאלי. מההגדרה $\vec D = \varepsilon_0\vec E + \vec P$
+      ומהקשר הנתון:
+      $P = D - \varepsilon_0E = D - \dfrac{D}{\varepsilon_r} = \left(1 - \dfrac{1}{\varepsilon_r}\right)\dfrac{Q}{4\pi r^2}$,
+      רדיאלי החוצה. על הדופן הפנימית הנורמל החיצוני של החומר פונה **אל המרכז**, ולכן $\sigma_b = \vec P\cdot\hat n = -P$,
+      וכפול השטח $4\pi a^2$:
       $$Q_b = -Q\left(1 - \frac{1}{\varepsilon_r}\right) = -4.0\,\text{nC}$$
       **בדיקה בדרך שנייה:** חוק גאוס לשדה החשמלי על כדור בתוך השכבה: $E = \dfrac{Q}{4\pi\varepsilon_r\varepsilon_0r^2}$
       כולא מטען כולל $Q/\varepsilon_r = 2.0\,\text{nC} = Q + Q_b$. **בדיקת גבולות:** כש-$\varepsilon_r \to 1$ אין מטען
@@ -328,4 +348,4 @@ questions:
         feedback: >-
           חומר דיאלקטרי מסתיר רק חלק מהמטען, $1 - 1/\varepsilon_r$. הסתרה מלאה, $-Q$, היא מה שעושה מוליך.
     hints:
-      - 'בחומר ליניארי $\vec P = \varepsilon_0\chi_e\vec E$ עם $\chi_e = \varepsilon_r - 1$, ו-$\vec D = \varepsilon_r\varepsilon_0\vec E$.'
+      - '$\vec P = \vec D - \varepsilon_0\vec E$, ו-$\varepsilon_0\vec E = \vec D/\varepsilon_r$. מה $P$ ליד המוליך?'

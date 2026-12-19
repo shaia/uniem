@@ -119,8 +119,9 @@ questions:
     level: bagrut
     prompt: >-
       בגז הליום בתנאים רגילים יש $N = 2.69\cdot10^{25}$ אטומים במטר מעוקב, והקיטוביות של כל אטום היא $\alpha$, עם
-      $\alpha/(4\pi\varepsilon_0) = 0.205\cdot10^{-30}\,\text{m}^3$. הגז דליל, ולכן כל אטום מרגיש את השדה המקרוסקופי $E$
-      שבגז. מה הסוספטיביליות החשמלית של הגז?
+      $\alpha/(4\pi\varepsilon_0) = 0.205\cdot10^{-30}\,\text{m}^3$. הדיפול של אטום נקבע על ידי השדה המקומי, השדה שפועל
+      עליו מכל המטענים שמחוץ לו. הגז דליל, ולכן השדה המקומי כמעט שווה לשדה המקרוסקופי $E$ שבגז. מה הסוספטיביליות
+      החשמלית של הגז?
     answer: 6.93e-5
     unit: ''
     correctFeedback: >-
@@ -150,7 +151,7 @@ questions:
     qualitative: true
     level: basic
     prompt: >-
-      שדה חשמלי עובר דרך משטח מישורי שמפריד בין שני חומרים דיאלקטריים ליניאריים שונים, ועל המשטח אין מטען חופשי. אילו
+      שדה חשמלי עובר דרך משטח מישורי שמפריד בין שני חומרים דיאלקטריים ליניאריים שונים, עם קבועים דיאלקטריים $\varepsilon_{r1}$ ו-$\varepsilon_{r2}$, ועל המשטח אין מטען חופשי. אילו
       גדלים **רציפים** במעבר דרך המשטח? סמנו את כל הנכונים.
     choices:
       - text: הרכיב של $\vec E$ שמקביל למשטח.
@@ -164,11 +165,11 @@ questions:
           נכון. חוק גאוס לשדה ההעתקה על קופסה שטוחה שחוצה את המשטח: $D_{2\perp} - D_{1\perp} = \sigma_f = 0$.
       - text: הרכיב של $\vec E$ שניצב למשטח.
         feedback: >-
-          על המשטח יש מטען **קשור**, והוא גורם לקפיצה ברכיב הניצב של $\vec E$: $\varepsilon_1E_{1\perp} = \varepsilon_2E_{2\perp}$.
+          על המשטח יש מטען **קשור**, והוא גורם לקפיצה ברכיב הניצב של $\vec E$: $\varepsilon_{r1}E_{1\perp} = \varepsilon_{r2}E_{2\perp}$.
         misconception: MC-7-e-normal-continuous
       - text: הרכיב של $\vec D$ שמקביל למשטח.
         feedback: >-
-          $D_\parallel = \varepsilon E_\parallel$, ו-$E_\parallel$ רציף, ולכן $D_\parallel$ קופץ ביחס $\varepsilon_2/\varepsilon_1$.
+          $D_\parallel = \varepsilon_r\varepsilon_0E_\parallel$, ו-$E_\parallel$ רציף, ולכן $D_\parallel$ קופץ ביחס $\varepsilon_{r2}/\varepsilon_{r1}$.
       - text: הרכיב של $\vec P$ שניצב למשטח.
         feedback: >-
           הקפיצה ב-$P_\perp$ היא בדיוק המטען הקשור על המשטח. בשני חומרים שונים היא בדרך כלל שונה מאפס.
@@ -181,7 +182,7 @@ questions:
     qualitative: true
     level: mid
     prompt: >-
-      קו שדה חשמלי עובר מאוויר, $\varepsilon_r \approx 1$, לתוך זכוכית שבה $\varepsilon_r = 6$, ובאוויר הוא יוצר זווית
+      קו שדה חשמלי עובר מאוויר, $\varepsilon_{r1} \approx 1$, לתוך זכוכית שבה $\varepsilon_{r2} = 6$, ובאוויר הוא יוצר זווית
       $45^\circ$ עם הנורמל למשטח. על המשטח אין מטען חופשי. מה הזווית שלו עם הנורמל בתוך הזכוכית?
     choices:
       - text: 'גדולה מ-$45^\circ$: הקו מתרחק מהנורמל.'
@@ -197,12 +198,12 @@ questions:
         misconception: MC-7-e-normal-continuous
     reasons:
       - text: >-
-          $E_\parallel$ רציף ו-$\varepsilon E_\perp$ רציף, ולכן $\dfrac{\tan\theta_2}{\tan\theta_1} = \dfrac{E_\parallel/E_{2\perp}}{E_\parallel/E_{1\perp}} = \dfrac{\varepsilon_2}{\varepsilon_1} = 6$.
+          $E_\parallel$ רציף ו-$\varepsilon_rE_\perp$ רציף, ולכן $\dfrac{\tan\theta_2}{\tan\theta_1} = \dfrac{E_\parallel/E_{2\perp}}{E_\parallel/E_{1\perp}} = \dfrac{\varepsilon_{r2}}{\varepsilon_{r1}} = 6$.
         correct: true
         feedback: >-
           זה הנימוק: $\tan\theta_2 = 6$, כלומר $\theta_2 = 80.5^\circ$. בחומר בעל $\varepsilon$ גדול מאוד הקווים כמעט
-          מקבילים למשטח, ובגבול $\varepsilon_2 \to \infty$ הרכיב הניצב בפנים מתאפס, כמו בתוך מוליך.
-      - text: 'כמו בחוק סנל, $\varepsilon_1\sin\theta_1 = \varepsilon_2\sin\theta_2$.'
+          מקבילים למשטח, ובגבול $\varepsilon_{r2} \to \infty$ הרכיב הניצב בפנים מתאפס, כמו בתוך מוליך.
+      - text: 'כמו בחוק סנל, $\varepsilon_{r1}\sin\theta_1 = \varepsilon_{r2}\sin\theta_2$.'
         feedback: >-
           חוק סנל באופטיקה נובע מתנאי שפה של גל, עם מקדם השבירה. בשדה סטטי תנאי השפה הם $E_\parallel$ ו-$D_\perp$
           רציפים, והם נותנים יחס של טנגנסים, הפוך בכיוונו.
@@ -223,10 +224,10 @@ questions:
     answer: 60.0
     unit: °
     correctFeedback: >-
-      נכון. $\dfrac{\tan\theta_2}{\tan\theta_1} = \dfrac{\varepsilon_2}{\varepsilon_1} = 3$, ולכן
+      נכון. $\dfrac{\tan\theta_2}{\tan\theta_1} = \dfrac{\varepsilon_{r2}}{\varepsilon_{r1}} = 3$, ולכן
       $\tan\theta_2 = 3\tan30^\circ = \sqrt3$ ו-$\theta_2 = 60.0^\circ$. בחומר בעל ה-$\varepsilon$ הגדול הקו מתרחק
       מהנורמל.
-    wrongFeedback: '$E_\parallel$ רציף ו-$\varepsilon E_\perp$ רציף. כתבו את $\tan\theta = E_\parallel/E_\perp$ בכל צד.'
+    wrongFeedback: '$E_\parallel$ רציף ו-$\varepsilon_rE_\perp$ רציף. כתבו את $\tan\theta = E_\parallel/E_\perp$ בכל צד.'
     commonWrong:
       - value: 10.9
         feedback: >-
@@ -235,7 +236,7 @@ questions:
         misconception: MC-7-refraction-like-light
       - value: 90
         feedback: >-
-          הכפלתם את הזווית עצמה ביחס $\varepsilon_2/\varepsilon_1$. היחס חל על הטנגנסים, והזווית לא יכולה להגיע ל-$90^\circ$
+          הכפלתם את הזווית עצמה ביחס $\varepsilon_{r2}/\varepsilon_{r1}$. היחס חל על הטנגנסים, והזווית לא יכולה להגיע ל-$90^\circ$
           כל עוד יש רכיב ניצב.
     hints:
       - 'כתבו את $\tan\theta$ בכל צד כיחס בין הרכיב המקביל לרכיב הניצב.'
@@ -252,16 +253,16 @@ questions:
     unit: V/m
     correctFeedback: >-
       נכון. פרקו לרכיבים: $E_\parallel = E_1\sin30^\circ = 2500\,\text{V/m}$, רציף, ו-$E_{1\perp} = E_1\cos30^\circ = 4330\,\text{V/m}$.
-      מרציפות $D_\perp$: $E_{2\perp} = \dfrac{\varepsilon_1}{\varepsilon_2}E_{1\perp} = 1443\,\text{V/m}$. לכן
+      מרציפות $D_\perp$: $E_{2\perp} = \dfrac{\varepsilon_{r1}}{\varepsilon_{r2}}E_{1\perp} = 1443\,\text{V/m}$. לכן
       $$E_2 = \sqrt{2500^2 + 1443^2} = 2.89\cdot10^{3}\,\text{V/m}$$
       בזווית $60^\circ$ עם הנורמל, כמו שנותן היחס בין הטנגנסים.
-      **בדיקת גבולות:** כש-$\varepsilon_2 = \varepsilon_1$ אין שבירה ו-$E_2 = E_1$; כשהשדה ב-1 ניצב למשטח, $E_2 = E_1\varepsilon_1/\varepsilon_2$;
+      **בדיקת גבולות:** כש-$\varepsilon_{r2} = \varepsilon_{r1}$ אין שבירה ו-$E_2 = E_1$; כשהשדה ב-1 ניצב למשטח, $E_2 = E_1\varepsilon_{r1}/\varepsilon_{r2}$;
       וכשהוא מקביל למשטח, $E_2 = E_1$.
     wrongFeedback: 'פרקו את $\vec E_1$ לרכיב מקביל ולרכיב ניצב, והעבירו כל אחד דרך המשטח לפי תנאי השפה שלו.'
     commonWrong:
       - value: 1667
         feedback: >-
-          חילקתם את כל השדה ביחס $\varepsilon_2/\varepsilon_1 = 3$. רק הרכיב הניצב קטן פי 3; הרכיב המקביל רציף.
+          חילקתם את כל השדה ביחס $\varepsilon_{r2}/\varepsilon_{r1} = 3$. רק הרכיב הניצב קטן פי 3; הרכיב המקביל רציף.
       - value: 5000
         feedback: 'השארתם את השדה כמו שהוא. הרכיב הניצב של $\vec E$ קופץ, כי על המשטח יש מטען קשור.'
         misconception: MC-7-e-normal-continuous
@@ -289,7 +290,7 @@ questions:
       דרך שנייה, מהקיטוב: על הפאה העליונה של חומר 1 (נורמל חיצוני למעלה)
       $\sigma = P_{1\perp} = \varepsilon_0\cdot1.0\cdot4330 = 3.83\cdot10^{-8}$, ועל הפאה התחתונה של חומר 2 (נורמל חיצוני
       למטה) $\sigma = -P_{2\perp} = -\varepsilon_0\cdot5.0\cdot1443 = -6.39\cdot10^{-8}$; הסכום $-2.56\cdot10^{-8}\,\text{C/m}^2$.
-      **בדיקת גבולות:** כש-$\varepsilon_2 = \varepsilon_1$ שתי התרומות מתבטלות ואין מטען על המשטח.
+      **בדיקת גבולות:** כש-$\varepsilon_{r2} = \varepsilon_{r1}$ שתי התרומות מתבטלות ואין מטען על המשטח.
     wrongFeedback: >-
       מצאו את $E_{2\perp}$ מרציפות $D_\perp$. אחר כך: איזה מטען נדרש כדי שהשדה הניצב יקפוץ מ-$E_{1\perp}$ ל-$E_{2\perp}$?
     commonWrong:

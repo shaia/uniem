@@ -16,7 +16,12 @@
 #   slab-inside: P = 2.0e-7 C/m²: P/ε₀ = 2.26e4 N/C (one sheet 1.13e4; sphere 7531; doubled 4.52e4);
 #   sphere-outside: R = 2.0 cm, P = 3.0e-7: p = (4/3)πR³P = 1.005e-11 C·m, on the axis at 10 cm 2kp/z³ = 181 N/C
 #     (equatorial kp/z³ = 90.4; no (4/3)π: 43.2); at the pole 2kp/R³ = 2P/(3ε₀) = 2.26e4, inside −P/(3ε₀), jump
-#     3.39e4 = P/ε₀ = σ_b/ε₀.
+#     3.39e4 = P/ε₀ = σ_b/ε₀;
+#   two-balls (.scratch/ch7/ped.ts): N = 5.0e28 m⁻³, δ = 5.0e-17 m: ρ = Ne = 8.0e9 C/m³, P = ρδ = 4.0e-7 C/m²,
+#     E = P/(3ε₀) = 1.51e4 N/C (P/ε₀: 4.52e4; one ball only P/(6ε₀): 7531; forgot e: 9.41e22). Checked twice: the
+#     two-ball superposition at an off-centre point (δ scaled to 1e-3 R, same P) gives −15063 N/C, and a midpoint
+#     quadrature (800 × 1600) of the field of σ_b = P cos θ on a sphere R = 2 cm at (0.3, 0.1, −0.4)R gives
+#     E_z = −15063 N/C, relative error 2.3e-6 from −P/(3ε₀), transverse components ≈ 0.
 
 chapter: 7
 questions:
@@ -47,45 +52,13 @@ questions:
     hints:
       - 'כמה סנטימטרים מעוקבים יש במטר מעוקב?'
 
-  - id: Q-7.2-sphere-surface-charge
-    type: mc
-    objectives: [OBJ-7.2-1]
-    qualitative: true
-    level: basic
-    prompt: >-
-      כדור מבודד מקוטב באופן אחיד, $\vec P = P\hat z$. איך מתפזר המטען הקשור של הכדור? ($\theta$ היא הזווית מציר $z$,
-      והנורמל של פני הכדור פונה החוצה.)
-    choices:
-      - text: 'רק על פני השטח, $\sigma_b = P\cos\theta$: חיובי בחצי העליון, שלילי בתחתון, ואפס בקו המשווה.'
-        correct: true
-        feedback: >-
-          נכון. $\sigma_b = \vec P\cdot\hat n = P\cos\theta$, והקיטוב האחיד נותן $\rho_b = -\nabla\cdot\vec P = 0$. המטען
-          הכולל, $\int P\cos\theta\,dA$, הוא אפס, כמו שצריך בגוף נייטרלי.
-      - text: 'רק על פני השטח, $\sigma_b = P$ בכל נקודה.'
-        feedback: >-
-          המטען הקשור המשטחי הוא הרכיב של $\vec P$ בכיוון הנורמל, $\vec P\cdot\hat n$, ולא הגודל של $\vec P$. אילו
-          $\sigma_b = P$ בכל מקום, לכדור הנייטרלי היה מטען כולל $4\pi R^2P$.
-        misconception: MC-7-sigma-b-ignores-normal
-      - text: '$+P$ באחידות על החצי העליון ו-$-P$ על החצי התחתון.'
-        feedback: >-
-          הסימנים נכונים, אבל לא הגודל. ליד קו המשווה $\vec P$ כמעט מקביל לפני השטח, והרכיב הניצב שלו, $P\cos\theta$,
-          כמעט אפס.
-        misconception: MC-7-sigma-b-ignores-normal
-      - text: בכל הנפח, בצפיפות אחידה, כי כל הכדור מקוטב.
-        feedback: >-
-          בתוך הכדור הקצה החיובי של כל דיפול צמוד לקצה השלילי של הדיפול הבא, והמטענים מתבטלים: $\rho_b = -\nabla\cdot\vec P = 0$
-          כשהקיטוב אחיד. רק על פני השטח נשארים קצוות בלי שכנים.
-        misconception: MC-7-uniform-p-volume-charge
-    hints:
-      - '$\sigma_b = \vec P\cdot\hat n$. מה הזווית בין $\vec P$ ל-$\hat n$ בקוטב העליון ($\theta = 0$), בקו המשווה ובקוטב התחתון?'
-
   - id: Q-7.2-uniform-cube
     type: twotier
     objectives: [OBJ-7.2-1]
     qualitative: true
-    level: mid
+    level: basic
     prompt: >-
-      קובייה מבודדת מקוטבת באופן אחיד, $\vec P = P\hat x$, ושתיים מהפאות שלה ניצבות לציר $x$. איפה נמצא המטען הקשור של
+      קובייה עשויה חומר דיאלקטרי מקוטבת באופן אחיד, $\vec P = P\hat x$, ושתיים מהפאות שלה ניצבות לציר $x$. איפה נמצא המטען הקשור של
       הקובייה?
     choices:
       - text: 'רק על שתי הפאות שניצבות ל-$x$: $+P$ על הפאה שבצד $+x$ ו-$-P$ על הפאה שמולה.'
@@ -124,12 +97,44 @@ questions:
     hints:
       - 'חשבו את $\nabla\cdot\vec P$ ואת $\vec P\cdot\hat n$ על כל פאה.'
 
+  - id: Q-7.2-sphere-surface-charge
+    type: mc
+    objectives: [OBJ-7.2-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      כדור עשוי חומר דיאלקטרי מקוטב באופן אחיד, $\vec P = P\hat z$. איך מתפזר המטען הקשור של הכדור? ($\theta$ היא הזווית מציר $z$,
+      והנורמל של פני הכדור פונה החוצה.)
+    choices:
+      - text: 'רק על פני השטח, $\sigma_b = P\cos\theta$: חיובי בחצי העליון, שלילי בתחתון, ואפס בקו המשווה.'
+        correct: true
+        feedback: >-
+          נכון. $\sigma_b = \vec P\cdot\hat n = P\cos\theta$, והקיטוב האחיד נותן $\rho_b = -\nabla\cdot\vec P = 0$. המטען
+          הכולל, $\int P\cos\theta\,dA$, הוא אפס, כמו שצריך בגוף נייטרלי.
+      - text: 'רק על פני השטח, $\sigma_b = P$ בכל נקודה.'
+        feedback: >-
+          המטען הקשור המשטחי הוא הרכיב של $\vec P$ בכיוון הנורמל, $\vec P\cdot\hat n$, ולא הגודל של $\vec P$. אילו
+          $\sigma_b = P$ בכל מקום, לכדור הנייטרלי היה מטען כולל $4\pi R^2P$.
+        misconception: MC-7-sigma-b-ignores-normal
+      - text: '$+P$ באחידות על החצי העליון ו-$-P$ על החצי התחתון.'
+        feedback: >-
+          הסימנים נכונים, אבל לא הגודל. ליד קו המשווה $\vec P$ כמעט מקביל לפני השטח, והרכיב הניצב שלו, $P\cos\theta$,
+          כמעט אפס.
+        misconception: MC-7-sigma-b-ignores-normal
+      - text: בכל הנפח, בצפיפות אחידה, כי כל הכדור מקוטב.
+        feedback: >-
+          בתוך הכדור הקצה החיובי של כל דיפול צמוד לקצה השלילי של הדיפול הבא, והמטענים מתבטלים: $\rho_b = -\nabla\cdot\vec P = 0$
+          כשהקיטוב אחיד. רק על פני השטח נשארים קצוות בלי שכנים.
+        misconception: MC-7-uniform-p-volume-charge
+    hints:
+      - '$\sigma_b = \vec P\cdot\hat n$. מה הזווית בין $\vec P$ ל-$\hat n$ בקוטב העליון ($\theta = 0$), בקו המשווה ובקוטב התחתון?'
+
   - id: Q-7.2-radial-density
     type: numeric
     objectives: [OBJ-7.2-1]
     level: mid
     prompt: >-
-      בכדור מבודד ברדיוס $R$ הקיטוב רדיאלי ותלוי במרחק מהמרכז: $\vec P = c\,r\,\hat r$, עם
+      בכדור עשוי חומר דיאלקטרי, ברדיוס $R$ הקיטוב רדיאלי ותלוי במרחק מהמרכז: $\vec P = c\,r\,\hat r$, עם
       $c = 2.0\cdot10^{-6}\,\text{C/m}^3$. מה צפיפות המטען הקשור $\rho_b$ בתוך הכדור?
     answer: -6.0e-6
     unit: C/m³
@@ -157,7 +162,7 @@ questions:
     objectives: [OBJ-7.2-1]
     level: bagrut
     prompt: >-
-      בכדור מבודד ברדיוס $R = 5.0\,\text{cm}$ הקיטוב $\vec P = c\,r\,\hat r$, עם $c = 2.0\cdot10^{-6}\,\text{C/m}^3$.
+      בכדור עשוי חומר דיאלקטרי, ברדיוס $R = 5.0\,\text{cm}$ הקיטוב $\vec P = c\,r\,\hat r$, עם $c = 2.0\cdot10^{-6}\,\text{C/m}^3$.
       מה המטען הקשור הכולל שעל **פני** הכדור?
     answer: 3.14e-9
     unit: C
@@ -191,13 +196,12 @@ questions:
     qualitative: true
     level: basic
     prompt: >-
-      כדור שהקיטוב שלו "קפוא" בתוכו מקוטב באופן אחיד, $\vec P$ פונה למעלה. אין שדה חיצוני ואין מטען חופשי.
-      מה הכיוון של השדה החשמלי במרכז הכדור?
+      כדור עשוי אלקטרט, חומר שהקיטוב שלו נשאר גם אחרי שמסירים את השדה שיצר אותו, מקוטב באופן אחיד, $\vec P$ פונה
+      למעלה. אין שדה חיצוני ואין מטען חופשי. מה הכיוון של השדה החשמלי במרכז הכדור?
     answer: s
     correctFeedback: >-
       נכון. המטען הקשור $\sigma_b = P\cos\theta$ חיובי בחצי העליון ושלילי בתחתון, והשדה שלו בתוך הכדור פונה מהחיובי אל
-      השלילי, כלומר למטה. זו תוצאה כללית: בתוך כדור מקוטב אחיד השדה אחיד,
-      $\vec E = -\dfrac{\vec P}{3\varepsilon_0}$, הפוך לקיטוב.
+      השלילי, כלומר למטה, הפוך לקיטוב. בהמשך הסולם, בשאלה על שני כדורים טעונים חופפים, תמצאו גם את הגודל שלו.
     wrongFeedback: 'איפה המטען הקשור החיובי ואיפה השלילי? השדה בפנים פונה מהמטען החיובי אל השלילי.'
     wrong:
       - dir: n
@@ -207,18 +211,64 @@ questions:
         misconception: MC-7-dielectric-increases-field
       - dir: zero
         feedback: >-
-          המטען הקשור הכולל אפס, אבל הוא מחולק: חיובי למעלה, שלילי למטה. זה מטען אמיתי, והשדה שלו בתוך הכדור הוא
-          $P/(3\varepsilon_0)$, לא אפס.
+          המטען הקשור הכולל אפס, אבל הוא מחולק: חיובי למעלה, שלילי למטה. זה מטען אמיתי, והשדה שלו בתוך הכדור שונה
+          מאפס, כמו שהשדה בין הלוחות של קבל טעון שונה מאפס אף שהמטען הכולל של הקבל אפס.
         misconception: MC-7-bound-charge-no-field
     hints:
       - '$\sigma_b = \vec P\cdot\hat n$ על פני הכדור. מה הסימן שלו בקוטב העליון ובתחתון?'
+
+  - id: Q-7.2-two-balls
+    type: numeric
+    objectives: [OBJ-7.2-2, OBJ-7.2-1]
+    level: mid
+    prompt: >-
+      כדור עשוי אלקטרט מקוטב באופן אחיד, למעלה. אפשר לתאר אותו כך: בחומר יש $N = 5.0\cdot10^{28}$ גרעינים ליחידת נפח,
+      וכל גרעין מאוזן באלקטרון. נדמיין את כל המטען החיובי ככדור טעון אחיד בצפיפות $+\rho$, ואת כל המטען השלילי ככדור
+      טעון אחיד בצפיפות $-\rho$, עם $\rho = Ne$ ובאותו רדיוס. הקיטוב הזיז את הכדור החיובי מרחק
+      $\delta = 5.0\cdot10^{-17}\,\text{m}$ למעלה ביחס לשלילי.
+
+      היכן ששני הכדורים חופפים המטען מתבטל. נשארת רק קליפה דקה בצורת סהר: חיובית למעלה ושלילית למטה. בזווית $\theta$
+      מהציר האנכי העובי שלה $\delta\cos\theta$, ולכן המטען שלה ליחידת שטח $\rho\delta\cos\theta$. זה בדיוק
+      $\sigma_b = P\cos\theta$, עם $P = \rho\delta$.
+
+      מה גודל השדה החשמלי בתוך הכדור? ($e = 1.6\cdot10^{-19}\,\text{C}$,
+      $\varepsilon_0 = 8.85\cdot10^{-12}\,\text{C}^2/(\text{N}\cdot\text{m}^2)$)
+    answer: 1.51e4
+    unit: N/C
+    correctFeedback: >-
+      נכון. בתוך כדור טעון אחיד בצפיפות $\rho$, השדה בנקודה שמקומה $\vec r$ ביחס למרכז הכדור הוא $\rho\vec r/(3\varepsilon_0)$
+      (חוק גאוס, פרק 2). נסמן ב-$\vec r_+$ וב-$\vec r_-$ את המקום של אותה נקודה ביחס למרכזי הכדור החיובי והשלילי. מרכז
+      החיובי מוזז ב-$\vec\delta$, ולכן $\vec r_- - \vec r_+ = \vec\delta$, ו-
+      $$\vec E = \frac{\rho\vec r_+}{3\varepsilon_0} - \frac{\rho\vec r_-}{3\varepsilon_0} = -\frac{\rho\vec\delta}{3\varepsilon_0} = -\frac{\vec P}{3\varepsilon_0}$$
+      המקום של הנקודה התבטל: השדה **אחיד** בכל הכדור, ופונה למטה, הפוך לקיטוב. במספרים
+      $\rho = Ne = 8.0\cdot10^{9}\,\text{C/m}^3$, $P = \rho\delta = 4.0\cdot10^{-7}\,\text{C/m}^2$, ו-
+      $E = P/(3\varepsilon_0) = 1.51\cdot10^{4}\,\text{N/C}$. ההזזה קטנה מקוטר של גרעין, אבל $\rho$ עצום.
+      **בדיקת גבולות:** כש-$\delta \to 0$ הכדורים מתלכדים, הקיטוב והשדה מתאפסים. ובדיקה מספרית: אינטגרל של השדה של
+      $\sigma_b = P\cos\theta$ על פני הכדור, בנקודה פנימית שאינה המרכז, נותן את אותו שדה.
+    wrongFeedback: >-
+      חברו את השדות של שני הכדורים הטעונים בנקודה כלשהי בתוכם. כל אחד מהם הוא כדור טעון אחיד, ואת השדה בתוך כדור כזה
+      מצאתם בפרק 2 מחוק גאוס.
+    commonWrong:
+      - value: 4.52e4
+        feedback: >-
+          זה $P/\varepsilon_0$, השדה בתוך **לוח** מקוטב, או שהשמטתם את ה-3 בשדה של כדור טעון אחיד. בתוך כדור טעון אחיד
+          השדה הוא $\rho r/(3\varepsilon_0)$.
+      - value: 7530
+        feedback: >-
+          חישבתם את השדה של כדור אחד בלבד. במרכז כל כדור תורם $\rho(\delta/2)/(3\varepsilon_0)$, ושתי התרומות פונות למטה:
+          השדה של הכדור החיובי פונה הרחק ממרכזו, שנמצא למעלה, והשדה של הכדור השלילי פונה אל מרכזו, שנמצא למטה.
+      - value: 9.41e22
+        feedback: 'שכחתם לכפול את $N$ ב-$e$: הצפיפות $\rho$ היא מטען ליחידת נפח, $Ne$ ביחידות $\text{C/m}^3$.'
+    hints:
+      - 'בתוך כדור טעון אחיד בצפיפות $\rho$, השדה בנקודה שמקומה $\vec r$ ביחס למרכז הוא $\rho\vec r/(3\varepsilon_0)$ (פרק 2).'
+      - 'כתבו את השדה של כל כדור בעזרת המקום של הנקודה ביחס למרכז שלו. מה נשאר כשמחברים?'
 
   - id: Q-7.2-slab-inside
     type: numeric
     objectives: [OBJ-7.2-2]
     level: mid
     prompt: >-
-      לוח מבודד רחב מאוד מקוטב באופן אחיד, והקיטוב ניצב לפאות שלו, $P = 2.0\cdot10^{-7}\,\text{C/m}^2$. אין שדה חיצוני
+      לוח רחב מאוד, עשוי אלקטרט, מקוטב באופן אחיד, והקיטוב ניצב לפאות שלו, $P = 2.0\cdot10^{-7}\,\text{C/m}^2$. אין שדה חיצוני
       ואין מטען חופשי. מה גודל השדה החשמלי בתוך הלוח, רחוק מהשוליים?
       ($\varepsilon_0 = 8.85\cdot10^{-12}\,\text{C}^2/(\text{N}\cdot\text{m}^2)$)
     answer: 2.26e4
@@ -248,7 +298,7 @@ questions:
     objectives: [OBJ-7.2-2]
     level: bagrut
     prompt: >-
-      כדור ברדיוס $R = 2.0\,\text{cm}$, שהקיטוב שלו "קפוא" בתוכו, מקוטב באופן אחיד, $P = 3.0\cdot10^{-7}\,\text{C/m}^2$,
+      כדור ברדיוס $R = 2.0\,\text{cm}$, עשוי אלקטרט, מקוטב באופן אחיד, $P = 3.0\cdot10^{-7}\,\text{C/m}^2$,
       בכיוון ציר $z$. מחוץ לכדור השדה שלו הוא בדיוק השדה של דיפול נקודתי במרכזו. מה גודל השדה על ציר $z$, במרחק
       $10\,\text{cm}$ ממרכז הכדור? ($k = 8.99\cdot10^{9}\,\text{N}\cdot\text{m}^2/\text{C}^2$)
     answer: 181
@@ -275,7 +325,7 @@ questions:
     objectives: [OBJ-7.2-2, OBJ-7.2-1]
     level: bagrut
     prompt: >-
-      בכדור מבודד ברדיוס $R = 5.0\,\text{cm}$ הקיטוב $\vec P = c\,r\,\hat r$, עם $c = 2.0\cdot10^{-6}\,\text{C/m}^3$,
+      בכדור עשוי חומר דיאלקטרי, ברדיוס $R = 5.0\,\text{cm}$ הקיטוב $\vec P = c\,r\,\hat r$, עם $c = 2.0\cdot10^{-6}\,\text{C/m}^3$,
       ואין מטען חופשי. מה גודל השדה החשמלי במרחק $r = 2.5\,\text{cm}$ מהמרכז?
       ($\varepsilon_0 = 8.85\cdot10^{-12}\,\text{C}^2/(\text{N}\cdot\text{m}^2)$)
     answer: 5650

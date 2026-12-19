@@ -1,6 +1,5 @@
 # Misconceptions first detected in lesson 7.4. Each is detected by at least one distractor (its `misconception:`
 # tag) and has a remedy: the lesson that refutes it. No anchors until the lesson is written.
-# MC-7-chi-equals-epsr is also tagged in 7.3 (Q-7.3-wire-e-inside); its remedy is here, where χe and εr are defined.
 
 - id: MC-7-chi-equals-epsr
   title: הסוספטיביליות והקבוע הדיאלקטרי הם אותו גודל
@@ -11,11 +10,11 @@
 - id: MC-7-e-normal-continuous
   title: הרכיב הניצב של השדה רציף על גבול בין חומרים
   belief: על משטח בין שני חומרים דיאלקטריים, השדה החשמלי כולו, ובפרט הרכיב הניצב שלו, עובר בלי שינוי.
-  truth: הרכיב המקביל של E רציף, והרכיב הניצב של D קופץ במטען החופשי שעל המשטח, ובלעדיו רציף. לכן הרכיב הניצב של E קופץ ביחס ε₁/ε₂, כי על המשטח יש מטען קשור.
+  truth: הרכיב המקביל של E רציף, והרכיב הניצב של D קופץ במטען החופשי שעל המשטח, ובלעדיו רציף. לכן הרכיב הניצב של E קופץ ביחס εr1/εr2, כי על המשטח יש מטען קשור.
   remedy: { lesson: '7.4', label: 'שיעור 7.4: תנאי השפה על משטח בין חומרים' }
 
 - id: MC-7-refraction-like-light
   title: קווי שדה נשברים אל הנורמל בחומר בעל ε גדול
   belief: כמו אור שנכנס לזכוכית, קו שדה שנכנס לחומר בעל קבוע דיאלקטרי גדול יותר מתקרב לנורמל.
-  truth: מתנאי השפה tan θ₂/tan θ₁ = ε₂/ε₁, ולכן בחומר בעל ε גדול יותר הקו מתרחק מהנורמל ונעשה מקביל יותר לפני השטח. הרכיב הניצב של E קטן שם, והמקביל נשאר.
+  truth: מתנאי השפה tan θ₂/tan θ₁ = εr2/εr1, ולכן בחומר בעל ε גדול יותר הקו מתרחק מהנורמל ונעשה מקביל יותר לפני השטח. הרכיב הניצב של E קטן שם, והמקביל נשאר.
   remedy: { lesson: '7.4', label: 'שיעור 7.4: שבירה של קווי שדה' }
