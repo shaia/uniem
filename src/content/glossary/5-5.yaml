@@ -1,0 +1,26 @@
+# Terms first defined in lesson 5.5. One spelling per concept, course-wide; `reject` lists spellings that
+# must not appear in course text (lint-content enforces it).
+
+- id: capacitor
+  term: קבל
+  en: capacitor
+  definition: שני מוליכים מבודדים זה מזה, שנושאים מטענים שווים והפוכים, +Q ו-−Q. המטען הכולל של קבל טעון אפס; הוא אוגר אנרגיה בשדה שבין המוליכים.
+  reject: [קונדנסטור]
+  lesson: '5.5'
+
+- id: capacitance
+  term: קיבול
+  en: capacitance
+  symbol: 'C = Q/V'
+  unit: F
+  definition: היחס בין המטען Q על אחד המוליכים של קבל לבין הפרש הפוטנציאל V ביניהם. הוא תלוי רק בגאומטריה של המוליכים ובחומר שביניהם, לא ב-Q ולא ב-V. לקבל לוחות C = ε₀A/d.
+  reject: [קיבוליות]
+  lesson: '5.5'
+
+- id: farad
+  term: פאראד
+  en: farad
+  symbol: '\text{F}'
+  unit: F
+  definition: יחידת הקיבול, קולון לוולט. פאראד אחד הוא קיבול עצום; קבלים רגילים נמדדים במיקרופאראד ובפיקופאראד, והקיבול של כדור הארץ כולו, כמוליך מבודד, פחות מאלפית פאראד.
+  lesson: '5.5'

@@ -1,0 +1,10 @@
+# Terms first defined in lesson 2.6. One spelling per concept, course-wide; `reject` lists spellings that must not
+# appear in course text (lint-content enforces it). c2-… ids are chapter-2 terms the course's term table lacks.
+
+- id: c2-dirac-delta
+  term: פונקציית דלתא של דיראק
+  en: Dirac delta function
+  symbol: '\delta^3(\vec r)'
+  unit: 1/m³
+  definition: '"פונקציה" שהיא אפס בכל מקום מלבד נקודה אחת, ושהאינטגרל שלה על כל נפח שמכיל את הנקודה הוא 1. בעזרתה כותבים את הצפיפות של מטען נקודתי, ρ = qδ³(r), ואת הדיברגנץ של השדה שלו, ∇·E = (q/ε₀)δ³(r): אפס בכל מקום, ושטף q/ε₀ דרך כל משטח שמקיף את המטען.'
+  lesson: '2.6'

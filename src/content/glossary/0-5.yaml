@@ -1,0 +1,22 @@
+# Terms first defined in lesson 0.5. One spelling per concept, course-wide; `reject` lists spellings
+# that must not appear in course text (lint-content enforces it).
+
+- id: finite-difference
+  term: הפרש סופי
+  en: finite difference
+  definition: קירוב של נגזרת בהפרש בין ערכי הפונקציה בנקודות במרחק h זו מזו. ההפרש הקדמי, (f(x + h) − f(x))/h, שגיאתו פרופורציונית ל-h; ההפרש המרכזי, (f(x + h) − f(x − h))/2h, שגיאתו פרופורציונית ל-h². כש-h קטן מאוד שגיאת העיגול גדלה.
+  lesson: '0.5'
+
+- id: numerical-integration
+  term: אינטגרציה נומרית
+  en: numerical integration
+  definition: קירוב של אינטגרל בסכום סופי של ערכי הפונקציה כפול רוחב הקטעים, כמו סכום רימן, כלל נקודת האמצע וכלל הטרפז (שגיאה פרופורציונית ל-h²) או כלל סימפסון (h⁴). המונח משמש גם לפתרון משוואה דיפרנציאלית בצעדים.
+  lesson: '0.5'
+
+- id: time-step
+  term: צעד זמן
+  en: time step
+  symbol: '\Delta t'
+  unit: s
+  definition: פרק הזמן בין שני מצבים סמוכים כשפותרים משוואת תנועה בצעדים, כמו בשיטת אוילר או RK4. השגיאה הכוללת בזמן קבוע פרופורציונית ל-Δtᵖ, כאשר p הוא הסדר של השיטה, 1 באוילר ו-4 ב-RK4. צריך לבחור אותו קטן לעומת הזמן האופייני של התנועה.
+  lesson: '0.5'

@@ -1,0 +1,9 @@
+# Terms first defined in lesson 3.5. One spelling per concept, course-wide (the /question-bank term table).
+
+- id: electrostatic-energy
+  term: אנרגיה אלקטרוסטטית
+  en: electrostatic energy
+  symbol: 'U = \sum_{i \lt j}\frac{kq_iq_j}{r_{ij}}'
+  unit: J
+  definition: העבודה שכוח חיצוני עושה כדי להרכיב מערכת מטענים, לאט, ממצב שבו כל המטענים רחוקים זה מזה עד אינסוף. למטענים נקודתיים היא סכום על הזוגות; להתפלגות רציפה ½∫ρV dτ; ולכדור טעון באופן אחיד 3kQ²/5R. היא יכולה להיות שלילית.
+  lesson: '3.5'

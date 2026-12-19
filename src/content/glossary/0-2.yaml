@@ -1,0 +1,28 @@
+# Terms first defined in lesson 0.2. One spelling per concept, course-wide; `reject` lists spellings
+# that must not appear in course text (lint-content enforces it).
+
+- id: scalar-field
+  term: שדה סקלרי
+  en: scalar field
+  definition: התאמה של מספר אחד לכל נקודה במרחב, למשל טמפרטורה, צפיפות מטען או פוטנציאל חשמלי. אפשר לתאר אותו במשטחים (או קווים) שבהם הערך קבוע.
+  lesson: '0.2'
+
+- id: vector-field
+  term: שדה וקטורי
+  en: vector field
+  definition: התאמה של וקטור, עם גודל וכיוון, לכל נקודה במרחב, למשל השדה החשמלי או מהירות הזרימה של נוזל. ברכיבים הוא שלושה שדות סקלריים, אחד לכל כיוון של הבסיס.
+  lesson: '0.2'
+
+- id: cylindrical-coordinates
+  term: קואורדינטות גליליות
+  en: cylindrical coordinates
+  symbol: '(s, \varphi, z)'
+  definition: תיאור של נקודה במרחק s מציר z, בזווית φ במישור xy מציר x, ובגובה z. x = s cos φ, y = s sin φ. וקטורי היחידה ŝ ו-φ̂ משתנים עם φ. מתאימות לבעיות עם סימטריה סביב ציר, כמו תיל או גליל.
+  lesson: '0.2'
+
+- id: spherical-coordinates
+  term: קואורדינטות כדוריות
+  en: spherical coordinates
+  symbol: '(r, \theta, \varphi)'
+  definition: תיאור של נקודה במרחק r מהראשית, בזווית θ מציר z החיובי (מ-0 עד π), ובזווית φ במישור xy מציר x. x = r sin θ cos φ, y = r sin θ sin φ, z = r cos θ. וקטורי היחידה r̂, θ̂ ו-φ̂ משתנים מנקודה לנקודה. מתאימות לבעיות עם סימטריה סביב נקודה.
+  lesson: '0.2'

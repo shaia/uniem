@@ -1,0 +1,488 @@
+# Chapter 0 review problems (שאלות חזרה): a scenario with lettered parts (א, ב, ג…), 25 points each, climbing
+# basic → mid → bagrut (exam level). Each problem joins objectives from at least two lessons, and the four together
+# touch every lesson: 1 (0.2, 0.3, 0.5), 2 (0.2, 0.3, 0.4), 3 (0.1, 0.5), 4 (0.1, 0.2, 0.4).
+# Open parts carry ≥ 13 of 25 points, the first part is auto-graded, the last part is a symbolic result with a
+# limit check. Open parts follow the course format: law → manipulation → limit → units → substitution → result.
+#   1: mc 4, numeric 5, open 7, open 9: open 16
+#   2: vector 4, numeric 5, open 8, open 8: open 16
+#   3: numeric 4, numeric 4, open 9, open 8: open 17
+#   4: numeric 4, mc 4, open 8, open 9: open 17
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed with src/physics/constants.ts, coords.ts (simpson), calculus.ts (riemann) and
+# vectorcalc.ts (gradient2, gradient3) by .scratch/ch0/review.ts:
+#   1: ρ = ρ₀(1 − r/R), ρ₀ = 6.0 μC/m³, R = 0.20 m: Q = πρ₀R³/3 = 50.3 nC (uniform 201, ρ₀/2 average 101, no 4π 4.00);
+#      midpoint rule on 4πr²ρ(r): N = 2 56.5 nC (= 3πρ₀R³/8, error 12.5%), N = 4 51.8 (3.13%), N = 8 50.7 (0.78%),
+#      each halving ÷4 exactly; left/trapezoid N = 2: 37.7; Q(r) = 4πρ₀(r³/3 − r⁴/4R), Q(R/2) = 15.7 nC = 0.3125 Q;
+#   2: V = V₀xy/a², V₀ = 10 V, a = 0.10 m: ∇V(0, a) = (100, 0) V/m; ∇V(2a, a) = (100, 200) V/m, along (−0.6, 0.8):
+#      100 V/m (∇ taken as (x, y): −40; |∇V| = 224); quarter arc to 45°: ∫∇V·dl = 5.00 V = V(B) − V(A);
+#      cylindrical components V₀s/a²(sin2φ, cos2φ) match the numeric gradient; |∇V| at s = a: 100 V/m;
+#   3: α particle q = 2e = 3.2·10⁻¹⁹ C, m = 4m_p, E = 5.0·10³ N/C: a = 2.40·10¹¹ m/s², T = 2.0·10⁻⁷ s: exact 4.79 mm;
+#      Euler N = 4: 3.59 mm (Euler–Cromer 5.99, m = m_p 14.4); N = 10: 4.31 mm; K/W = N/(N − 1): 1.33 (K = 7.67·10⁻¹⁸ J,
+#      W = 5.75·10⁻¹⁸ J), 1.11 at N = 10; trapezoid position update exact (ratio 1.000);
+#   4: hydrogen ke²/(G m_e m_p) = 2.27·10³⁹ (m_p² 1.24·10³⁶, m_e² 4.16·10⁴²); a₀ = 5.29·10⁻¹¹ m: ke²/a₀ = 4.35·10⁻¹⁸ J,
+#      a₀ → 4a₀: 3.26·10⁻¹⁸ J electric, 1.44·10⁻⁵⁷ J gravitational; ∇(1/r) at (1,2,2) = −(1,2,2)/27 numerically.
+
+chapter: 0
+questions:
+  # ------------------------------------------------------------ 1: a ball charged more densely at the centre
+  - id: Q-0-bagrut-1
+    type: bagrut
+    title: כדור טעון בצפיפות שיורדת כלפי חוץ
+    prompt: >-
+      כדור ברדיוס $R = 0.20\,\text{m}$ טעון בצפיפות מטען נפחית שתלויה רק במרחק $r$ מהמרכז:
+      $$\rho(r) = \rho_0\left(1 - \frac{r}{R}\right),\qquad 0 \le r \le R,\qquad \rho_0 = 6.0\,\mu\text{C/m}^3$$
+      מחוץ לכדור אין מטען.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        level: basic
+        qualitative: true
+        objectives: [OBJ-0.2-2, OBJ-0.3-2]
+        prompt: >-
+          כדי לחשב את המטען הכולל מחלקים את הכדור לחלקים שבכל אחד מהם הצפיפות קבועה. מה הנפח של חלק כזה?
+        choices:
+          - text: קליפה כדורית דקה בין $r$ ל-$r + dr$, שנפחה $4\pi r^2\,dr$.
+            correct: true
+            feedback: >-
+              נכון. הצפיפות תלויה רק ב-$r$, ולכן היא קבועה על קליפה כדורית. נפח הקליפה הוא שטח הפנים שלה כפול העובי:
+              זה $r^2\sin\theta\,dr\,d\theta\,d\varphi$ אחרי אינטגרציה על שתי הזוויות.
+          - text: קטע דק בין $r$ ל-$r + dr$, שנפחו $dr$.
+            feedback: '$dr$ הוא אורך, לא נפח. כל הנקודות במרחק $r$ יוצרות קליפה, ושטח הפנים שלה $4\pi r^2$ נכנס לנפח.'
+            misconception: MC-0-area-element-no-jacobian
+          - text: כדור ברדיוס $r$, שנפחו $\tfrac43\pi r^3$.
+            feedback: 'בכדור ברדיוס $r$ הצפיפות לא קבועה: היא משתנה מ-$\rho_0$ במרכז עד $\rho(r)$ בשפה. רק בקליפה דקה היא קבועה.'
+          - text: 'קוביה קטנה $dx\,dy\,dz$, כי כך מחשבים כל אינטגרל נפחי.'
+            feedback: >-
+              אפשר, אבל אז $\rho$ תלויה בשלושת המשתנים דרך $r = \sqrt{x^2 + y^2 + z^2}$, וגבולות האינטגרציה מסובכים.
+              הסימטריה הכדורית הופכת את האינטגרל לאינטגרל במשתנה אחד, על קליפות.
+        hints:
+          - 'על איזה משטח הצפיפות קבועה?'
+
+      - label: ב
+        type: numeric
+        points: 5
+        level: mid
+        objectives: [OBJ-0.3-2]
+        prompt: מה המטען הכולל של הכדור?
+        answer: 50.3
+        unit: nC
+        correctFeedback: >-
+          נכון. $Q = \displaystyle\int_0^R\rho_0\left(1 - \frac rR\right)4\pi r^2\,dr = 4\pi\rho_0\left(\frac{R^3}{3} - \frac{R^3}{4}\right) = \frac{\pi\rho_0R^3}{3}$,
+          ובמספרים $\pi\cdot6.0\cdot10^{-6}\cdot0.008/3 = 5.03\cdot10^{-8}\,\text{C} = 50.3\,\text{nC}$.
+        wrongFeedback: 'סכמו קליפות: $dQ = \rho(r)\,4\pi r^2\,dr$, מ-$r = 0$ עד $r = R$.'
+        commonWrong:
+          - value: 201
+            feedback: 'זה $\rho_0\cdot\tfrac43\pi R^3$, כאילו הצפיפות $\rho_0$ בכל הכדור. היא $\rho_0$ רק במרכז, ויורדת לאפס בשפה.'
+          - value: 101
+            feedback: >-
+              לקחתם צפיפות ממוצעת $\rho_0/2$, הממוצע בין המרכז לשפה. אבל רוב הנפח נמצא ליד השפה, שם הצפיפות נמוכה, ולכן
+              הממוצע האמיתי, $Q/V = \rho_0/4$, קטן יותר.
+          - value: 4.0
+            feedback: 'שכחתם את $4\pi$ בנפח הקליפה: $dV = 4\pi r^2\,dr$.'
+        hints:
+          - '$\int_0^R\left(r^2 - \dfrac{r^3}{R}\right)dr = \dfrac{R^3}{3} - \dfrac{R^3}{4}$.'
+
+      - label: ג
+        type: open
+        points: 7
+        level: bagrut
+        objectives: [OBJ-0.5-1]
+        prompt: >-
+          נניח שלא הצלחנו לחשב את האינטגרל של חלק ב, ונעריך אותו בכלל נקודת האמצע: $\displaystyle\int_0^Rg(r)\,dr \approx h\sum_{i=1}^{N}g(r_i)$,
+          כאשר $h = R/N$ ו-$r_i$ אמצע הקטע ה-$i$, עם $g(r) = 4\pi r^2\rho(r)$.
+
+          (1) חשבו את ההערכה עם $N = 2$, והשוו לתוצאה המדויקת $\pi\rho_0R^3/3$: מה השגיאה היחסית?
+
+          (2) השגיאה של כלל נקודת האמצע פרופורציונית ל-$h^2$. מה ה-$N$ הקטן ביותר, מבין $N = 2, 4, 8, 16, \ldots$, שבו השגיאה
+          היחסית קטנה מ-1%?
+        hints:
+          - 'עם $N = 2$ האמצעים הם $r_1 = R/4$ ו-$r_2 = 3R/4$, ו-$h = R/2$.'
+          - 'כל הכפלה של $N$ מקטינה את השגיאה פי 4.'
+        solution:
+          - { kind: law, text: 'כלל נקודת האמצע עם $N = 2$: $Q \approx \dfrac R2\left[g\!\left(\tfrac R4\right) + g\!\left(\tfrac{3R}{4}\right)\right]$, עם $g(r) = 4\pi\rho_0r^2(1 - r/R)$. השגיאה שלו פרופורציונית ל-$h^2 = (R/N)^2$.' }
+          - { kind: manipulation, text: '$g(R/4) = 4\pi\rho_0R^2\cdot\tfrac1{16}\cdot\tfrac34 = 4\pi\rho_0R^2\cdot\tfrac3{64}$ ו-$g(3R/4) = 4\pi\rho_0R^2\cdot\tfrac9{16}\cdot\tfrac14 = 4\pi\rho_0R^2\cdot\tfrac9{64}$. הסכום כפול $R/2$: $Q_2 = 4\pi\rho_0R^3\cdot\tfrac{12}{128} = \tfrac38\pi\rho_0R^3$. היחס למדויק $\dfrac{3/8}{1/3} = \dfrac98$: שגיאה יחסית של $+12.5\%$.' }
+          - { kind: manipulation, text: 'בסדר שני, כל הכפלה של $N$ מחלקת את השגיאה ב-4: $12.5\% \to 3.1\% \to 0.78\%$ ב-$N = 4, 8$. לכן $N = 8$ הוא הראשון מתחת ל-1%.' }
+          - { kind: limit, text: 'כש-$N \to \infty$ השגיאה, כ-$1/N^2$, שואפת לאפס, וההערכה לערך המדויק. ובפונקציה ליניארית כלל נקודת האמצע מדויק, ולכן השגיאה כאן באה מהעקמומיות של $g$.' }
+          - { kind: units, text: '$h$ במטרים ו-$g$ ביחידות $\text{C/m}$, ולכן ההערכה בקולון, כמו $Q$.' }
+          - { kind: substitution, text: '$Q_2 = \tfrac38\pi\cdot6.0\cdot10^{-6}\cdot0.008 = 56.5\,\text{nC}$, לעומת $50.3\,\text{nC}$. בחישוב ישיר: $N = 4$ נותן $51.8\,\text{nC}$ ($3.1\%$), ו-$N = 8$ נותן $50.7\,\text{nC}$ ($0.78\%$).' }
+          - { kind: result, text: 'עם $N = 2$: $Q_2 = 56.5\,\text{nC}$, שגיאה יחסית $12.5\%$. השגיאה יורדת פי 4 בכל הכפלה של $N$, ו-$N = 8$ (שגיאה $0.78\%$) הוא הראשון מתחת ל-1%.' }
+        rubric:
+          - text: 'מצאתי את האמצעים $R/4$ ו-$3R/4$ ואת $h = R/2$, וקיבלתי $Q_2 = \tfrac38\pi\rho_0R^3 \approx 56.5\,\text{nC}$.'
+          - text: 'חישבתי שגיאה יחסית של $12.5\%$.'
+          - text: 'השתמשתי בכך שהשגיאה יורדת פי 4 בכל הכפלה של $N$, וקבעתי $N = 8$.'
+
+      - label: ד
+        type: open
+        points: 9
+        level: bagrut
+        objectives: [OBJ-0.3-2, OBJ-0.2-2]
+        prompt: >-
+          (1) מצאו את המטען $Q(r)$ שבתוך כדור ברדיוס $r \le R$, הקונצנטרי לכדור הטעון.
+
+          (2) בדקו את הביטוי בשני גבולות: $r \ll R$ ו-$r = R$. בדקו יחידות.
+
+          (3) איזה חלק מהמטען הכולל נמצא בתוך $r = R/2$? השוו לחלק מהנפח.
+        hints:
+          - 'זה אותו אינטגרל כמו בחלק ב, עם גבול עליון $r$ במקום $R$.'
+        solution:
+          - { kind: law, text: 'המטען בתוך כדור ברדיוס $r$ הוא אינטגרל נפחי על קליפות: $Q(r) = \displaystyle\int_0^r\rho(r'')\,4\pi r''^2\,dr''$, כי הצפיפות תלויה רק במרחק מהמרכז.' }
+          - { kind: manipulation, text: '$$Q(r) = 4\pi\rho_0\int_0^r\left(r''^2 - \frac{r''^3}{R}\right)dr'' = 4\pi\rho_0\left(\frac{r^3}{3} - \frac{r^4}{4R}\right)$$' }
+          - { kind: limit, text: 'כש-$r \ll R$ האיבר השני זניח: $Q \approx \tfrac43\pi r^3\rho_0$, כדור קטן שבו הצפיפות כמעט $\rho_0$. כש-$r = R$: $Q = 4\pi\rho_0R^3\left(\tfrac13 - \tfrac14\right) = \tfrac13\pi\rho_0R^3$, התוצאה של חלק ב.' }
+          - { kind: units, text: '$\rho_0$ ביחידות $\text{C/m}^3$ ו-$r^3$, וגם $r^4/R$, ביחידות $\text{m}^3$, ולכן $Q$ בקולון.' }
+          - { kind: substitution, text: '$\dfrac{Q(R/2)}{Q(R)} = \dfrac{4\left(\tfrac1{24} - \tfrac1{64}\right)}{1/3} = 0.3125$, כלומר $Q(R/2) = 15.7\,\text{nC}$, בעוד שהנפח שבתוך $R/2$ הוא רק $1/8 = 0.125$ מהנפח הכולל.' }
+          - { kind: result, text: '$Q(r) = 4\pi\rho_0\left(\dfrac{r^3}{3} - \dfrac{r^4}{4R}\right)$. בתוך חצי הרדיוס יש $31\%$ מהמטען ב-$12.5\%$ מהנפח, כי הצפיפות גבוהה ליד המרכז.' }
+        rubric:
+          - text: 'כתבתי את $Q(r)$ כאינטגרל על קליפות עם $4\pi r^2\,dr$, וקיבלתי $4\pi\rho_0(r^3/3 - r^4/4R)$.'
+          - text: 'בדקתי ש-$Q \approx \tfrac43\pi r^3\rho_0$ כש-$r \ll R$ ושב-$r = R$ חוזרת התוצאה של חלק ב.'
+          - text: 'בדקתי ש-$Q(r)$ בקולון.'
+          - text: 'חישבתי ש-$Q(R/2)/Q = 0.3125$ והשוויתי ל-$1/8$ מהנפח.'
+
+  # ------------------------------------------------------------ 2: a saddle-shaped potential
+  - id: Q-0-bagrut-2
+    type: bagrut
+    title: פונקציה בצורת אוכף
+    prompt: >-
+      במישור $xy$ (ציר $x$ ימינה, ציר $y$ למעלה) נתונה הפונקציה
+      $$V(x, y) = V_0\,\frac{xy}{a^2},\qquad V_0 = 10\,\text{V},\quad a = 0.10\,\text{m}$$
+      קווי הגובה שלה הם ההיפרבולות $xy = \text{const}$, והיא עולה ברביע הראשון והשלישי ויורדת בשני וברביעי.
+    parts:
+      - label: א
+        type: vector
+        points: 4
+        level: basic
+        qualitative: true
+        objectives: [OBJ-0.4-1]
+        prompt: 'לאן מצביע $\nabla V$ בנקודה $(x, y) = (0, a)$?'
+        answer: e
+        correctFeedback: >-
+          נכון. $\nabla V = \dfrac{V_0}{a^2}(y,\ x) = \dfrac{V_0}{a^2}(a,\ 0)$: ימינה, בגודל $V_0/a = 100\,\text{V/m}$. ימינה מהנקודה
+          $x \gt 0$ ו-$y \gt 0$, ו-$V$ חיובית; שמאלה היא שלילית.
+        wrongFeedback: 'חשבו $\partial V/\partial x = V_0y/a^2$ ו-$\partial V/\partial y = V_0x/a^2$ בנקודה $(0, a)$.'
+        wrong:
+          - dir: w
+            feedback: 'זה $-\nabla V$, כיוון הירידה. שמאלה מהנקודה $x \lt 0$ ו-$V$ שלילית: שם $V$ קטנה.'
+            misconception: MC-0-gradient-points-downhill
+          - dir: n
+            feedback: >-
+              קו הגובה שעובר בנקודה הוא ציר $y$ עצמו ($x = 0$, $V = 0$), ולאורכו $V$ לא משתנה. הגרדיאנט ניצב לו.
+            misconception: MC-0-gradient-along-contour
+          - dir: zero
+            feedback: >-
+              $V = 0$ בנקודה, אבל הגרדיאנט מודד את קצב השינוי, לא את הערך. ימינה ושמאלה $V$ משתנה, ולכן $\nabla V \ne 0$.
+            misconception: MC-0-gradient-large-where-f-large
+        hints:
+          - 'מה הערך של $V$ קצת ימינה מהנקודה, וקצת שמאלה?'
+
+      - label: ב
+        type: numeric
+        points: 5
+        level: mid
+        objectives: [OBJ-0.4-2]
+        prompt: >-
+          באיזה קצב משתנה $V$, ליחידת מרחק, כשנעים מהנקודה $(2a, a)$ בכיוון וקטור היחידה $\hat u = -0.6\,\hat x + 0.8\,\hat y$?
+        answer: 100
+        unit: V/m
+        correctFeedback: >-
+          נכון. $\nabla V(2a, a) = \dfrac{V_0}{a^2}(a,\ 2a) = (100,\ 200)\,\text{V/m}$, ו-$D_{\hat u}V = 100\cdot(-0.6) + 200\cdot0.8 = 100\,\text{V/m}$.
+        wrongFeedback: 'קודם $\nabla V = \dfrac{V_0}{a^2}(y,\ x)$ בנקודה, ואחר כך מכפלה סקלרית ב-$\hat u$.'
+        commonWrong:
+          - value: -40
+            feedback: >-
+              השתמשתם ב-$\nabla V = \dfrac{V_0}{a^2}(x,\ y) = (200,\ 100)$. הנגזרת של $xy$ לפי $x$ היא $y$, ולפי $y$ היא $x$.
+          - value: 224
+            feedback: 'זה $|\nabla V|$, הקצב בכיוון הגרדיאנט עצמו. בכיוון $\hat u$ הקצב הוא $\nabla V\cdot\hat u$.'
+        hints:
+          - '$\nabla V = \dfrac{V_0}{a^2}(y,\ x)$.'
+
+      - label: ג
+        type: open
+        points: 8
+        level: bagrut
+        objectives: [OBJ-0.3-1, OBJ-0.4-2]
+        prompt: >-
+          (1) חשבו בפרמטריזציה את $\displaystyle\int\nabla V\cdot d\vec l$ לאורך קשת של מעגל ברדיוס $a$ סביב הראשית, נגד כיוון השעון,
+          מ-$A = (a, 0)$ ועד הזווית $45^\circ$, הנקודה $B = (a/\sqrt2,\ a/\sqrt2)$.
+
+          (2) השוו ל-$V(B) - V(A)$, והסבירו את ההתאמה. בדקו את התוצאה אם ממשיכים את הקשת עד $90^\circ$, ובדקו יחידות.
+        hints:
+          - '$x = a\cos t$, $y = a\sin t$, ולכן $d\vec l = a(-\sin t,\ \cos t)\,dt$.'
+          - '$\cos^2t - \sin^2t = \cos2t$.'
+        solution:
+          - { kind: law, text: 'אינטגרל קווי בפרמטריזציה: $\displaystyle\int\nabla V\cdot d\vec l = \int_{t_1}^{t_2}\nabla V(\vec r(t))\cdot\frac{d\vec r}{dt}\,dt$. על הקשת $\vec r(t) = a(\cos t,\ \sin t)$, $0 \le t \le \pi/4$, ו-$\nabla V = \dfrac{V_0}{a^2}(y,\ x)$.' }
+          - { kind: manipulation, text: 'על הקשת $\nabla V = \dfrac{V_0}{a}(\sin t,\ \cos t)$ ו-$\dfrac{d\vec r}{dt} = a(-\sin t,\ \cos t)$, ולכן $\nabla V\cdot\dfrac{d\vec r}{dt} = V_0(\cos^2t - \sin^2t) = V_0\cos2t$. $$\int_0^{\pi/4}V_0\cos2t\,dt = \frac{V_0}{2}\sin2t\Big|_0^{\pi/4} = \frac{V_0}{2}$$' }
+          - { kind: manipulation, text: 'ישירות: $V(B) = V_0\dfrac{a^2/2}{a^2} = \dfrac{V_0}{2}$ ו-$V(A) = 0$, ולכן $V(B) - V(A) = V_0/2$. ההתאמה היא המשפט היסודי של הגרדיאנט: האינטגרל הקווי של גרדיאנט שווה להפרש הערכים בקצוות, בכל מסלול.' }
+          - { kind: limit, text: 'עד $90^\circ$: $\dfrac{V_0}{2}\sin2t\Big|_0^{\pi/2} = 0$, ואכן $V(0, a) = V(a, 0) = 0$: שתי הנקודות על אותו קו גובה, $V = 0$, אף שהמסלול עובר באזור שבו $V \gt 0$. ובקשת שאורכה שואף לאפס האינטגרל שואף לאפס.' }
+          - { kind: units, text: '$\nabla V$ ביחידות $\text{V/m}$ ו-$d\vec l$ במטרים, ולכן האינטגרל בוולט, כמו $V_0$.' }
+          - { kind: substitution, text: '$V_0/2 = 5.0\,\text{V}$.' }
+          - { kind: result, text: '$\displaystyle\int_A^B\nabla V\cdot d\vec l = \frac{V_0}{2} = 5.0\,\text{V} = V(B) - V(A)$.' }
+        rubric:
+          - text: 'כתבתי פרמטריזציה של הקשת ואת $d\vec l$, והצבתי אותה גם בתוך $\nabla V$.'
+          - text: 'קיבלתי $V_0\cos2t$ באינטגרנד ו-$V_0/2$ באינטגרל.'
+          - text: 'השוויתי ל-$V(B) - V(A)$ והסברתי בעזרת המשפט היסודי של הגרדיאנט.'
+          - text: 'בדקתי שעד $90^\circ$ האינטגרל מתאפס, ושהיחידות וולט.'
+
+      - label: ד
+        type: open
+        points: 8
+        level: bagrut
+        objectives: [OBJ-0.2-1, OBJ-0.4-1]
+        prompt: >-
+          בקואורדינטות גליליות (או קוטביות במישור), הגרדיאנט של פונקציה $V(s, \varphi)$ הוא
+          $$\nabla V = \frac{\partial V}{\partial s}\,\hat s + \frac1s\,\frac{\partial V}{\partial\varphi}\,\hat\varphi$$
+          (1) כתבו את $V$ בעזרת $s$ ו-$\varphi$, ומצאו את הרכיבים $(\nabla V)_s$ ו-$(\nabla V)_\varphi$.
+
+          (2) הראו ש-$|\nabla V|$ תלוי רק ב-$s$, ובדקו את התוצאה מול החישוב הקרטזי. מה קורה כש-$s \to 0$? בדקו יחידות.
+
+          (3) מה $|\nabla V|$ במרחק $s = a$?
+        hints:
+          - '$xy = s^2\cos\varphi\sin\varphi = \tfrac12s^2\sin2\varphi$.'
+        solution:
+          - { kind: law, text: 'מעבר לקואורדינטות: $x = s\cos\varphi$, $y = s\sin\varphi$, ולכן $V = \dfrac{V_0}{a^2}s^2\cos\varphi\sin\varphi = \dfrac{V_0s^2}{2a^2}\sin2\varphi$. הגרדיאנט לפי הנוסחה הנתונה.' }
+          - { kind: manipulation, text: '$\dfrac{\partial V}{\partial s} = \dfrac{V_0s}{a^2}\sin2\varphi$ ו-$\dfrac1s\dfrac{\partial V}{\partial\varphi} = \dfrac1s\cdot\dfrac{V_0s^2}{a^2}\cos2\varphi = \dfrac{V_0s}{a^2}\cos2\varphi$. לכן $$\nabla V = \frac{V_0s}{a^2}\left(\sin2\varphi\,\hat s + \cos2\varphi\,\hat\varphi\right),\qquad |\nabla V| = \frac{V_0s}{a^2}$$' }
+          - { kind: manipulation, text: 'בדיקה קרטזית: $\nabla V = \dfrac{V_0}{a^2}(y,\ x)$, וגודלו $\dfrac{V_0}{a^2}\sqrt{x^2 + y^2} = \dfrac{V_0s}{a^2}$. אותה תוצאה. ובכיוון: ב-$\varphi = 45^\circ$ הרכיב $\hat\varphi$ מתאפס, והגרדיאנט רדיאלי, לאורך האלכסון, כמו $(y, x) \propto (1, 1)$ שם.' }
+          - { kind: limit, text: 'כש-$s \to 0$: $|\nabla V| \to 0$. הראשית היא נקודת אוכף: הגרדיאנט מתאפס, אבל $V$ עולה בכיוון אחד (האלכסון $y = x$) ויורדת בכיוון אחר ($y = -x$), ולכן זו לא נקודת קיצון.' }
+          - { kind: units, text: '$V_0s/a^2$ ביחידות $\text{V}\cdot\text{m}/\text{m}^2 = \text{V/m}$, כמו שצריך לנגזרת של וולט לפי אורך. ובנוסחה, $\frac1s\partial V/\partial\varphi$ ביחידות $\text{V/m}$ כי $\varphi$ חסרת ממדים.' }
+          - { kind: substitution, text: 'ב-$s = a$: $|\nabla V| = V_0/a = 10/0.10 = 100\,\text{V/m}$, בהתאם לחלק א.' }
+          - { kind: result, text: '$\nabla V = \dfrac{V_0s}{a^2}(\sin2\varphi\,\hat s + \cos2\varphi\,\hat\varphi)$, $|\nabla V| = V_0s/a^2$, $100\,\text{V/m}$ ב-$s = a$, ואפס בראשית, נקודת האוכף.' }
+        rubric:
+          - text: 'כתבתי $V = \dfrac{V_0s^2}{2a^2}\sin2\varphi$.'
+          - text: 'גזרתי את שני הרכיבים, כולל $1/s$ ברכיב $\hat\varphi$, וקיבלתי $|\nabla V| = V_0s/a^2$.'
+          - text: 'בדקתי מול $\dfrac{V_0}{a^2}(y,\ x)$ בקרטזיות ואת הגבול $s \to 0$ (נקודת אוכף).'
+          - text: 'בדקתי יחידות וחישבתי $100\,\text{V/m}$ ב-$s = a$.'
+
+  # ------------------------------------------------------------ 3: an alpha particle stepped by Euler's method
+  - id: Q-0-bagrut-3
+    type: bagrut
+    title: חלקיק אלפא בשדה אחיד, בצעדי אוילר
+    prompt: >-
+      חלקיק אלפא הוא גרעין של אטום הליום: אטום הליום נייטרלי שאיבד את שני האלקטרונים שלו. מסתו $m = 4m_p$, עם
+      $m_p = 1.67\cdot10^{-27}\,\text{kg}$, ו-$e = 1.6\cdot10^{-19}\,\text{C}$. החלקיק מתחיל ממנוחה בראשית, בשדה חשמלי
+      אחיד $E = 5.0\cdot10^3\,\text{N/C}$ בכיוון $+x$, והכוח עליו $qE$. מחשבים את תנועתו עד זמן $T = 2.0\cdot10^{-7}\,\text{s}$
+      בשיטת אוילר, ב-$N$ צעדים בגודל $\Delta t = T/N$:
+      $$x_{n+1} = x_n + v_n\,\Delta t,\qquad v_{n+1} = v_n + a\,\Delta t$$
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        level: basic
+        objectives: [OBJ-0.1-2]
+        prompt: מה המטען $q$ של חלקיק האלפא?
+        answer: 3.2e-19
+        unit: C
+        correctFeedback: >-
+          נכון. האטום הנייטרלי איבד שני אלקטרונים, כל אחד במטען $-e$. לפי שימור המטען נשאר לגרעין $q = +2e = 3.2\cdot10^{-19}\,\text{C}$,
+          כפולה שלמה של המטען היסודי.
+        wrongFeedback: 'האטום התחיל נייטרלי. מה המטען הכולל של מה שהוא איבד, ומה נשאר לו לפי שימור המטען?'
+        commonWrong:
+          - value: -3.2e-19
+            feedback: 'האטום **איבד** אלקטרונים, שמטענם שלילי, ולכן מה שנשאר חיובי: $0 - 2(-e) = +2e$.'
+          - value: 1.6e-19
+            feedback: 'זה מטען של פרוטון אחד. לגרעין ההליום שני פרוטונים, וגם שני אלקטרונים חסרים: $+2e$.'
+          - value: 6.4e-19
+            feedback: 'ספרתם גם את הנייטרונים. בגרעין יש שני פרוטונים ושני נייטרונים, ולנייטרונים אין מטען.'
+        hints:
+          - 'כמה פרוטונים יש בגרעין הליום, וכמה אלקטרונים היו סביבו?'
+
+      - label: ב
+        type: numeric
+        points: 4
+        level: mid
+        objectives: [OBJ-0.5-2]
+        standalone: false
+        prompt: 'עם $N = 4$ צעדים, מה המיקום $x_4$ שנותנת שיטת אוילר בזמן $T$? תנו את התשובה במילימטרים.'
+        answer: 3.59
+        unit: mm
+        correctFeedback: >-
+          נכון. $a = \dfrac{qE}{m} = \dfrac{3.2\cdot10^{-19}\cdot5.0\cdot10^3}{6.68\cdot10^{-27}} = 2.40\cdot10^{11}\,\text{m/s}^2$ ו-$\Delta t = 5.0\cdot10^{-8}\,\text{s}$.
+          המהירויות $v_n = na\Delta t$, ו-$x_4 = (0 + 1 + 2 + 3)\,a\Delta t^2 = 6\cdot2.40\cdot10^{11}\cdot2.5\cdot10^{-15} = 3.59\,\text{mm}$, לעומת
+          $aT^2/2 = 4.79\,\text{mm}$ המדויק.
+        wrongFeedback: >-
+          חשבו את $a$ ואת $\Delta t$, ובצעו ארבעה צעדים בטבלה: בכל צעד המיקום מתקדם במהירות של **תחילת** הצעד.
+        commonWrong:
+          - value: 4.79
+            feedback: >-
+              זה המיקום המדויק, $aT^2/2$. שיטת אוילר מעדכנת את המיקום במהירות של תחילת כל צעד, שקטנה מהמהירות הממוצעת
+              בצעד, ולכן היא מפגרת.
+            misconception: MC-0-numerical-respects-conservation
+          - value: 5.99
+            feedback: 'עדכנתם קודם את המהירות ואחר כך את המיקום במהירות החדשה. בשיטה שבשאלה $x_{n+1}$ משתמש ב-$v_n$, הישנה.'
+          - value: 14.4
+            feedback: 'הצבתם $m = m_p$. בגרעין הליום ארבעה נוקלאונים, $m = 4m_p$.'
+        hints:
+          - '$x_4 = (v_0 + v_1 + v_2 + v_3)\,\Delta t$, עם $v_n = na\Delta t$.'
+
+      - label: ג
+        type: open
+        points: 9
+        level: bagrut
+        objectives: [OBJ-0.5-2, OBJ-0.5-1]
+        prompt: >-
+          (1) מצאו ביטוי כללי ל-$x_N$ בעזרת $a$, $T$ ו-$N$, והשוו למיקום המדויק $aT^2/2$.
+
+          (2) מה הסדר של השגיאה ב-$\Delta t$? בדקו את הביטוי בגבולות $N \to \infty$ ו-$N = 1$, ובדקו יחידות.
+
+          (3) כמה צעדים צריך כדי שהשגיאה היחסית במיקום תהיה $0.1\%$?
+        hints:
+          - '$\sum_{n=0}^{N-1}n = \dfrac{N(N-1)}{2}$.'
+        solution:
+          - { kind: law, text: 'שיטת אוילר עם תאוצה קבועה: $v_n = na\Delta t$ (מדויק, כי $a$ קבועה), ו-$x_N = \sum_{n=0}^{N-1}v_n\Delta t$, עם $\Delta t = T/N$.' }
+          - { kind: manipulation, text: '$$x_N = a\Delta t^2\sum_{n=0}^{N-1}n = a\Delta t^2\,\frac{N(N-1)}{2} = \frac{aT^2}{2}\cdot\frac{N-1}{N}$$ השגיאה היחסית $\dfrac{aT^2/2 - x_N}{aT^2/2} = \dfrac1N = \dfrac{\Delta t}{T}$: פרופורציונית ל-$\Delta t$, שיטה מסדר ראשון.' }
+          - { kind: limit, text: 'כש-$N \to \infty$: $(N-1)/N \to 1$, והתוצאה שואפת ל-$aT^2/2$. כש-$N = 1$: $x_1 = 0$, כי בצעד היחיד המיקום מתקדם במהירות ההתחלתית, אפס. שני הגבולות מתאימים לשיטה.' }
+          - { kind: units, text: '$a\Delta t^2$ ביחידות $\text{m/s}^2\cdot\text{s}^2 = \text{m}$, ו-$(N-1)/N$ חסר ממדים.' }
+          - { kind: substitution, text: 'שגיאה יחסית $1/N = 10^{-3}$ דורשת $N = 1000$. לבדיקה: עם $N = 4$ הביטוי נותן $4.79\cdot\tfrac34 = 3.59\,\text{mm}$, כמו בחלק ב, ועם $N = 10$, $4.31\,\text{mm}$.' }
+          - { kind: result, text: '$x_N = \dfrac{aT^2}{2}\left(1 - \dfrac1N\right)$: שגיאה יחסית $1/N$, מסדר ראשון ב-$\Delta t$. לשגיאה של $0.1\%$ צריך $N = 1000$ צעדים.' }
+        rubric:
+          - text: 'כתבתי $v_n = na\Delta t$ וסכמתי את הטור, וקיבלתי $x_N = \tfrac12aT^2(N-1)/N$.'
+          - text: 'זיהיתי שהשגיאה היחסית $1/N$, מסדר ראשון ב-$\Delta t$.'
+          - text: 'בדקתי את הגבולות $N \to \infty$ ו-$N = 1$ ואת היחידות.'
+          - text: 'מצאתי $N = 1000$ לשגיאה של $0.1\%$.'
+
+      - label: ד
+        type: open
+        points: 8
+        level: bagrut
+        objectives: [OBJ-0.5-2]
+        standalone: false
+        prompt: >-
+          בלי לדעת את הפתרון המדויק אפשר לבדוק סימולציה מול חוק: לפי משפט העבודה והאנרגיה, האנרגיה הקינטית בסוף שווה לעבודה
+          של הכוח, $K = qE\,x$.
+
+          (1) חשבו את $K_N = \tfrac12mv_N^2$ ואת $W_N = qE\,x_N$ מהפתרון של אוילר, ומצאו את היחס $K_N/W_N$ כפונקציה של $N$.
+
+          (2) בדקו את היחס בגבול $N \to \infty$, ובדקו יחידות. מה היחס עם $N = 4$?
+
+          (3) הראו שאם מעדכנים את המיקום בממוצע של המהירות בתחילת הצעד ובסופו, $x_{n+1} = x_n + \tfrac12(v_n + v_{n+1})\Delta t$, הבדיקה
+          מתקיימת בדיוק לכל $N$.
+        hints:
+          - '$v_N = aT$ בדיוק, ו-$qE = ma$.'
+          - 'בעדכון הממוצע, $\tfrac12(v_n + v_{n+1})\Delta t = (n + \tfrac12)a\Delta t^2$. סכמו.'
+        solution:
+          - { kind: law, text: 'משפט העבודה והאנרגיה לכוח קבוע $qE = ma$ ממנוחה: $\tfrac12mv^2 = qE\,x$ בכל רגע. בפתרון של אוילר $v_N = aT$ ו-$x_N = \tfrac12aT^2(N-1)/N$ (חלק ג).' }
+          - { kind: manipulation, text: '$K_N = \tfrac12ma^2T^2$ ו-$W_N = ma\cdot\tfrac12aT^2\,\dfrac{N-1}{N}$, ולכן $$\frac{K_N}{W_N} = \frac{N}{N-1}$$ האנרגיה הקינטית של הסימולציה גדולה מהעבודה שנעשתה עליה: אוילר "מייצר" אנרגיה.' }
+          - { kind: manipulation, text: 'בעדכון הממוצע: $x_N = \sum_{n=0}^{N-1}(n + \tfrac12)a\Delta t^2 = a\Delta t^2\left(\dfrac{N(N-1)}{2} + \dfrac N2\right) = \tfrac12a\Delta t^2N^2 = \tfrac12aT^2$, המיקום המדויק, ולכן $K_N = W_N$ לכל $N$. כשהתאוצה קבועה, המהירות הממוצעת בצעד היא בדיוק הממוצע של הקצוות (כלל הטרפז על פונקציה ליניארית).' }
+          - { kind: limit, text: 'כש-$N \to \infty$: $N/(N-1) \to 1$, והבדיקה מתקיימת. הסטייה היחסית $1/(N-1) \approx 1/N$: אותו סדר כמו השגיאה במיקום, כך שהבדיקה מודדת את השגיאה בלי פתרון מדויק.' }
+          - { kind: units, text: '$\tfrac12mv^2$ ו-$qE\,x$ שניהם בג׳אול: $\text{kg}\cdot\text{m}^2/\text{s}^2$ ו-$\text{C}\cdot\text{N/C}\cdot\text{m} = \text{N}\cdot\text{m}$. היחס חסר ממדים.' }
+          - { kind: substitution, text: 'עם $N = 4$: $K_4 = 7.67\cdot10^{-18}\,\text{J}$, $W_4 = 5.75\cdot10^{-18}\,\text{J}$, והיחס $4/3 = 1.33$: סטייה של $33\%$, שמסגירה מיד שהצעד גדול מדי.' }
+          - { kind: result, text: '$K_N/W_N = N/(N-1)$, $1.33$ עם $N = 4$, ושואף ל-1 כש-$N \to \infty$. עם עדכון המיקום בממוצע המהירויות $K_N = W_N$ בדיוק.' }
+        rubric:
+          - text: 'השתמשתי ב-$v_N = aT$ וב-$x_N$ מחלק ג, וקיבלתי $K_N/W_N = N/(N-1)$.'
+          - text: 'בדקתי ש-$K_N/W_N \to 1$ כש-$N \to \infty$, ושהיחידות של $K$ ו-$W$ זהות.'
+          - text: 'חישבתי יחס $1.33$ עם $N = 4$.'
+          - text: 'הראיתי שעדכון בממוצע המהירויות נותן $x_N = \tfrac12aT^2$ ולכן $K_N = W_N$.'
+
+  # ------------------------------------------------------------ 4: the hydrogen atom, two forces from one gradient
+  - id: Q-0-bagrut-4
+    type: bagrut
+    title: אטום המימן, חשמל מול כבידה
+    prompt: >-
+      במודל פשוט של אטום מימן, אלקטרון ($m_e = 9.11\cdot10^{-31}\,\text{kg}$) נמצא במרחק $a_0 = 5.29\cdot10^{-11}\,\text{m}$ מפרוטון
+      ($m_p = 1.67\cdot10^{-27}\,\text{kg}$). הפרוטון קבוע בראשית. האנרגיה הפוטנציאלית של האלקטרון, מהכוח החשמלי ומהכבידה
+      יחד, היא
+      $$U(r) = -\frac{A}{r},\qquad A = ke^2 + Gm_em_p$$
+      כאשר $r$ המרחק מהפרוטון, $k = 8.99\cdot10^9\,\text{N}\cdot\text{m}^2/\text{C}^2$, $G = 6.67\cdot10^{-11}\,\text{N}\cdot\text{m}^2/\text{kg}^2$
+      ו-$e = 1.6\cdot10^{-19}\,\text{C}$. הכוח על האלקטרון הוא $\vec F = -\nabla U$.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        level: basic
+        objectives: [OBJ-0.1-1]
+        prompt: 'מה היחס $ke^2/(Gm_em_p)$ בין שני האיברים של $A$, כלומר בין הכוח החשמלי לכוח הכבידה באטום?'
+        answer: 2.27e39
+        unit: ''
+        correctFeedback: >-
+          נכון. $\dfrac{ke^2}{Gm_em_p} = \dfrac{8.99\cdot10^9\cdot2.56\cdot10^{-38}}{6.67\cdot10^{-11}\cdot9.11\cdot10^{-31}\cdot1.67\cdot10^{-27}} = 2.27\cdot10^{39}$.
+          שני הכוחות דועכים כמו $1/r^2$, ולכן היחס לא תלוי ב-$a_0$. באטום הכבידה זניחה לגמרי.
+        wrongFeedback: 'בכבידה, המכפלה היא של שתי המסות השונות, $m_em_p$. בכוח החשמלי, שני מטענים בגודל $e$.'
+        commonWrong:
+          - value: 1.24e36
+            feedback: 'הצבתם $m_p^2$, היחס בין שני פרוטונים. כאן המסות הן של אלקטרון ושל פרוטון.'
+          - value: 4.16e42
+            feedback: 'הצבתם $m_e^2$, היחס בין שני אלקטרונים. כאן המסות הן של אלקטרון ושל פרוטון.'
+        hints:
+          - 'האם צריך את $a_0$ כדי לחשב את היחס?'
+
+      - label: ב
+        type: mc
+        points: 4
+        level: mid
+        qualitative: true
+        objectives: [OBJ-0.4-1]
+        prompt: >-
+          במיקום של האלקטרון, לאן מצביע $\nabla U$, ולאן מצביע הכוח $\vec F = -\nabla U$?
+        choices:
+          - text: '$\nabla U$ מצביע הרחק מהפרוטון, והכוח אל הפרוטון.'
+            correct: true
+            feedback: >-
+              נכון. $U = -A/r$ שלילית, ועולה לעבר 0 כש-$r$ גדל. לכן כיוון העלייה המהירה ביותר הוא $+\hat r$, הרחק מהפרוטון,
+              והכוח, מינוס הגרדיאנט, מושך אל הפרוטון. משיכה, כמו שצריך למטענים מנוגדים ולמסות.
+          - text: '$\nabla U$ מצביע אל הפרוטון, וגם הכוח.'
+            feedback: >-
+              הכוח אכן מצביע אל הפרוטון, אבל הגרדיאנט מצביע לכיוון שבו $U$ **עולה**. ליד הפרוטון $U$ שלילית יותר, כלומר
+              נמוכה יותר, ולכן $\nabla U$ מצביע הרחק ממנו.
+            misconception: MC-0-gradient-points-downhill
+          - text: '$\nabla U$ משיק לכדור שמרכזו בפרוטון, כי $U$ תלויה רק ב-$r$.'
+            feedback: >-
+              הכדורים $r = \text{const}$ הם משטחי הגובה של $U$, ולאורכם $U$ לא משתנה. הגרדיאנט ניצב להם, כלומר רדיאלי.
+            misconception: MC-0-gradient-along-contour
+          - text: '$\nabla U = 0$, כי $U$ סימטרית סביב הפרוטון.'
+            feedback: 'הסימטריה אומרת ש-$U$ לא משתנה בכיוונים המשיקים, אבל בכיוון הרדיאלי היא משתנה, ולכן $\nabla U \ne 0$.'
+        hints:
+          - 'האם $U$ גדלה או קטנה כש-$r$ גדל? שימו לב לסימן.'
+
+      - label: ג
+        type: open
+        points: 8
+        level: bagrut
+        objectives: [OBJ-0.4-1, OBJ-0.2-1]
+        prompt: >-
+          (1) חשבו את $\nabla\dfrac1r$ בקואורדינטות קרטזיות, עם $r = \sqrt{x^2 + y^2 + z^2}$, והראו שהוא שווה ל-$-\hat r/r^2$.
+          בדקו את התוצאה גם בנוסחה $\nabla f(r) = f'(r)\,\hat r$.
+
+          (2) מצאו את $\vec F = -\nabla U$, ובדקו שהגודל שלו הוא סכום הכוח החשמלי וכוח הכבידה בין האלקטרון לפרוטון. מה קורה
+          ל-$|\vec F|$ כש-$r \to \infty$? בדקו יחידות.
+        hints:
+          - '$\dfrac{\partial}{\partial x}\left(x^2 + y^2 + z^2\right)^{-1/2} = -\tfrac12\left(x^2 + y^2 + z^2\right)^{-3/2}\cdot2x$.'
+        solution:
+          - { kind: law, text: 'הגרדיאנט בקרטזיות: $\nabla f = \left(\dfrac{\partial f}{\partial x}, \dfrac{\partial f}{\partial y}, \dfrac{\partial f}{\partial z}\right)$, עם $f = (x^2 + y^2 + z^2)^{-1/2}$. הכוח הוא מינוס הגרדיאנט של האנרגיה הפוטנציאלית.' }
+          - { kind: manipulation, text: '$\dfrac{\partial}{\partial x}\dfrac1r = -\dfrac{x}{r^3}$, ובאותו אופן ל-$y$ ול-$z$, ולכן $$\nabla\frac1r = -\frac{x\hat x + y\hat y + z\hat z}{r^3} = -\frac{\vec r}{r^3} = -\frac{\hat r}{r^2}$$ בכדוריות: $f(r) = 1/r$, $f''(r) = -1/r^2$, ו-$\nabla f = -\hat r/r^2$. אותה תוצאה.' }
+          - { kind: manipulation, text: '$\vec F = -\nabla\left(-\dfrac Ar\right) = A\,\nabla\dfrac1r = -\dfrac{A}{r^2}\,\hat r = -\left(\dfrac{ke^2}{r^2} + \dfrac{Gm_em_p}{r^2}\right)\hat r$: סכום הכוח החשמלי והכבידה, שניהם מושכים אל הפרוטון ($-\hat r$).' }
+          - { kind: limit, text: 'כש-$r \to \infty$: $|\vec F| = A/r^2 \to 0$, ו-$U \to 0$: אלקטרון רחוק לא מרגיש את הפרוטון, ונקודת האפס של $U$ באינסוף. כש-$G \to 0$ נשאר רק הכוח החשמלי, $ke^2/r^2$.' }
+          - { kind: units, text: '$A$ ביחידות $\text{N}\cdot\text{m}^2$ (גם $ke^2$ וגם $Gm_em_p$), ולכן $A/r^2$ בניוטון ו-$A/r$ בג׳אול.' }
+          - { kind: result, text: '$\nabla\dfrac1r = -\dfrac{\hat r}{r^2}$, ו-$\vec F = -\dfrac{ke^2 + Gm_em_p}{r^2}\,\hat r$: משיכה אל הפרוטון, שגודלה סכום שני חוקי ה-$1/r^2$.' }
+        rubric:
+          - text: 'גזרתי את $1/r$ לפי $x$, $y$ ו-$z$ בכלל השרשרת וקיבלתי $-\vec r/r^3$.'
+          - text: 'הראיתי ש-$-\vec r/r^3 = -\hat r/r^2$ ובדקתי בנוסחה $f''(r)\hat r$.'
+          - text: 'מצאתי $\vec F = -A\hat r/r^2$ וזיהיתי בו את חוק קולון ואת חוק הכבידה.'
+          - text: 'בדקתי את הגבול $r \to \infty$ ואת היחידות.'
+
+      - label: ד
+        type: open
+        points: 9
+        level: bagrut
+        objectives: [OBJ-0.4-2, OBJ-0.1-1]
+        prompt: >-
+          מזיזים את האלקטרון לאט, במסלול מפותל כלשהו, מהמרחק $a_0$ למרחק $4a_0$ מהפרוטון.
+
+          (1) הראו שהעבודה שעושה הכוח החיצוני, $W = -\displaystyle\int\vec F\cdot d\vec l = \int\nabla U\cdot d\vec l$, לא תלויה במסלול,
+          ומצאו ביטוי לה בעזרת $A$ ו-$a_0$.
+
+          (2) בדקו את הביטוי בשני גבולות: כשהמרחק הסופי שואף ל-$a_0$ וכשהוא שואף לאינסוף. בדקו יחידות.
+
+          (3) חשבו את העבודה, ואת החלק שלה שבא מהכבידה.
+        hints:
+          - 'המשפט היסודי של הגרדיאנט: $\int_A^B\nabla U\cdot d\vec l = U(B) - U(A)$.'
+        solution:
+          - { kind: law, text: 'האלקטרון זז לאט, ולכן הכוח החיצוני מאזן את $\vec F$, והעבודה שלו $W = \displaystyle\int\nabla U\cdot d\vec l$. לפי המשפט היסודי של הגרדיאנט, $\displaystyle\int_A^B\nabla U\cdot d\vec l = U(B) - U(A)$, לכל מסלול.' }
+          - { kind: manipulation, text: '$U$ תלויה רק במרחק מהפרוטון, ולכן $$W = U(4a_0) - U(a_0) = -\frac{A}{4a_0} + \frac{A}{a_0} = \frac{3A}{4a_0}$$ בלי שום תלות בצורת המסלול, אלא רק במרחקים בקצוות.' }
+          - { kind: limit, text: 'כשהמרחק הסופי $r_2 \to a_0$: $W = A\left(\dfrac1{a_0} - \dfrac1{r_2}\right) \to 0$, אין תזוזה ואין עבודה. כש-$r_2 \to \infty$: $W \to A/a_0$, העבודה להרחיק את האלקטרון לגמרי, שהיא חיובית: צריך למשוך אותו נגד המשיכה.' }
+          - { kind: units, text: '$A/a_0$ ביחידות $\text{N}\cdot\text{m}^2/\text{m} = \text{J}$.' }
+          - { kind: substitution, text: '$\dfrac{ke^2}{a_0} = \dfrac{8.99\cdot10^9\cdot2.56\cdot10^{-38}}{5.29\cdot10^{-11}} = 4.35\cdot10^{-18}\,\text{J}$, ולכן החלק החשמלי $\tfrac34\cdot4.35\cdot10^{-18} = 3.26\cdot10^{-18}\,\text{J}$. החלק של הכבידה קטן פי $2.27\cdot10^{39}$ (חלק א): $1.44\cdot10^{-57}\,\text{J}$.' }
+          - { kind: result, text: '$W = \dfrac{3A}{4a_0} = 3.26\cdot10^{-18}\,\text{J}$, בכל מסלול; הכבידה תורמת ממנה $1.44\cdot10^{-57}\,\text{J}$ בלבד.' }
+        rubric:
+          - text: 'השתמשתי במשפט היסודי של הגרדיאנט כדי להראות שהעבודה תלויה רק בקצוות.'
+          - text: 'קיבלתי $W = U(4a_0) - U(a_0) = 3A/(4a_0)$, עם הסימן הנכון.'
+          - text: 'בדקתי את הגבולות $r_2 \to a_0$ ו-$r_2 \to \infty$ ואת היחידות.'
+          - text: 'חישבתי $3.26\cdot10^{-18}\,\text{J}$, ואת חלק הכבידה, כ-$10^{-57}\,\text{J}$.'

@@ -1,0 +1,14 @@
+# Terms first defined in lesson 5.6. One spelling per concept, course-wide; `reject` lists spellings that
+# must not appear in course text (lint-content enforces it).
+
+- id: series-connection
+  term: חיבור בטור
+  en: series connection
+  definition: חיבור של רכיבים זה אחר זה, בלי הסתעפות ביניהם. בקבלים בטור המטען על כל קבל שווה, המתחים מתחברים, והקיבול השקול נתון על ידי 1/C = 1/C₁ + 1/C₂ + …
+  lesson: '5.6'
+
+- id: parallel-connection
+  term: חיבור במקביל
+  en: parallel connection
+  definition: חיבור של רכיבים בין אותן שתי נקודות. בקבלים במקביל המתח על כל קבל שווה, המטענים מתחברים, והקיבול השקול הוא הסכום C = C₁ + C₂ + …
+  lesson: '5.6'

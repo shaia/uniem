@@ -1,0 +1,25 @@
+# Terms first defined in lesson 1.3. One spelling per concept, course-wide; `reject` lists spellings
+# that must not appear in course text (lint-content enforces it).
+
+- id: test-charge
+  term: מטען בוחן
+  en: test charge
+  symbol: 'q_0'
+  unit: C
+  definition: מטען קטן שמניחים בנקודה כדי למדוד את השדה בה. הוא קטן מספיק כדי לא להזיז את מטעני המקור, והשדה שהוא עצמו יוצר לא פועל עליו.
+  reject: [מטען מבחן]
+  lesson: '1.3'
+
+- id: electric-field
+  term: שדה חשמלי
+  en: electric field
+  symbol: '\vec E = \vec F/q_0'
+  unit: N/C
+  definition: הכוח החשמלי ליחידת מטען בוחן בכל נקודה במרחב, E = F/q₀. הוא נקבע על ידי מטעני המקור ולא על ידי מטען הבוחן, והכוח על מטען q בנקודה הוא F = qE. השדה של מטען נקודתי q גודלו k|q|/r², והוא רדיאלי, החוצה ממטען חיובי ואל מטען שלילי.
+  lesson: '1.3'
+
+- id: field-line
+  term: קו שדה
+  en: field line
+  definition: קו שהמשיק לו בכל נקודה מכוון כמו השדה באותה נקודה. קווי שדה חשמלי מתחילים במטענים חיוביים ומסתיימים במטענים שליליים או באינסוף, אינם חוצים זה את זה, וצפיפותם פרופורציונית לגודל השדה. קו שדה אינו המסלול של מטען.
+  lesson: '1.3'

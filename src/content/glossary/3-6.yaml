@@ -1,0 +1,15 @@
+# Terms first defined in lesson 3.6. One spelling per concept, course-wide (the /question-bank term table).
+
+- id: energy-density
+  term: צפיפות אנרגיה
+  en: energy density
+  symbol: 'u = \tfrac12\varepsilon_0E^2'
+  unit: J/m³
+  definition: האנרגיה האלקטרוסטטית ליחידת נפח בשדה, ε₀E²/2. האינטגרל שלה על כל המרחב נותן את האנרגיה של התפלגות מטען רציפה. היא ריבועית בשדה, ולכן צפיפויות של שני מקורות לא מתחברות, ויש איבר מעורב.
+  lesson: '3.6'
+
+- id: self-energy
+  term: אנרגיה עצמית
+  en: self-energy
+  definition: האנרגיה של השדה של מטען בודד, העבודה שנדרשת כדי "לבנות" אותו עצמו. לקליפה ברדיוס a היא kq²/2a, ולמטען נקודתי, a → 0, היא אינסופית. היא לא משתנה כשמטענים זזים, ולכן הנוסחה לזוגות משמיטה אותה.
+  lesson: '3.6'

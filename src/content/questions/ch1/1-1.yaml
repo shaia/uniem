@@ -1,0 +1,293 @@
+# Lesson 1.1 question bank: the comprehension ladder of "חוק קולון: יחידות וממדים".
+# Every objective has ≥ 3 questions, one of them qualitative, and the lesson climbs basic → mid → bagrut
+# (exam level). Strings may hold $inline$ / $$display$$ TeX; never use "…" for TeX in YAML.
+#
+# Every number was computed with src/physics/constants.ts (K = 8.99e9, EPS0 = 1/(4πK)) in .scratch/ch1/1-1.ts
+# (coulombForce, forceFrom):
+#   force-value: +3.0 μC and −5.0 μC at 0.20 m: F = 3.37 N (1/r: 0.674; r = 20: 3.37e-4; μ as milli: 3.37e6);
+#   scale: both charges ×2, r ×3: 4/9 (with 1/r: 4/3);
+#   vector-component: +2.0 μC at the origin, −4.0 μC at (3.0, 4.0) cm: force on q2 (−17.3, −23.0) N, |F| = 28.8 N;
+#   hanging-spheres: m = 2.0 g, ℓ = 0.50 m, 10°: r = 2ℓ sin θ = 0.174 m, F = mg tan θ = 3.46e-3 N, q = 108 nC
+#     (r = ℓ sin θ: 53.8; r = ℓ: 310; F = mg: 256; the small-angle form 2ℓθ√(mgθ/k) also gives 108);
+#   eps0-value: 1/(4πk) = 8.85e-12 (1/k: 1.11e-10; 1/(2πk): 1.77e-11; 4π/k: 1.40e-9);
+#   esu: 1 dyn = 1e-5 N at 1 cm: q = r√(F/k) = 3.34e-10 C, 1 C = 3.00e9 esu
+#     (r = 1 m: 3.34e-8; q² = 1.11e-19; 1 dyn as 1 N: 1.05e-7).
+
+chapter: 1
+questions:
+  # ---------------------------------------------------------------- OBJ-1.1-1 the vector Coulomb force
+  - id: Q-1.1-third-law
+    type: mc
+    objectives: [OBJ-1.1-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      שני כדורים קטנים טעונים נמצאים במרחק $10\,\text{cm}$ זה מזה. המטען של כדור A הוא $q_A = +2.0\,\mu\text{C}$, והמטען
+      של כדור B הוא $q_B = +8.0\,\mu\text{C}$. מה נכון לגבי הכוחות החשמליים שהכדורים מפעילים זה על זה?
+    choices:
+      - text: הכוחות שווים בגודלם והפוכים בכיוונם, וכל כדור נדחה הרחק מהשני.
+        correct: true
+        feedback: >-
+          נכון. בחוק קולון, $F = k\dfrac{|q_Aq_B|}{r^2}$, שני המטענים מופיעים במכפלה, ולכן הגודל זהה לשני הכדורים. זה גם
+          החוק השלישי של ניוטון: הכוח של A על B והכוח של B על A הם זוג פעולה ותגובה.
+      - text: B מפעיל על A כוח גדול פי 4, כי המטען שלו גדול פי 4.
+        feedback: >-
+          המטען הגדול לא "מושך חזק יותר". הכוח תלוי במכפלה $q_Aq_B$, שהיא אותה מכפלה משני הצדדים. מה שכן שונה הוא
+          השדה שכל כדור יוצר, אבל כל כדור מרגיש את השדה של **השני**.
+        misconception: MC-1-larger-charge-larger-force
+      - text: A מפעיל על B כוח גדול פי 4, כי למטען קטן קל יותר לדחוף מטען גדול.
+        feedback: >-
+          אין בחוק קולון שום אסימטריה בין שני המטענים: המכפלה $q_Aq_B$ סימטרית. שני הכוחות שווים בגודלם.
+      - text: הכוחות שווים בגודלם, ושניהם מכוונים אל הכדור שהמטען שלו גדול יותר.
+        feedback: >-
+          שני מטענים חיוביים דוחים זה את זה: הכוח על B מכוון הרחק מ-A, והכוח על A מכוון הרחק מ-B. כוחות של זוג פעולה
+          ותגובה פועלים על גופים שונים ותמיד בכיוונים הפוכים.
+    hints:
+      - 'כתבו את חוק קולון לכוח על A ולכוח על B. מה שונה בין שני הביטויים?'
+
+  - id: Q-1.1-force-value
+    type: numeric
+    objectives: [OBJ-1.1-1]
+    level: basic
+    prompt: >-
+      מטען נקודתי $q_1 = +3.0\,\mu\text{C}$ ומטען נקודתי $q_2 = -5.0\,\mu\text{C}$ נמצאים במרחק $20\,\text{cm}$ זה מזה
+      בריק. מה גודל הכוח החשמלי שכל אחד מהם מפעיל על השני? השתמשו ב-$k = 8.99\cdot10^9\,\text{N}\cdot\text{m}^2/\text{C}^2$.
+    answer: 3.37
+    unit: N
+    correctFeedback: >-
+      נכון. $F = k\dfrac{|q_1q_2|}{r^2} = 8.99\cdot10^9\cdot\dfrac{3.0\cdot10^{-6}\cdot5.0\cdot10^{-6}}{(0.20)^2} = 3.37\,\text{N}$.
+      המטענים בסימנים הפוכים, ולכן הכוח הוא משיכה: כל מטען נמשך לעבר השני.
+    wrongFeedback: >-
+      הציבו בחוק קולון בגודלו, $F = k|q_1q_2|/r^2$, עם המטענים בקולון ($1\,\mu\text{C} = 10^{-6}\,\text{C}$) והמרחק
+      במטרים.
+    commonWrong:
+      - value: 0.674
+        feedback: 'חילקתם ב-$r$ ולא ב-$r^2$. הכוח בחוק קולון יורד כמו $1/r^2$, כמו הכבידה.'
+        misconception: MC-1-force-inverse-r
+      - value: 3.37e-4
+        feedback: 'הצבתם את המרחק בסנטימטרים ($r = 20$). ביחידות SI, $r = 0.20\,\text{m}$, ואז $r^2 = 0.040\,\text{m}^2$.'
+      - value: 3.37e6
+        feedback: 'הצבתם $\mu\text{C}$ כאילו הוא $10^{-3}\,\text{C}$. התחילית $\mu$ (מיקרו) היא $10^{-6}$.'
+    hints:
+      - 'המירו קודם הכול ליחידות SI: קולון ומטר.'
+
+  - id: Q-1.1-scale
+    type: mc
+    objectives: [OBJ-1.1-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      הכוח בין שני מטענים נקודתיים הוא $F$. מכפילים את כל אחד משני המטענים פי 2, ומגדילים את המרחק ביניהם פי 3. מה
+      גודל הכוח החדש?
+    choices:
+      - text: $\dfrac{4}{9}F$
+        correct: true
+        feedback: >-
+          נכון. המכפלה $q_1q_2$ גדלה פי $2\cdot2 = 4$, ו-$r^2$ גדל פי $3^2 = 9$. לכן הכוח גדל פי $4/9$, כלומר קטן לפחות
+          מחצי.
+      - text: $\dfrac{4}{3}F$
+        feedback: 'כאן חילקתם ב-3 ולא ב-9: הכוח יורד כמו $1/r^2$, ולכן מרחק פי 3 מקטין אותו פי 9.'
+        misconception: MC-1-force-inverse-r
+      - text: $\dfrac{2}{9}F$
+        feedback: 'שני המטענים הוכפלו, וכל אחד מהם הוא גורם במכפלה $q_1q_2$. לכן המכפלה גדלה פי 4, לא פי 2.'
+      - text: $\dfrac{2}{3}F$
+        feedback: >-
+          שתי טעויות: המכפלה $q_1q_2$ גדלה פי 4 (שני גורמים, כל אחד פי 2), והמכנה הוא $r^2$, שגדל פי 9.
+        misconception: MC-1-force-inverse-r
+    hints:
+      - 'כתבו את היחס $F''/F$ ככל שהוא תלוי במטענים ובמרחק, וכל גורם בנפרד.'
+
+  - id: Q-1.1-vector-component
+    type: numeric
+    objectives: [OBJ-1.1-1]
+    level: mid
+    prompt: >-
+      מטען $q_1 = +2.0\,\mu\text{C}$ נמצא בראשית, ומטען $q_2 = -4.0\,\mu\text{C}$ נמצא בנקודה
+      $(x, y) = (3.0\,\text{cm},\ 4.0\,\text{cm})$. ציר $x$ מכוון ימינה וציר $y$ למעלה. מה הרכיב $F_x$ של הכוח ש-$q_1$
+      מפעיל על $q_2$? (רכיב שלילי פירושו כוח שמכוון שמאלה.)
+    answer: -17.3
+    unit: N
+    tolerance: 0.03
+    correctFeedback: >-
+      נכון. בצורה וקטורית $\vec F_{12} = k\dfrac{q_1q_2}{r^2}\hat r$, כאשר $\hat r$ מכוון מ-$q_1$ אל $q_2$:
+      $\hat r = (0.6,\ 0.8)$ ו-$r = 5.0\,\text{cm}$. הגודל $k\dfrac{|q_1q_2|}{r^2} = 28.8\,\text{N}$, והמכפלה $q_1q_2$
+      שלילית, ולכן הכוח מכוון הפוך ל-$\hat r$, אל הראשית: $\vec F = (-17.3,\ -23.0)\,\text{N}$. משיכה, כמו שמצפים
+      ממטענים בסימנים הפוכים.
+    wrongFeedback: >-
+      חשבו את המרחק ואת וקטור היחידה $\hat r$ מ-$q_1$ אל $q_2$. הכוח הוא $k\dfrac{q_1q_2}{r^2}\hat r$ עם הסימן של
+      המכפלה: מכפלה שלילית הופכת את הכיוון.
+    commonWrong:
+      - value: 17.3
+        feedback: >-
+          הגודל נכון אבל הכיוון הפוך: יצא לכם כוח דחייה. המכפלה $q_1q_2$ שלילית, ולכן הכוח על $q_2$ מכוון **אל**
+          $q_1$, כלומר שמאלה ולמטה.
+      - value: -23.0
+        feedback: 'זה הרכיב $F_y$. הרכיב האופקי הוא הגודל כפול $\cos\alpha = x/r = 3.0/5.0$, לא $4.0/5.0$.'
+      - value: 28.8
+        feedback: 'זה גודל הכוח כולו. השאלה מבקשת את הרכיב $F_x$, עם הסימן שלו.'
+    hints:
+      - 'המרחק בין המטענים הוא $\sqrt{3.0^2 + 4.0^2} = 5.0\,\text{cm}$.'
+      - 'וקטור היחידה מ-$q_1$ אל $q_2$ הוא $(x, y)/r$.'
+
+  - id: Q-1.1-hanging-spheres
+    type: numeric
+    objectives: [OBJ-1.1-1]
+    level: bagrut
+    prompt: >-
+      שני כדורים קטנים וזהים, כל אחד במסה $m = 2.0\,\text{g}$, תלויים מאותה נקודה על שני חוטים מבודדים קלים באורך
+      $\ell = 50\,\text{cm}$ כל אחד. לשני הכדורים אותו מטען $q$, והם נדחים זה מזה עד שכל חוט יוצר זווית
+      $\theta = 10^\circ$ עם האנך. מה גודל המטען $q$ של כל כדור? ($g = 9.8\,\text{m/s}^2$.)
+    answer: 108
+    unit: nC
+    correctFeedback: >-
+      נכון. לכל כדור, בשיווי משקל: באנך $T\cos\theta = mg$, ובאופק $T\sin\theta = F_e$, ולכן
+      $F_e = mg\tan\theta = 3.46\cdot10^{-3}\,\text{N}$. המרחק בין הכדורים $r = 2\ell\sin\theta = 0.174\,\text{m}$, ומחוק
+      קולון $q = r\sqrt{F_e/k} = 1.08\cdot10^{-7}\,\text{C} = 108\,\text{nC}$.
+      **בדיקת גבולות:** בזווית קטנה $\tan\theta \approx \sin\theta \approx \theta$, ולכן
+      $q \approx 2\ell\theta\sqrt{mg\theta/k}$, שמתאפס כש-$\theta \to 0$: בלי מטען החוטים תלויים אנכית.
+    wrongFeedback: >-
+      כתבו את שיווי המשקל של כדור אחד: כובד, מתיחות וכוח חשמלי אופקי. מצאו ממנו את $F_e$, ואחר כך את המרחק בין שני
+      הכדורים מהגאומטריה.
+    commonWrong:
+      - value: 53.8
+        feedback: >-
+          לקחתם $r = \ell\sin\theta$, המרחק של כדור אחד מהאנך. המרחק **בין** הכדורים כפול, $2\ell\sin\theta$, כי כל
+          כדור סוטה לצד אחר.
+      - value: 310
+        feedback: 'לקחתם את אורך החוט כמרחק בין הכדורים. המרחק ביניהם $2\ell\sin\theta = 0.174\,\text{m}$.'
+      - value: 256
+        feedback: >-
+          השוויתם את הכוח החשמלי ל-$mg$. הכוח החשמלי אופקי, והוא מאוזן רק על ידי **הרכיב האופקי** של המתיחות:
+          $F_e = mg\tan\theta$.
+    hints:
+      - 'פרקו את המתיחות לרכיב אנכי, שמאזן את הכובד, ולרכיב אופקי, שמאזן את הכוח החשמלי.'
+      - 'המרחק בין הכדורים הוא $2\ell\sin\theta$.'
+
+  # ---------------------------------------------------------------- OBJ-1.1-2 k, ε₀ and dimensions
+  - id: Q-1.1-four-pi
+    type: mc
+    objectives: [OBJ-1.1-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      ביחידות SI כותבים את חוק קולון בצורה $F = \dfrac{1}{4\pi\varepsilon_0}\dfrac{|q_1q_2|}{r^2}$, כלומר
+      $k = \dfrac{1}{4\pi\varepsilon_0}$. מה נכון לגבי הקבועים $k$ ו-$\varepsilon_0$?
+    choices:
+      - text: >-
+          זה קבוע אחד שכתוב בשתי צורות. ה-$4\pi$ נכתב בחוק קולון כדי שבמשוואות השדה, כמו חוק גאוס (פרק 2), יופיע
+          $\varepsilon_0$ לבדו.
+        correct: true
+        feedback: >-
+          נכון. $4\pi r^2$ הוא השטח של ספרה ברדיוס $r$, וכשסוכמים את השדה של מטען על פני ספרה שמקיפה אותו ה-$4\pi$
+          מצטמצם. זו בחירה של כתיבה, לא פיזיקה חדשה: קובעים $\varepsilon_0$, ו-$k$ נגזר ממנו. גם הערך עצמו הוא בחירה
+          של יחידות. במערכת גאוס, שבה כתוב הספר של פרסל (מהדורה 2), הקבוע בחוק קולון הוא 1, ויחידת המטען מוגדרת בהתאם.
+      - text: $k$ ו-$\varepsilon_0$ הם שני קבועים בלתי תלויים, וכל אחד מהם נמדד בניסוי נפרד.
+        feedback: >-
+          אם מודדים אחד מהם, השני ידוע: $\varepsilon_0 = 1/(4\pi k)$. אין כאן שני קבועי טבע אלא קבוע אחד בשתי
+          צורות כתיבה.
+        misconception: MC-1-k-eps0-independent
+      - text: $\varepsilon_0$ מתאר את האוויר שבין המטענים, ולכן בריק מוחלט $k$ היה גדול יותר.
+        feedback: >-
+          $\varepsilon_0$ הוא המקדם החשמלי של **הריק**, ולא תכונה של חומר. האוויר משנה את הכוח רק בכ-0.06%. איך חומר
+          מבודד מחליש את הכוח נלמד בפרק 7.
+      - text: הערך של $k$ נקבע על ידי הטבע בלבד, ואין לו קשר לבחירה של יחידת המטען.
+        feedback: >-
+          הערך המספרי של $k$ תלוי ביחידות. אם מגדירים את יחידת המטען כך ששני מטענים של יחידה אחת במרחק יחידה אחת
+          דוחים זה את זה ביחידת כוח אחת, כמו במערכת גאוס, הקבוע הוא 1.
+    hints:
+      - 'מה השטח של ספרה ברדיוס $r$?'
+
+  - id: Q-1.1-dimension-check
+    type: twotier
+    objectives: [OBJ-1.1-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $q$ ו-$Q$ הם מטענים, $r$ הוא מרחק, $k$ הוא קבוע קולון ו-$\varepsilon_0$ הוא המקדם החשמלי של הריק. איזה מהביטויים
+      הבאים יכול, לפי היחידות שלו, להיות כוח?
+    choices:
+      - text: $\dfrac{qQ}{\varepsilon_0r^2}$
+        correct: true
+        feedback: >-
+          נכון. מספר טהור כמו $4\pi$ לא משנה יחידות, ולכן לביטוי הזה יחידות של $kqQ/r^2$, כלומר ניוטון. בדיקת יחידות
+          לא מגלה גורמים חסרי ממדים: היא רק פוסלת ביטויים.
+      - text: $\dfrac{kqQ}{r}$
+        feedback: >-
+          ליחידות של הביטוי הזה $\text{N}\cdot\text{m}$, כלומר ג׳אול: זו אנרגיה, לא כוח. הכוח יורד כמו $1/r^2$.
+        misconception: MC-1-force-inverse-r
+      - text: $\dfrac{\varepsilon_0qQ}{r^2}$
+        feedback: >-
+          $\varepsilon_0$ נמצא במכנה של חוק קולון, לא במונה. ליחידות של הביטוי הזה
+          $\text{C}^4/(\text{N}\cdot\text{m}^4)$, רחוק מאוד מניוטון.
+        misconception: MC-1-k-eps0-independent
+      - text: $\dfrac{kq}{r^2}$
+        feedback: >-
+          חסר כאן מטען אחד. ליחידות $\text{N/C}$, כלומר כוח ליחידת מטען: זה השדה החשמלי (שיעור 1.3), לא הכוח.
+    reasons:
+      - text: >-
+          היחידות של $\varepsilon_0$ הן $\text{C}^2/(\text{N}\cdot\text{m}^2)$, ולכן
+          $\dfrac{\text{C}\cdot\text{C}}{\text{C}^2/(\text{N}\cdot\text{m}^2)\cdot\text{m}^2} = \text{N}$.
+        correct: true
+        feedback: 'זה הנימוק. מ-$k = 1/(4\pi\varepsilon_0)$ היחידות של $\varepsilon_0$ הן ההופכיות של היחידות של $k$.'
+      - text: לכל ביטוי שיש בו שני מטענים ו-$r^2$ במכנה יש יחידות של כוח, בלי קשר לקבוע.
+        feedback: >-
+          הקבוע הוא מה שהופך $\text{C}^2/\text{m}^2$ לניוטון. בלי הקבוע הנכון, או עם קבוע במקום הלא נכון, היחידות לא
+          יוצאות.
+      - text: ל-$k$ ול-$\varepsilon_0$ אותן יחידות, ולכן אפשר להחליף ביניהם.
+        feedback: >-
+          היחידות שלהם הפוכות זו לזו: $k$ ביחידות $\text{N}\cdot\text{m}^2/\text{C}^2$ ו-$\varepsilon_0$ ביחידות
+          $\text{C}^2/(\text{N}\cdot\text{m}^2)$, כי $k\varepsilon_0 = 1/(4\pi)$ הוא מספר טהור.
+        misconception: MC-1-k-eps0-independent
+    hints:
+      - 'מצאו קודם את היחידות של $k$ מתוך $F = kqQ/r^2$, ואחר כך את היחידות של $\varepsilon_0$.'
+
+  - id: Q-1.1-eps0-value
+    type: numeric
+    objectives: [OBJ-1.1-2]
+    level: mid
+    prompt: >-
+      קבוע קולון הוא $k = 8.99\cdot10^9\,\text{N}\cdot\text{m}^2/\text{C}^2$. חשבו מתוכו את המקדם החשמלי של הריק,
+      $\varepsilon_0$, ביחידות $\text{C}^2/(\text{N}\cdot\text{m}^2)$.
+    answer: 8.85e-12
+    unit: C²/(N·m²)
+    correctFeedback: >-
+      נכון. $\varepsilon_0 = \dfrac{1}{4\pi k} = \dfrac{1}{4\pi\cdot8.99\cdot10^9} = 8.85\cdot10^{-12}\,\text{C}^2/(\text{N}\cdot\text{m}^2)$.
+      היחידות הפוכות לאלה של $k$, ולכן $\varepsilon_0$ מספר קטן מאוד כש-$k$ גדול מאוד.
+    wrongFeedback: 'בודדו את $\varepsilon_0$ מתוך $k = \dfrac{1}{4\pi\varepsilon_0}$.'
+    commonWrong:
+      - value: 1.11e-10
+        feedback: 'זה $1/k$. שכחתם את ה-$4\pi$: $\varepsilon_0 = 1/(4\pi k)$.'
+        misconception: MC-1-k-eps0-independent
+      - value: 1.77e-11
+        feedback: 'חילקתם ב-$2\pi$ במקום ב-$4\pi$.'
+      - value: 1.40e-9
+        feedback: 'זה $4\pi/k$. ה-$4\pi$ נמצא במכנה יחד עם $k$: $\varepsilon_0 = 1/(4\pi k)$.'
+    hints:
+      - '$4\pi \approx 12.6$.'
+
+  - id: Q-1.1-esu
+    type: numeric
+    objectives: [OBJ-1.1-2]
+    level: bagrut
+    prompt: >-
+      הספר של פרסל (מהדורה 2) כתוב במערכת היחידות של גאוס, שבה הקבוע בחוק קולון הוא 1. את הקבוע לא מעלימים בקסם:
+      מגדירים את יחידת המטען כך שהקבוע יוצא 1. יחידת המטען שם, esu, מוגדרת כך: שני מטענים של $1$ esu כל אחד,
+      במרחק $1\,\text{cm}$ זה מזה, דוחים זה את זה בכוח של dyne אחד, $1\,\text{dyn} = 10^{-5}\,\text{N}$. השתמשו בחוק
+      קולון ב-SI ומצאו כמה קולון הם $1$ esu.
+    answer: 3.34e-10
+    unit: C
+    correctFeedback: >-
+      נכון. מ-$F = k\dfrac{q^2}{r^2}$: $q = r\sqrt{\dfrac{F}{k}} = 0.010\cdot\sqrt{\dfrac{10^{-5}}{8.99\cdot10^9}} = 3.34\cdot10^{-10}\,\text{C}$.
+      כלומר $1\,\text{C} \approx 3.0\cdot10^9$ esu. **בדיקת יחידות:** $\text{m}\cdot\sqrt{\text{N}/(\text{N}\cdot\text{m}^2/\text{C}^2)} = \text{C}$.
+      הכוח והמטען לא השתנו: רק היחידה שבה מודדים מטען השתנתה, ואיתה הקבוע.
+    wrongFeedback: >-
+      הציבו בחוק קולון ב-SI שני מטענים שווים $q$, את המרחק במטרים ואת הכוח בניוטון, ובודדו את $q$.
+    commonWrong:
+      - value: 3.34e-8
+        feedback: 'הצבתם $r = 1$, כלומר מטר אחד. המרחק בהגדרה הוא סנטימטר: $r = 0.010\,\text{m}$.'
+      - value: 1.11e-19
+        feedback: 'זה $q^2$, ביחידות $\text{C}^2$. הוציאו שורש.'
+      - value: 1.05e-7
+        feedback: 'הצבתם $F = 1\,\text{N}$. dyne אחד הוא $10^{-5}\,\text{N}$.'
+    hints:
+      - 'בהגדרה שני המטענים שווים, ולכן $F = kq^2/r^2$.'

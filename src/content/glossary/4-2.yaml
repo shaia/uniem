@@ -1,0 +1,20 @@
+# Terms first defined in lesson 4.2. One spelling per concept, course-wide; `reject` lists spellings
+# that must not appear in course text (lint-content enforces it).
+
+- id: harmonic-function
+  term: פונקציה הרמונית
+  en: harmonic function
+  definition: פונקציה שמקיימת את משוואת לפלאס, ∇²f = 0, באזור מסוים. הפוטנציאל האלקטרוסטטי הרמוני בכל אזור שאין בו מטען. לפונקציה הרמונית יש תכונת הממוצע, ולכן אין לה מקסימום או מינימום מקומי בתוך האזור.
+  lesson: '4.2'
+
+- id: mean-value-property
+  term: תכונת הממוצע
+  en: mean-value property
+  definition: הערך של פונקציה הרמונית בנקודה שווה לממוצע שלה על פני כל ספרה שמרכזה בנקודה, כל עוד הספרה כולה באזור שבו הפונקציה הרמונית. על רשת, המקבילה היא שכל צומת שווה לממוצע של שכניו.
+  lesson: '4.2'
+
+- id: earnshaw-theorem
+  term: משפט ארנשו
+  en: Earnshaw's theorem
+  definition: מטען אינו יכול להיות בשיווי משקל יציב בשדה אלקטרוסטטי בלבד. באזור בלי מטען הפוטנציאל הרמוני ואין לו מינימום, ולכן תמיד יש כיוון שבו הזזה קטנה מרחיקה את המטען.
+  lesson: '4.2'

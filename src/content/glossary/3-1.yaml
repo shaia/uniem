@@ -1,0 +1,14 @@
+# Terms first defined in lesson 3.1. One spelling per concept, course-wide (the /question-bank term table).
+
+- id: conservative-field
+  term: שדה משמר
+  en: conservative field
+  definition: שדה וקטורי שהאינטגרל הקווי שלו בין שתי נקודות לא תלוי במסלול, ולכן האינטגרל שלו סביב כל מסלול סגור מתאפס. לשדה כזה יש פוטנציאל, והרוטור שלו אפס בכל מקום. השדה האלקטרוסטטי הוא שדה משמר.
+  lesson: '3.1'
+
+- id: circulation
+  term: סירקולציה
+  en: circulation
+  symbol: '\oint_C\vec E\cdot d\vec l'
+  definition: האינטגרל הקווי של שדה וקטורי סביב מסלול סגור מכוון C. לשדה כוח ליחידת מטען, זו העבודה ליחידת מטען בסיבוב אחד. הסירקולציה של שדה אלקטרוסטטי אפס סביב כל מסלול סגור.
+  lesson: '3.1'

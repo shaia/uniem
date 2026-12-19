@@ -1,0 +1,31 @@
+# Terms first defined in lesson 1.4. One spelling per concept, course-wide.
+
+- id: charge-density
+  term: צפיפות מטען
+  en: charge density
+  definition: המטען ליחידת אורך, שטח או נפח של התפלגות מטען רציפה. כשמטען מפוזר על פני גוף, מתארים אותו בצפיפות ומקבלים את המטען הכולל באינטגרל של הצפיפות על הקו, המשטח או הנפח.
+  lesson: '1.4'
+
+- id: linear-charge-density
+  term: צפיפות מטען קווית
+  en: linear charge density
+  symbol: '\lambda = \dfrac{dq}{d\ell}'
+  unit: C/m
+  definition: המטען ליחידת אורך של מוט, תיל או טבעת דקים. המטען הכולל הוא האינטגרל של λ לאורך הקו, Q = ∫λ dℓ.
+  lesson: '1.4'
+
+- id: surface-charge-density
+  term: צפיפות מטען משטחית
+  en: surface charge density
+  symbol: '\sigma = \dfrac{dq}{dA}'
+  unit: C/m²
+  definition: המטען ליחידת שטח של משטח טעון, כמו דסקה או לוח דקים. המטען הכולל הוא האינטגרל של σ על המשטח, Q = ∫σ dA.
+  lesson: '1.4'
+
+- id: volume-charge-density
+  term: צפיפות מטען נפחית
+  en: volume charge density
+  symbol: '\rho = \dfrac{dq}{dV}'
+  unit: C/m³
+  definition: המטען ליחידת נפח של גוף טעון. המטען הכולל הוא האינטגרל של ρ על הנפח, Q = ∫ρ dV; בכדור שהצפיפות בו תלויה רק במרחק מהמרכז, dV = 4πr² dr.
+  lesson: '1.4'

@@ -1,0 +1,480 @@
+# Chapter 2 review problems (שאלות חזרה): a scenario with lettered parts (א, ב, ג…), 25 points each, climbing
+# basic → mid → bagrut (exam level). Each problem joins objectives from at least two lessons, and the problems
+# together touch every lesson of the chapter: 1 (2.2, 2.3, 2.6), 2 (2.1, 2.2, 2.5, 2.6), 3 (2.3, 2.4, 2.6),
+# 4 (2.1, 2.2, 2.3, 2.5, 2.6). Open parts carry ≥ 13 of 25 points (here 17 each), the first part is auto-graded,
+# and the last part is a symbolic result with a limit check, in the course format: law → manipulation → limit →
+# units → substitution → result.
+#   1: numeric 4, mc 4, open 9, open 8      2: numeric 4, numeric 4, open 8, open 9
+#   3: vector 4, numeric 4, open 8, open 9   4: numeric 4, numeric 4, open 8, open 9
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed with src/physics/constants.ts by .scratch/ch2/numbers.ts and .scratch/ch2/review.ts
+# (powerBallField, powerBallEnclosed, cubeFaceFluxes, cubeFlux, divergence3 and powerCylinderField as checks):
+#   1: ρ = ρ0 r/R, Q = 8.0 nC, R = 0.10 m: Φ(2R) = Q/ε0 = 904 (kQ = 71.9, E(R)·4π(2R)² = 3615); Q_enc = Q(r/R)⁴,
+#      E = kQr²/R⁴ inside: E(R/2) = 1800 N/C (1798), E(R) = 7190 N/C, Φ(R/2) = Q/(16ε0) = 56.5;
+#      ρ0 = Q/(πR³) = 2.55e-6 C/m³, ε0 ∇·E at R/2 = 1.27e-6 = ρ0/2 (numerical derivative);
+#   2: a = 0.20 m, q = 5.0 nC, E0 = 3.0e3 N/C: E0a² = 120 (E0·6a² = 720); q/(6ε0) = 94.1 on every face (cubeFaceFluxes);
+#      +x face 214, −x face −25.9 (the total field enters through 76% of that face's area), total q/ε0 = 565; E_ext = βx x̂, β = 2.0e4 N/(C·m): βa³ = 160 (cubeFlux 160,
+#      80 per x face), total 725, Q_enc = 6.42 nC, ρ = ε0β = 1.77e-7 C/m³;
+#   3: ρ = 2.0 µC/m³, d = 0.010 m: outside ρd/ε0 = 2260 N/C (2ρd/ε0 = 4520, ρd/(2ε0) = 1130), E(d/2) = 1130;
+#      sheet σ' = −2ρd = −4.0e-8 C/m² at x = 2d: E = 0 for x < −d and x > 2d, ρ(x + d)/ε0 inside the slab,
+#      2ρd/ε0 = 4520 N/C between d and 2d (superposition sampled at six points);
+#   4: b = 5.0e5 N/(C·m), R = 0.050 m: square at x = 0.020 m, 0.040 × 0.040 m: 16.0 (half: 8.0, |E| at the corner:
+#      22.6); ρ = 2ε0b = 8.85e-6 C/m³ (ε0b = 4.43e-6, 3ε0b = 1.33e-5); cube c = 0.020 m: 2bc³ = 8.00 (cubeFlux 8.00),
+#      charge 7.08e-11 C; outside ∇·E = 0 (divergence3: 6e-5 against b = 5e5); λ = 2πε0bR² = 6.95e-8 C/m = ρπR²,
+#      E(0.10 m) = bR²/s = 1.25e4 N/C = 2kλ/s; E(R) = bR = 2.50e4 N/C from both sides.
+
+chapter: 2
+questions:
+  # ------------------------------------------------------------ 1: a ball whose density grows outward
+  - id: Q-2-bagrut-1
+    type: bagrut
+    title: כדור שהצפיפות שלו גדלה כלפי חוץ
+    prompt: >-
+      כדור מבודד ברדיוס $R = 10\,\text{cm}$ טעון במטען כולל $Q = 8.0\,\text{nC}$. צפיפות המטען הנפחית שלו גדלה ליניארית
+      מהמרכז, $\rho(r) = \rho_0\,r/R$ עבור $r \le R$, ומחוץ לכדור אין מטען. $r$ הוא המרחק ממרכז הכדור.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        level: basic
+        objectives: [OBJ-2.2-2]
+        prompt: מה השטף החשמלי דרך כדור דמיוני ברדיוס $2R$ שמרכזו במרכז הכדור הטעון, עם נורמל חיצוני?
+        answer: 904
+        unit: N·m²/C
+        correctFeedback: >-
+          נכון. הכדור הדמיוני מקיף את כל המטען, ולכן $\Phi = Q/\varepsilon_0 = \dfrac{8.0\cdot10^{-9}}{8.85\cdot10^{-12}} = 904\,\text{N}\cdot\text{m}^2/\text{C}$.
+          ההתפלגות שבפנים לא משנה: רק המטען הכלוא.
+        wrongFeedback: 'חוק גאוס: $\Phi = Q_{\text{enc}}/\varepsilon_0$. כמה מטען נמצא בתוך כדור ברדיוס $2R$?'
+        commonWrong:
+          - value: 71.9
+            feedback: 'זה $kQ$. בחוק גאוס $1/\varepsilon_0 = 4\pi k$: חסר $4\pi$.'
+          - value: 3615
+            feedback: >-
+              כפלתם את השדה על פני הכדור הטעון, $kQ/R^2$, בשטח של הכדור הדמיוני. על הכדור הדמיוני השדה חלש פי 4, ובכל
+              מקרה אין צורך בשדה: חוק גאוס נותן את השטף ישירות.
+            misconception: MC-2-flux-depends-on-shape
+        hints:
+          - 'האם כל המטען נמצא בתוך הכדור הדמיוני?'
+
+      - label: ב
+        type: mc
+        points: 4
+        level: mid
+        qualitative: true
+        objectives: [OBJ-2.3-1]
+        prompt: איזה משטח גאוס מתאים כדי למצוא את השדה בנקודה **בתוך** הכדור, במרחק $r \lt R$ מהמרכז, ולמה?
+        choices:
+          - text: 'כדור ברדיוס $r$ שמרכזו במרכז הכדור: הצפיפות תלויה רק ב-$r$, ולכן השדה רדיאלי ושווה בגודלו בכל נקודה עליו.'
+            correct: true
+            feedback: >-
+              נכון. כל סיבוב סביב המרכז משאיר את ההתפלגות כמו שהיא, ולכן השדה לא יכול להעדיף כיוון: הוא רדיאלי, וגודלו
+              תלוי רק ב-$r$. הצפיפות לא צריכה להיות אחידה, רק סימטרית כדורית.
+          - text: 'כדור ברדיוס $R$, פני הכדור הטעון, כי הוא מקיף את כל המטען.'
+            feedback: >-
+              כדור ברדיוס $R$ נותן את השדה **על** פני הכדור, לא בתוכו. כדי לקבל את השדה ב-$r$, משטח גאוס צריך לעבור
+              דרך הנקודה, והוא מקיף רק את המטען שבתוך $r$.
+            misconception: MC-2-enclosed-is-total-charge
+          - text: 'אף משטח, כי הצפיפות לא אחידה, וחוק גאוס דורש התפלגות אחידה.'
+            feedback: 'חוק גאוס לא דורש אחידות. הוא דורש סימטריה שתבטיח שהשדה קבוע על המשטח, וצפיפות שתלויה רק ב-$r$ נותנת אותה.'
+          - text: 'קובייה שמרכזה במרכז הכדור: השטף דרכה זהה לשטף דרך כדור.'
+            feedback: >-
+              השטף זהה אם היא מקיפה אותו מטען, אבל על הקובייה השדה לא קבוע ולא ניצב לפאות, ולכן אי אפשר לחלץ ממנו את
+              השדה.
+            misconception: MC-2-gauss-always-gives-field
+        hints:
+          - 'אילו סיבובים משאירים את ההתפלגות כמו שהיא? מה הם אומרים על השדה?'
+
+      - label: ג
+        type: open
+        points: 9
+        level: bagrut
+        objectives: [OBJ-2.2-2, OBJ-2.3-2]
+        prompt: >-
+          (1) מצאו את המטען הכלוא $Q_{\text{enc}}(r)$ בכדור ברדיוס $r \lt R$, ואת השדה $E(r)$ בתוך הכדור ומחוצה לו,
+          באמצעות $Q$, $R$, $r$ ו-$k$.
+
+          (2) בדקו את הביטוי ב-$r = R$, ליד המרכז ורחוק מהכדור, ובדקו יחידות. תארו את הגרף של $E(r)$.
+
+          (3) חשבו את $E(R/2)$ ואת $E(R)$.
+        hints:
+          - 'קליפה דקה ברדיוס $u$ ובעובי $du$ מכילה מטען $\rho(u)\,4\pi u^2\,du$.'
+          - 'מהדרישה $Q_{\text{enc}}(R) = Q$ בטאו את $\rho_0$ בעזרת $Q$ ו-$R$.'
+        solution:
+          - { kind: law, text: 'חוק גאוס על כדור ברדיוס $r$ שמרכזו במרכז הכדור. מהסימטריה הכדורית השדה רדיאלי וקבוע עליו, ולכן $E\cdot4\pi r^2 = Q_{\text{enc}}(r)/\varepsilon_0$.' }
+          - { kind: manipulation, text: '$Q_{\text{enc}}(r) = \displaystyle\int_0^r \rho_0\frac{u}{R}\,4\pi u^2\,du = \frac{\pi\rho_0r^4}{R}$. ב-$r = R$: $Q = \pi\rho_0R^3$, ולכן $\rho_0 = \dfrac{Q}{\pi R^3}$ ו-$Q_{\text{enc}}(r) = Q\left(\dfrac{r}{R}\right)^4$.' }
+          - { kind: manipulation, text: 'בתוך הכדור: $E = \dfrac{Q_{\text{enc}}}{4\pi\varepsilon_0r^2} = \dfrac{kQr^2}{R^4}$. מחוץ לו $Q_{\text{enc}} = Q$, ו-$E = \dfrac{kQ}{r^2}$.' }
+          - { kind: limit, text: 'ב-$r = R$ שני הביטויים נותנים $kQ/R^2$: השדה רציף. ליד המרכז $E \propto r^2$, יורד לאפס מהר יותר מבכדור אחיד ($E \propto r$), כי ליד המרכז יש מעט מטען. רחוק, $kQ/r^2$: מטען נקודתי. הגרף: פרבולה שעולה מאפס עד מקסימום ב-$r = R$, ומשם יורד כמו $1/r^2$.' }
+          - { kind: units, text: '$kQ/R^2$ ביחידות $\text{N}\cdot\text{m}^2/\text{C}^2\cdot\text{C}/\text{m}^2 = \text{N/C}$, ו-$r^2/R^2$ חסר ממדים.' }
+          - { kind: substitution, text: '$E(R) = \dfrac{8.99\cdot10^9\cdot8.0\cdot10^{-9}}{0.10^2} = 7190\,\text{N/C}$, ו-$E(R/2) = E(R)/4 = 1800\,\text{N/C}$. (השטף דרך כדור ברדיוס $R/2$ הוא $Q/(16\varepsilon_0) = 56.5\,\text{N}\cdot\text{m}^2/\text{C}$.)' }
+          - { kind: result, text: '$E(r) = \dfrac{kQr^2}{R^4}$ בפנים ו-$\dfrac{kQ}{r^2}$ בחוץ: $E(R/2) \approx 1800\,\text{N/C}$, $E(R) \approx 7190\,\text{N/C}$, רדיאלי החוצה.' }
+        rubric:
+          - text: 'חישבתי את $Q_{\text{enc}}(r)$ באינטגרל על קליפות, וקיבלתי $Q(r/R)^4$ אחרי שהבעתי את $\rho_0$ בעזרת $Q$.'
+          - text: 'נימקתי בסימטריה שהשדה רדיאלי וקבוע על משטח גאוס כדורי, וקיבלתי $E = kQr^2/R^4$ בפנים ו-$kQ/r^2$ בחוץ.'
+          - text: 'בדקתי רציפות ב-$r = R$, את ההתנהגות ליד המרכז ורחוק, ואת היחידות.'
+          - text: 'חישבתי $E(R/2) \approx 1800\,\text{N/C}$ ו-$E(R) \approx 7190\,\text{N/C}$.'
+
+      - label: ד
+        type: open
+        points: 8
+        level: bagrut
+        standalone: false
+        objectives: [OBJ-2.6-1]
+        prompt: >-
+          הדיברגנץ של שדה רדיאלי $E_r(r)\,\hat r$ הוא $\nabla\cdot\vec E = \dfrac{1}{r^2}\dfrac{d}{dr}\left(r^2E_r\right)$.
+
+          (1) מצאו מהשדה של חלק ג, בעזרת חוק גאוס הדיפרנציאלי, את צפיפות המטען בתוך הכדור ומחוצה לו, והראו שהיא
+          $\rho_0\,r/R$ עם $\rho_0$ של חלק ג.
+
+          (2) בדקו את התוצאה במרכז ובדקו יחידות.
+
+          (3) חשבו את $\rho_0$.
+        hints:
+          - 'בפנים $r^2E_r = kQr^4/R^4$. ומה $r^2E_r$ בחוץ?'
+        solution:
+          - { kind: law, text: 'חוק גאוס הדיפרנציאלי, $\rho = \varepsilon_0\nabla\cdot\vec E$, עם הדיברגנץ של שדה רדיאלי $\dfrac{1}{r^2}\dfrac{d}{dr}\left(r^2E_r\right)$.' }
+          - { kind: manipulation, text: 'בפנים: $\dfrac{1}{r^2}\dfrac{d}{dr}\left(\dfrac{kQr^4}{R^4}\right) = \dfrac{4kQr}{R^4}$, ולכן $\rho = \dfrac{4\varepsilon_0kQr}{R^4} = \dfrac{Qr}{\pi R^4} = \dfrac{Q}{\pi R^3}\cdot\dfrac{r}{R}$, כי $4\varepsilon_0k = 1/\pi$. זה $\rho_0\,r/R$ עם $\rho_0 = Q/(\pi R^3)$, כמו בחלק ג.' }
+          - { kind: manipulation, text: 'בחוץ: $r^2E_r = kQ$ קבוע, והנגזרת אפס, ולכן $\rho = 0$, אף שהשדה שם לא אפס.' }
+          - { kind: limit, text: 'במרכז $\rho \to 0$, ולכן השדה שם עולה לאט, כמו $r^2$. ובכיוון ההפוך: האינטגרל $\int_0^R \rho\,4\pi r^2\,dr = \pi\rho_0R^3 = Q$, המטען הכולל. שתי הצורות של חוק גאוס נותנות אותה תמונה.' }
+          - { kind: units, text: '$Q/R^3$ ביחידות $\text{C/m}^3$, צפיפות נפחית.' }
+          - { kind: substitution, text: '$\rho_0 = \dfrac{8.0\cdot10^{-9}}{\pi\cdot0.10^3} = 2.55\cdot10^{-6}\,\text{C/m}^3$.' }
+          - { kind: result, text: '$\rho = \dfrac{Q}{\pi R^3}\,\dfrac{r}{R}$ בפנים ו-$\rho = 0$ בחוץ, עם $\rho_0 = 2.55\cdot10^{-6}\,\text{C/m}^3$.' }
+        rubric:
+          - text: 'הצבתי $r^2E_r$ בנוסחת הדיברגנץ, וקיבלתי $\rho = 4\varepsilon_0kQr/R^4$ בפנים.'
+          - text: 'הראיתי ש-$\rho = 0$ בחוץ, אף שהשדה לא אפס.'
+          - text: 'זיהיתי ש-$4\varepsilon_0k = 1/\pi$ וקיבלתי $\rho_0 = Q/(\pi R^3)$, ובדקתי שהאינטגרל של $\rho$ נותן $Q$.'
+          - text: 'חישבתי $\rho_0 \approx 2.55\cdot10^{-6}\,\text{C/m}^3$ ובדקתי יחידות.'
+
+  # ------------------------------------------------------------ 2: a cube with a charge at its centre, in an external field
+  - id: Q-2-bagrut-2
+    type: bagrut
+    title: קובייה, מטען ושדה חיצוני
+    prompt: >-
+      קובייה סגורה שאורך צלעה $a = 20\,\text{cm}$ מרכזה בראשית, ופאותיה ניצבות לצירים. במרכזה מטען נקודתי
+      $q = 5.0\,\text{nC}$. בנוסף פועל באזור שדה חיצוני אחיד $\vec E_0 = E_0\,\hat x$ עם $E_0 = 3.0\cdot10^3\,\text{N/C}$,
+      שיוצרים מטענים רחוקים. בכל השאלה הנורמל של כל פאה הוא הנורמל החיצוני של הקובייה.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        level: basic
+        objectives: [OBJ-2.1-1]
+        prompt: 'מה השטף של השדה החיצוני **בלבד** דרך הפאה $x = +a/2$?'
+        answer: 120
+        unit: N·m²/C
+        correctFeedback: 'נכון. השדה ניצב לפאה ובכיוון הנורמל: $\Phi = E_0a^2 = 3.0\cdot10^3\cdot0.20^2 = 120\,\text{N}\cdot\text{m}^2/\text{C}$.'
+        wrongFeedback: 'השדה אחיד, והפאה שטוחה: $\Phi = E_0A\cos\theta$. מה הזווית בין השדה לנורמל החיצוני של הפאה?'
+        commonWrong:
+          - value: 0
+            feedback: 'אפס הוא השטף של שדה אחיד דרך **כל** הקובייה. דרך הפאה $x = +a/2$ לבדה השדה יוצא, והשטף חיובי.'
+          - value: 720
+            feedback: 'זה $E_0\cdot6a^2$, השדה כפול כל שטח הפנים. השאלה על פאה אחת, ובכל מקרה ברוב הפאות השדה לא ניצב.'
+            misconception: MC-2-flux-ignores-angle
+        hints:
+          - 'מה הנורמל החיצוני של הפאה $x = +a/2$?'
+
+      - label: ב
+        type: numeric
+        points: 4
+        level: mid
+        objectives: [OBJ-2.2-2, OBJ-2.1-1]
+        prompt: 'מה השטף של השדה **הכולל**, של המטען ושל השדה החיצוני יחד, דרך הפאה $x = +a/2$?'
+        answer: 214
+        unit: N·m²/C
+        correctFeedback: >-
+          נכון. השטף ליניארי בשדה, ולכן מחברים: המטען במרכז נותן לכל פאה $q/(6\varepsilon_0) = 94.1\,\text{N}\cdot\text{m}^2/\text{C}$
+          (סימטריה), והשדה החיצוני $120\,\text{N}\cdot\text{m}^2/\text{C}$. סך הכול $214\,\text{N}\cdot\text{m}^2/\text{C}$.
+        wrongFeedback: 'חשבו בנפרד את השטף של המטען דרך הפאה (סימטריה בין שש הפאות) ואת השטף של השדה החיצוני, וחברו.'
+        commonWrong:
+          - value: 94.1
+            feedback: 'זה השטף של המטען בלבד. השדה החיצוני עובר דרך הפאה ומוסיף $E_0a^2 = 120$.'
+            misconception: MC-2-gauss-field-from-enclosed-only
+          - value: 685
+            feedback: 'לקחתם $q/\varepsilon_0$, השטף של המטען דרך **כל** הקובייה. דרך פאה אחת עובר שישית ממנו.'
+          - value: -25.9
+            feedback: 'זה השטף דרך הפאה $x = -a/2$, שבה השדה החיצוני נכנס. בפאה $x = +a/2$ הוא יוצא.'
+        hints:
+          - 'השטף של סכום שדות הוא סכום השטפים.'
+
+      - label: ג
+        type: open
+        points: 8
+        level: bagrut
+        objectives: [OBJ-2.1-2, OBJ-2.2-1]
+        prompt: >-
+          (1) כתבו את השטף של השדה הכולל דרך כל אחת משש הפאות, באמצעות $q$, $\varepsilon_0$, $E_0$ ו-$a$.
+
+          (2) הראו שהשטף דרך כל הקובייה לא תלוי ב-$E_0$, והסבירו בעזרת חוק גאוס למה המטענים שיוצרים את $\vec E_0$ לא
+          נכנסים לחשבון. בדקו את הגבולות $q \to 0$ ו-$E_0 \to 0$.
+
+          (3) חשבו את השטף דרך הפאה $x = -a/2$ ודרך כל הקובייה.
+        hints:
+          - 'בארבע הפאות שמקבילות לציר $x$, מה $\vec E_0\cdot\hat n$?'
+        solution:
+          - { kind: law, text: 'עיקרון הסופרפוזיציה לשטף: $\Phi = \Phi_q + \Phi_{E_0}$. השטף של המטען דרך כל פאה הוא $q/(6\varepsilon_0)$, משש פאות שקולות. השטף של שדה אחיד דרך פאה הוא $E_0a^2\cos\theta$.' }
+          - { kind: manipulation, text: 'פאה $x = +a/2$: $\dfrac{q}{6\varepsilon_0} + E_0a^2$. פאה $x = -a/2$ (נורמל $\hat n = -\hat x$): $\dfrac{q}{6\varepsilon_0} - E_0a^2$. ארבע הפאות האחרות: $\dfrac{q}{6\varepsilon_0}$ כל אחת, כי שם $\vec E_0\cdot\hat n = 0$.' }
+          - { kind: manipulation, text: 'סכום שש הפאות: $\Phi = \dfrac{q}{\varepsilon_0}$; התרומות $\pm E_0a^2$ מתבטלות. זה בדיוק חוק גאוס: המטענים שיוצרים את $\vec E_0$ נמצאים מחוץ לקובייה, וכל קו שדה שלהם שנכנס דרך פאה אחת יוצא דרך פאה אחרת. הם משנים את השדה על הקובייה ואת השטף דרך כל פאה, אבל לא את השטף הכולל.' }
+          - { kind: limit, text: 'כש-$q \to 0$: השטף הכולל אפס, כמו של כל שדה אחיד דרך משטח סגור, אף ששתי פאות מקבלות $\pm E_0a^2$. כש-$E_0 \to 0$: כל פאה מקבלת $q/(6\varepsilon_0)$, התוצאה הסימטרית.' }
+          - { kind: units, text: '$q/\varepsilon_0$ ביחידות $\text{C}\cdot\text{N}\cdot\text{m}^2/\text{C}^2 = \text{N}\cdot\text{m}^2/\text{C}$, כמו $E_0a^2$.' }
+          - { kind: substitution, text: '$\dfrac{q}{6\varepsilon_0} = 94.1$ ו-$E_0a^2 = 120$: דרך הפאה $x = -a/2$ השטף $94.1 - 120 = -25.9\,\text{N}\cdot\text{m}^2/\text{C}$, ודרך כל הקובייה $q/\varepsilon_0 = 565\,\text{N}\cdot\text{m}^2/\text{C}$.' }
+          - { kind: result, text: 'השטף דרך הקובייה הוא $q/\varepsilon_0 = 565\,\text{N}\cdot\text{m}^2/\text{C}$ בכל $E_0$; דרך הפאה $x = -a/2$ הוא שלילי, $\Phi_{-x} = -25.9\,\text{N}\cdot\text{m}^2/\text{C}$: שם השדה הכולל נכנס לקובייה ברוב הפאה.' }
+        rubric:
+          - text: 'כתבתי לכל פאה את התרומה של המטען, $q/(6\varepsilon_0)$, ואת התרומה של $\vec E_0$ עם הסימן הנכון.'
+          - text: 'הראיתי שהתרומות $\pm E_0a^2$ מתבטלות, והסברתי שהמטענים שבחוץ תורמים שטף אפס דרך משטח סגור.'
+          - text: 'בדקתי את הגבולות $q \to 0$ ו-$E_0 \to 0$ ואת היחידות.'
+          - text: 'חישבתי $\Phi_{-x} = -25.9\,\text{N}\cdot\text{m}^2/\text{C}$ דרך הפאה $x = -a/2$ ו-$565\,\text{N}\cdot\text{m}^2/\text{C}$ דרך הקובייה.'
+
+      - label: ד
+        type: open
+        points: 9
+        level: bagrut
+        objectives: [OBJ-2.5-2, OBJ-2.6-1]
+        prompt: >-
+          עכשיו מחליפים את השדה החיצוני האחיד בשדה $\vec E_{\text{ext}} = \beta x\,\hat x$, עם $\beta = 2.0\cdot10^4\,\text{N/(C}\cdot\text{m)}$.
+          המטען $q$ נשאר במרכז.
+
+          (1) חשבו את השטף של $\vec E_{\text{ext}}$ דרך הקובייה בשתי דרכים: במשפט הדיברגנץ, וישירות דרך הפאות.
+
+          (2) מה השטף הכולל דרך הקובייה, ומה המטען הכלוא בה? איזו צפיפות מטען יוצרת את $\vec E_{\text{ext}}$? בדקו את
+          הגבול $\beta \to 0$ ובדקו יחידות.
+
+          (3) חשבו את השטף הכולל ואת המטען הכלוא.
+        hints:
+          - 'בפאה $x = -a/2$ גם השדה וגם הנורמל פונים לכיוון $(-x)$. מה הסימן של $\vec E\cdot\hat n$?'
+          - 'חוק גאוס הדיפרנציאלי: $\rho = \varepsilon_0\nabla\cdot\vec E$.'
+        solution:
+          - { kind: law, text: 'משפט הדיברגנץ, $\oint\vec E\cdot d\vec A = \int_V\nabla\cdot\vec E\,dV$, וחוק גאוס בשתי צורותיו: $\Phi = Q_{\text{enc}}/\varepsilon_0$ ו-$\nabla\cdot\vec E = \rho/\varepsilon_0$.' }
+          - { kind: manipulation, text: 'במשפט הדיברגנץ: $\nabla\cdot\vec E_{\text{ext}} = \beta$, קבוע, ולכן $\Phi_{\text{ext}} = \beta a^3$. ישירות: בפאה $x = +a/2$, $\vec E\cdot\hat n = \beta a/2$, והשטף $\beta a^3/2$. בפאה $x = -a/2$ השדה $\vec E = -(\beta a/2)\,\hat x$ והנורמל $\hat n = -\hat x$, ולכן $\vec E\cdot\hat n = +\beta a/2$ ושוב $\beta a^3/2$. בארבע הפאות האחרות אפס. סך הכול $\beta a^3$, כמו במשפט.' }
+          - { kind: manipulation, text: 'השטף הכולל: $\Phi = \dfrac{q}{\varepsilon_0} + \beta a^3$, ולכן $Q_{\text{enc}} = q + \varepsilon_0\beta a^3$. בשונה מחלק ג, הפעם השדה החיצוני **כן** משנה את השטף: $\nabla\cdot\vec E_{\text{ext}} = \beta \ne 0$ פירושו שהשדה הזה נוצר על ידי מטען שממלא את המרחב, בצפיפות $\rho = \varepsilon_0\beta$, גם בתוך הקובייה.' }
+          - { kind: limit, text: 'כש-$\beta \to 0$: $\Phi \to q/\varepsilon_0$, התוצאה של חלק ג. וכשהקובייה קטנה, $a \to 0$, התרומה $\beta a^3$ קטנה כמו הנפח: שטף ליחידת נפח שווה לדיברגנץ.' }
+          - { kind: units, text: '$\beta a^3$ ביחידות $\text{N/(C}\cdot\text{m)}\cdot\text{m}^3 = \text{N}\cdot\text{m}^2/\text{C}$, ו-$\varepsilon_0\beta$ ביחידות $\text{C}^2/(\text{N}\cdot\text{m}^2)\cdot\text{N/(C}\cdot\text{m)} = \text{C/m}^3$.' }
+          - { kind: substitution, text: '$\beta a^3 = 2.0\cdot10^4\cdot0.20^3 = 160\,\text{N}\cdot\text{m}^2/\text{C}$ ($80$ דרך כל פאת $x$). $\Phi = 565 + 160 = 725\,\text{N}\cdot\text{m}^2/\text{C}$. $\rho = \varepsilon_0\beta = 1.77\cdot10^{-7}\,\text{C/m}^3$, ו-$Q_{\text{enc}} = 5.0 + 1.42 = 6.42\,\text{nC}$.' }
+          - { kind: result, text: '$\Phi = \dfrac{q}{\varepsilon_0} + \beta a^3 = 725\,\text{N}\cdot\text{m}^2/\text{C}$, ו-$Q_{\text{enc}} = q + \varepsilon_0\beta a^3 = 6.42\,\text{nC}$: השדה $\beta x\,\hat x$ דורש מטען בצפיפות $\varepsilon_0\beta$ בתוך הקובייה.' }
+        rubric:
+          - text: 'חישבתי $\Phi_{\text{ext}} = \beta a^3$ במשפט הדיברגנץ, וקיבלתי אותו ערך ישירות, עם $\beta a^3/2$ חיובי בכל אחת מפאות $x$.'
+          - text: 'מצאתי $Q_{\text{enc}} = q + \varepsilon_0\beta a^3$ והסברתי שדיברגנץ שונה מאפס פירושו מטען בתוך הקובייה, $\rho = \varepsilon_0\beta$.'
+          - text: 'בדקתי שכש-$\beta \to 0$ חוזרים לחלק ג, ובדקתי יחידות.'
+          - text: 'חישבתי $\Phi \approx 725\,\text{N}\cdot\text{m}^2/\text{C}$ ו-$Q_{\text{enc}} \approx 6.42\,\text{nC}$.'
+
+  # ------------------------------------------------------------ 3: a charged slab, then a charged sheet beside it
+  - id: Q-2-bagrut-3
+    type: bagrut
+    title: לוח טעון ומשטח טעון לידו
+    prompt: >-
+      לוח עבה ואינסופי ממלא את התחום $|x| \le d$, עם $d = 1.0\,\text{cm}$, וטעון באופן אחיד בצפיפות נפחית
+      $\rho = 2.0\,\mu\text{C/m}^3$. ציר $x$ ניצב ללוח ופונה ימינה (e). עד חלק ד אין מטענים אחרים.
+    parts:
+      - label: א
+        type: vector
+        points: 4
+        level: basic
+        qualitative: true
+        objectives: [OBJ-2.3-1]
+        prompt: מה הכיוון של השדה החשמלי בנקודה $x = -2d$, משמאל ללוח?
+        answer: w
+        correctFeedback: >-
+          נכון. מהסימטריה השדה ניצב ללוח, וגודלו תלוי רק ב-$|x|$, והוא מתהפך בשיקוף $x \to -x$. הלוח טעון חיובית, ולכן
+          השדה פונה הרחק ממנו: שמאלה משמאל ללוח, וימינה מימין לו.
+        wrongFeedback: 'מטען חיובי דוחף. לאיזה צד של הלוח נמצאת הנקודה?'
+        wrong:
+          - dir: e
+            feedback: 'ימינה, אל הלוח, היה השדה של לוח טעון שלילית. כאן $\rho \gt 0$, והשדה פונה הרחק מהלוח בשני הצדדים.'
+          - dir: zero
+            feedback: >-
+              השדה אפס רק במישור האמצע, $x = 0$, מהסימטריה. מחוץ ללוח קופסת גאוס סימטרית מקיפה מטען $2\rho dA$, והשדה שם
+              לא אפס.
+        hints:
+          - 'מה עושה שיקוף $x \to -x$ ללוח? ומה הוא עושה לשדה?'
+
+      - label: ב
+        type: numeric
+        points: 4
+        level: mid
+        objectives: [OBJ-2.3-2]
+        prompt: מה גודל השדה החשמלי מחוץ ללוח?
+        answer: 2260
+        unit: N/C
+        correctFeedback: >-
+          נכון. קופסת גאוס סימטרית, עם מכסים בשטח $A$ ב-$\pm x$ מחוץ ללוח: $2EA = \rho\cdot2dA/\varepsilon_0$, ולכן
+          $E = \dfrac{\rho d}{\varepsilon_0} = \dfrac{2.0\cdot10^{-6}\cdot0.010}{8.85\cdot10^{-12}} = 2260\,\text{N/C}$, בלי תלות
+          במרחק. זה השדה של משטח טעון בצפיפות $\sigma = 2\rho d$: $\sigma/(2\varepsilon_0)$.
+        wrongFeedback: 'בחרו קופסת גאוס שחוצה את כל הלוח, עם מכסה בכל צד. כמה מטען היא מקיפה, ודרך כמה מכסים עובר שטף?'
+        commonWrong:
+          - value: 4520
+            feedback: >-
+              זה $2\rho d/\varepsilon_0 = \sigma/\varepsilon_0$. הלוח נותן שטף דרך **שני** המכסים, ולכן לכל צד חצי:
+              $\sigma/(2\varepsilon_0)$.
+            misconception: MC-2-sheet-field-vs-jump
+          - value: 1130
+            feedback: 'זה $\rho d/(2\varepsilon_0)$. המטען ליחידת שטח של הלוח הוא $\rho\cdot2d$, כל העובי, לא $\rho d$.'
+        hints:
+          - 'המטען ליחידת שטח של כל הלוח הוא $\rho\cdot2d$.'
+
+      - label: ג
+        type: open
+        points: 8
+        level: bagrut
+        objectives: [OBJ-2.3-2, OBJ-2.6-1]
+        prompt: >-
+          (1) מצאו בעזרת חוק גאוס את השדה $E_x(x)$ בתוך הלוח ומחוצה לו, ושרטטו אותו כפונקציה של $x$.
+
+          (2) בדקו את התוצאה בתוך הלוח בעזרת חוק גאוס הדיפרנציאלי, ובדקו את הגבול $d \to 0$ כשהמטען ליחידת שטח
+          $\sigma = 2\rho d$ נשאר קבוע. בדקו יחידות.
+
+          (3) חשבו את השדה ב-$x = d/2$.
+        hints:
+          - 'קופסת גאוס שמכסה אחד שלה במישור האמצע, שם השדה אפס, והשני ב-$x$.'
+        solution:
+          - { kind: law, text: 'חוק גאוס על קופסה שמכסיה ניצבים לציר $x$. מהסימטריה $\vec E = E_x(x)\,\hat x$, עם $E_x(-x) = -E_x(x)$, ולכן $E_x(0) = 0$. על הדפנות השדה מקביל להן, ושטף אין.' }
+          - { kind: manipulation, text: 'קופסה עם מכסה במישור האמצע ומכסה ב-$x$, בשטח $A$: בתוך הלוח $E_xA = \rho xA/\varepsilon_0$, ולכן $E_x = \rho x/\varepsilon_0$. מחוץ ללוח המטען הכלוא נעצר ב-$x = d$: $E_x = \pm\rho d/\varepsilon_0$. הגרף: קו ישר דרך הראשית בתוך הלוח, וקבוע $\pm\rho d/\varepsilon_0$ מחוצה לו.' }
+          - { kind: manipulation, text: 'בדיקה בחוק הדיפרנציאלי: בתוך הלוח $\dfrac{dE_x}{dx} = \dfrac{\rho}{\varepsilon_0}$, כמו שצריך. מחוצה לו השדה קבוע, ו-$\nabla\cdot\vec E = 0$: אין שם מטען.' }
+          - { kind: limit, text: 'ב-$x = d$ שני הביטויים נותנים $\rho d/\varepsilon_0$: השדה רציף, כי אין משטח טעון על פני הלוח. כש-$d \to 0$ עם $\sigma = 2\rho d$ קבוע: השדה בחוץ $\sigma/(2\varepsilon_0)$, השדה של משטח טעון, והמעבר בתוך הלוח הופך לקפיצה של $\sigma/\varepsilon_0$.' }
+          - { kind: units, text: '$\rho d/\varepsilon_0$ ביחידות $\text{C/m}^3\cdot\text{m}\cdot\text{N}\cdot\text{m}^2/\text{C}^2 = \text{N/C}$.' }
+          - { kind: substitution, text: '$E_x(d/2) = \dfrac{\rho d}{2\varepsilon_0} = \dfrac{2.0\cdot10^{-6}\cdot0.010}{2\cdot8.85\cdot10^{-12}} = 1130\,\text{N/C}$.' }
+          - { kind: result, text: '$E_x = \rho x/\varepsilon_0$ בתוך הלוח ו-$\pm\rho d/\varepsilon_0$ מחוצה לו; ב-$x = d/2$ השדה $1130\,\text{N/C}$ ימינה.' }
+        rubric:
+          - text: 'נימקתי בסימטריה שהשדה ניצב ללוח ואפס במישור האמצע, ובחרתי קופסת גאוס מתאימה.'
+          - text: 'קיבלתי $E_x = \rho x/\varepsilon_0$ בפנים ו-$\pm\rho d/\varepsilon_0$ בחוץ, ושרטטתי את הגרף.'
+          - text: 'בדקתי ש-$dE_x/dx = \rho/\varepsilon_0$ בפנים ואפס בחוץ, ואת הגבול של משטח טעון כש-$d \to 0$.'
+          - text: 'חישבתי $E_x(d/2) \approx 1130\,\text{N/C}$ ובדקתי יחידות.'
+
+      - label: ד
+        type: open
+        points: 9
+        level: bagrut
+        objectives: [OBJ-2.4-1, OBJ-2.4-2]
+        prompt: >-
+          מוסיפים במישור $x = 2d$ משטח טעון אינסופי בצפיפות $\sigma' = -2\rho d$, כך שהמטען הכולל ליחידת שטח של המערכת
+          אפס.
+
+          (1) מצאו את השדה בכל אחד מארבעת האזורים: $x \lt -d$, בתוך הלוח, $d \lt x \lt 2d$ ו-$x \gt 2d$.
+
+          (2) הראו שהקפיצה של השדה במעבר דרך המשטח היא $\sigma'/\varepsilon_0$. בדקו את הגבול $d \to 0$ (עם $\sigma = 2\rho d$
+          קבוע) ובדקו יחידות.
+
+          (3) חשבו את $\sigma'$ ואת השדה בין הלוח למשטח.
+        hints:
+          - 'סופרפוזיציה: לשדה של הלוח מחלק ג מוסיפים את השדה של המשטח, $|\sigma''|/(2\varepsilon_0)$, שפונה אל המשטח השלילי.'
+        solution:
+          - { kind: law, text: 'עיקרון הסופרפוזיציה: השדה של הלוח (חלק ג) ועוד השדה של משטח טעון אינסופי, $\sigma''/(2\varepsilon_0)$ בכל צד, הרחק ממנו כש-$\sigma'' \gt 0$ ואליו כש-$\sigma'' \lt 0$. ציר $x$ ימינה.' }
+          - { kind: manipulation, text: 'המשטח, $\sigma'' = -2\rho d$, נותן $+\rho d/\varepsilon_0$ (ימינה, אליו) משמאל לו, ו-$(-\rho d/\varepsilon_0)$ מימין לו. לכן: ב-$x \lt -d$, $E_x = -\rho d/\varepsilon_0 + \rho d/\varepsilon_0 = 0$; בתוך הלוח, $E_x = \rho(x + d)/\varepsilon_0$; ב-$d \lt x \lt 2d$, $E_x = 2\rho d/\varepsilon_0$; ב-$x \gt 2d$, $E_x = \rho d/\varepsilon_0 - \rho d/\varepsilon_0 = 0$.' }
+          - { kind: manipulation, text: 'הקפיצה במעבר דרך המשטח: $E_x(2d^+) - E_x(2d^-) = 0 - 2\rho d/\varepsilon_0 = \sigma''/\varepsilon_0$, כמו שקופסת גאוס דקה שחוצה את המשטח מחייבת. ב-$x = \pm d$ השדה רציף: שם אין משטח טעון.' }
+          - { kind: limit, text: 'כש-$d \to 0$ עם $\sigma = 2\rho d$ קבוע, הלוח הופך למשטח $+\sigma$ ב-$x = 0$, ולידו משטח בצפיפות $\sigma'' = -\sigma$: השדה ביניהם $\sigma/\varepsilon_0$ ובחוץ אפס, השדה של שני לוחות במטענים מנוגדים. המטען הכולל אפס, ולכן מבחוץ אין שדה.' }
+          - { kind: units, text: '$\sigma''$ ביחידות $\text{C/m}^3\cdot\text{m} = \text{C/m}^2$, ו-$\sigma''/\varepsilon_0$ ביחידות $\text{N/C}$.' }
+          - { kind: substitution, text: '$\sigma'' = -2\cdot2.0\cdot10^{-6}\cdot0.010 = -4.0\cdot10^{-8}\,\text{C/m}^2$. בין הלוח למשטח: $E_x = \dfrac{2\rho d}{\varepsilon_0} = 4520\,\text{N/C}$.' }
+          - { kind: result, text: '$E_x = 0$ משמאל ללוח ומימין למשטח, $\rho(x + d)/\varepsilon_0$ בתוך הלוח, ו-$2\rho d/\varepsilon_0 = 4520\,\text{N/C}$ ימינה בין הלוח למשטח; הקפיצה ב-$x = 2d$ היא $\sigma''/\varepsilon_0$.' }
+        rubric:
+          - text: 'כתבתי את השדה של המשטח בכל צד, עם הכיוון שלו אל המשטח השלילי, וחיברתי לשדה של הלוח.'
+          - text: 'קיבלתי שדה אפס בשני האזורים החיצוניים, $\rho(x + d)/\varepsilon_0$ בלוח ו-$2\rho d/\varepsilon_0$ בין הלוח למשטח.'
+          - text: 'הראיתי שהקפיצה ב-$x = 2d$ היא $\sigma''/\varepsilon_0$, ושהשדה רציף ב-$x = \pm d$.'
+          - text: 'בדקתי את הגבול $d \to 0$ (שני לוחות במטענים מנוגדים) ואת היחידות, וחישבתי $4520\,\text{N/C}$.'
+
+  # ------------------------------------------------------------ 4: a uniformly charged cylinder, from its field
+  - id: Q-2-bagrut-4
+    type: bagrut
+    title: גליל טעון, מתוך השדה שלו
+    prompt: >-
+      בתוך גליל ארוך מאוד ברדיוס $R = 5.0\,\text{cm}$, שהציר שלו הוא ציר $z$, השדה החשמלי הוא
+      $\vec E = b\left(x,\; y,\; 0\right)$, עם $b = 5.0\cdot10^5\,\text{N/(C}\cdot\text{m)}$. מחוץ לגליל השדה הוא
+      $$\vec E = \frac{bR^2}{x^2 + y^2}\left(x,\; y,\; 0\right)$$
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        level: basic
+        objectives: [OBJ-2.1-1]
+        prompt: >-
+          מה השטף החשמלי דרך הריבוע שבמישור $x = 2.0\,\text{cm}$, בתחום $|y| \le 2.0\,\text{cm}$ ו-$0 \le z \le 4.0\,\text{cm}$,
+          עם נורמל $+\hat x$? (הריבוע כולו בתוך הגליל.)
+        answer: 16
+        unit: N·m²/C
+        correctFeedback: >-
+          נכון. על הריבוע $\vec E\cdot\hat x = E_x = bx = b\cdot0.020\,\text{m}$, קבוע, אף שהשדה עצמו משתנה בגודל ובכיוון.
+          לכן $\Phi = bx\cdot A = 5.0\cdot10^5\cdot0.020\cdot0.040^2 = 16.0\,\text{N}\cdot\text{m}^2/\text{C}$.
+        wrongFeedback: 'רק הרכיב $E_x$ חוצה את הריבוע. מה $E_x$ במישור $x = 2.0\,\text{cm}$?'
+        commonWrong:
+          - value: 22.6
+            feedback: >-
+              כפלתם את **גודל** השדה בפינה, $b\sqrt{x^2 + y^2}$, בשטח. דרך הריבוע עובר רק הרכיב הניצב לו, $E_x = bx$,
+              שקבוע על כל הריבוע. הרכיב $E_y$ מקביל לריבוע.
+            misconception: MC-2-flux-ignores-angle
+          - value: 8
+            feedback: 'לקחתם רק את חצי הריבוע שבו $y \gt 0$. הריבוע משתרע מ-$y = -2.0$ עד $2.0\,\text{cm}$, ושם $E_x$ אותו דבר.'
+        hints:
+          - 'האם $E_x$ תלוי ב-$y$ או ב-$z$?'
+
+      - label: ב
+        type: numeric
+        points: 4
+        level: mid
+        objectives: [OBJ-2.5-1, OBJ-2.6-1]
+        prompt: מה צפיפות המטען הנפחית $\rho$ בתוך הגליל?
+        answer: 8.85e-6
+        unit: C/m³
+        correctFeedback: >-
+          נכון. $\nabla\cdot\vec E = b + b + 0 = 2b$, ולכן $\rho = 2\varepsilon_0b = 2\cdot8.85\cdot10^{-12}\cdot5.0\cdot10^5 = 8.85\cdot10^{-6}\,\text{C/m}^3$,
+          אחידה. זה השדה בתוך גליל טעון אחיד, $E = \rho s/(2\varepsilon_0)$, כאשר $s$ המרחק מהציר.
+        wrongFeedback: 'חוק גאוס הדיפרנציאלי: $\rho = \varepsilon_0\nabla\cdot\vec E$. כמה רכיבים של השדה תלויים בקואורדינטה שלהם?'
+        commonWrong:
+          - value: 4.43e-6
+            feedback: 'זה $\varepsilon_0b$: לקחתם רק את $\partial E_x/\partial x$. גם $\partial E_y/\partial y = b$.'
+          - value: 1.33e-5
+            feedback: 'זה $3\varepsilon_0b$: הוספתם תרומה של רכיב $z$. אבל $E_z = 0$, והדיברגנץ $2b$.'
+        hints:
+          - '$\nabla\cdot\vec E = \partial E_x/\partial x + \partial E_y/\partial y + \partial E_z/\partial z$.'
+
+      - label: ג
+        type: open
+        points: 8
+        level: bagrut
+        objectives: [OBJ-2.5-2]
+        prompt: >-
+          (1) חשבו את השטף דרך הקובייה $0 \le x, y, z \le c$, עם $c = 2.0\,\text{cm}$ (כולה בתוך הגליל), בשתי דרכים: במשפט
+          הדיברגנץ, וישירות דרך שש הפאות.
+
+          (2) בדקו את התוצאה בגבול $c \to 0$ ובדקו יחידות.
+
+          (3) חשבו את השטף ואת המטען שבתוך הקובייה.
+        hints:
+          - 'בפאות $x = 0$ ו-$y = 0$ השדה הניצב אפס. ובפאות $z$?'
+        solution:
+          - { kind: law, text: 'משפט הדיברגנץ, $\oint\vec E\cdot d\vec A = \int_V\nabla\cdot\vec E\,dV$, עם נורמל חיצוני; וחוק גאוס, $Q_{\text{enc}} = \varepsilon_0\Phi$.' }
+          - { kind: manipulation, text: 'במשפט: $\nabla\cdot\vec E = 2b$, קבוע, ולכן $\Phi = 2bc^3$. ישירות: בפאה $x = c$, $E_x = bc$ והשטף $bc\cdot c^2 = bc^3$; בפאה $y = c$ אותו דבר, $bc^3$; בפאות $x = 0$ ו-$y = 0$ הרכיב הניצב אפס; בפאות $z$ אין רכיב $z$. סך הכול $2bc^3$, כמו במשפט.' }
+          - { kind: limit, text: 'כש-$c \to 0$: $\Phi/c^3 = 2b$ לכל $c$, והוא שווה לדיברגנץ בנקודה, כמו שההגדרה של הדיברגנץ כשטף ליחידת נפח דורשת. (כאן הדיברגנץ קבוע, ולכן היחס מדויק בכל גודל.)' }
+          - { kind: units, text: '$bc^3$ ביחידות $\text{N/(C}\cdot\text{m)}\cdot\text{m}^3 = \text{N}\cdot\text{m}^2/\text{C}$.' }
+          - { kind: substitution, text: '$\Phi = 2\cdot5.0\cdot10^5\cdot0.020^3 = 8.00\,\text{N}\cdot\text{m}^2/\text{C}$, ו-$Q_{\text{enc}} = \varepsilon_0\Phi = 7.08\cdot10^{-11}\,\text{C}$, שהוא $\rho c^3$.' }
+          - { kind: result, text: '$\Phi = 2bc^3 = 8.00\,\text{N}\cdot\text{m}^2/\text{C}$ בשתי הדרכים, והמטען בקובייה $7.08\cdot10^{-11}\,\text{C}$.' }
+        rubric:
+          - text: 'חישבתי $\Phi = 2bc^3$ במשפט הדיברגנץ.'
+          - text: 'עברתי על שש הפאות וקיבלתי $bc^3$ בכל אחת מהפאות $x = c$ ו-$y = c$ ואפס בשאר.'
+          - text: 'בדקתי ש-$\Phi/c^3$ שווה לדיברגנץ, ובדקתי יחידות.'
+          - text: 'חישבתי $\Phi \approx 8.00\,\text{N}\cdot\text{m}^2/\text{C}$ ומטען $7.08\cdot10^{-11}\,\text{C}$.'
+
+      - label: ד
+        type: open
+        points: 9
+        level: bagrut
+        objectives: [OBJ-2.5-1, OBJ-2.2-2, OBJ-2.3-2]
+        prompt: >-
+          (1) הראו שמחוץ לגליל $\nabla\cdot\vec E = 0$.
+
+          (2) בעזרת חוק גאוס על גליל קואקסיאלי ברדיוס $s \gt R$ ובאורך $h$, מצאו את המטען ליחידת אורך $\lambda$ של הגליל
+          הטעון, והשוו ל-$\rho\pi R^2$ מחלק ב. בדקו את השדה ב-$s = R$ ובגבול $R \to 0$ כש-$\lambda$ קבוע, ובדקו יחידות.
+
+          (3) חשבו את $\lambda$ ואת גודל השדה במרחק $s = 10\,\text{cm}$ מהציר.
+        hints:
+          - '$\dfrac{\partial}{\partial x}\left(\dfrac{x}{x^2 + y^2}\right) = \dfrac{y^2 - x^2}{\left(x^2 + y^2\right)^2}$.'
+          - 'מחוץ לגליל גודל השדה הוא $bR^2/s$, כאשר $s = \sqrt{x^2 + y^2}$, והוא ניצב לדופן של גליל קואקסיאלי.'
+        solution:
+          - { kind: law, text: 'חוק גאוס הדיפרנציאלי מחוץ לגליל, וחוק גאוס האינטגרלי על גליל קואקסיאלי, שעליו השדה רדיאלי מהציר וקבוע, ודרך המכסים אין שטף.' }
+          - { kind: manipulation, text: '$\dfrac{\partial}{\partial x}\left(\dfrac{bR^2x}{x^2 + y^2}\right) = bR^2\dfrac{y^2 - x^2}{\left(x^2 + y^2\right)^2}$, ו-$\dfrac{\partial}{\partial y}\left(\dfrac{bR^2y}{x^2 + y^2}\right) = bR^2\dfrac{x^2 - y^2}{\left(x^2 + y^2\right)^2}$. הסכום אפס: אין מטען מחוץ לגליל.' }
+          - { kind: manipulation, text: 'על הגליל הקואקסיאלי: $\Phi = \dfrac{bR^2}{s}\cdot2\pi sh = 2\pi bR^2h$, לא תלוי ב-$s$, כמו שצריך כשאין מטען בין $R$ ל-$s$. מחוק גאוס $\lambda h = \varepsilon_0\Phi$, ולכן $\lambda = 2\pi\varepsilon_0bR^2$. ומחלק ב: $\rho\pi R^2 = 2\varepsilon_0b\cdot\pi R^2$, אותו דבר.' }
+          - { kind: limit, text: 'ב-$s = R$: מבחוץ $bR^2/R = bR$, ומבפנים $bR$: השדה רציף, כי על פני הגליל אין מטען משטחי. כש-$R \to 0$ עם $\lambda$ קבוע: $E = \dfrac{bR^2}{s} = \dfrac{\lambda}{2\pi\varepsilon_0s}$, השדה של קו טעון.' }
+          - { kind: units, text: '$\varepsilon_0bR^2$ ביחידות $\text{C}^2/(\text{N}\cdot\text{m}^2)\cdot\text{N/(C}\cdot\text{m)}\cdot\text{m}^2 = \text{C/m}$, מטען ליחידת אורך.' }
+          - { kind: substitution, text: '$\lambda = 2\pi\cdot8.85\cdot10^{-12}\cdot5.0\cdot10^5\cdot0.050^2 = 6.95\cdot10^{-8}\,\text{C/m}$. ב-$s = 0.10\,\text{m}$: $E = \dfrac{5.0\cdot10^5\cdot0.050^2}{0.10} = 1.25\cdot10^4\,\text{N/C}$, וזה גם $2k\lambda/s$.' }
+          - { kind: result, text: 'מחוץ לגליל $\nabla\cdot\vec E = 0$, ו-$\lambda = 2\pi\varepsilon_0bR^2 = \rho\pi R^2 = 6.95\cdot10^{-8}\,\text{C/m}$; ב-$10\,\text{cm}$ מהציר $E = 1.25\cdot10^4\,\text{N/C}$, רדיאלי החוצה.' }
+        rubric:
+          - text: 'גזרתי את שני הרכיבים והראיתי שהדיברגנץ מחוץ לגליל אפס.'
+          - text: 'מצאתי שהשטף דרך גליל קואקסיאלי הוא $2\pi bR^2h$ לכל $s$, וקיבלתי $\lambda = 2\pi\varepsilon_0bR^2 = \rho\pi R^2$.'
+          - text: 'בדקתי רציפות ב-$s = R$, את הגבול של קו טעון ואת היחידות.'
+          - text: 'חישבתי $\lambda \approx 6.95\cdot10^{-8}\,\text{C/m}$ ו-$E \approx 1.25\cdot10^4\,\text{N/C}$.'

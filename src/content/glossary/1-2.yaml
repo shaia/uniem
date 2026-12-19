@@ -1,0 +1,8 @@
+# Terms first defined in lesson 1.2. One spelling per concept, course-wide.
+
+- id: superposition-principle
+  term: עיקרון הסופרפוזיציה
+  en: superposition principle
+  symbol: '\vec F = \sum_i \vec F_i'
+  definition: הכוח השקול על מטען ממערכת של מטענים הוא הסכום הווקטורי של הכוחות שכל אחד מהם מפעיל עליו לבדו, כאילו האחרים אינם. אותו עיקרון חל על השדה החשמלי ועל הפוטנציאל.
+  lesson: '1.2'

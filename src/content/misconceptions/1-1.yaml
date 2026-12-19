@@ -1,0 +1,20 @@
+# Misconceptions first detected in lesson 1.1. Each is detected by at least one distractor (its
+# `misconception:` tag) and has a remedy: the lesson that refutes it. No anchors until the lesson is written.
+
+- id: MC-1-larger-charge-larger-force
+  title: המטען הגדול מפעיל כוח גדול יותר
+  belief: בין מטען גדול למטען קטן, המטען הגדול מפעיל על הקטן כוח גדול יותר מזה שהקטן מפעיל עליו.
+  truth: בחוק קולון שני המטענים מופיעים במכפלה סימטרית, ולכן שני הכוחות שווים בגודלם והפוכים בכיוונם, כמו כל זוג פעולה ותגובה.
+  remedy: { lesson: '1.1', label: 'שיעור 1.1: חוק קולון והחוק השלישי' }
+
+- id: MC-1-force-inverse-r
+  title: הכוח החשמלי יורד כמו אחד חלקי המרחק
+  belief: כשהמרחק בין שני מטענים גדל פי 2, הכוח ביניהם קטן פי 2.
+  truth: הכוח בחוק קולון יורד כמו אחד חלקי ריבוע המרחק. מרחק פי 2 מקטין את הכוח פי 4, ומרחק פי 3 מקטין אותו פי 9.
+  remedy: { lesson: '1.1', label: 'שיעור 1.1: התלות של הכוח במרחק' }
+
+- id: MC-1-k-eps0-independent
+  title: k ו־ε₀ הם שני קבועים בלתי תלויים
+  belief: קבוע קולון והמקדם החשמלי של הריק הם שני קבועי טבע נפרדים, וכל אחד נמדד בניסוי משלו.
+  truth: זה קבוע אחד בשתי צורות כתיבה, k = 1/(4πε₀). ה־4π נכתב בחוק קולון כדי שמשוואות השדה ייכתבו עם ε₀ לבדו, והערך עצמו תלוי בבחירת יחידת המטען.
+  remedy: { lesson: '1.1', label: 'שיעור 1.1: מאין באים k ו־ε₀' }

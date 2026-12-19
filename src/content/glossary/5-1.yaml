@@ -1,0 +1,26 @@
+# Terms first defined in lesson 5.1. One spelling per concept, course-wide; `reject` lists spellings that
+# must not appear in course text (lint-content enforces it).
+
+- id: conductor
+  term: מוליך
+  en: conductor
+  definition: חומר שיש בו מטענים חופשיים, בדרך כלל אלקטרונים, שנעים בתגובה לכל שדה חשמלי שפועל עליהם. במתכת יש בערך אלקטרון חופשי אחד לכל אטום.
+  lesson: '5.1'
+
+- id: electrostatic-equilibrium
+  term: שיווי משקל אלקטרוסטטי
+  en: electrostatic equilibrium
+  definition: המצב שאליו מגיע מוליך כשהמטענים החופשיים בו הפסיקו לנוע. בשיווי משקל השדה בחומר של המוליך אפס, המוליך כולו שווה פוטנציאל, המטען העודף יושב על פני השטח, והשדה ממש מחוץ למוליך ניצב לפני השטח.
+  lesson: '5.1'
+
+- id: induced-charge
+  term: מטען מושרה
+  en: induced charge
+  definition: מטען שמופיע על פני מוליך בגלל מטענים אחרים בסביבה, בלי שהעבירו אליו מטען במגע. במוליך מבודד המטען המושרה הכולל אפס, והוא רק מופרד; במוליך מוארק הוא מגיע מהאדמה.
+  lesson: '5.1'
+
+- id: grounded
+  term: מוארק
+  en: grounded
+  definition: מוליך שמחובר לאדמה, מאגר מטען גדול מאוד שהפוטנציאל שלו נבחר אפס. ההארקה קובעת את הפוטנציאל של המוליך, אפס, ומטען זורם מהאדמה או אליה כמה שצריך כדי לקיים זאת. מוליך מוארק אינו בהכרח נייטרלי.
+  lesson: '5.1'

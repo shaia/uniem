@@ -1,0 +1,18 @@
+# Terms first defined in lesson 2.5. One spelling per concept, course-wide; `reject` lists spellings that must not
+# appear in course text (lint-content enforces it).
+
+- id: divergence
+  term: דיברגנץ
+  en: divergence
+  symbol: '\nabla\cdot\vec F = \dfrac{\partial F_x}{\partial x} + \dfrac{\partial F_y}{\partial y} + \dfrac{\partial F_z}{\partial z}'
+  definition: סקלר שמתאים לכל נקודה של שדה וקטורי את השטף נטו שיוצא מנפח קטן סביבה, חלקי הנפח, בגבול שהנפח שואף לאפס. חיובי כשיוצא יותר ממה שנכנס (מקור), שלילי כשנכנס יותר (בור), ואפס כשהשדה רק עובר. בקואורדינטות קרטזיות הוא סכום הנגזרות של כל רכיב לפי הציר שלו.
+  reject: [דיוורגנץ, דיברגנס]
+  lesson: '2.5'
+
+- id: divergence-theorem
+  term: משפט הדיברגנץ
+  en: divergence theorem
+  symbol: '\oint_S \vec F\cdot d\vec A = \int_V \nabla\cdot\vec F\,dV'
+  definition: השטף של שדה וקטורי דרך משטח סגור S, עם נורמל חיצוני, שווה לאינטגרל של הדיברגנץ שלו על הנפח V שהמשטח סוגר. הוא תקף כשהשדה גזיר בכל הנפח. נקרא גם משפט גאוס (במתמטיקה).
+  reject: [משפט הדיוורגנץ]
+  lesson: '2.5'

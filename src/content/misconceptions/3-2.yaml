@@ -1,0 +1,14 @@
+# Misconceptions first detected in lesson 3.2. Each is detected by at least one distractor (its `misconception:`
+# tag) and has a remedy: the lesson that refutes it. Anchors are added once the lesson is written.
+
+- id: MC-3-curl-means-curved-lines
+  title: רוטור פירושו קווי שדה מעוקלים
+  belief: לשדה שקוויו מתעקלים או סוגרים מעגל יש רוטור, ולשדה שקוויו ישרים אין רוטור.
+  truth: הרוטור בנקודה הוא הסירקולציה ליחידת שטח סביב לולאה קטנה שם. לשדה by x̂, שקוויו ישרים, יש רוטור, ולשדה κφ̂/s, שקוויו מעגלים, הרוטור אפס מחוץ לציר.
+  remedy: { lesson: '3.2', label: 'שיעור 3.2: הרוטור כסירקולציה ליחידת שטח' }
+
+- id: MC-3-curl-zero-on-path-enough
+  title: מספיק שהרוטור אפס על המסלול
+  belief: אם הרוטור אפס בכל נקודה של מסלול סגור, הסירקולציה סביבו אפס.
+  truth: משפט סטוקס משווה את הסירקולציה לשטף של הרוטור דרך משטח שהמסלול חוסם. אם כל משטח כזה עובר דרך מקום שבו השדה לא מוגדר או שהרוטור בו שונה מאפס, כמו ציר של תיל, הסירקולציה יכולה להיות שונה מאפס.
+  remedy: { lesson: '3.2', label: 'שיעור 3.2: מתי אפשר להסיק ממשפט סטוקס' }

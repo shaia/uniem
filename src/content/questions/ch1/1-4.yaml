@@ -1,0 +1,318 @@
+# Lesson 1.4 question bank: the comprehension ladder of "התפלגויות מטען רציפות".
+# Every objective has ≥ 3 questions, one of them qualitative, and the lesson climbs basic → mid → bagrut
+# (exam level). Strings may hold $inline$ / $$display$$ TeX; never use "…" for TeX in YAML.
+#
+# Every number was computed with src/physics/constants.ts (K = 8.99e9, EPS0 = 1/(4πK)) in .scratch/ch1/1-4.ts
+# (riemann for the total charges; ringAxisField, rodAxisField, rodField, discAxisField, discAxisFieldByRings):
+#   rod-linear: λ = λ₀x/L, λ₀ = 4.0 μC/m, L = 0.50 m: Q = λ₀L/2 = 1.00 μC (uniform λ₀: 2.00; λ₀L²/2: 0.500);
+#   disc-r: σ = σ₀r/R, σ₀ = 2.0 μC/m², R = 0.10 m: Q = 2πσ₀R²/3 = 41.9 nC (uniform: 62.8; no 2π: 6.67;
+#     σ₀/2 over the area: 31.4; dA = dr: 100);
+#   ball-rho: ρ = ρ₀(1 − r/R), ρ₀ = 3.0 μC/m³, R = 0.20 m: Q = πρ₀R³/3 = 25.1 nC (uniform: 101; ρ₀/2 over the
+#     volume: 50.3; dV = dr: 300);
+#   ring-axis: Q = 5.0 nC, R = 4.0 cm, z = 3.0 cm: E = kQz/(z²+R²)^{3/2} = 1.08e4 N/C (magnitudes kQ/(z²+R²):
+#     1.80e4; point kQ/z²: 4.99e4; R/r for z/r: 1.44e4);
+#   rod-axis: L = 0.20 m, Q = 4.0 nC, 10 cm from the near end: E = kQ/(d(d+L)) = 1.20e3 N/C (point at the centre:
+#     899; at the near end: 3.60e3; at the far end: 400);
+#   disc-number: σ = 2.0 μC/m², R = 10 cm, z = 4.0 cm: E = σ/(2ε₀)(1 − z/√(z²+R²)) = 7.10e4 N/C (100 rings:
+#     same; plane σ/2ε₀: 1.13e5; σ/ε₀: 2.26e5; point kσπR²/z²: 3.53e5; without "1 −": 4.20e4);
+#   rod bisector: rodBisectorField / (2kλ/r) → 1 at r = L/1000, / (kλL/r²) → 1 at r = 1000L.
+
+chapter: 1
+questions:
+  # ---------------------------------------------------------------- OBJ-1.4-1 densities and total charge
+  - id: Q-1.4-which-density
+    type: mc
+    objectives: [OBJ-1.4-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      על הפנים של דסקה דקה מפלסטיק מפוזר מטען. העובי של הדסקה זניח לעומת הרדיוס שלה. באיזו צפיפות מטען נכון לתאר את
+      המטען, ובאילו יחידות?
+    choices:
+      - text: צפיפות מטען משטחית $\sigma$, ביחידות $\text{C/m}^2$.
+        correct: true
+        feedback: >-
+          נכון. המטען מפוזר על משטח, ולכן מתארים אותו כמטען ליחידת שטח, $\sigma = dq/dA$. המטען הכולל הוא
+          $Q = \int\sigma\,dA$.
+      - text: צפיפות מטען קווית $\lambda$, ביחידות $\text{C/m}$.
+        feedback: 'צפיפות קווית מתארת מטען על קו, כמו מוט דק או טבעת דקה. כאן המטען פרוש על שטח דו־ממדי.'
+      - text: צפיפות מטען נפחית $\rho$, ביחידות $\text{C/m}^3$.
+        feedback: >-
+          לדסקה יש נפח, אבל העובי שלה זניח והמטען יושב על הפנים. צפיפות נפחית בשכבה דקה מאוד הייתה עצומה, ומה שמשנה
+          הוא המטען ליחידת שטח.
+      - text: מספיק המטען הכולל $Q$, ביחידות $\text{C}$, כי מטען הוא תמיד מספר אחד.
+        feedback: >-
+          המטען הכולל מספיק כדי לתאר את השדה רחוק מאוד. קרוב לדסקה השדה תלוי באיך המטען מפוזר, ולכן צריך את הצפיפות.
+        misconception: MC-1-distribution-as-point
+    hints:
+      - 'כמה ממדים יש למקום שבו יושב המטען?'
+
+  - id: Q-1.4-rod-linear
+    type: numeric
+    objectives: [OBJ-1.4-1]
+    level: basic
+    prompt: >-
+      מוט דק באורך $L = 0.50\,\text{m}$ מונח על ציר $x$, מ-$x = 0$ עד $x = L$. צפיפות המטען הקווית שלו גדלה לאורכו,
+      $\lambda(x) = \lambda_0\dfrac{x}{L}$, עם $\lambda_0 = 4.0\,\mu\text{C/m}$. מה המטען הכולל על המוט, ב-$\mu\text{C}$?
+    answer: 1.00
+    unit: μC
+    correctFeedback: >-
+      נכון. $Q = \displaystyle\int_0^L\lambda(x)\,dx = \frac{\lambda_0}{L}\cdot\frac{L^2}{2} = \frac{\lambda_0L}{2} = \frac{4.0\cdot0.50}{2} = 1.00\,\mu\text{C}$.
+      זה חצי ממה שהיה על מוט אחיד בצפיפות $\lambda_0$, כי הצפיפות הממוצעת היא $\lambda_0/2$.
+    wrongFeedback: 'המטען על קטע קטן $dx$ הוא $dq = \lambda(x)\,dx$. סכמו באינטגרל מ-0 עד $L$.'
+    commonWrong:
+      - value: 2.00
+        feedback: 'זה $\lambda_0L$, כאילו כל המוט בצפיפות המרבית. הצפיפות עולה מ-0 ל-$\lambda_0$, ולכן צריך אינטגרל.'
+      - value: 0.500
+        feedback: >-
+          זה $\lambda_0L^2/2$, בלי החלוקה ב-$L$ שבתוך $\lambda(x)$. בדקו יחידות: $\mu\text{C/m}\cdot\text{m}^2$ הוא לא מטען.
+    hints:
+      - '$\displaystyle\int_0^L x\,dx = \frac{L^2}{2}$.'
+
+  - id: Q-1.4-disc-r
+    type: numeric
+    objectives: [OBJ-1.4-1]
+    level: mid
+    prompt: >-
+      דסקה דקה ברדיוס $R = 10\,\text{cm}$ טעונה בצפיפות משטחית שגדלה עם המרחק מהמרכז, $\sigma(r) = \sigma_0\dfrac{r}{R}$,
+      עם $\sigma_0 = 2.0\,\mu\text{C/m}^2$. מה המטען הכולל על הדסקה, ב-$\text{nC}$?
+    answer: 41.9
+    unit: nC
+    correctFeedback: >-
+      נכון. חותכים את הדסקה לטבעות דקות ברדיוס $r$ וברוחב $dr$, עם שטח $dA = 2\pi r\,dr$:
+      $Q = \displaystyle\int_0^R\sigma_0\frac{r}{R}\,2\pi r\,dr = \frac{2\pi\sigma_0}{R}\cdot\frac{R^3}{3} = \frac{2\pi\sigma_0R^2}{3} = 4.19\cdot10^{-8}\,\text{C} = 41.9\,\text{nC}$.
+    wrongFeedback: >-
+      $\sigma$ תלויה ב-$r$, ולכן מחלקים את הדסקה לטבעות שעל כל אחת מהן $\sigma$ קבועה. מה השטח של טבעת ברדיוס $r$
+      וברוחב $dr$?
+    commonWrong:
+      - value: 62.8
+        feedback: 'זה $\sigma_0\pi R^2$, כאילו כל הדסקה בצפיפות המרבית. הצפיפות קטנה ככל שמתקרבים למרכז.'
+      - value: 31.4
+        feedback: >-
+          לקחתם את הממוצע של $\sigma$ על פני הרדיוס, $\sigma_0/2$, כפול השטח. אבל רוב השטח נמצא בטבעות החיצוניות, שם
+          $\sigma$ גדולה, ולכן הממוצע על פני **השטח** הוא $2\sigma_0/3$.
+      - value: 6.67
+        feedback: 'שכחתם את $2\pi$ באלמנט השטח: $dA = 2\pi r\,dr$, ההיקף של הטבעת כפול הרוחב שלה.'
+      - value: 100
+        feedback: 'לקחתם $dA = dr$. אלמנט שטח של טבעת הוא $2\pi r\,dr$, ובדקו יחידות: $\int\sigma\,dr$ ביחידות $\text{C/m}$.'
+    hints:
+      - 'אלמנט השטח של טבעת דקה הוא $dA = 2\pi r\,dr$.'
+
+  - id: Q-1.4-ball-rho
+    type: numeric
+    objectives: [OBJ-1.4-1]
+    level: bagrut
+    prompt: >-
+      כדור ברדיוס $R = 20\,\text{cm}$ טעון בצפיפות נפחית שיורדת מהמרכז לשפה, $\rho(r) = \rho_0\left(1 - \dfrac{r}{R}\right)$,
+      עם $\rho_0 = 3.0\,\mu\text{C/m}^3$. מה המטען הכולל של הכדור, ב-$\text{nC}$?
+    answer: 25.1
+    unit: nC
+    correctFeedback: >-
+      נכון. חותכים את הכדור לקליפות דקות, $dV = 4\pi r^2\,dr$:
+      $$Q = 4\pi\rho_0\int_0^R\left(r^2 - \frac{r^3}{R}\right)dr = 4\pi\rho_0R^3\left(\frac13 - \frac14\right) = \frac{\pi\rho_0R^3}{3} = 25.1\,\text{nC}$$
+      **בדיקת גבולות ויחידות:** $\rho_0R^3$ ביחידות $\text{C}$. התוצאה רבע ממה שהיה בכדור אחיד בצפיפות $\rho_0$,
+      $\tfrac43\pi R^3\rho_0$: הצפיפות גבוהה רק ליד המרכז, ושם יש מעט נפח.
+    wrongFeedback: >-
+      חלקו את הכדור לקליפות כדוריות ברדיוס $r$ ובעובי $dr$, שעל כל אחת $\rho$ קבועה. מה הנפח של קליפה כזו?
+    commonWrong:
+      - value: 101
+        feedback: 'זה $\tfrac43\pi R^3\rho_0$, כאילו הצפיפות $\rho_0$ בכל הכדור. היא יורדת לאפס בשפה.'
+      - value: 50.3
+        feedback: >-
+          לקחתם את הממוצע של $\rho$ על פני הרדיוס, $\rho_0/2$, כפול הנפח. אבל רוב הנפח נמצא קרוב לשפה, שם הצפיפות
+          קטנה, ולכן הממוצע על פני **הנפח** הוא רק $\rho_0/4$.
+      - value: 300
+        feedback: 'לקחתם $dV = dr$. נפח של קליפה דקה הוא $4\pi r^2\,dr$, ובדקו יחידות: $\int\rho\,dr$ ביחידות $\text{C/m}^2$.'
+    hints:
+      - '$dV = 4\pi r^2\,dr$.'
+      - 'לפני שמציבים: האם התשובה צריכה להיות גדולה או קטנה מ-$\tfrac43\pi R^3\rho_0$?'
+
+  # ---------------------------------------------------------------- OBJ-1.4-2 rod, ring and disc by integration
+  - id: Q-1.4-ring-center
+    type: mc
+    objectives: [OBJ-1.4-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      טבעת דקה ברדיוס $R$ טעונה במטען $Q > 0$ שמפוזר עליה באופן אחיד. מה השדה החשמלי במרכז הטבעת?
+    choices:
+      - text: אפס.
+        correct: true
+        feedback: >-
+          נכון. לכל קטע קטן של הטבעת יש קטע מול קטע, במרחק זהה $R$ מהמרכז ובצד הנגדי. השדות של שני הקטעים שווים בגודלם
+          ומנוגדים בכיוונם, ולכן הם מתבטלים בזוגות.
+      - text: $kQ/R^2$, כי כל המטען נמצא במרחק $R$ מהמרכז.
+        feedback: >-
+          כל קטע אכן במרחק $R$, אבל השדות של הקטעים מכוונים לכיוונים שונים. סכום של וקטורים אינו סכום הגדלים שלהם.
+        misconception: MC-1-integrate-magnitudes
+      - text: השדה אינסופי, כי מטען נקודתי $Q$ במרכז יוצר שם שדה אינסופי.
+        feedback: >-
+          המטען לא נמצא במרכז: הוא על הטבעת, במרחק $R$. החלפה של התפלגות במטען נקודתי במרכזה נכונה רק רחוק ממנה.
+        misconception: MC-1-distribution-as-point
+      - text: $kQ/R^2$, מכוון לאורך ציר הטבעת.
+        feedback: >-
+          מה יקבע את הכיוון לאורך הציר, למעלה או למטה? הבעיה סימטרית לשיקוף במישור הטבעת, ולכן לשדה במרכז אין רכיב
+          לאורך הציר, וגם לא רכיב במישור.
+    hints:
+      - 'התאימו לכל קטע קטן של הטבעת את הקטע שמולו.'
+
+  - id: Q-1.4-ring-axis
+    type: numeric
+    objectives: [OBJ-1.4-2]
+    level: mid
+    prompt: >-
+      טבעת דקה ברדיוס $R = 4.0\,\text{cm}$ טעונה באופן אחיד במטען $Q = 5.0\,\text{nC}$. מה גודל השדה החשמלי על ציר
+      הטבעת, במרחק $z = 3.0\,\text{cm}$ ממרכזה? (השדה של טבעת על צירה הוא $E_z = \dfrac{kQz}{(z^2 + R^2)^{3/2}}$.)
+    answer: 1.08e4
+    unit: N/C
+    correctFeedback: >-
+      נכון. כל קטע $dq$ נמצא במרחק $\sqrt{z^2 + R^2} = 5.0\,\text{cm}$, והרכיבים של השדות בניצב לציר מתבטלים בזוגות.
+      נשאר הרכיב לאורך הציר, $dE\cdot\dfrac{z}{\sqrt{z^2 + R^2}}$, וסכום על כל הטבעת נותן
+      $E_z = \dfrac{8.99\cdot10^9\cdot5.0\cdot10^{-9}\cdot0.030}{(0.050)^3} = 1.08\cdot10^4\,\text{N/C}$.
+    wrongFeedback: 'הציבו בנוסחה במטרים. המכנה הוא $(z^2 + R^2)^{3/2}$, כלומר המרחק בשלישית.'
+    commonWrong:
+      - value: 1.80e4
+        feedback: >-
+          זה $kQ/(z^2 + R^2)$, סכום הגדלים של כל ה-$dE$. השדות של הקטעים מכוונים בזוויות שונות, ורק הרכיב לאורך הציר,
+          הגודל כפול $z/\sqrt{z^2 + R^2}$, שורד.
+        misconception: MC-1-integrate-magnitudes
+      - value: 4.99e4
+        feedback: >-
+          זה $kQ/z^2$, כאילו כל המטען במרכז הטבעת. זה נכון רק כש-$z \gg R$. כאן $z \lt R$, והמטען רחוק מהנקודה יותר
+          מ-$z$.
+        misconception: MC-1-distribution-as-point
+      - value: 1.44e4
+        feedback: 'לקחתם את הרכיב **בניצב** לציר, עם $R/\sqrt{z^2 + R^2}$. דווקא הרכיבים האלה מתבטלים בזוגות.'
+    hints:
+      - '$z^2 + R^2 = (0.050\,\text{m})^2$.'
+
+  - id: Q-1.4-rod-axis
+    type: numeric
+    objectives: [OBJ-1.4-2]
+    level: mid
+    prompt: >-
+      מוט דק באורך $L = 20\,\text{cm}$ טעון באופן אחיד במטען $Q = 4.0\,\text{nC}$. נקודה P נמצאת על ההמשך של ציר המוט,
+      במרחק $d = 10\,\text{cm}$ מהקצה הקרוב שלו. חשבו באינטגרל את גודל השדה ב-P.
+    answer: 1.20e3
+    unit: N/C
+    correctFeedback: >-
+      נכון. שימו את P בראשית ואת המוט מ-$x = d$ עד $x = d + L$, עם $\lambda = Q/L$. כל השדות לאורך הציר באותו כיוון:
+      $$E = \int_d^{d+L}\frac{k\lambda\,dx}{x^2} = k\lambda\left(\frac1d - \frac1{d + L}\right) = \frac{kQ}{d(d + L)} = \frac{8.99\cdot10^9\cdot4.0\cdot10^{-9}}{0.10\cdot0.30} = 1.20\cdot10^3\,\text{N/C}$$
+      **בדיקת גבולות:** כש-$d \gg L$, $E \to kQ/d^2$, מטען נקודתי.
+    wrongFeedback: >-
+      קטע $dx$ במרחק $x$ מ-P תורם $k\lambda\,dx/x^2$, וכל התרומות באותו כיוון. בצעו אינטגרל על אורך המוט.
+    commonWrong:
+      - value: 899
+        feedback: >-
+          שמתם את כל המטען במרכז המוט, במרחק $20\,\text{cm}$. הקטעים הקרובים תורמים הרבה יותר מהרחוקים, כי השדה
+          יורד כמו $1/x^2$, ולכן השדה גדול מזה של מטען נקודתי במרכז.
+        misconception: MC-1-distribution-as-point
+      - value: 3.60e3
+        feedback: 'שמתם את כל המטען בקצה הקרוב. רוב המוט רחוק יותר, ולכן זה חסם עליון ולא התשובה.'
+      - value: 400
+        feedback: 'שמתם את כל המטען בקצה הרחוק. זה חסם תחתון: רוב המוט קרוב יותר.'
+    hints:
+      - '$\displaystyle\int\frac{dx}{x^2} = -\frac1x$.'
+
+  - id: Q-1.4-rod-bisector-check
+    type: mc
+    objectives: [OBJ-1.4-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מוט דק באורך $L$ טעון באופן אחיד בצפיפות $\lambda$. סטודנטים חישבו את גודל השדה במרחק $r$ מאמצע המוט, על
+      האנך האמצעי שלו, וקיבלו ארבע תשובות שונות. איזו מהן עוברת את כל הבדיקות: יחידות, הגבול $r \gg L$ (המוט נראה
+      כמטען נקודתי $Q = \lambda L$) והגבול $r \ll L$ (המוט נראה כתיל אינסופי, שהשדה שלו $2k\lambda/r$)?
+    choices:
+      - text: $E = \dfrac{k\lambda L}{r\sqrt{r^2 + L^2/4}}$
+        correct: true
+        feedback: >-
+          נכון. כש-$r \gg L$ השורש הוא $r$, ו-$E \to k\lambda L/r^2 = kQ/r^2$. כש-$r \ll L$ השורש הוא $L/2$, ו-$E \to 2k\lambda/r$.
+          והיחידות: $k\lambda L/r^2$ הן יחידות של שדה.
+      - text: $E = \dfrac{k\lambda L}{r^2 + L^2/4}$
+        feedback: >-
+          רחוק זה עובד, אבל כש-$r \to 0$ הביטוי מתקרב לערך סופי, $4k\lambda/L$. קרוב לאמצע של מוט ארוך השדה חייב לגדול
+          כמו $2k\lambda/r$, כמו ליד תיל אינסופי.
+      - text: $E = \dfrac{2k\lambda}{r}$
+        feedback: >-
+          זה נכון רק קרוב למוט. רחוק, השדה חייב לרדת כמו $1/r^2$, כמו של מטען נקודתי, וביטוי שלא תלוי ב-$L$ לא יכול
+          לדעת שהמוט סופי.
+      - text: $E = \dfrac{k\lambda}{r\sqrt{r^2 + L^2/4}}$
+        feedback: >-
+          בדקו יחידות: $k\lambda/r^2$ הוא שדה חלקי אורך. חסר גורם של אורך במונה, וגם הגבול הרחוק לא נותן $kQ/r^2$.
+    hints:
+      - 'הציבו $r \gg L$ בכל ביטוי ובדקו אם יוצא $k\lambda L/r^2$. אחר כך $r \ll L$.'
+
+  - id: Q-1.4-disc-limit
+    type: twotier
+    objectives: [OBJ-1.4-2]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      השדה על ציר של דסקה ברדיוס $R$, הטעונה באופן אחיד בצפיפות $\sigma$, במרחק $z > 0$ ממרכזה, הוא
+      $$E_z = \frac{\sigma}{2\varepsilon_0}\left(1 - \frac{z}{\sqrt{z^2 + R^2}}\right)$$
+      למה מתקרב הביטוי כש-$z \gg R$?
+    choices:
+      - text: 'ל-$\dfrac{kQ}{z^2}$, עם $Q = \sigma\pi R^2$: השדה של מטען נקודתי.'
+        correct: true
+        feedback: >-
+          נכון. מרחוק הדסקה נראית כמטען נקודתי, והנוסחה מאשרת את זה: זו בדיקת הגבולות של החישוב כולו.
+      - text: 'ל-$\dfrac{\sigma}{2\varepsilon_0}$: השדה של מישור אינסופי.'
+        feedback: >-
+          זה הגבול ההפוך, $z \ll R$, כשהנקודה קרובה כל כך שהדסקה נראית כמו מישור אינסופי. רחוק מהדסקה השדה חייב לדעוך.
+      - text: לאפס, מהר יותר מ-$1/z^2$, כי שני האיברים בסוגריים מבטלים זה את זה.
+        feedback: >-
+          שני האיברים אכן כמעט מתבטלים, אבל ההפרש ביניהם הוא בדיוק מסדר $R^2/z^2$, ולכן השדה יורד כמו $1/z^2$. מה ששורד
+          צריך לחשב, לא לנחש.
+      - text: ל-$\dfrac{\sigma}{\varepsilon_0}$.
+        feedback: 'ערך קבוע שלא דועך עם $z$ לא יכול להיות השדה רחוק מגוף סופי. וגם בגבול הקרוב אין כאן פקטור 2.'
+    reasons:
+      - text: >-
+          $\dfrac{z}{\sqrt{z^2 + R^2}} = \left(1 + \dfrac{R^2}{z^2}\right)^{-1/2} \approx 1 - \dfrac{R^2}{2z^2}$, ולכן
+          $E_z \approx \dfrac{\sigma R^2}{4\varepsilon_0z^2} = \dfrac{k\,\sigma\pi R^2}{z^2}$.
+        correct: true
+        feedback: >-
+          זה הנימוק: פיתוח בינומי עד הסדר הראשון שלא מתבטל. כדאי לבדוק כך כל נוסחה של התפלגות רציפה.
+      - text: '$\dfrac{z}{\sqrt{z^2 + R^2}} \to 0$ כש-$z$ גדל, ולכן נשאר רק ה-1.'
+        feedback: 'המנה מתקרבת ל-1, לא לאפס: כש-$z \gg R$, $\sqrt{z^2 + R^2} \approx z$.'
+      - text: מרחוק כל התפלגות נראית כמטען נקודתי, ולכן אין צורך לבדוק את הנוסחה.
+        feedback: >-
+          זה מה שהנוסחה צריכה לקיים, ולכן זו בדיקה, לא הוכחה. נוסחה שגויה (למשל עם פקטור חסר) תיכשל בדיוק בבדיקה הזו.
+    hints:
+      - '$(1 + u)^{-1/2} \approx 1 - u/2$ כש-$u \ll 1$.'
+
+  - id: Q-1.4-disc-number
+    type: numeric
+    objectives: [OBJ-1.4-2]
+    level: bagrut
+    prompt: >-
+      דסקה ברדיוס $R = 10\,\text{cm}$ טעונה באופן אחיד בצפיפות $\sigma = 2.0\,\mu\text{C/m}^2$. בנו את השדה על ציר הדסקה
+      מטבעות דקות, ומצאו את גודלו במרחק $z = 4.0\,\text{cm}$ מהמרכז. ($\varepsilon_0 = 8.85\cdot10^{-12}\,\text{C}^2/(\text{N}\cdot\text{m}^2)$.)
+    answer: 7.10e4
+    unit: N/C
+    correctFeedback: >-
+      נכון. טבעת ברדיוס $r$ וברוחב $dr$ נושאת $dq = \sigma\,2\pi r\,dr$ ותורמת $dE_z = \dfrac{k\,dq\,z}{(z^2 + r^2)^{3/2}}$.
+      האינטגרל מ-0 עד $R$:
+      $$E_z = \frac{\sigma}{2\varepsilon_0}\left(1 - \frac{z}{\sqrt{z^2 + R^2}}\right) = 1.13\cdot10^5\cdot\left(1 - \frac{0.040}{0.108}\right) = 7.10\cdot10^4\,\text{N/C}$$
+      **בדיקת גבולות:** כש-$R \to \infty$ מתקבל $\sigma/(2\varepsilon_0)$ של מישור אינסופי, וכש-$z \gg R$ מתקבל
+      $k\sigma\pi R^2/z^2$ של מטען נקודתי. התוצאה כאן בין שני הגבולות, וקטנה משניהם.
+    wrongFeedback: >-
+      התחילו מהשדה של טבעת על צירה, $kqz/(z^2 + r^2)^{3/2}$, עם $dq = \sigma\,2\pi r\,dr$, ובצעו אינטגרל על $r$ מ-0
+      עד $R$. ההצבה $u = z^2 + r^2$ פותרת אותו.
+    commonWrong:
+      - value: 1.13e5
+        feedback: >-
+          זה $\sigma/(2\varepsilon_0)$, השדה של מישור אינסופי. הוא נכון רק כש-$z \ll R$; כאן $z = 0.4R$, והשפה של הדסקה
+          כבר מורגשת.
+      - value: 3.53e5
+        feedback: >-
+          זה $kQ/z^2$ עם $Q = \sigma\pi R^2$, כאילו כל המטען במרכז. קרוב לדסקה רוב המטען רחוק מ-P יותר מ-$z$ ובזווית,
+          ולכן השדה קטן בהרבה.
+        misconception: MC-1-distribution-as-point
+      - value: 2.26e5
+        feedback: 'זה $\sigma/\varepsilon_0$: חסר פקטור 2 במכנה. השדה של מישור טעון הוא $\sigma/(2\varepsilon_0)$, משני צדיו.'
+      - value: 4.20e4
+        feedback: 'זה רק האיבר השני בסוגריים, $\dfrac{\sigma}{2\varepsilon_0}\dfrac{z}{\sqrt{z^2 + R^2}}$. השדה הוא $\dfrac{\sigma}{2\varepsilon_0}$ **פחות** האיבר הזה.'
+    hints:
+      - 'השדה של טבעת על צירה: $\dfrac{kqz}{(z^2 + r^2)^{3/2}}$.'
+      - '$\displaystyle\int_0^R\frac{r\,dr}{(z^2 + r^2)^{3/2}} = \frac1z - \frac1{\sqrt{z^2 + R^2}}$.'

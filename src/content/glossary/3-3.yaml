@@ -1,0 +1,45 @@
+# Terms first defined in lesson 3.3. One spelling per concept, course-wide (the /question-bank term table).
+
+- id: electric-potential
+  term: פוטנציאל חשמלי
+  en: electric potential
+  symbol: 'V(P) = -\int_O^P\vec E\cdot d\vec l'
+  unit: V
+  definition: העבודה ליחידת מטען שכוח חיצוני עושה כדי להעביר מטען בוחן לאט מנקודת הייחוס O אל הנקודה P. היא לא תלויה במסלול כי השדה האלקטרוסטטי משמר. השדה הוא מינוס הגרדיאנט של הפוטנציאל, E = −∇V.
+  lesson: '3.3'
+
+- id: potential-difference
+  term: הפרש פוטנציאל
+  en: potential difference
+  symbol: 'V_B - V_A = -\int_A^B\vec E\cdot d\vec l'
+  unit: V
+  definition: ההפרש בין הפוטנציאל בשתי נקודות. הוא העבודה ליחידת מטען שכוח חיצוני עושה כדי להעביר מטען בוחן לאט מ-A ל-B, והוא לא תלוי בבחירת נקודת הייחוס.
+  lesson: '3.3'
+
+- id: voltage
+  term: מתח
+  en: voltage
+  symbol: 'V'
+  unit: V
+  definition: השם המעשי להפרש פוטנציאל בין שתי נקודות, למשל בין הדקי סוללה או בין לוחות. כשמדברים על מתח, אומרים תמיד בין אילו שתי נקודות.
+  lesson: '3.3'
+
+- id: equipotential
+  term: משטח שווה פוטנציאל
+  en: equipotential surface
+  definition: משטח שבכל נקודותיו הפוטנציאל שווה. השדה החשמלי ניצב לו בכל נקודה, ולכן השדה לא עושה עבודה על מטען שנע לאורכו. ככל שמשטחים סמוכים צפופים יותר, השדה חזק יותר.
+  lesson: '3.3'
+
+- id: reference-point
+  term: נקודת ייחוס
+  en: reference point
+  definition: הנקודה שבה בוחרים שהפוטנציאל אפס. בדרך כלל אינסוף, אלא אם ההתפלגות עצמה אינסופית, כמו תיל אינסופי, ואז בוחרים נקודה במרחק סופי. החלפתה מוסיפה קבוע לפוטנציאל ולא משנה הפרשי פוטנציאל או את השדה.
+  lesson: '3.3'
+
+- id: electron-volt
+  term: אלקטרון־וולט
+  en: electron volt
+  symbol: '\text{eV}'
+  unit: J
+  definition: האנרגיה שמטען יסודי מקבל כשהוא עובר הפרש פוטנציאל של וולט אחד, 1 eV = 1.6·10⁻¹⁹ J. יחידה נוחה לאנרגיות של חלקיקים בודדים.
+  lesson: '3.3'

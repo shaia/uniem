@@ -1,0 +1,276 @@
+# Lesson 5.7 question bank: the comprehension ladder of "אנרגיה וכוחות בקבל".
+# Every objective has ≥ 3 questions, one of them qualitative, and the lesson climbs basic → mid → bagrut (exam level).
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed with src/physics/constants.ts (K = 8.99e9, EPS0 = 1/(4πK)) by .scratch/ch5/lessons.ts
+# (section 5.7):
+#   10 µF at 50 V: U = CV²/2 = 12.5 mJ; wrong QV = 25 mJ, CV/2 = 0.25 mJ;
+#   plates A = 0.010 m², d = 2.0 mm, V = 200 V: E = 1.0e5 V/m, u = ε0E²/2 = 0.04426 J/m³ (wrong ε0E² = 0.08852),
+#   U = u·Ad = CV²/2 = 8.852e-7 J (both routes); Q = CV = 8.852 nC;
+#   spherical a = 4.0 cm, b = 6.0 cm, Q = 2.0 nC: U = Q²/2C = (kQ²/2)(1/a − 1/b) = 1.498e-7 J (both routes);
+#   wrong to infinity kQ²/2a = 4.495e-7, QV = 2.997e-7;
+#   A = 0.010 m², Q = 20 nC: F = Q²/(2ε0A) = 2.259e-3 N; wrong Q²/(ε0A) = 4.519e-3;
+#   A = 0.010 m², d = 2.0 mm, V = 200 V held: F = ε0AV²/(2d²) = 4.426e-4 N; wrong ε0AV²/d² = 8.852e-4, ε0AV²/2d = 8.852e-7;
+#   same capacitor charged to 200 V, disconnected, d → 4.0 mm: W = U_f − U_i = 0.8852 µJ = F·Δd (both routes);
+#   wrong V held fixed −0.4426 µJ, U_f or 2F·Δd 1.770 µJ.
+
+chapter: 5
+questions:
+  # ---------------------------------------------------------------- OBJ-5.7-1 stored energy = the integral of the field energy density
+  - id: Q-5.7-energy-value
+    type: numeric
+    objectives: [OBJ-5.7-1]
+    level: basic
+    prompt: >-
+      קבל של $10\,\mu\text{F}$ טעון ל-$50\,\text{V}$. כמה אנרגיה אגורה בו? רשמו ב-$\text{mJ}$.
+    answer: 12.5
+    unit: mJ
+    correctFeedback: 'נכון. $U = \tfrac12CV^2 = \tfrac12\cdot10\cdot10^{-6}\cdot50^2 = 1.25\cdot10^{-2}\,\text{J} = 12.5\,\text{mJ}$.'
+    wrongFeedback: 'האנרגיה האגורה בקבל היא $\tfrac12CV^2 = \tfrac12QV = Q^2/2C$.'
+    commonWrong:
+      - value: 25
+        feedback: >-
+          זה $QV$. בזמן הטעינה המתח גדל מאפס עד $V$, וכל מנה של מטען עוברת את המתח שיש באותו רגע, בממוצע $V/2$. לכן
+          $U = \tfrac12QV$.
+        misconception: MC-5-energy-qv
+      - value: 0.25
+        feedback: 'חישבתם $\tfrac12CV$, בלי הריבוע. בדקו יחידות: $\text{F}\cdot\text{V} = \text{C}$, מטען ולא אנרגיה.'
+    hints:
+      - '$\text{F}\cdot\text{V}^2 = \text{C}\cdot\text{V} = \text{J}$.'
+
+  - id: Q-5.7-why-half
+    type: mc
+    objectives: [OBJ-5.7-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      קבל טעון במטען $Q$ ונמצא במתח $V$. למה האנרגיה האגורה בו היא $\tfrac12QV$ ולא $QV$?
+    choices:
+      - text: 'בזמן הטעינה המתח גדל מאפס עד $V$, והעבודה להעביר כל מנה $dq$ היא $v(q)\,dq$. האינטגרל $\int_0^Q\frac qC\,dq$ נותן $\tfrac12QV$.'
+        correct: true
+        feedback: >-
+          נכון. המנה הראשונה עוברת כמעט בלי עבודה, והאחרונה עוברת את כל $V$. המתח עולה ליניארית במטען, ולכן הממוצע
+          הוא $V/2$.
+      - text: 'האנרגיה היא $QV$, אבל חצי ממנה הולך לחום בזמן הטעינה, ולכן נשאר $\tfrac12QV$.'
+        feedback: >-
+          חצי באמת הולך לחום כשטוענים מסוללה במתח קבוע, אבל זו אנרגיה שהסוללה נתנה, $QV$. האנרגיה **האגורה** היא
+          $\tfrac12QV$ בכל דרך טעינה, גם בטעינה איטית והפיכה שבה כמעט כלום לא הולך לחום.
+        misconception: MC-5-energy-qv
+      - text: 'כי שני הלוחות חולקים את האנרגיה, וכל לוח אוגר $\tfrac12QV$; אנחנו סופרים רק לוח אחד.'
+        feedback: 'האנרגיה לא שייכת ללוח זה או אחר; היא שייכת למערכת, ונמצאת בשדה שביניהם. הכול יחד הוא $\tfrac12QV$.'
+      - text: 'כי המטען על כל לוח הוא $Q/2$.'
+        feedback: 'המטען על כל לוח הוא $Q$, בגודלו. המקדם $\tfrac12$ בא מהמתח, שגדל בזמן הטעינה.'
+        misconception: MC-5-capacitor-net-charge
+    hints:
+      - 'כשעל הקבל כבר יש מטען $q$, מה המתח עליו, ומה העבודה להעביר עוד $dq$?'
+
+  - id: Q-5.7-energy-density
+    type: numeric
+    objectives: [OBJ-5.7-1]
+    level: mid
+    prompt: >-
+      קבל לוחות עם ריק בין הלוחות, בשטח $A = 0.010\,\text{m}^2$ ובמרווח $d = 2.0\,\text{mm}$, מחובר ל-$200\,\text{V}$. מה
+      צפיפות האנרגיה של השדה בין הלוחות?
+    answer: 0.0443
+    unit: J/m³
+    correctFeedback: >-
+      נכון. $E = V/d = 1.0\cdot10^5\,\text{V/m}$, ו-$u = \tfrac12\varepsilon_0E^2 = \tfrac12\cdot8.85\cdot10^{-12}\cdot10^{10} = 0.0443\,\text{J/m}^3$.
+      כפול הנפח $Ad = 2.0\cdot10^{-5}\,\text{m}^3$ זה $8.85\cdot10^{-7}\,\text{J}$, בדיוק $\tfrac12CV^2$: כל האנרגיה של הקבל היא
+      אנרגיה של השדה שבין הלוחות.
+    wrongFeedback: 'צפיפות האנרגיה של שדה חשמלי היא $\tfrac12\varepsilon_0E^2$, ובין הלוחות השדה אחיד, $E = V/d$.'
+    commonWrong:
+      - value: 0.0885
+        feedback: 'שכחתם את ה-$\tfrac12$: $u = \tfrac12\varepsilon_0E^2$.'
+      - value: 8.85e-7
+        feedback: 'זו האנרגיה הכוללת, ביחידות $\text{J}$, ולא הצפיפות. חלקו בנפח $Ad$.'
+    hints:
+      - 'השדה בין הלוחות $E = V/d$.'
+
+  - id: Q-5.7-separate-isolated
+    type: twotier
+    objectives: [OBJ-5.7-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      קבל לוחות טעון ומנותק מהסוללה. מרחיקים את הלוחות לאט, מ-$d$ ל-$2d$ (המרווח עדיין קטן לעומת רוחב הלוחות). מה קורה
+      לאנרגיה האגורה?
+    choices:
+      - text: היא גדלה פי 2.
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: היא קטנה פי 2, כי הקיבול קטן פי 2.
+        feedback: >-
+          $\tfrac12CV^2$ קטן עם $C$ רק אם $V$ קבוע. קבל מנותק שומר על המטען, לא על המתח: $U = Q^2/2C$, והוא **גדל**
+          כש-$C$ קטן.
+        misconception: MC-5-isolated-voltage-fixed
+      - text: היא לא משתנה, כי המטען לא משתנה.
+        feedback: 'המטען לא משתנה, אבל האנרגיה תלויה גם בקיבול: $U = Q^2/2C$. ועוד: כדי להרחיק את הלוחות צריך להשקיע עבודה.'
+    reasons:
+      - text: 'המטען, ולכן $\sigma$ והשדה $\sigma/\varepsilon_0$, לא משתנים; צפיפות האנרגיה $\tfrac12\varepsilon_0E^2$ זהה, והנפח שבו היא נמצאת גדל פי 2.'
+        correct: true
+        feedback: >-
+          זה הנימוק, ותמונת השדה מסבירה גם את העבודה: הלוחות נמשכים זה לזה, ומי שמרחיק אותם משקיע עבודה, והיא נאגרת
+          בנפח החדש של השדה.
+      - text: 'המתח נשאר אותו דבר, ולכן $\tfrac12CV^2$ קטן.'
+        feedback: 'המתח לא נשאר: $V = Ed$, השדה קבוע והמרווח כפול, ולכן המתח גדל פי 2.'
+        misconception: MC-5-isolated-voltage-fixed
+      - text: 'השדה בין הלוחות נחלש פי 2, אבל הנפח גדל פי 4.'
+        feedback: 'השדה בין לוחות רחבים תלוי רק ב-$\sigma$, לא במרחק. הוא לא משתנה, והנפח גדל פי 2.'
+    hints:
+      - 'מה לא משתנה בקבל מנותק? מה זה אומר על השדה בין הלוחות?'
+
+  - id: Q-5.7-spherical-field-energy
+    type: numeric
+    objectives: [OBJ-5.7-1]
+    level: bagrut
+    prompt: >-
+      קבל כדורי: כדור ברדיוס $a = 4.0\,\text{cm}$ בתוך קליפה ברדיוס $b = 6.0\,\text{cm}$, ריק ביניהם, עם $+Q$ על הכדור ו-$(-Q)$
+      על הקליפה, $Q = 2.0\,\text{nC}$. חשבו את האנרגיה האגורה כאינטגרל של צפיפות האנרגיה של השדה.
+    answer: 1.50e-7
+    unit: J
+    correctFeedback: >-
+      נכון. השדה קיים רק בין הכדורים, $E = kQ/r^2$, ובקליפה דקה בנפח $4\pi r^2dr$:
+      $$U = \int_a^b\frac{\varepsilon_0}{2}\left(\frac{kQ}{r^2}\right)^24\pi r^2\,dr = \frac{kQ^2}{2}\left(\frac1a - \frac1b\right) = 1.50\cdot10^{-7}\,\text{J}$$
+      וזה בדיוק $Q^2/2C$ עם $C = 13.3\,\text{pF}$. **בדיקת גבולות:** כש-$b \to \infty$ מתקבל $kQ^2/2a$, האנרגיה של כדור טעון
+      בודד; כש-$b \to a$ האנרגיה מתאפסת, כי השדה כלוא בנפח שנעלם.
+    wrongFeedback: >-
+      $u = \tfrac12\varepsilon_0E^2$, עם $E = kQ/r^2$ בין $a$ ל-$b$ ואפס בחוץ (הקליפה עם $(-Q)$ מבטלת אותו). בצעו אינטגרל על
+      קליפות כדוריות, $dV = 4\pi r^2dr$, ובדקו מול $Q^2/2C$.
+    commonWrong:
+      - value: 4.50e-7
+        feedback: >-
+          ביצעתם אינטגרל עד אינסוף, $kQ^2/2a$. אבל מחוץ לקליפה המטען הכלוא $Q - Q = 0$ והשדה אפס, ולכן האינטגרל נעצר
+          ב-$b$.
+      - value: 3.00e-7
+        feedback: 'זה $QV$ עם $V = kQ(1/a - 1/b)$, כפליים. האנרגיה האגורה היא $\tfrac12QV$.'
+        misconception: MC-5-energy-qv
+    hints:
+      - '$\varepsilon_0k^2\cdot4\pi = k$, כי $k = 1/(4\pi\varepsilon_0)$.'
+
+  # ---------------------------------------------------------------- OBJ-5.7-2 the force between the plates, at constant Q and at constant V
+  - id: Q-5.7-force-direction
+    type: mc
+    objectives: [OBJ-5.7-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      קבל לוחות מחובר לסוללה, כך שהמתח עליו קבוע. האם הלוחות נמשכים זה לזה או נדחים?
+    choices:
+      - text: נמשכים, בדיוק כמו בקבל מנותק.
+        correct: true
+        feedback: >-
+          נכון. על הלוחות מטענים הפוכים, $+Q$ ו-$(-Q)$, וכל לוח נמצא בשדה של הלוח השני, שמושך אותו. הסוללה לא הופכת את
+          הכיוון, היא רק משנה את הגודל כשהמרווח משתנה.
+      - text: 'נדחים, כי במתח קבוע $U = \tfrac12CV^2$ גדל כשהלוחות מתקרבים, והכוח $F = -dU/dx$ מרחיק אותם.'
+        feedback: >-
+          $F = -dU/dx$ נכון רק למערכת מבודדת, שבה האנרגיה האגורה היא כל האנרגיה. כאן הסוללה מכניסה אנרגיה כשהלוחות
+          מתקרבים, פי 2 מהגידול ב-$U$. במתח קבוע $F = +dU/dx$: משיכה.
+        misconception: MC-5-constant-v-force-sign
+      - text: אין כוח, כי הסוללה שומרת על המצב.
+        feedback: 'הסוללה שומרת על המתח, לא על הכוחות. בין מטענים הפוכים פועל כוח משיכה בכל מקרה.'
+      - text: נדחים, כי שני הלוחות מחוברים לאותה סוללה.
+        feedback: 'הלוחות מחוברים לשני הקטבים ההפוכים של הסוללה, ולכן נושאים מטענים הפוכים.'
+    hints:
+      - 'מה הסימנים של המטענים על שני הלוחות?'
+
+  - id: Q-5.7-force-const-q
+    type: numeric
+    objectives: [OBJ-5.7-2]
+    level: mid
+    prompt: >-
+      קבל לוחות מנותק, בשטח $A = 0.010\,\text{m}^2$, טעון במטען $Q = 20\,\text{nC}$. מה גודל הכוח שכל לוח מפעיל על
+      השני?
+    answer: 2.26e-3
+    unit: N
+    correctFeedback: >-
+      נכון. במטען קבוע $U = \dfrac{Q^2}{2C} = \dfrac{Q^2x}{2\varepsilon_0A}$, ו-$F = -\dfrac{dU}{dx} = -\dfrac{Q^2}{2\varepsilon_0A}$,
+      משיכה בגודל $\dfrac{(2.0\cdot10^{-8})^2}{2\cdot8.85\cdot10^{-12}\cdot0.010} = 2.26\cdot10^{-3}\,\text{N}$. אותה תוצאה מלוח
+      שמרגיש את השדה של הלוח השני בלבד: $Q\cdot\dfrac{\sigma}{2\varepsilon_0}$. הכוח לא תלוי במרווח.
+    wrongFeedback: 'כתבו את האנרגיה כפונקציה של המרווח $x$ במטען קבוע, וגזרו. או: כל לוח מרגיש רק את השדה של הלוח השני.'
+    commonWrong:
+      - value: 4.52e-3
+        feedback: >-
+          חישבתם $QE$ עם השדה המלא שבין הלוחות, $\sigma/\varepsilon_0$. חצי מהשדה הזה הוא של הלוח עצמו, ולוח לא מרגיש את
+          השדה של עצמו: $F = Q\sigma/2\varepsilon_0$.
+        misconception: MC-5-surface-feels-own-field
+    hints:
+      - 'במטען קבוע, $U = Q^2/2C$ ו-$C = \varepsilon_0A/x$.'
+
+  - id: Q-5.7-force-const-v
+    type: numeric
+    objectives: [OBJ-5.7-2]
+    level: mid
+    prompt: >-
+      קבל לוחות בשטח $A = 0.010\,\text{m}^2$ ובמרווח $d = 2.0\,\text{mm}$ מחובר לסוללה של $200\,\text{V}$. מה גודל הכוח בין
+      הלוחות?
+    answer: 4.43e-4
+    unit: N
+    correctFeedback: >-
+      נכון. ברגע נתון הכוח תלוי רק במטען: $Q = CV = \varepsilon_0AV/d$, ו-$F = \dfrac{Q^2}{2\varepsilon_0A} = \dfrac{\varepsilon_0AV^2}{2d^2} = 4.43\cdot10^{-4}\,\text{N}$,
+      משיכה. אותו דבר מ-$F = +\dfrac{d}{dx}\left(\tfrac12CV^2\right)$ במתח קבוע, בגודלו. במתח קבוע הכוח תלוי במרווח, כמו $1/d^2$.
+    wrongFeedback: 'מצאו את המטען $Q = CV$, ואז את הכוח $Q^2/2\varepsilon_0A$, או ישר $\varepsilon_0AV^2/2d^2$.'
+    commonWrong:
+      - value: 8.85e-4
+        feedback: 'חישבתם $QE$ עם השדה המלא $V/d$. הלוח מרגיש רק את השדה של הלוח השני, חצי: $F = \tfrac12QE$.'
+        misconception: MC-5-surface-feels-own-field
+      - value: 8.85e-7
+        feedback: 'זה $\varepsilon_0AV^2/2d = \tfrac12CV^2$, האנרגיה האגורה, ביחידות $\text{J}$. הכוח הוא הנגזרת שלה לפי המרווח.'
+    hints:
+      - 'הכוח ברגע מסוים תלוי במטען שעל הלוחות באותו רגע.'
+
+  - id: Q-5.7-battery-sign
+    type: mc
+    objectives: [OBJ-5.7-2]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      קבל לוחות מחובר לסוללה במתח $V$. מקרבים את הלוחות לאט במרחק קטן $dx$, כך שהקיבול גדל ב-$dC$. מה מאזן האנרגיה?
+    choices:
+      - text: 'האנרגיה האגורה גדלה ב-$\tfrac12V^2dC$, הסוללה נותנת $V^2dC$, וההפרש, $\tfrac12V^2dC$, הוא העבודה שהכוח החשמלי עושה על הלוחות.'
+        correct: true
+        feedback: >-
+          נכון. הסוללה מעבירה $dQ = V\,dC$ במתח $V$, ונותנת $V\,dQ = V^2dC$, פי 2 מהגידול באנרגיה האגורה. השאר הוא
+          עבודה חיובית של הכוח החשמלי על לוחות שמתקרבים: משיכה. לכן במתח קבוע $F = +\dfrac{\partial U}{\partial x}\Big|_V$.
+          **בדיקת גבולות:** עם $C = \varepsilon_0A/x$ זה נותן $\dfrac{\varepsilon_0AV^2}{2x^2}$, וזה בדיוק $Q^2/2\varepsilon_0A$ של מטען
+          קבוע באותו רגע, כמו שצריך: הכוח תלוי במצב, לא במה שמחובר.
+      - text: 'האנרגיה האגורה גדלה, ולכן הכוח החשמלי עשה עבודה שלילית: הלוחות נדחים.'
+        feedback: >-
+          זה נכון במערכת מבודדת. כאן הסוללה מכניסה $V^2dC$, יותר מהגידול ב-$U$, והעודף הולך לעבודה של הכוח על הלוחות.
+          הכוח מושך.
+        misconception: MC-5-constant-v-force-sign
+      - text: 'הסוללה נותנת בדיוק את הגידול באנרגיה האגורה, והכוח לא עושה עבודה.'
+        feedback: 'הסוללה מעבירה $dQ = V\,dC$ במתח $V$: $V^2dC$, פי 2 מהגידול ב-$\tfrac12CV^2$. ההפרש לא נעלם.'
+      - text: 'האנרגיה האגורה לא משתנה, כי המתח קבוע.'
+        feedback: '$U = \tfrac12CV^2$ תלוי גם ב-$C$, שגדל כשהלוחות מתקרבים.'
+        misconception: MC-5-isolated-voltage-fixed
+    hints:
+      - 'כמה מטען מעבירה הסוללה, ואיזו עבודה היא עושה עליו?'
+
+  - id: Q-5.7-work-separate
+    type: numeric
+    objectives: [OBJ-5.7-2, OBJ-5.7-1]
+    level: bagrut
+    prompt: >-
+      קבל לוחות בשטח $A = 0.010\,\text{m}^2$ ובמרווח $2.0\,\text{mm}$ נטען ל-$200\,\text{V}$ ומנותק מהסוללה. כמה עבודה צריך
+      להשקיע כדי להרחיק את הלוחות לאט למרווח $4.0\,\text{mm}$? רשמו ב-$\mu\text{J}$.
+    answer: 0.885
+    unit: μJ
+    correctFeedback: >-
+      נכון. המטען נשמר, $Q = \varepsilon_0AV/d = 8.85\,\text{nC}$, ו-$U = Q^2/2C$ גדל פי 2 כשהקיבול קטן פי 2: מ-$0.885$
+      ל-$1.77\,\mu\text{J}$. העבודה היא ההפרש, $0.885\,\mu\text{J}$. בדיקה בדרך שנייה: הכוח במטען קבוע,
+      $F = Q^2/2\varepsilon_0A = 4.43\cdot10^{-4}\,\text{N}$, לא תלוי במרווח, ו-$F\cdot\Delta d = 4.43\cdot10^{-4}\cdot2.0\cdot10^{-3} = 0.885\,\mu\text{J}$.
+      **בדיקת גבולות:** כש-$\Delta d \to 0$ העבודה מתאפסת, והיא גדלה ליניארית עם $\Delta d$, כי הכוח קבוע.
+    wrongFeedback: 'קבל מנותק שומר על המטען. חשבו את $Q^2/2C$ לפני ואחרי. או: הכוח $Q^2/2\varepsilon_0A$ כפול המרחק.'
+    commonWrong:
+      - value: -0.443
+        feedback: >-
+          חישבתם $\tfrac12CV^2$ באותו מתח לפני ואחרי. אבל הקבל מנותק, והמתח עולה ל-$400\,\text{V}$. במטען קבוע האנרגיה
+          גדלה, ומי שמרחיק את הלוחות נגד המשיכה עושה עבודה חיובית.
+        misconception: MC-5-isolated-voltage-fixed
+      - value: 1.77
+        feedback: >-
+          זו או האנרגיה **אחרי** ההרחקה (ולא השינוי), או $QE\cdot\Delta d$ עם השדה המלא בין הלוחות. הלוח מרגיש רק חצי
+          מהשדה, וההפרש באנרגיה הוא $0.885\,\mu\text{J}$.
+        misconception: MC-5-surface-feels-own-field
+    hints:
+      - 'מה נשמר בקבל מנותק? כתבו $U$ בעזרת הגודל הזה.'

@@ -1,0 +1,287 @@
+# Lesson 0.2 question bank: the comprehension ladder of "שדות סקלריים ווקטוריים וקואורדינטות".
+# Conventions stated in every prompt that needs them: cylindrical (s, φ, z), s = distance from the z axis;
+# spherical (r, θ, φ), θ measured from the +z axis, φ in the xy plane from the +x axis.
+# Strings may hold $inline$ / $$display$$ TeX and **bold**; never use "…" for TeX.
+#
+# Every number was computed with src/physics/constants.ts and coords.ts by .scratch/ch0/l02.ts:
+#   (3, 4, 12) cm: s = 5.00 cm, φ = 53.1°, r = 13.0 cm, θ = arccos(12/13) = 22.6° (from the xy plane: 67.4°);
+#   φ̂ at (0, −2): (1, 0, 0), ŝ there (0, −1, 0); −y x̂ + x ŷ = s φ̂ (F_s = 0, F_φ = s);
+#   q = 2.0 nC at the origin, point (1, 2, 2) m: r = 3.00 m, |E| = 2.00 N/C, E_z = 1.33 N/C
+#   (kqz/r²: 4.00, kq/z²: 4.50);
+#   E₀(cosθ r̂ − sinθ θ̂) = E₀ ẑ at every point checked;
+#   A(x x̂ + y ŷ)/(x² + y²) = A ŝ/s, A = 6.0 N·m/C at (3, 4, 7) m: 1.20 N/C (A/r: 0.697, A/s²: 0.240, A/7: 0.857).
+
+chapter: 0
+questions:
+  # ---------------------------------------------------------------- OBJ-0.2-1 fields in three coordinate systems
+  - id: Q-0.2-which-vector-fields
+    type: multi
+    objectives: [OBJ-0.2-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      שדה מתאים לכל נקודה במרחב גודל: מספר (שדה סקלרי) או וקטור (שדה וקטורי). אילו מהבאים הם **שדות וקטוריים**?
+      סמנו את כל הנכונים.
+    choices:
+      - text: השדה החשמלי סביב מוט טעון.
+        correct: true
+        feedback: 'נכון. בכל נקודה יש לשדה החשמלי גודל וכיוון: וקטור.'
+      - text: הטמפרטורה בכל נקודה בחדר.
+        feedback: 'טמפרטורה היא מספר אחד בכל נקודה, בלי כיוון: שדה סקלרי.'
+      - text: מהירות הרוח בכל נקודה מעל הארץ.
+        correct: true
+        feedback: 'נכון. לרוח בכל נקודה יש מהירות, עם גודל וכיוון.'
+      - text: צפיפות המטען בכל נקודה בתוך ענן טעון.
+        feedback: 'צפיפות מטען היא מטען ליחידת נפח, מספר אחד (עם סימן) בכל נקודה: שדה סקלרי.'
+      - text: הגודל $|\vec E|$ של השדה החשמלי בכל נקודה.
+        feedback: >-
+          הגודל של וקטור הוא מספר אי־שלילי, ולכן $|\vec E|$ הוא שדה **סקלרי**, אף שהוא בנוי משדה וקטורי. כשלוקחים
+          את הגודל הכיוון הולך לאיבוד.
+    hints:
+      - 'בכל אחד מהם שאלו: האם בנקודה אחת יש לגודל הזה כיוון?'
+
+  - id: Q-0.2-cylindrical-s
+    type: numeric
+    objectives: [OBJ-0.2-1]
+    level: basic
+    prompt: >-
+      נקודה נמצאת ב-$(x, y, z) = (3, 4, 12)\,\text{cm}$. בקואורדינטות גליליות $(s, \varphi, z)$, הקואורדינטה $s$ היא
+      המרחק של הנקודה מציר $z$. מה ערכה של $s$?
+    answer: 5.0
+    unit: cm
+    correctFeedback: 'נכון. $s = \sqrt{x^2 + y^2} = \sqrt{9 + 16} = 5.0\,\text{cm}$. הקואורדינטה $z = 12\,\text{cm}$ לא משתתפת.'
+    wrongFeedback: '$s$ הוא המרחק מהציר, לא מהראשית: הוא נמדד במישור שניצב לציר $z$, ולכן רק $x$ ו-$y$ נכנסים אליו.'
+    commonWrong:
+      - value: 13
+        feedback: >-
+          זה $r = \sqrt{x^2 + y^2 + z^2}$, המרחק מהראשית: הקואורדינטה הכדורית. בגליליות, $s$ הוא המרחק מ**ציר** $z$, ולכן
+          $z$ לא נכנס אליו.
+        misconception: MC-0-cylindrical-s-is-r
+      - value: 7
+        feedback: 'חיברתם $x + y$. המרחק מהציר הוא היתר במשולש ישר זווית: $\sqrt{x^2 + y^2}$.'
+    hints:
+      - 'הטילו את הנקודה על מישור $xy$. מה המרחק של ההיטל מהראשית?'
+
+  - id: Q-0.2-spherical-theta
+    type: numeric
+    objectives: [OBJ-0.2-1]
+    level: mid
+    prompt: >-
+      אותה נקודה, $(x, y, z) = (3, 4, 12)\,\text{cm}$. בקואורדינטות כדוריות $(r, \theta, \varphi)$, הזווית $\theta$ נמדדת
+      מציר $z$ החיובי. מה ערכה של $\theta$, במעלות?
+    answer: 22.6
+    unit: °
+    correctFeedback: >-
+      נכון. $r = \sqrt{9 + 16 + 144} = 13\,\text{cm}$, ו-$\cos\theta = z/r = 12/13$, ולכן $\theta = 22.6^\circ$. בדיקה: הנקודה
+      קרובה לציר $z$ (ה-$z$ שלה גדול לעומת $s = 5\,\text{cm}$), ולכן $\theta$ קטנה.
+    wrongFeedback: '$\theta$ היא הזווית בין וקטור המקום לציר $z$: $\cos\theta = z/r$. חשבו קודם את $r$.'
+    commonWrong:
+      - value: 67.4
+        feedback: >-
+          זו הזווית מ**מישור** $xy$, כמו קו רוחב על כדור הארץ. בפיזיקה $\theta$ נמדדת מציר $z$: $\theta = 0$ בקוטב הצפוני
+          ו-$\theta = 90^\circ$ במישור $xy$. שתי הזוויות משלימות זו את זו ל-$90^\circ$.
+        misconception: MC-0-theta-from-equator
+      - value: 53.1
+        feedback: 'זו הזווית $\varphi$, במישור $xy$ מציר $x$: $\tan\varphi = 4/3$. השאלה שואלת על $\theta$, הזווית מציר $z$.'
+    hints:
+      - '$\cos\theta = z/r$.'
+
+  - id: Q-0.2-phi-hat-direction
+    type: vector
+    objectives: [OBJ-0.2-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מישור $xy$ מצויר על הדף: ציר $x$ ימינה, ציר $y$ למעלה, וציר $z$ יוצא מהדף. בקואורדינטות גליליות, וקטור היחידה
+      $\hat\varphi$ בנקודה מסוימת מצביע בכיוון שבו $\varphi$ גדלה, נגד כיוון השעון כשמסתכלים מ-$z$ החיובי. לאן מצביע
+      $\hat\varphi$ בנקודה $(x, y) = (0, -2)\,\text{m}$?
+    answer: e
+    correctFeedback: >-
+      נכון. בנקודה הזו $\varphi = 270^\circ$, ו-$\hat\varphi = -\sin\varphi\,\hat x + \cos\varphi\,\hat y = +\hat x$: ימינה. סיבוב
+      נגד כיוון השעון סביב הראשית עובר בתחתית המעגל משמאל לימין.
+    wrongFeedback: >-
+      $\hat\varphi$ משיק למעגל שמרכזו על ציר $z$ ועובר בנקודה, ומצביע בכיוון הסיבוב נגד כיוון השעון. דמיינו את המעגל
+      ברדיוס $2\,\text{m}$, ובדקו לאן נעים בתחתית שלו.
+    wrong:
+      - dir: n
+        feedback: >-
+          זה הכיוון של $\hat\varphi$ בנקודה על ציר $x$ החיובי, שם $\hat\varphi = \hat y$. אבל וקטורי היחידה הגליליים
+          משתנים מנקודה לנקודה: בתחתית המעגל $\hat\varphi$ מצביע ימינה.
+        misconception: MC-0-curvilinear-basis-fixed
+      - dir: w
+        feedback: 'זה הכיוון עם כיוון השעון. $\varphi$ גדלה נגד כיוון השעון כשמסתכלים מ-$z$ החיובי, כלומר מחוץ לדף.'
+      - dir: s
+        feedback: 'זה $\hat s$, וקטור היחידה הרדיאלי, שמצביע הרחק מהציר. $\hat\varphi$ ניצב לו, משיק למעגל.'
+    hints:
+      - 'כתבו $\hat\varphi = -\sin\varphi\,\hat x + \cos\varphi\,\hat y$. מה $\varphi$ בנקודה הזו?'
+
+  - id: Q-0.2-ez-component
+    type: numeric
+    objectives: [OBJ-0.2-1]
+    level: mid
+    prompt: >-
+      מטען נקודתי $q = 2.0\,\text{nC}$ בראשית יוצר שדה שבקואורדינטות כדוריות הוא $\vec E = \dfrac{kq}{r^2}\,\hat r$, עם
+      $k = 8.99\cdot10^9\,\text{N}\cdot\text{m}^2/\text{C}^2$. מה הרכיב הקרטזי $E_z$ בנקודה $(x, y, z) = (1, 2, 2)\,\text{m}$?
+    answer: 1.33
+    unit: N/C
+    correctFeedback: >-
+      נכון. $r = \sqrt{1 + 4 + 4} = 3.0\,\text{m}$, ו-$|\vec E| = kq/r^2 = 2.00\,\text{N/C}$. הרכיב של $\hat r = \vec r/r$ לאורך
+      $z$ הוא $z/r = 2/3$, ולכן $E_z = 2.00\cdot\dfrac23 = 1.33\,\text{N/C}$.
+    wrongFeedback: >-
+      כתבו את $\hat r$ בקרטזיות: $\hat r = (x\hat x + y\hat y + z\hat z)/r$. הרכיב $E_z$ הוא $|\vec E|$ כפול $z/r$.
+    commonWrong:
+      - value: 2.0
+        feedback: 'זה הגודל של השדה. $\vec E$ מצביע לאורך $\hat r$, ורק חלק ממנו, $z/r$, בכיוון $z$.'
+      - value: 4.0
+        feedback: >-
+          כפלתם ב-$z$ בלי לחלק ב-$r$, כאילו $\hat r = \vec r$. וקטור יחידה גודלו 1: $\hat r = \vec r/r$, ולכן
+          $E_z = kqz/r^3$.
+      - value: 4.5
+        feedback: 'הצבתם $z$ במקום $r$ במכנה. השדה תלוי במרחק מהמטען, $r = 3\,\text{m}$, ורק אחר כך לוקחים את רכיב $z$.'
+    hints:
+      - 'קודם $r$ ו-$|\vec E|$. אחר כך: מה רכיב $z$ של וקטור היחידה $\hat r$?'
+
+  - id: Q-0.2-uniform-in-spherical
+    type: mc
+    objectives: [OBJ-0.2-1]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      שדה נתון בקואורדינטות כדוריות ($\theta$ נמדדת מציר $z$):
+      $$\vec E = E_0\left(\cos\theta\,\hat r - \sin\theta\,\hat\theta\right)$$
+      כאשר $E_0$ קבוע. איזה שדה זה?
+    choices:
+      - text: שדה אחיד, $\vec E = E_0\hat z$, זהה בכל המרחב.
+        correct: true
+        feedback: >-
+          נכון. $\hat z = \cos\theta\,\hat r - \sin\theta\,\hat\theta$: כשמפרקים את $\hat z$ לרכיבים לאורך $\hat r$ ו-$\hat\theta$
+          בנקודה, יוצא בדיוק הצירוף הזה. בדיקה בשתי נקודות: בקוטב, $\theta = 0$, $\vec E = E_0\hat r = E_0\hat z$; במישור
+          $xy$, $\theta = 90^\circ$, $\vec E = -E_0\hat\theta$, ושם $\hat\theta$ מצביע כלפי מטה, אז שוב $E_0\hat z$.
+      - text: שדה שכיוונו משתנה מנקודה לנקודה, כי הרכיבים שלו תלויים ב-$\theta$.
+        feedback: >-
+          הרכיבים משתנים, אבל גם וקטורי היחידה $\hat r$ ו-$\hat\theta$ משתנים מנקודה לנקודה. השינויים מבטלים זה את זה, והווקטור
+          עצמו זהה בכל מקום. רכיבים שמשתנים לא אומרים שהשדה משתנה, אלא רק שהבסיס משתנה.
+        misconception: MC-0-curvilinear-basis-fixed
+      - text: שדה רדיאלי שגודלו $E_0\cos\theta$.
+        feedback: 'יש לשדה גם רכיב $\hat\theta$, ולכן הוא לא רדיאלי. הגודל שלו $E_0\sqrt{\cos^2\theta + \sin^2\theta} = E_0$, קבוע.'
+      - text: שדה שגודלו משתנה עם $\theta$ ומתאפס במישור $xy$.
+        feedback: 'במישור $xy$, $\theta = 90^\circ$, הרכיב הרדיאלי מתאפס אבל רכיב $\hat\theta$ מקסימלי. הגודל בכל מקום $E_0$.'
+    hints:
+      - 'בדקו את הווקטור בנקודה על ציר $z$ ובנקודה במישור $xy$. לאן מצביעים שם $\hat r$ ו-$\hat\theta$?'
+
+  # ---------------------------------------------------------------- OBJ-0.2-2 symmetry picks the coordinates
+  - id: Q-0.2-wire-symmetry
+    type: mc
+    objectives: [OBJ-0.2-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      תיל ישר ואינסופי, טעון באופן אחיד, מונח לאורך ציר $z$. בקואורדינטות גליליות $(s, \varphi, z)$, במה תלוי גודל
+      השדה החשמלי שלו?
+    choices:
+      - text: רק ב-$s$, המרחק מהתיל.
+        correct: true
+        feedback: >-
+          נכון. הזזה לאורך התיל לא משנה כלום (הוא אינסופי), וגם סיבוב סביבו. נשאר רק המרחק ממנו. בקואורדינטות גליליות
+          השדה תלוי במשתנה אחד.
+      - text: רק ב-$r$, המרחק מהראשית.
+        feedback: >-
+          לתיל אינסופי אין נקודה מיוחדת שתשמש ראשית: כל הנקודות שעל הציר שוות. נקודות באותו $s$ ובגבהים שונים נמצאות
+          במרחקים שונים מהראשית, אבל רואות בדיוק אותו תיל.
+        misconception: MC-0-cylindrical-s-is-r
+      - text: ב-$s$ וב-$z$, כי נקודות בגבהים שונים קרובות לחלקים שונים של התיל.
+        feedback: 'בתיל **אינסופי** כל גובה רואה את אותו דבר: מעליו ומתחתיו אותו אורך אינסופי של תיל. בתיל סופי זה היה נכון.'
+      - text: ב-$x$ וב-$y$, ולכן נוח יותר לעבוד בקרטזיות.
+        feedback: 'השדה אכן תלוי ב-$x$ וב-$y$, אבל רק דרך הצירוף $\sqrt{x^2 + y^2} = s$. בגליליות זה משתנה אחד במקום שניים.'
+    hints:
+      - 'אילו הזזות וסיבובים משאירים את התיל כמו שהוא?'
+
+  - id: Q-0.2-plane-symmetry
+    type: twotier
+    objectives: [OBJ-0.2-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מישור אינסופי, טעון באופן אחיד, נמצא במישור $z = 0$. מה אפשר לומר על השדה שלו בלי לחשב?
+    choices:
+      - text: הוא תלוי רק ב-$z$, ומצביע לאורך $\pm\hat z$.
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: הוא תלוי רק ב-$r$, המרחק מהראשית, ומצביע לאורך $\hat r$.
+        feedback: >-
+          ראשית הצירים היא סתם נקודה על המישור, לא מקום מיוחד. כל נקודה במישור שקולה לכל אחרת, ולכן השדה לא יכול
+          להצביע הרחק דווקא מהראשית.
+      - text: הוא תלוי ב-$x$, ב-$y$ וב-$z$, ואי אפשר לפשט בלי אינטגרל.
+        feedback: 'במישור אינסופי, הזזה לאורך $x$ או $y$ מעבירה את המישור לעצמו. מה שלא משתנה בהזזה לא יכול להיות תלוי ב-$x$ או ב-$y$.'
+    reasons:
+      - text: הזזה לאורך $x$ או $y$ וסיבוב סביב כל ציר ניצב משאירים את המישור כמו שהוא, ולכן השדה לא תלוי ב-$x$ וב-$y$ ואין לו רכיב לאורך המישור.
+        correct: true
+        feedback: >-
+          זה הנימוק. אילו היה לשדה רכיב לאורך המישור, סיבוב של $180^\circ$ סביב הניצב היה הופך אותו, בזמן שהמקור לא
+          השתנה. לכן נשאר רק $E_z(z)$.
+      - text: קווי השדה יוצאים מהמטען, ולכן הם ניצבים למשטח שעליו הוא יושב.
+        feedback: >-
+          זו המסקנה, לא הנימוק. ליד מוט סופי קווי השדה אינם ניצבים לו בכל מקום. מה שקובע את הכיוון כאן הוא שהמישור
+          אינסופי ואחיד.
+      - text: השדה החשמלי תמיד תלוי רק במרחק מהמקור הקרוב ביותר.
+        feedback: 'זה לא נכון באופן כללי, למשל ליד מוט סופי. כאן זה נכון בגלל הסימטריה של מישור אינסופי.'
+    hints:
+      - 'מה קורה למישור אם מזיזים אותו לאורך $x$? ואם מסובבים אותו ב-$180^\circ$ סביב ציר $z$?'
+
+  - id: Q-0.2-cylindrical-magnitude
+    type: numeric
+    objectives: [OBJ-0.2-2]
+    level: mid
+    prompt: >-
+      שדה וקטורי נתון בקרטזיות:
+      $$\vec E = A\,\frac{x\,\hat x + y\,\hat y}{x^2 + y^2},\qquad A = 6.0\,\text{N}\cdot\text{m/C}$$
+      כתבו אותו בקואורדינטות המתאימות, ומצאו את גודלו בנקודה $(x, y, z) = (3, 4, 7)\,\text{m}$.
+    answer: 1.2
+    unit: N/C
+    correctFeedback: >-
+      נכון. $x\hat x + y\hat y = s\,\hat s$ ו-$x^2 + y^2 = s^2$, ולכן $\vec E = \dfrac{A}{s}\,\hat s$: שדה גלילי, כמו של תיל
+      טעון לאורך ציר $z$. ב-$s = 5\,\text{m}$: $|\vec E| = 6.0/5 = 1.20\,\text{N/C}$. הקואורדינטה $z = 7\,\text{m}$ לא משנה כלום.
+    wrongFeedback: >-
+      זהו את $x\hat x + y\hat y$ ואת $x^2 + y^2$ בקואורדינטות גליליות. אילו משתנים נשארים?
+    commonWrong:
+      - value: 0.697
+        feedback: >-
+          חילקתם במרחק מהראשית, $r = \sqrt{74}\,\text{m}$. בשדה אין $z$ בכלל: הוא תלוי רק במרחק מציר $z$,
+          $s = \sqrt{x^2 + y^2}$.
+        misconception: MC-0-cylindrical-s-is-r
+      - value: 0.24
+        feedback: 'חילקתם ב-$s^2$, אבל במונה $x\hat x + y\hat y$ גודלו $s$. אחרי הצמצום נשאר $A/s$.'
+      - value: 0.857
+        feedback: 'חילקתם ב-$x + y = 7$. גודל הווקטור $x\hat x + y\hat y$ הוא $\sqrt{x^2 + y^2}$, לא סכום הרכיבים.'
+    hints:
+      - '$x\hat x + y\hat y$ הוא וקטור המקום בלי רכיב $z$. מה גודלו ומה כיוונו?'
+
+  - id: Q-0.2-cube-symmetry
+    type: mc
+    objectives: [OBJ-0.2-2]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      קובייה מלאה בצלע $a$ טעונה באופן אחיד, ומרכזה בראשית. באיזו מערכת קואורדינטות השדה שלה תלוי במשתנה אחד בלבד?
+    choices:
+      - text: באף מערכת, ליד הקובייה. רק רחוק ממנה, $r \gg a$, השדה תלוי בקירוב ב-$r$ בלבד.
+        correct: true
+        feedback: >-
+          נכון. ממבט קרוב השדה מול מרכז הפאה שונה מהשדה מול הפינה באותו מרחק, ולכן הוא תלוי בכיוון ולא רק במרחק. מרחוק
+          הקובייה נראית כמו מטען נקודתי, והשדה מתקרב ל-$kQ\hat r/r^2$. סימטריה של משתנה אחד יש רק לכדור, לגליל אינסופי
+          ולמישור אינסופי.
+      - text: בקרטזיות, כי הפאות של הקובייה הן מישורים $x, y, z = \pm a/2$, ולכן השדה תלוי רק ב-$x$.
+        feedback: >-
+          זה שהשפה של הגוף נראית פשוטה בקואורדינטות מסוימות לא אומר שהשדה תלוי במשתנה אחד. השדה מעל פאה תלוי גם במיקום
+          לאורך הפאה: ליד הקצה הוא שונה מאשר מול המרכז.
+        misconception: MC-0-symmetry-always-one-variable
+      - text: בכדוריות, כי לקובייה יש סימטריה של סיבוב ב-$90^\circ$, ולכן השדה תלוי רק ב-$r$.
+        feedback: >-
+          כדי שהשדה יהיה תלוי רק ב-$r$ צריך שסיבוב **בכל** זווית ישאיר את הגוף כמו שהוא. לקובייה יש רק סיבובים ב-$90^\circ$,
+          ולכן ליד הקובייה השדה בכיוון הפינה שונה מהשדה בכיוון מרכז הפאה.
+        misconception: MC-0-symmetry-always-one-variable
+      - text: בגליליות, סביב הציר שעובר במרכזי שתי פאות מנוגדות.
+        feedback: 'סיבוב של הקובייה סביב הציר הזה בזווית כלשהי, למשל $45^\circ$, לא מחזיר אותה לעצמה, ולכן השדה תלוי גם ב-$\varphi$.'
+        misconception: MC-0-symmetry-always-one-variable
+    hints:
+      - 'אילו סיבובים, בכל זווית, משאירים את הקובייה כמו שהיא?'

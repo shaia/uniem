@@ -1,0 +1,14 @@
+# Misconceptions first detected in lesson 1.2. Each is detected by at least one distractor (its
+# `misconception:` tag) and has a remedy: the lesson that refutes it. No anchors until the lesson is written.
+
+- id: MC-1-scalar-superposition
+  title: מחברים את גודלי הכוחות כמו מספרים
+  belief: הכוח השקול על מטען הוא סכום הגדלים של הכוחות שהמטענים האחרים מפעילים עליו.
+  truth: הכוח השקול הוא סכום וקטורי. מחברים רכיב לרכיב, וכוחות בכיוונים שונים יכולים לבטל זה את זה בחלקם או במלואם.
+  remedy: { lesson: '1.2', label: 'שיעור 1.2: סכום וקטורי של כוחות' }
+
+- id: MC-1-third-charge-changes-pair
+  title: מטען שלישי משנה את הכוח בין שניים אחרים
+  belief: כשמקרבים מטען שלישי, הכוח שמטען אחד מפעיל על אחר משתנה, או שמטען שנמצא ביניהם מסתיר את המטען הרחוק.
+  truth: לפי עיקרון הסופרפוזיציה, כל זוג מטענים מקיים את חוק קולון כאילו האחרים אינם. המטען השלישי מוסיף כוח משלו, והשקול משתנה, אבל הכוח של כל זוג לא.
+  remedy: { lesson: '1.2', label: 'שיעור 1.2: עיקרון הסופרפוזיציה' }

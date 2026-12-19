@@ -1,0 +1,304 @@
+# Lesson 6.2 question bank: the comprehension ladder of "פיתוח מולטיפולים".
+# Every objective has ≥ 3 questions, one of them qualitative, and the lesson climbs basic → mid → bagrut (exam level).
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed with src/physics/constants.ts (K = 8.99e9) by .scratch/ch6/l62.ts:
+#   linear-quadrupole: +q at z = ±a, −2q at 0, q = 1.0 nC, a = 1.0 cm, on the axis at z = 20 cm:
+#     2kqa²/z³ = 0.225 V (potentialAt: 0.2253); kqa²/z³ = 0.112, 2kqa²/z² = 0.0449;
+#   ring-quadrupole: Q = 4.0 nC, R = 5.0 cm, z = 15 cm: exact kQ/√(z² + R²) = 227.4 V (sum over 4000 ring points
+#     agrees), monopole kQ/z = 239.7 V (5.4% high), quadrupole −kQR²/(2z³) = −13.3 V, monopole + quadrupole
+#     226.4 V (0.45% low); +13.3 and −26.6 are the sign and the lost ½;
+#   three-charges: +3 nC at +2 cm, −1 nC at −4 cm, −2 nC at +1 cm: Q = 0, p_x = 8 nC·cm = 8.0e-11 C·m
+#     (|q| with signed x: 4.0e-11; cm unconverted: 8.0e-9; |q·x| summed: 1.2e-10);
+#   origin-numeric: +4 nC at 0, −1 nC at 3 cm: Q = 3 nC, p about 0 = −3.0e-11 C·m, about x = 1 cm
+#     −6.0e-11 C·m = p − Qa; only the −1 nC shifted: −2.0e-11; center of charge p/Q = −1.0 cm;
+#   rod-moment: λ = λ₀(2x/L − 1) on 0 ≤ x ≤ L, λ₀ = 6.0 nC/m, L = 0.50 m: Q = 0, p = λ₀L²/6 = 2.5e-10 C·m about
+#     the end and about the center (midpoint sum of 2e5 elements agrees); without the −1: 2λ₀L²/3 = 1.0e-9;
+#   square-quadrupole: Q = 0, p = 0, V(200)/V(100) along 30° = 0.1250 (1/r³), V = 0 on both axes.
+
+chapter: 6
+questions:
+  # ---------------------------------------------------------------- OBJ-6.2-1 the expansion in powers of 1/r
+  - id: Q-6.2-leading-term
+    type: mc
+    objectives: [OBJ-6.2-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      למולקולה נייטרלית, שהמטען הכולל שלה אפס, יש מומנט דיפול שונה מאפס. איך דועך הפוטנציאל שלה במרחקים גדולים
+      בהרבה מגודלה?
+    choices:
+      - text: 'כמו $1/r^2$: האיבר המוביל בפיתוח הוא איבר הדיפול.'
+        correct: true
+        feedback: >-
+          נכון. הפיתוח הוא $V = \dfrac{kQ}{r} + \dfrac{k\,\vec p\cdot\hat r}{r^2} + O\!\left(\dfrac{1}{r^3}\right)$. כש-$Q = 0$
+          איבר המונופול נעלם, והאיבר הראשון שנשאר הוא איבר הדיפול.
+      - text: 'כמו $1/r$, כמו כל גוף מרחוק.'
+        feedback: 'דעיכה כמו $1/r$ באה מאיבר המונופול, $kQ/r$, וכאן $Q = 0$. גוף נראה כמו מטען נקודתי מרחוק רק אם הוא טעון.'
+      - text: הפוטנציאל אפס בכל מרחק גדול, כי המולקולה נייטרלית.
+        feedback: >-
+          המטען הכולל קובע רק את האיבר הראשון. המטענים החיוביים והשליליים במולקולה לא יושבים באותו מקום, וההפרש הזה
+          נותן את איבר הדיפול, $k\,\vec p\cdot\hat r/r^2$.
+        misconception: MC-6-neutral-means-no-field
+      - text: 'כמו $1/r^3$, כי המטענים מבטלים זה את זה.'
+        feedback: 'דעיכה כמו $1/r^3$ מתחילה רק כשגם $Q$ וגם $\vec p$ אפס: אז האיבר המוביל הוא הקוודרופול. כאן $\vec p \ne 0$.'
+    hints:
+      - 'רשמו את שלושת האיברים הראשונים של הפיתוח. איזה מהם מתאפס כש-$Q = 0$?'
+
+  - id: Q-6.2-where-valid
+    type: mc
+    objectives: [OBJ-6.2-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      כל המטענים של התפלגות נמצאים בתוך כדור ברדיוס $a$ סביב הראשית. את הפוטנציאל שלה פותחים בטור
+      $V = \sum_n \dfrac{k}{r^{n+1}}\displaystyle\int r'^{\,n}P_n(\cos\alpha)\,dq$, לפי חזקות של $r'/r$. איפה הטור הזה
+      מתאר את הפוטנציאל?
+    choices:
+      - text: 'בכל נקודה מחוץ לכדור, $r > a$. ככל ש-$r/a$ גדל, מספיקים פחות איברים.'
+        correct: true
+        feedback: >-
+          נכון. הטור בא מפיתוח של $1/|\vec r - \vec r\,'|$ בחזקות של $r'/r$, והוא מתכנס כש-$r' < r$ לכל המטענים. ליד
+          הכדור צריך הרבה איברים; רחוק ממנו, האיבר הראשון שאינו אפס מספיק.
+      - text: בכל מקום, גם בתוך הכדור, אם לוקחים מספיק איברים.
+        feedback: >-
+          בתוך הכדור יש מטענים עם $r' > r$, ושם $r'/r > 1$: החזקות שלו גדלות והטור לא מתכנס. בתוך ההתפלגות מחשבים את
+          הפוטנציאל ישירות, או בפיתוח אחר.
+        misconception: MC-6-expansion-valid-anywhere
+      - text: 'רק כש-$r \gg a$. ב-$r = 2a$, למשל, הטור מתבדר.'
+        feedback: 'ב-$r = 2a$ כל האיברים קטנים לפחות כמו $(1/2)^n$, והטור מתכנס. "רחוק" נחוץ רק כדי שאיבר אחד או שניים יספיקו.'
+      - text: רק על ציר הסימטריה של ההתפלגות.
+        feedback: 'הפיתוח נכון בכל כיוון: הזווית $\alpha$ בין $\vec r$ ל-$\vec r\,''$ נכנסת דרך $P_n(\cos\alpha)$.'
+    hints:
+      - 'פיתוח של $1/(1 - x)$ בחזקות של $x$ מתכנס רק כש-$|x| < 1$. מה תפקיד $x$ כאן?'
+
+  - id: Q-6.2-square-quadrupole
+    type: multi
+    objectives: [OBJ-6.2-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      ארבעה מטענים נקודתיים יושבים בפינות ריבוע שמרכזו בראשית: $+q$ בנקודות $(a, a)$ ו-$(-a, -a)$, ו-$-q$ בנקודות
+      $(-a, a)$ ו-$(a, -a)$. סמנו את **כל** הטענות הנכונות על הפוטנציאל במרחקים $r \gg a$.
+    choices:
+      - text: 'המטען הכולל $Q = 0$.'
+        correct: true
+        feedback: נכון. שני מטענים חיוביים ושניים שליליים, באותו גודל.
+      - text: 'מומנט הדיפול $\vec p = 0$.'
+        correct: true
+        feedback: 'נכון. $\sum_i q_i\vec r_i = q\left[(a, a) + (-a, -a) - (-a, a) - (a, -a)\right] = 0$: שני דיפולים הפוכים.'
+      - text: 'ברוב הכיוונים הפוטנציאל דועך כמו $1/r^3$.'
+        correct: true
+        feedback: 'נכון. האיבר הראשון שלא מתאפס הוא הקוודרופול, $\propto 1/r^3$. מספרית, הכפלת המרחק מקטינה את $V$ פי 8.'
+      - text: 'על הצירים $x$ ו-$y$ הפוטנציאל אפס בדיוק.'
+        correct: true
+        feedback: >-
+          נכון. כל נקודה על ציר $y$ נמצאת באותו מרחק מ-$(a, a)$ ומ-$(-a, a)$, וגם מ-$(-a, -a)$ ומ-$(a, -a)$, והמטענים
+          בכל זוג הפוכים. כך גם על ציר $x$. האיבר הקוודרופולי כאן פרופורציוני ל-$xy/r^5$.
+      - text: הפוטנציאל אפס בכל מקום רחוק, כי גם $Q$ וגם $\vec p$ אפס.
+        feedback: >-
+          שני האיברים הראשונים נעלמים, אבל לא הפיתוח כולו. האיבר הבא, הקוודרופול, דועך כמו $1/r^3$ ואינו אפס, למשל על
+          האלכסון $y = x$.
+        misconception: MC-6-neutral-means-no-field
+      - text: 'הפוטנציאל דועך כמו $1/r^2$, כי יש כאן שני דיפולים.'
+        feedback: 'שני הדיפולים הפוכים זה לזה, ומומנטי הדיפול שלהם מתבטלים. מה שנשאר הוא ההפרש במקום שלהם, איבר מסדר גבוה יותר.'
+    hints:
+      - 'חשבו $Q$ ו-$\vec p = \sum_i q_i\vec r_i$. מה האיבר הראשון שלא מתאפס?'
+
+  - id: Q-6.2-linear-quadrupole
+    type: numeric
+    objectives: [OBJ-6.2-1]
+    level: mid
+    prompt: >-
+      על ציר $z$ יושבים מטען $+q$ בנקודה $z = a$, מטען $+q$ בנקודה $z = -a$, ומטען $-2q$ בראשית, עם
+      $q = 1.0\,\text{nC}$ ו-$a = 1.0\,\text{cm}$. השתמשו באיבר המוביל של פיתוח המולטיפולים,
+      $V_n = \dfrac{k}{r^{n+1}}\sum_i q_i\,r_i^{\,n}P_n(\cos\alpha_i)$ עם $P_2(x) = \tfrac12\left(3x^2 - 1\right)$, ומצאו את
+      הפוטנציאל בנקודה $z = 20\,\text{cm}$ על הציר.
+    answer: 0.2247
+    unit: V
+    correctFeedback: >-
+      נכון. $Q = 0$ ו-$p_z = qa - qa = 0$, ולכן האיבר המוביל הוא הקוודרופול. על הציר $\alpha_i = 0$ או $180^\circ$,
+      ו-$P_2(\pm1) = 1$: $V \approx \dfrac{k}{z^3}\left(qa^2 + qa^2\right) = \dfrac{2kqa^2}{z^3} = 0.225\,\text{V}$. החישוב
+      המדויק עם שלושת המטענים נותן $0.2253\,\text{V}$.
+    wrongFeedback: >-
+      בדקו קודם ש-$Q$ ו-$p$ מתאפסים. באיבר $n = 2$ כל מטען על הציר תורם $q_ir_i^2$, כי $P_2(\pm1) = 1$, והמטען שבראשית
+      לא תורם כי $r_i = 0$.
+    commonWrong:
+      - value: 0.1124
+        feedback: 'ספרתם רק אחד משני המטענים $+q$. גם המטען ב-$z = -a$ תורם $qa^2$, כי $r_i^2$ ו-$P_2(-1)$ חיוביים.'
+      - value: 0.04495
+        feedback: 'חילקתם ב-$z^2$. איבר הקוודרופול הוא $n = 2$, ולכן המכנה הוא $r^{n+1} = z^3$.'
+      - value: 0
+        feedback: >-
+          $Q = 0$ ו-$p = 0$ רק מבטלים את שני האיברים הראשונים. המטענים לא באותו מקום, והפוטנציאל אינו אפס: הוא דועך כמו
+          $1/z^3$.
+        misconception: MC-6-neutral-means-no-field
+    hints:
+      - 'חשבו $Q$ ו-$p_z$. אם שניהם אפס, איזה איבר נשאר?'
+
+  - id: Q-6.2-legendre
+    type: mc
+    objectives: [OBJ-6.2-1]
+    level: bagrut
+    prompt: >-
+      מחוק הקוסינוסים, $|\vec r - \vec r\,'| = r\sqrt{1 + \epsilon}$ עם $\epsilon = \left(\dfrac{r'}{r}\right)^2 - 2\dfrac{r'}{r}\cos\alpha$,
+      כאשר $\alpha$ היא הזווית בין $\vec r$ ל-$\vec r\,'$. מפתחים
+      $(1 + \epsilon)^{-1/2} \approx 1 - \tfrac12\epsilon + \tfrac38\epsilon^2$ וכותבים
+      $\dfrac{1}{|\vec r - \vec r\,'|} = \dfrac1r\left[1 + \dfrac{r'}{r}P_1 + \left(\dfrac{r'}{r}\right)^2P_2 + \dots\right]$.
+      מהו $P_2$?
+    choices:
+      - text: '$P_2 = \tfrac12\left(3\cos^2\alpha - 1\right)$'
+        correct: true
+        feedback: >-
+          נכון. מסדר $(r'/r)^2$ יש שתי תרומות: $-\tfrac12\left(r'/r\right)^2$ מהאיבר הליניארי ב-$\epsilon$, ו-$\tfrac38\cdot4\cos^2\alpha\left(r'/r\right)^2$
+          מהריבועי. יחד: $\tfrac32\cos^2\alpha - \tfrac12$. **בדיקת גבולות:** כש-$\alpha = 0$, $\vec r\,'$ באותו כיוון כמו $\vec r$, והמרחק
+          המדויק הוא $r - r'$; $\dfrac1{r - r'} = \dfrac1r\left(1 + x + x^2 + \dots\right)$ עם $x = r'/r$, ואכן $P_2(1) = 1$.
+      - text: '$P_2 = \tfrac32\cos^2\alpha$'
+        feedback: >-
+          זו רק התרומה של $\tfrac38\epsilon^2$. גם $-\tfrac12\epsilon$ מכיל איבר מסדר $(r'/r)^2$, $-\tfrac12(r'/r)^2$. בבדיקה
+          ב-$\alpha = 0$ היה יוצא $3/2$ במקום 1.
+      - text: '$P_2 = \tfrac12\left(\cos^2\alpha - 1\right)$'
+        feedback: 'המקדם של $\epsilon^2$ בפיתוח הבינומי הוא $\tfrac{(-1/2)(-3/2)}{2} = \tfrac38$, לא $\tfrac18$. בבדיקה ב-$\alpha = 0$ היה יוצא 0 במקום 1.'
+      - text: '$P_2 = -\tfrac12$'
+        feedback: 'זה מה שנשאר בלי האיבר $\tfrac38\epsilon^2$. אבל $\epsilon^2$ מכיל $4(r''/r)^2\cos^2\alpha$, מאותו סדר, ואי אפשר לוותר עליו.'
+    hints:
+      - 'אספו את כל האיברים מסדר $(r''/r)^2$: אחד מ-$\epsilon$ ואחד מ-$\epsilon^2$.'
+      - 'בדקו את התשובה ב-$\alpha = 0$, שם המרחק הוא בדיוק $r - r''$.'
+
+  - id: Q-6.2-ring-quadrupole
+    type: numeric
+    objectives: [OBJ-6.2-1]
+    level: bagrut
+    prompt: >-
+      טבעת דקה ברדיוס $R = 5.0\,\text{cm}$, במישור $xy$ ומרכזה בראשית, טעונה באחידות במטען $Q = 4.0\,\text{nC}$. מה
+      איבר הקוודרופול, $V_2 = \dfrac{k}{z^3}\displaystyle\int r'^{\,2}P_2(\cos\alpha)\,dq$ עם $P_2(x) = \tfrac12\left(3x^2 - 1\right)$,
+      של הפוטנציאל בנקודה $z = 15\,\text{cm}$ על ציר הטבעת? (תנו אותו עם הסימן.)
+    answer: -13.32
+    unit: V
+    correctFeedback: >-
+      נכון. כל נקודה על הטבעת במרחק $r' = R$ מהראשית, בזווית $\alpha = 90^\circ$ מציר $z$, ו-$P_2(0) = -\tfrac12$. לכן
+      $V_2 = -\dfrac{kQR^2}{2z^3} = -13.3\,\text{V}$. איבר המונופול $kQ/z = 239.7\,\text{V}$ גבוה ב-5.4% מהמדויק,
+      $kQ/\sqrt{z^2 + R^2} = 227.4\,\text{V}$, ועם הקוודרופול מתקבל $226.4\,\text{V}$, שגיאה של 0.45%.
+      **בדיקת גבולות:** כש-$R \to 0$, $V_2 \to 0$ ונשאר מטען נקודתי. ואותו איבר יוצא מפיתוח הביטוי המדויק:
+      $\dfrac{kQ}{z}\left(1 + R^2/z^2\right)^{-1/2} \approx \dfrac{kQ}{z} - \dfrac{kQR^2}{2z^3}$.
+    wrongFeedback: >-
+      לכל נקודה על הטבעת $r' = R$ ו-$\alpha = 90^\circ$, ולכן $P_2$ זהה לכולן, והאינטגרל הוא $R^2P_2(0)\,Q$.
+    commonWrong:
+      - value: 13.32
+        feedback: '$P_2(0) = \tfrac12(0 - 1) = -\tfrac12$: הסימן שלילי. הטבעת "פרושה" בניצב לציר, ולכן מהציר היא נראית רחוקה יותר ממטען נקודתי במרכז.'
+      - value: -26.64
+        feedback: 'שכחתם את ה-$\tfrac12$ שב-$P_2$. $P_2(0) = -\tfrac12$, לא $-1$.'
+      - value: 0
+        feedback: >-
+          לטבעת אין מומנט דיפול, בגלל הסימטריה, אבל יש לה קוודרופול: המטען שלה לא יושב בנקודה אחת. רק כש-$R \to 0$ האיבר
+          הזה נעלם.
+    hints:
+      - 'מה הזווית בין ציר $z$ לבין הקו מהראשית לנקודה על הטבעת?'
+
+  # ---------------------------------------------------------------- OBJ-6.2-2 the dipole moment of a distribution
+  - id: Q-6.2-three-charges
+    type: numeric
+    objectives: [OBJ-6.2-2]
+    level: basic
+    prompt: >-
+      שלושה מטענים יושבים על ציר $x$: $q_1 = +3.0\,\text{nC}$ בנקודה $x = +2.0\,\text{cm}$, $q_2 = -1.0\,\text{nC}$ בנקודה
+      $x = -4.0\,\text{cm}$, ו-$q_3 = -2.0\,\text{nC}$ בנקודה $x = +1.0\,\text{cm}$. מה רכיב $x$ של מומנט הדיפול של
+      ההתפלגות, $p_x = \sum_i q_ix_i$?
+    answer: 8.0e-11
+    unit: C·m
+    correctFeedback: >-
+      נכון. $p_x = 3.0\cdot2.0 + (-1.0)(-4.0) + (-2.0)(1.0) = 6 + 4 - 2 = 8\,\text{nC}\cdot\text{cm} = 8.0\cdot10^{-11}\,\text{C}\cdot\text{m}$.
+      המטען הכולל אפס, ולכן התוצאה לא תלויה בבחירת הראשית.
+    wrongFeedback: 'כפלו כל מטען, עם הסימן שלו, במקום שלו, עם הסימן שלו, וחברו. בסוף המירו $\text{nC}\cdot\text{cm}$ ל-$\text{C}\cdot\text{m}$.'
+    commonWrong:
+      - value: 4.0e-11
+        feedback: 'השמטתם את הסימנים של המטענים: $3\cdot2 + 1\cdot(-4) + 2\cdot1 = 4$. מטען שלילי במקום שלילי תורם תרומה **חיובית**.'
+      - value: 8.0e-9
+        feedback: '$1\,\text{nC}\cdot\text{cm} = 10^{-9}\cdot10^{-2} = 10^{-11}\,\text{C}\cdot\text{m}$. השארתם את המרחקים בסנטימטרים.'
+      - value: 1.2e-10
+        feedback: 'חיברתם את הערכים המוחלטים של כל התרומות, $6 + 4 + 2$. התרומה של $q_3$, מטען שלילי במקום חיובי, שלילית.'
+    hints:
+      - 'הסימן של כל תרומה הוא מכפלת הסימן של $q_i$ בסימן של $x_i$.'
+
+  - id: Q-6.2-origin-shift
+    type: twotier
+    objectives: [OBJ-6.2-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      להתפלגות מטען יש מטען כולל $Q = +5.0\,\text{nC}$, ומומנט הדיפול שלה ביחס לראשית O הוא $\vec p$. מחשבים מחדש את
+      מומנט הדיפול ביחס לנקודה O', שמיקומה ביחס ל-O הוא $\vec a$. מה נכון?
+    choices:
+      - text: 'המומנט משתנה: $\vec p\,'' = \vec p - Q\vec a$.'
+        correct: true
+        feedback: 'נכון. כשיש מטען כולל, אפשר אפילו לבחור ראשית ($\vec a = \vec p/Q$, "מרכז המטען") שבה מומנט הדיפול אפס.'
+      - text: המומנט לא משתנה, כי הוא תכונה של ההתפלגות עצמה.
+        feedback: >-
+          זה נכון רק להתפלגות נייטרלית. מטען נקודתי $Q$ שאינו בראשית, למשל, הוא בעל מומנט דיפול $Q\vec r_0$ ביחס
+          לראשית, ואפס ביחס למקומו.
+        misconception: MC-6-dipole-moment-origin-free
+      - text: 'המומנט משתנה: $\vec p\,'' = \vec p + Q\vec a$.'
+        feedback: 'המקומות ביחס ל-O'' הם $\vec r_i - \vec a$, לא $\vec r_i + \vec a$. בדקו במטען נקודתי שיושב ב-O'': שם צריך לצאת אפס.'
+    reasons:
+      - text: '$\vec p\,'' = \sum_i q_i\left(\vec r_i - \vec a\right) = \vec p - \vec a\sum_i q_i$, והאיבר האחרון מתאפס רק כש-$Q = 0$.'
+        correct: true
+        feedback: זה הנימוק. בהתפלגות נייטרלית מומנט הדיפול הוא תכונה של ההתפלגות; בהתפלגות טעונה הוא תלוי גם בראשית.
+      - text: מומנט הדיפול תלוי רק במרחקים בין המטענים, לא במקומם.
+        feedback: 'זה נכון רק כשהמטענים מסתכמים לאפס, כמו בזוג $\pm q$. ב-$\sum_i q_i\vec r_i$ המקום של כל מטען נכנס ישירות.'
+        misconception: MC-6-dipole-moment-origin-free
+      - text: הפוטנציאל הרחוק לא תלוי בבחירת הראשית, ולכן גם מומנט הדיפול לא.
+        feedback: >-
+          הפוטנציאל עצמו אכן לא תלוי בראשית, אבל החלוקה שלו לאיברים כן. $kQ/|\vec r - \vec a|$, מפותח סביב ראשית אחרת,
+          נותן איבר דיפולי $kQ\,\vec a\cdot\hat r/r^2$.
+    hints:
+      - 'כתבו את $\vec p\,''$ עם המקומות $\vec r_i - \vec a$, ופצלו את הסכום לשניים.'
+
+  - id: Q-6.2-origin-numeric
+    type: numeric
+    objectives: [OBJ-6.2-2]
+    level: mid
+    prompt: >-
+      מטען $q_1 = +4.0\,\text{nC}$ יושב בראשית, ומטען $q_2 = -1.0\,\text{nC}$ בנקודה $x = 3.0\,\text{cm}$. מה רכיב $x$ של
+      מומנט הדיפול של הזוג ביחס לנקודה $x = 1.0\,\text{cm}$?
+    answer: -6.0e-11
+    unit: C·m
+    correctFeedback: >-
+      נכון. ביחס לנקודה החדשה המקומות הם $-1.0\,\text{cm}$ ו-$+2.0\,\text{cm}$:
+      $p_x = 4.0\cdot(-1.0) + (-1.0)\cdot2.0 = -6\,\text{nC}\cdot\text{cm} = -6.0\cdot10^{-11}\,\text{C}\cdot\text{m}$. בדיקה:
+      ביחס לראשית $p_x = -3\,\text{nC}\cdot\text{cm}$, ו-$p_x - Qa = -3 - 3\cdot1 = -6$. ביחס לנקודה $x = p_x/Q = -1.0\,\text{cm}$,
+      "מרכז המטען", מומנט הדיפול אפס.
+    wrongFeedback: 'מדדו את מקום כל מטען מהנקודה $x = 1.0\,\text{cm}$, כולל המטען שבראשית, ואז חשבו $\sum_i q_ix_i$.'
+    commonWrong:
+      - value: -3.0e-11
+        feedback: >-
+          זה המומנט ביחס לראשית. המטען הכולל $3.0\,\text{nC}$ אינו אפס, ולכן הזזת הראשית ב-$a$ משנה את המומנט
+          ב-$-Qa$.
+        misconception: MC-6-dipole-moment-origin-free
+      - value: -2.0e-11
+        feedback: 'הזזתם רק את $q_2$. גם $q_1$, שיושב בראשית, נמצא עכשיו במרחק $-1.0\,\text{cm}$ מהנקודה החדשה, ותורם $-4\,\text{nC}\cdot\text{cm}$.'
+    hints:
+      - 'איפה נמצא $q_1$ ביחס לנקודה $x = 1.0\,\text{cm}$?'
+
+  - id: Q-6.2-rod-moment
+    type: numeric
+    objectives: [OBJ-6.2-2]
+    level: bagrut
+    prompt: >-
+      מוט דק לאורך ציר $x$, מ-$x = 0$ עד $x = L$, טעון בצפיפות מטען קווית $\lambda(x) = \lambda_0\left(\dfrac{2x}{L} - 1\right)$,
+      עם $\lambda_0 = 6.0\,\text{nC/m}$ ו-$L = 0.50\,\text{m}$. מה רכיב $x$ של מומנט הדיפול של המוט, $p_x = \displaystyle\int x\,\lambda(x)\,dx$?
+    answer: 2.5e-10
+    unit: C·m
+    correctFeedback: >-
+      נכון. $Q = \lambda_0\displaystyle\int_0^L\left(\frac{2x}{L} - 1\right)dx = \lambda_0(L - L) = 0$, ו-$p_x = \lambda_0\displaystyle\int_0^L\left(\frac{2x^2}{L} - x\right)dx = \lambda_0\left(\frac{2L^2}{3} - \frac{L^2}{2}\right) = \frac{\lambda_0L^2}{6} = 2.5\cdot10^{-10}\,\text{C}\cdot\text{m}$.
+      **בדיקה:** כי $Q = 0$, התשובה לא תלויה בראשית. סביב מרכז המוט, $u = x - L/2$, הצפיפות היא $2\lambda_0u/L$, ו-$\displaystyle\int_{-L/2}^{L/2}\frac{2\lambda_0u^2}{L}\,du = \frac{\lambda_0L^2}{6}$, אותה תוצאה. והכיוון $+x$, כי
+      המטען החיובי בחצי הימני.
+    wrongFeedback: 'כתבו $x\lambda(x)$, פתחו את הסוגריים, ובצעו אינטגרציה של כל איבר מ-$0$ עד $L$.'
+    commonWrong:
+      - value: 1.0e-9
+        feedback: 'השמטתם את האיבר $-1$ בצפיפות: $\int_0^L 2\lambda_0x^2/L\,dx = 2\lambda_0L^2/3$. האיבר $-\lambda_0x$ מוריד $\lambda_0L^2/2$.'
+      - value: 0
+        feedback: >-
+          המטען הכולל אכן אפס, אבל מומנט הדיפול לא: המטען השלילי מרוכז בחצי השמאלי והחיובי בימני. $p = 0$ רק אם כל
+          מטען מתבטל **באותו מקום**.
+    hints:
+      - 'ודאו קודם ש-$Q = 0$. מה זה אומר על התלות בראשית?'

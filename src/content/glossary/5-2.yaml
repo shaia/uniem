@@ -1,0 +1,24 @@
+# Terms first defined in lesson 5.2. One spelling per concept, course-wide; `reject` lists spellings that
+# must not appear in course text (lint-content enforces it).
+
+- id: faraday-cage
+  term: כלוב פאראדיי
+  en: Faraday cage
+  definition: מעטפת מוליכה סגורה, מלאה או רשת צפופה. בחלל ריק שבתוכה השדה אפס, יהיו המטענים שבחוץ אשר יהיו, גם כשהיא לא מוארקת.
+  reject: [כלוב פרדיי, כלוב פארדיי]
+  lesson: '5.2'
+
+- id: shielding
+  term: מיסוך
+  en: shielding
+  definition: ניתוק של אזור מהשדות של מטענים שמחוצה לו בעזרת מעטפת מוליכה. מעטפת מבודדת ממסכת את החלל שבתוכה ממטענים שבחוץ; כדי למסך את החוץ ממטען שבפנים צריך להאריק אותה.
+  reject: [סיכוך]
+  lesson: '5.2'
+
+- id: electrostatic-pressure
+  term: לחץ אלקטרוסטטי
+  en: electrostatic pressure
+  symbol: 'P = \sigma^2/2\varepsilon_0'
+  unit: N/m²
+  definition: הכוח ליחידת שטח שהשדה מפעיל על המטען המשטחי של מוליך, σ²/2ε₀ = ε₀E²/2, כאשר E השדה ממש בחוץ. הוא פונה תמיד החוצה, מכל סימן של מטען, ושווה לצפיפות האנרגיה של השדה שליד פני השטח.
+  lesson: '5.2'

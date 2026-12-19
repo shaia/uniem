@@ -1,0 +1,467 @@
+# Chapter 1 review problems (שאלות חזרה): a scenario with lettered parts (א, ב, ג…), 25 points each,
+# climbing basic → mid → bagrut (exam level). Each problem joins objectives from at least two lessons, and the
+# problems together touch every lesson of the chapter: 1 (1.2, 1.3), 2 (1.3, 1.4), 3 (1.3, 1.5), 4 (1.1, 1.2, 1.5).
+# Open parts carry ≥ 13 of 25 points, the first part is auto-graded, the last part is a symbolic result with a
+# limit check. Open parts follow the course format: law → manipulation → limit → units → substitution → result.
+#   1: mc 4, numeric 5, open 8, open 8: open 16
+#   2: mc 4, numeric 5, open 8, open 8: open 16
+#   3: mc 4, numeric 5, open 8, open 8: open 16
+#   4: mc 4, numeric 5, open 8, open 8: open 16
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed with src/physics/constants.ts (K = 8.99e9, E_CHARGE = 1.6e-19, M_ELECTRON = 9.11e-31,
+# M_PROTON = 1.67e-27) in .scratch/ch1/review.ts (fieldAt, ringAxisField, an RK4 run for the ring):
+#   1: +q at (±a, 0), q = 2.0 nC, a = 3.0 cm, y = 4.0 cm: E = 2kqy/(a²+y²)^{3/2} = 1.15e4 N/C along +y (fieldAt
+#      agrees; magnitudes 1.44e4; 2q at the origin 2.25e4; a/r: 8.63e3; one charge 5.75e3); maximum at
+#      y = a/√2 = 2.12 cm (a scan agrees), E_max = 4kq/(3√3a²) = 1.54e4 N/C; ד with −q at (a, 0):
+#      E = 2kqa/(a²+y²)^{3/2} = 8.63e3 N/C along +x (fieldAt agrees; at y = 1 m within 0.13% of 2kqa/y³);
+#   2: ring R = 5.0 cm, Q = 10 nC: E(z = 5.0 cm) = 1.27e4 N/C (kQ/(z²+R²): 1.80e4; kQ/z²: 3.60e4);
+#      electron: ω = √(kQe/(m_e R³)) = 3.55e8 rad/s, T = 1.77e-8 s (RK4 from z₀ = R/10⁴ gives the same period;
+#      at z₀ = 1 mm the exact E_z is 0.9994 of the linear one);
+#   3: E = 1.0e4 N/C, L = 3.0 cm, v₀ = 3.0e7 m/s, D = 15 cm: a = 1.76e15 m/s², t = 1.0e-9 s, y = 0.878 mm
+#      (no ½: 1.76; proton mass: 4.79e-4); tan θ = 0.0585, Y = (L/2 + D) tan θ = 9.66 mm; K = ½m_e v₀² =
+#      4.10e-16 J (2.56 keV); a proton with that K: v = 7.01e5 m/s and Y = 9.66 mm; an alpha: 19.3 mm;
+#   4: q = 3.0 nC, d = 2.0 cm, E = 5.0e4 N/C, m = 2.0 g: τ_max = qdE = 3.00e-6 N·m (1.50e-6; 6.00e-6);
+#      qE = 1.5e-4 N, kq²/d² = 2.02e-4 N; ω = √(2qE/(md)) = 2.74 rad/s, T = 2.29 s; ד Q = 50 nC at r = 50 cm:
+#      F = kQq[1/(r − d/2)² − 1/(r + d/2)²] = 4.32e-7 N, 2kQqd/r³ = 4.31e-7 N (0.08% apart), one charge alone
+#      kQq/r² = 5.39e-6 N, ratio 2d/r = 0.08.
+
+chapter: 1
+questions:
+  # ------------------------------------------------------------ 1: two charges and the field on their bisector
+  - id: Q-1-bagrut-1
+    type: bagrut
+    title: השדה על האנך האמצעי של שני מטענים
+    prompt: >-
+      שני מטענים נקודתיים שווים, $+q$ עם $q = 2.0\,\text{nC}$, קבועים על ציר $x$ בנקודות $(-a, 0)$ ו-$(a, 0)$, עם
+      $a = 3.0\,\text{cm}$. ציר $y$ מאונך לקטע שביניהם ועובר באמצעו. נקודה P נמצאת על ציר $y$, בגובה $y > 0$.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        level: basic
+        qualitative: true
+        objectives: [OBJ-1.2-2]
+        prompt: בלי לחשב, לאיזה כיוון מכוון השדה החשמלי בנקודה P?
+        choices:
+          - text: 'בכיוון $+y$, הרחק מהקטע שבין המטענים.'
+            correct: true
+            feedback: >-
+              נכון. השדות של שני המטענים שווים בגודלם, כי P במרחק שווה מהם. רכיבי $x$ שלהם מנוגדים ומתבטלים, ורכיבי
+              $y$ מצביעים שניהם הרחק מהמטענים, כלפי מעלה.
+          - text: השדה אפס, כי שני השדות שווים בגודלם.
+            feedback: 'שני שדות שווים מתבטלים רק אם הם מנוגדים בדיוק. כאן רק הרכיבים בכיוון $x$ מנוגדים.'
+            misconception: MC-1-scalar-superposition
+          - text: 'בכיוון $+x$.'
+            feedback: 'המערכת סימטרית לשיקוף סביב ציר $y$, ולכן לשדה על ציר $y$ לא יכול להיות רכיב $x$.'
+          - text: 'בכיוון $-y$, אל הקטע שבין המטענים.'
+            feedback: 'השדה של מטען חיובי מכוון הרחק ממנו. ב-P, מעל המטענים, הרחק מהם פירושו כלפי מעלה.'
+        hints:
+          - 'מה עושה לבעיה שיקוף סביב ציר $y$?'
+
+      - label: ב
+        type: numeric
+        points: 5
+        level: mid
+        objectives: [OBJ-1.3-1, OBJ-1.2-2]
+        prompt: מה גודל השדה ב-P כאשר $y = 4.0\,\text{cm}$?
+        answer: 1.15e4
+        unit: N/C
+        correctFeedback: >-
+          נכון. כל מטען נמצא במרחק $5.0\,\text{cm}$ ויוצר שדה $kq/r^2 = 7.19\cdot10^3\,\text{N/C}$. מכל אחד נשאר הרכיב
+          בכיוון $y$, הגודל כפול $y/r = 0.8$, ולכן $E = 2\cdot7.19\cdot10^3\cdot0.8 = 1.15\cdot10^4\,\text{N/C}$.
+        wrongFeedback: 'חשבו את השדה של מטען אחד, קחו את הרכיב שלו בכיוון $y$, והכפילו ב-2.'
+        commonWrong:
+          - value: 1.44e4
+            feedback: 'חיברתם את הגדלים המלאים. רכיבי $x$ מתבטלים, ומכל שדה נשאר רק $y/r$ ממנו.'
+            misconception: MC-1-scalar-superposition
+          - value: 2.25e4
+            feedback: >-
+              שמתם את שני המטענים בראשית, $2kq/y^2$. זה נכון רק רחוק מאוד, כש-$y \gg a$. כאן כל מטען רחוק מ-P
+              יותר מ-$y$, והשדות שלו בזווית.
+            misconception: MC-1-distribution-as-point
+          - value: 8.63e3
+            feedback: 'לקחתם את היחס $a/r = 0.6$. הרכיב שנשאר הוא בכיוון $y$, ולכן היחס הוא $y/r = 0.8$.'
+          - value: 5.75e3
+            feedback: 'זה הרכיב של מטען אחד. שני המטענים תורמים רכיבי $y$ שווים.'
+        hints:
+          - 'המרחק מכל מטען ל-P הוא $\sqrt{a^2 + y^2}$.'
+
+      - label: ג
+        type: open
+        points: 8
+        level: bagrut
+        objectives: [OBJ-1.3-1, OBJ-1.3-2]
+        prompt: >-
+          (1) מצאו ביטוי לגודל השדה $E(y)$ על ציר $y$, באמצעות $k$, $q$, $a$ ו-$y$.
+
+          (2) בדקו את הביטוי בגבולות $y \to 0$ ו-$y \gg a$, ובדקו יחידות.
+
+          (3) מצאו את הגובה $y$ שבו השדה על הציר הוא הגדול ביותר, ואת הגודל שלו שם.
+        hints:
+          - 'גזרו את $y/(a^2 + y^2)^{3/2}$ לפי $y$ והשוו לאפס.'
+        solution:
+          - { kind: law, text: 'סופרפוזיציה: השדה ב-P הוא סכום השדות של שני המטענים, כל אחד $kq/r^2$ עם $r = \sqrt{a^2 + y^2}$, מכוון הרחק מהמטען שיצר אותו. ציר $y$ חיובי כלפי מעלה.' }
+          - { kind: manipulation, text: 'מסימטריה רכיבי $x$ מתבטלים. רכיב $y$ של כל שדה הוא $\dfrac{kq}{r^2}\cdot\dfrac{y}{r}$, ולכן $$E(y) = \frac{2kqy}{(a^2 + y^2)^{3/2}}$$ בכיוון $+y$.' }
+          - { kind: manipulation, text: 'מקסימום: $\dfrac{d}{dy}\dfrac{y}{(a^2 + y^2)^{3/2}} = \dfrac{(a^2 + y^2) - 3y^2}{(a^2 + y^2)^{5/2}} = 0$, ולכן $a^2 = 2y^2$, כלומר $y = a/\sqrt2$. שם $a^2 + y^2 = \tfrac32a^2$, ו-$E_{\max} = \dfrac{2kq\,a/\sqrt2}{(3a^2/2)^{3/2}} = \dfrac{4kq}{3\sqrt3\,a^2}$.' }
+          - { kind: limit, text: 'כש-$y \to 0$: $E \to 0$, כי באמצע הקטע שני השדות מנוגדים בדיוק. כש-$y \gg a$: $E \to 2kq/y^2$, השדה של מטען נקודתי $2q$ בראשית. השדה עולה מאפס ודועך לאפס, ולכן חייב להיות לו מקסימום בגובה סופי.' }
+          - { kind: units, text: '$kq/a^2$ ביחידות $\text{N}\cdot\text{m}^2/\text{C}^2\cdot\text{C}/\text{m}^2 = \text{N/C}$, ו-$y/(a^2 + y^2)^{3/2}$ ביחידות $1/\text{m}^2$, כמו $1/a^2$.' }
+          - { kind: substitution, text: '$y = 3.0/\sqrt2 = 2.12\,\text{cm}$, ו-$E_{\max} = \dfrac{4\cdot8.99\cdot10^9\cdot2.0\cdot10^{-9}}{3\sqrt3\cdot(0.030)^2} = 1.54\cdot10^4\,\text{N/C}$.' }
+          - { kind: result, text: '$E(y) = \dfrac{2kqy}{(a^2 + y^2)^{3/2}}$ בכיוון $+y$, והוא מרבי ב-$y = a/\sqrt2 = 2.12\,\text{cm}$, שם $E_{\max} = \dfrac{4kq}{3\sqrt3\,a^2} = 1.54\cdot10^4\,\text{N/C}$.' }
+        rubric:
+          - text: 'השתמשתי בסימטריה כדי לבטל את רכיבי $x$, ולקחתי מכל שדה את הרכיב $y/r$.'
+          - text: 'קיבלתי $E = 2kqy/(a^2 + y^2)^{3/2}$.'
+          - text: 'בדקתי ש-$E \to 0$ ב-$y \to 0$ וש-$E \to 2kq/y^2$ כש-$y \gg a$, ובדקתי יחידות.'
+          - text: 'גזרתי והשוויתי לאפס, ומצאתי $y = a/\sqrt2 \approx 2.1\,\text{cm}$ ו-$E_{\max} \approx 1.5\cdot10^4\,\text{N/C}$.'
+
+      - label: ד
+        type: open
+        points: 8
+        level: bagrut
+        objectives: [OBJ-1.2-1, OBJ-1.3-2]
+        prompt: >-
+          מחליפים את המטען שב-$(a, 0)$ במטען $-q$. המטען שב-$(-a, 0)$ נשאר $+q$.
+
+          (1) מצאו את הגודל ואת הכיוון של השדה ב-P, באמצעות $k$, $q$, $a$ ו-$y$.
+
+          (2) בדקו את הביטוי בגבולות $y \to 0$ ו-$y \gg a$, והשוו את הדעיכה הרחוקה לזו של חלק ג. בדקו יחידות.
+
+          (3) חשבו את השדה ב-$y = 4.0\,\text{cm}$.
+        hints:
+          - 'השדה של $-q$ מכוון **אל** $-q$. אילו רכיבים מתבטלים עכשיו?'
+        solution:
+          - { kind: law, text: 'סופרפוזיציה, עם ציר $x$ ימינה וציר $y$ למעלה. השדה של $+q$ ב-P הוא $\dfrac{kq}{r^3}(a,\ y)$, מכוון הרחק ממנו; השדה של $-q$ הוא $\dfrac{kq}{r^3}(a,\ -y)$, מכוון אליו. $r = \sqrt{a^2 + y^2}$.' }
+          - { kind: manipulation, text: 'בסכום רכיבי $y$ מתבטלים ורכיבי $x$ מתחברים: $$\vec E = \frac{2kqa}{(a^2 + y^2)^{3/2}}\,\hat x$$ כלומר בכיוון $+x$, במקביל לקטע ומ-$+q$ אל $-q$. הסימטריה התהפכה: הפעם הרכיב שמתבטל הוא זה שבחלק ג שרד.' }
+          - { kind: limit, text: 'כש-$y \to 0$: $E \to 2kq/a^2$, שני שדות של $kq/a^2$ שמצביעים שניהם אל $-q$. כש-$y \gg a$: $E \approx 2kqa/y^3$. השדה דועך כמו $1/y^3$, מהר יותר מ-$2kq/y^2$ של חלק ג: המטען הכולל אפס, ורחוק מאוד שני השדות כמעט מבטלים זה את זה.' }
+          - { kind: units, text: '$kqa/y^3$ ביחידות $\text{N}\cdot\text{m}^2/\text{C}^2\cdot\text{C}\cdot\text{m}/\text{m}^3 = \text{N/C}$.' }
+          - { kind: substitution, text: '$E = \dfrac{2\cdot8.99\cdot10^9\cdot2.0\cdot10^{-9}\cdot0.030}{(0.050)^3} = 8.63\cdot10^3\,\text{N/C}$.' }
+          - { kind: result, text: '$\vec E = \dfrac{2kqa}{(a^2 + y^2)^{3/2}}\,\hat x$, ובגובה $4.0\,\text{cm}$ גודלו $8.63\cdot10^3\,\text{N/C}$, בכיוון $+x$. רחוק מהזוג הוא דועך כמו $1/y^3$.' }
+        rubric:
+          - text: 'כתבתי את שני השדות כווקטורים, עם הכיוון הנכון לשדה של $-q$.'
+          - text: 'קיבלתי $E = 2kqa/(a^2 + y^2)^{3/2}$ בכיוון $+x$.'
+          - text: 'בדקתי את הגבולות $y \to 0$ ו-$y \gg a$, והראיתי שהשדה דועך כמו $1/y^3$ ולא כמו $1/y^2$.'
+          - text: 'בדקתי יחידות וחישבתי $E \approx 8.6\cdot10^3\,\text{N/C}$.'
+
+  # ------------------------------------------------------------ 2: a charged ring and an electron on its axis
+  - id: Q-1-bagrut-2
+    type: bagrut
+    title: טבעת טעונה ואלקטרון על צירה
+    prompt: >-
+      טבעת דקה ברדיוס $R = 5.0\,\text{cm}$ טעונה באופן אחיד במטען $Q = +10\,\text{nC}$. ציר $z$ הוא ציר הטבעת, והראשית
+      במרכזה. הטבעת קבועה במקומה.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        level: basic
+        qualitative: true
+        objectives: [OBJ-1.4-2]
+        prompt: מה השדה החשמלי במרכז הטבעת?
+        choices:
+          - text: אפס.
+            correct: true
+            feedback: 'נכון. כל קטע של הטבעת נמצא מול קטע זהה בצד הנגדי, והשדות של שניהם במרכז מתבטלים.'
+          - text: $kQ/R^2$, מכוון לאורך הציר.
+            feedback: >-
+              כל קטע אכן במרחק $R$, אבל השדות שלהם מכוונים לכיוונים שונים במישור הטבעת ומתבטלים. ומה היה קובע אם
+              השדה מכוון ל-$+z$ או ל-$-z$?
+            misconception: MC-1-integrate-magnitudes
+          - text: השדה אינסופי, כמו במקום של מטען נקודתי.
+            feedback: 'המטען יושב על הטבעת, במרחק $R$ מהמרכז, ולא במרכז עצמו.'
+            misconception: MC-1-distribution-as-point
+        hints:
+          - 'התאימו לכל קטע את הקטע שמולו.'
+
+      - label: ב
+        type: numeric
+        points: 5
+        level: mid
+        objectives: [OBJ-1.4-2]
+        prompt: >-
+          השדה על ציר הטבעת הוא $E_z = \dfrac{kQz}{(z^2 + R^2)^{3/2}}$ (בחלק ג תגזרו אותו). מה גודל השדה בנקודה על הציר
+          במרחק $z = 5.0\,\text{cm}$ מהמרכז?
+        answer: 1.27e4
+        unit: N/C
+        correctFeedback: >-
+          נכון. $E_z = \dfrac{8.99\cdot10^9\cdot1.0\cdot10^{-8}\cdot0.050}{(0.0050)^{3/2}} = 1.27\cdot10^4\,\text{N/C}$, בכיוון
+          $+z$, הרחק מהטבעת.
+        wrongFeedback: 'הציבו במטרים: $z^2 + R^2 = 2\cdot(0.050)^2 = 0.0050\,\text{m}^2$, ובחזקת $3/2$.'
+        commonWrong:
+          - value: 1.80e4
+            feedback: 'זה $kQ/(z^2 + R^2)$, סכום הגדלים. רק הרכיב לאורך הציר, $z/\sqrt{z^2 + R^2}$ מכל $dE$, שורד.'
+            misconception: MC-1-integrate-magnitudes
+          - value: 3.60e4
+            feedback: 'זה $kQ/z^2$, כאילו כל המטען במרכז. כאן $z = R$, ומטען נקודתי במרכז הוא קירוב גרוע.'
+            misconception: MC-1-distribution-as-point
+        hints:
+          - '$(0.0050)^{3/2} = 3.54\cdot10^{-4}\,\text{m}^3$.'
+
+      - label: ג
+        type: open
+        points: 8
+        level: bagrut
+        objectives: [OBJ-1.4-2]
+        prompt: >-
+          (1) גזרו באינטגרל את השדה על ציר הטבעת, $E_z(z)$. הסבירו מדוע רכיבי השדה בניצב לציר מתבטלים.
+
+          (2) בדקו את התוצאה בגבולות $z \gg R$ ו-$z = 0$, ובדקו יחידות.
+        hints:
+          - 'כל הקטעים $dq$ נמצאים באותו מרחק $\sqrt{z^2 + R^2}$ מהנקודה, ובאותה זווית לציר.'
+        solution:
+          - { kind: law, text: 'חוק קולון לקטע: $dq = \lambda\,R\,d\varphi$ עם $\lambda = Q/(2\pi R)$ יוצר שדה $dE = \dfrac{k\,dq}{z^2 + R^2}$, מכוון מהקטע אל הנקודה, ושדה הטבעת הוא הסכום הווקטורי של כל ה-$d\vec E$.' }
+          - { kind: manipulation, text: 'הרכיב בניצב לציר של $d\vec E$ מכוון הרחק מהקטע במישור, והקטע שמול הקטע ($\varphi + \pi$) תורם רכיב מנוגד: הם מתבטלים בזוגות. הרכיב לאורך הציר הוא $dE\cos\alpha$ עם $\cos\alpha = \dfrac{z}{\sqrt{z^2 + R^2}}$, זהה לכל הקטעים, ולכן $$E_z = \frac{kz}{(z^2 + R^2)^{3/2}}\int dq = \frac{kQz}{(z^2 + R^2)^{3/2}}$$' }
+          - { kind: limit, text: 'כש-$z \gg R$: $(z^2 + R^2)^{3/2} \approx z^3$, ו-$E_z \to kQ/z^2$, השדה של מטען נקודתי $Q$. כש-$z = 0$: $E_z = 0$, כמו בחלק א. וב-$z \lt 0$ הביטוי שלילי: השדה מכוון הרחק מהטבעת גם מתחתיה.' }
+          - { kind: units, text: '$\dfrac{kQz}{(z^2 + R^2)^{3/2}}$ ביחידות $\dfrac{\text{N}\cdot\text{m}^2/\text{C}^2\cdot\text{C}\cdot\text{m}}{\text{m}^3} = \text{N/C}$.' }
+          - { kind: result, text: '$E_z = \dfrac{kQz}{(z^2 + R^2)^{3/2}}$, לאורך הציר והרחק מהטבעת; הרכיבים בניצב מתבטלים בזוגות.' }
+        rubric:
+          - text: 'הסברתי בסימטריה מדוע הרכיבים בניצב לציר מתבטלים בזוגות.'
+          - text: 'לקחתי מכל $dE$ רק את הרכיב $\cos\alpha = z/\sqrt{z^2 + R^2}$, וקיבלתי $kQz/(z^2 + R^2)^{3/2}$.'
+          - text: 'בדקתי את הגבולות $z \gg R$ (מטען נקודתי) ו-$z = 0$ (אפס), ובדקתי יחידות.'
+
+      - label: ד
+        type: open
+        points: 8
+        level: bagrut
+        objectives: [OBJ-1.4-2, OBJ-1.3-1]
+        prompt: >-
+          משחררים אלקטרון ממנוחה על ציר הטבעת, במרחק $z_0 = 1.0\,\text{mm}$ מהמרכז. הזניחו את הכובד.
+
+          (1) הראו שכאשר $|z| \ll R$ הכוח על האלקטרון הוא כוח מחזיר שפרופורציוני ל-$z$, ומצאו ביטוי לזמן המחזור של
+          התנועה, באמצעות $k$, $Q$, $e$, $m_e$ ו-$R$.
+
+          (2) בדקו יחידות, ובדקו מה קורה לזמן המחזור כש-$R$ גדל. האם פוזיטרון (מטען $+e$) היה מתנודד באותו אופן?
+
+          (3) חשבו את זמן המחזור.
+        hints:
+          - 'כשמזניחים את $z^2$ לעומת $R^2$, $E_z \approx kQz/R^3$.'
+        solution:
+          - { kind: law, text: 'הכוח על האלקטרון: $F_z = -eE_z$, עם השדה של חלק ג. ציר $z$ חיובי לכיוון שבו שוחרר האלקטרון.' }
+          - { kind: manipulation, text: 'כש-$|z| \ll R$: $(z^2 + R^2)^{3/2} \approx R^3$, ולכן $F_z \approx -\dfrac{kQe}{R^3}\,z$. זה כוח מחזיר לינארי, כמו של קפיץ עם $k_{\text{eff}} = kQe/R^3$, ולכן $m_e\ddot z = -\dfrac{kQe}{R^3}z$: תנועה הרמונית סביב המרכז עם $$\omega = \sqrt{\frac{kQe}{m_eR^3}},\qquad T = 2\pi\sqrt{\frac{m_eR^3}{kQe}}$$ זמן המחזור לא תלוי ב-$z_0$, כל עוד $z_0 \ll R$.' }
+          - { kind: limit, text: 'כש-$R$ גדל, $T \propto R^{3/2}$ גדל: הטבעת רחוקה, והכוח המחזיר חלש. פוזיטרון מקבל כוח $+eE_z$, שמכוון הרחק מהמרכז: על הציר המרכז הוא נקודת שיווי משקל **לא יציבה** בשבילו, והוא נדחף החוצה.' }
+          - { kind: units, text: '$\dfrac{kQe}{m_eR^3}$ ביחידות $\dfrac{\text{N}\cdot\text{m}^2/\text{C}^2\cdot\text{C}^2}{\text{kg}\cdot\text{m}^3} = \dfrac{\text{N}}{\text{kg}\cdot\text{m}} = \text{s}^{-2}$, יחידות של $\omega^2$.' }
+          - { kind: substitution, text: '$\omega^2 = \dfrac{8.99\cdot10^9\cdot1.0\cdot10^{-8}\cdot1.6\cdot10^{-19}}{9.11\cdot10^{-31}\cdot(0.050)^3} = 1.26\cdot10^{17}\,\text{s}^{-2}$, $\omega = 3.55\cdot10^8\,\text{rad/s}$, ו-$T = 2\pi/\omega = 1.77\cdot10^{-8}\,\text{s}$. ב-$z_0 = 1.0\,\text{mm}$ השדה המדויק שונה מהקירוב הלינארי ב-0.06% בלבד.' }
+          - { kind: result, text: 'האלקטרון מתנודד הרמונית סביב מרכז הטבעת, עם $T = 2\pi\sqrt{m_eR^3/(kQe)} = 1.77\cdot10^{-8}\,\text{s}$, שלא תלוי באמפליטודה כל עוד היא קטנה לעומת $R$.' }
+        rubric:
+          - text: 'קירבתי $(z^2 + R^2)^{3/2} \approx R^3$ וקיבלתי כוח מחזיר $-kQez/R^3$, עם הסימן הנכון לאלקטרון.'
+          - text: 'זיהיתי תנודה הרמונית וקיבלתי $T = 2\pi\sqrt{m_eR^3/(kQe)}$.'
+          - text: 'בדקתי יחידות, הסברתי ש-$T$ גדל עם $R$, ושבשביל פוזיטרון המרכז לא יציב על הציר.'
+          - text: 'חישבתי $T \approx 1.8\cdot10^{-8}\,\text{s}$.'
+
+  # ------------------------------------------------------------ 3: an electron deflected between plates onto a screen
+  - id: Q-1-bagrut-3
+    type: bagrut
+    title: הסטה של אלקטרון בין לוחות
+    prompt: >-
+      בין שני לוחות אופקיים באורך $L = 3.0\,\text{cm}$ יש שדה אחיד $E = 1.0\cdot10^4\,\text{N/C}$, מכוון כלפי מעלה
+      ($+y$); מחוץ ללוחות אין שדה. אלקטרון נכנס בין הלוחות, באמצע המרווח, במהירות $v_0 = 3.0\cdot10^7\,\text{m/s}$
+      בכיוון $+x$, במקביל ללוחות. מסך ניצב לציר $x$ עומד במרחק $D = 15\,\text{cm}$ מקצה הלוחות. הזניחו את הכובד.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        level: basic
+        qualitative: true
+        objectives: [OBJ-1.3-1, OBJ-1.5-1]
+        prompt: לאיזה כיוון מוסט האלקטרון בין הלוחות, ואיך נראה המסלול שלו שם?
+        choices:
+          - text: 'כלפי מטה, בפרבולה: מהירות קבועה בכיוון $x$ ותאוצה קבועה בכיוון $-y$.'
+            correct: true
+            feedback: >-
+              נכון. $\vec F = -e\vec E$ מכוון כלפי מטה. בכיוון $x$ אין כוח, ולכן $x = v_0t$, ובכיוון $y$ התאוצה קבועה,
+              ולכן $y = -\tfrac12at^2$: יחד זו פרבולה, כמו זריקה אופקית בכובד.
+          - text: כלפי מעלה, בכיוון השדה, בפרבולה.
+            feedback: 'כיוון השדה הוא כיוון הכוח על מטען **חיובי**. האלקטרון שלילי ומקבל כוח הפוך לשדה.'
+            misconception: MC-1-force-along-field
+          - text: כלפי מטה, בקשת של מעגל.
+            feedback: >-
+              תנועה במעגל דורשת כוח שמשנה כיוון ונשאר ניצב למהירות. כאן הכוח קבוע בגודל ובכיוון, ולכן המסלול פרבולה.
+          - text: 'האלקטרון מאט בכיוון $x$ ומוסט כלפי מטה.'
+            feedback: 'השדה אנכי, ולכן אין כוח בכיוון $x$, והרכיב $v_x = v_0$ נשאר קבוע.'
+        hints:
+          - 'פרקו את התנועה לכיוון $x$ ולכיוון $y$.'
+
+      - label: ב
+        type: numeric
+        points: 5
+        level: mid
+        objectives: [OBJ-1.5-1]
+        prompt: בכמה מילימטרים מוסט האלקטרון בכיוון $y$ עד שהוא יוצא מהלוחות?
+        answer: 0.878
+        unit: mm
+        correctFeedback: >-
+          נכון. $t = L/v_0 = 1.0\cdot10^{-9}\,\text{s}$, $a = eE/m_e = 1.76\cdot10^{15}\,\text{m/s}^2$, ו-
+          $y_1 = \tfrac12at^2 = 8.78\cdot10^{-4}\,\text{m} = 0.878\,\text{mm}$, כלפי מטה.
+        wrongFeedback: 'זמן המעבר מהתנועה בכיוון $x$, וההסטה מהתאוצה הקבועה בכיוון $y$, ממהירות אנכית אפס.'
+        commonWrong:
+          - value: 1.76
+            feedback: 'שכחתם את ה-$\tfrac12$ ב-$y = \tfrac12at^2$.'
+          - value: 4.79e-4
+            feedback: 'הצבתם את מסת הפרוטון. לאלקטרון אותו גודל מטען, אבל מסה קטנה בערך פי 1800, ולכן תאוצה והסטה גדולות פי 1800.'
+            misconception: MC-1-same-force-same-acceleration
+        hints:
+          - '$a = eE/m_e$.'
+
+      - label: ג
+        type: open
+        points: 8
+        level: bagrut
+        objectives: [OBJ-1.5-1]
+        prompt: >-
+          (1) מצאו ביטוי להסטה הכוללת $Y$ של נקודת הפגיעה במסך, ביחס לנקודה שבה האלקטרון היה פוגע בלי שדה, באמצעות
+          $e$, $E$, $m_e$, $v_0$, $L$ ו-$D$. הראו שהמסלול הישר שאחרי הלוחות נראה כאילו יצא מאמצע הלוחות.
+
+          (2) בדקו את הביטוי בגבולות $D \to 0$ ו-$v_0 \to \infty$, ובדקו יחידות.
+
+          (3) חשבו את $Y$.
+        hints:
+          - 'ביציאה מהלוחות: $\tan\theta = v_y/v_0$.'
+        solution:
+          - { kind: law, text: 'החוק השני: בין הלוחות $\vec a = -\dfrac{eE}{m_e}\hat y$, קבועה, ומחוץ להם אין כוח. ציר $x$ בכיוון התנועה, $y$ למעלה, והראשית בנקודת הכניסה. נחשב את גודל ההסטה, כלפי מטה.' }
+          - { kind: manipulation, text: 'בין הלוחות: $t_1 = L/v_0$, ההסטה ביציאה $y_1 = \dfrac{eEL^2}{2m_ev_0^2}$ והמהירות האנכית $v_y = \dfrac{eEL}{m_ev_0}$, ולכן $\tan\theta = \dfrac{eEL}{m_ev_0^2}$. אחרי הלוחות קו ישר לאורך $D$: $$Y = y_1 + D\tan\theta = \frac{eEL}{m_ev_0^2}\left(\frac L2 + D\right)$$ כלומר $Y = (L/2 + D)\tan\theta$: הקו הישר, אם ממשיכים אותו לאחור, חוצה את הציר המקורי ב-$x = L/2$, אמצע הלוחות.' }
+          - { kind: limit, text: 'כש-$D \to 0$: $Y \to \dfrac{eEL^2}{2m_ev_0^2} = y_1$, ההסטה בקצה הלוחות. כש-$v_0 \to \infty$: $Y \to 0$, האלקטרון עובר מהר מדי מכדי שהשדה יספיק להסיט אותו. ו-$Y$ לינארי ב-$E$, וזה מה שמאפשר לשפופרת קרן קתודית לכוון את הקרן במתח.' }
+          - { kind: units, text: '$\dfrac{eEL}{m_ev_0^2}$ ביחידות $\dfrac{\text{N}\cdot\text{m}}{\text{kg}\cdot\text{m}^2/\text{s}^2} = 1$, חסר ממדים כמו $\tan\theta$, ולכן $Y$ ביחידות של $L/2 + D$, מטרים.' }
+          - { kind: substitution, text: '$\tan\theta = \dfrac{1.6\cdot10^{-19}\cdot1.0\cdot10^4\cdot0.030}{9.11\cdot10^{-31}\cdot(3.0\cdot10^7)^2} = 0.0585$, ו-$Y = 0.0585\cdot(0.015 + 0.15) = 9.66\cdot10^{-3}\,\text{m}$.' }
+          - { kind: result, text: '$Y = \dfrac{eEL}{m_ev_0^2}\left(\dfrac L2 + D\right) = 9.66\,\text{mm}$ כלפי מטה; המסלול שאחרי הלוחות נראה כאילו יצא מאמצעם.' }
+        rubric:
+          - text: 'מצאתי את $y_1$ ואת $\tan\theta = v_y/v_0$ ביציאה מהלוחות.'
+          - text: 'הוספתי את הקטע הישר וקיבלתי $Y = \dfrac{eEL}{m_ev_0^2}(L/2 + D)$, והסברתי את "אמצע הלוחות".'
+          - text: 'בדקתי את הגבולות $D \to 0$ ו-$v_0 \to \infty$, וש-$\tan\theta$ חסר ממדים.'
+          - text: 'חישבתי $Y \approx 9.7\,\text{mm}$.'
+
+      - label: ד
+        type: open
+        points: 8
+        level: bagrut
+        objectives: [OBJ-1.5-1, OBJ-1.3-1]
+        prompt: >-
+          מחליפים את האלקטרון בפרוטון שיש לו **אותה אנרגיה קינטית** $K = \tfrac12m_ev_0^2$, ושנכנס באותה נקודה ובאותו
+          כיוון.
+
+          (1) כתבו את ההסטה במסך עבור חלקיק כללי בעל מטען $q$ ואנרגיה קינטית $K$, באמצעות $q$, $E$, $K$, $L$ ו-$D$.
+          מה ההסטה של הפרוטון, ולאיזה כיוון? ומה של חלקיק אלפא (מטען $2e$) באותה אנרגיה?
+
+          (2) בדקו את הביטוי בגבול $K \to \infty$, ובדקו יחידות.
+        hints:
+          - 'ב-$\tan\theta = \dfrac{qEL}{mv_0^2}$ הציבו $mv_0^2 = 2K$.'
+        solution:
+          - { kind: law, text: 'אותו ניתוח כמו בחלק ג, לחלקיק בעל מטען $q$ ומסה $m$: הכוח $q\vec E$, ציר $y$ למעלה. $\tan\theta = \dfrac{qEL}{mv_0^2}$ ו-$Y = (L/2 + D)\tan\theta$.' }
+          - { kind: manipulation, text: 'עם $mv_0^2 = 2K$: $$Y = \frac{qEL}{2K}\left(\frac L2 + D\right)$$ המסה נעלמה. חלקיק כבד נע לאט יותר ונשאר בין הלוחות יותר זמן, וזה מפצה בדיוק על התאוצה הקטנה יותר שלו. לכן הפרוטון מוסט באותו גודל כמו האלקטרון, $9.66\,\text{mm}$, אבל כלפי **מעלה**, כי המטען שלו חיובי. לחלקיק אלפא מטען כפול, ולכן הסטה כפולה, $19.3\,\text{mm}$ כלפי מעלה.' }
+          - { kind: limit, text: 'כש-$K \to \infty$: $Y \to 0$, חלקיק מהיר מאוד לא מוסט. כש-$q \to 0$: $Y \to 0$, חלקיק נייטרלי עובר בלי הסטה. וכש-$D \to 0$ מתקבלת ההסטה ביציאה מהלוחות, $qEL^2/(4K)$.' }
+          - { kind: units, text: '$qEL$ ביחידות $\text{N}\cdot\text{m} = \text{J}$, כמו $K$, ולכן $\dfrac{qEL}{2K}$ חסר ממדים ו-$Y$ במטרים.' }
+          - { kind: substitution, text: '$K = \tfrac12\cdot9.11\cdot10^{-31}\cdot(3.0\cdot10^7)^2 = 4.10\cdot10^{-16}\,\text{J}$ (כ-$2.56\,\text{keV}$), והפרוטון נע ב-$\sqrt{2K/m_p} = 7.01\cdot10^5\,\text{m/s}$. $Y = \dfrac{1.6\cdot10^{-19}\cdot1.0\cdot10^4\cdot0.030}{2\cdot4.10\cdot10^{-16}}\cdot0.165 = 9.66\cdot10^{-3}\,\text{m}$.' }
+          - { kind: result, text: '$Y = \dfrac{qEL}{2K}\left(\dfrac L2 + D\right)$, בלי תלות במסה: הפרוטון מוסט $9.66\,\text{mm}$ כלפי מעלה, וחלקיק אלפא באותה אנרגיה $19.3\,\text{mm}$ כלפי מעלה.' }
+        rubric:
+          - text: 'ביטאתי את ההסטה באמצעות $K$ וקיבלתי $Y = qEL(L/2 + D)/(2K)$, בלי מסה.'
+          - text: 'קבעתי שהפרוטון מוסט באותו גודל כמו האלקטרון אבל כלפי מעלה, ושחלקיק אלפא מוסט פי 2.'
+          - text: 'בדקתי את הגבול $K \to \infty$ ובדקתי ש-$qEL/K$ חסר ממדים.'
+
+  # ------------------------------------------------------------ 4: a dumbbell of opposite charges, in a uniform field and near a point charge
+  - id: Q-1-bagrut-4
+    type: bagrut
+    title: זוג מטענים מנוגדים על מוט
+    prompt: >-
+      שני כדורים קטנים, כל אחד במסה $m = 2.0\,\text{g}$, עם מטענים $+q$ ו-$-q$ ($q = 3.0\,\text{nC}$), מחוברים במוט קל
+      ומבודד באורך $d = 2.0\,\text{cm}$. המוט מונח על שולחן אופקי חלק ויכול לנוע ולהסתובב עליו בחופשיות. בחלקים א עד ג
+      יש על השולחן שדה חשמלי אחיד ואופקי, $E = 5.0\cdot10^4\,\text{N/C}$.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        level: basic
+        qualitative: true
+        objectives: [OBJ-1.5-2]
+        prompt: המוט ניצב לשדה. מה נכון לגבי הכוח השקול ומומנט הכוח השקול עליו?
+        choices:
+          - text: הכוח השקול אפס, ומומנט הכוח מרבי.
+            correct: true
+            feedback: >-
+              נכון. הכוחות $q\vec E$ ו-$-q\vec E$ שווים ומנוגדים, ולכן השקול אפס. הם פועלים על קווים שונים, והמרחק בין
+              הקווים הוא כל אורך המוט, ולכן מומנט הכוח $qdE$, הגדול ביותר האפשרי.
+          - text: הכוח השקול בכיוון השדה, ומומנט הכוח מרבי.
+            feedback: 'בשדה אחיד הכוח על $-q$ שווה בגודלו והפוך בכיוונו לכוח על $+q$, ולכן השקול אפס.'
+            misconception: MC-1-dipole-net-force
+          - text: הכוח השקול ומומנט הכוח שניהם אפס.
+            feedback: 'כוח שקול אפס לא אומר מומנט אפס: שני הכוחות פועלים בקצוות שונים של המוט, בכיוונים מנוגדים.'
+            misconception: MC-1-zero-force-zero-torque
+          - text: הכוח השקול אפס, ומומנט הכוח אפס, כי זה מצב שיווי המשקל.
+            feedback: 'מצב שיווי המשקל היציב הוא כשהמוט מקביל לשדה. בניצב לשדה מומנט הכוח $qdE\sin90^\circ$ מרבי.'
+        hints:
+          - 'מה המרחק בין קווי הפעולה של שני הכוחות כשהמוט ניצב לשדה?'
+
+      - label: ב
+        type: numeric
+        points: 5
+        level: mid
+        objectives: [OBJ-1.5-2]
+        prompt: מה גודל מומנט הכוח על המוט כשהוא ניצב לשדה?
+        answer: 3.00e-6
+        unit: N·m
+        correctFeedback: >-
+          נכון. $\tau = 2\cdot qE\cdot\tfrac d2 = qdE = 3.0\cdot10^{-9}\cdot0.020\cdot5.0\cdot10^4 = 3.00\cdot10^{-6}\,\text{N}\cdot\text{m}$.
+        wrongFeedback: 'כל כוח גודלו $qE$, והזרוע שלו סביב המרכז $d/2$. שני המומנטים מסובבים לאותו כיוון.'
+        commonWrong:
+          - value: 1.50e-6
+            feedback: 'זה המומנט של כוח אחד. שני הכוחות מסובבים את המוט לאותו כיוון.'
+          - value: 6.00e-6
+            feedback: 'לקחתם לכל כוח זרוע $d$. סביב המרכז כל כדור נמצא במרחק $d/2$.'
+        hints:
+          - '$\tau = qdE\sin\theta$ עם $\theta = 90^\circ$.'
+
+      - label: ג
+        type: open
+        points: 8
+        level: bagrut
+        objectives: [OBJ-1.5-2]
+        prompt: >-
+          מסובבים את המוט בזווית קטנה $\theta_0$ מכיוון השדה (הכיוון מ-$-q$ אל $+q$ כמעט בכיוון $\vec E$) ומשחררים.
+
+          (1) הראו שהמוט מתנודד הרמונית סביב כיוון השדה, ומצאו את זמן המחזור, באמצעות $m$, $d$, $q$ ו-$E$. האם
+          המשיכה בין שני הכדורים משנה את התשובה?
+
+          (2) בדקו יחידות ואת התלות של זמן המחזור ב-$E$.
+
+          (3) חשבו את זמן המחזור.
+        hints:
+          - 'מומנט ההתמד של שני כדורים קטנים במרחק $d/2$ מהציר: $I = 2m(d/2)^2$.'
+        solution:
+          - { kind: law, text: 'הכוח השקול אפס, ולכן מרכז המסה, באמצע המוט, נשאר במנוחה, והמוט מסתובב סביבו. משוואת הסיבוב: $I\ddot\theta = \tau$, עם $\theta$ הזווית מכיוון השדה, חיובית נגד כיוון השעון.' }
+          - { kind: manipulation, text: 'מומנט הכוח מחזיר את המוט אל $\theta = 0$: $\tau = -qdE\sin\theta \approx -qdE\,\theta$. מומנט ההתמד $I = 2m(d/2)^2 = \tfrac12md^2$. לכן $\tfrac12md^2\,\ddot\theta = -qdE\,\theta$, כלומר $\ddot\theta = -\dfrac{2qE}{md}\theta$: תנודה הרמונית עם $$\omega = \sqrt{\frac{2qE}{md}},\qquad T = 2\pi\sqrt{\frac{md}{2qE}}$$ המשיכה בין הכדורים, $kq^2/d^2 = 2.02\cdot10^{-4}\,\text{N}$, פועלת לאורך המוט: זרוע אפס סביב המרכז, ולכן אין לה מומנט, והמוט הקשיח מאזן אותה.' }
+          - { kind: limit, text: 'כש-$E \to 0$: $T \to \infty$, אין מומנט מחזיר. כש-$E$ גדל, $T \propto E^{-1/2}$ קטן, כמו מטוטלת ב-$g$ גדול יותר. וכש-$\theta_0$ אינו קטן, $\sin\theta \ne \theta$ והתנודה כבר לא הרמונית.' }
+          - { kind: units, text: '$\dfrac{qE}{md}$ ביחידות $\dfrac{\text{N}}{\text{kg}\cdot\text{m}} = \text{s}^{-2}$, ולכן $T$ בשניות.' }
+          - { kind: substitution, text: '$\omega = \sqrt{\dfrac{2\cdot3.0\cdot10^{-9}\cdot5.0\cdot10^4}{2.0\cdot10^{-3}\cdot0.020}} = 2.74\,\text{rad/s}$, ו-$T = 2\pi/\omega = 2.29\,\text{s}$.' }
+          - { kind: result, text: 'המוט מתנודד סביב כיוון השדה עם $T = 2\pi\sqrt{md/(2qE)} = 2.29\,\text{s}$, ומרכזו נשאר במקום; המשיכה בין הכדורים לא משפיעה.' }
+        rubric:
+          - text: 'נימקתי שמרכז המוט נשאר במנוחה, כי הכוח השקול אפס.'
+          - text: 'כתבתי $\tau \approx -qdE\theta$ ו-$I = \tfrac12md^2$, וקיבלתי $T = 2\pi\sqrt{md/(2qE)}$.'
+          - text: 'הסברתי שהמשיכה בין הכדורים פועלת לאורך המוט ואין לה מומנט.'
+          - text: 'בדקתי יחידות ואת התלות ב-$E$, וחישבתי $T \approx 2.3\,\text{s}$.'
+
+      - label: ד
+        type: open
+        points: 8
+        level: bagrut
+        objectives: [OBJ-1.1-1, OBJ-1.2-1, OBJ-1.5-2]
+        prompt: >-
+          מסלקים את השדה האחיד. במקומו קובעים על השולחן מטען נקודתי $Q = +50\,\text{nC}$. מרכז המוט נמצא במרחק
+          $r = 50\,\text{cm}$ מ-$Q$, והמוט מונח לאורך הישר שעובר דרך $Q$, עם $-q$ בקצה הקרוב ל-$Q$.
+
+          (1) מצאו ביטוי מדויק לכוח השקול על המוט, ולכיוונו, באמצעות $k$, $Q$, $q$, $d$ ו-$r$. פשטו אותו כש-$d \ll r$.
+
+          (2) בדקו את התוצאה בגבולות $d \to 0$ ו-$r \to \infty$, והסבירו מדוע כאן הכוח השקול אינו אפס, בניגוד לחלק א.
+          בדקו יחידות.
+
+          (3) חשבו את הכוח השקול, והשוו לכוח ש-$Q$ היה מפעיל על כדור אחד לבדו.
+        hints:
+          - '$\dfrac{1}{(r \mp d/2)^2} \approx \dfrac{1}{r^2}\left(1 \pm \dfrac{d}{r}\right)$ כש-$d \ll r$.'
+        solution:
+          - { kind: law, text: 'חוק קולון לכל כדור וסופרפוזיציה. ציר $x$ מ-$Q$ אל מרכז המוט; $-q$ ב-$r - d/2$ ו-$+q$ ב-$r + d/2$. $Q$ מושך את $-q$ בכיוון $-x$ ודוחה את $+q$ בכיוון $+x$.' }
+          - { kind: manipulation, text: '$$F_x = kQq\left[\frac{1}{(r + d/2)^2} - \frac{1}{(r - d/2)^2}\right] \lt 0$$ המשיכה על הכדור הקרוב חזקה מהדחייה על הרחוק, והמוט נמשך אל $Q$. כש-$d \ll r$: $\dfrac{1}{(r \mp d/2)^2} \approx \dfrac{1}{r^2}\left(1 \pm \dfrac dr\right)$, ולכן $F_x \approx -\dfrac{2kQqd}{r^3} = -\dfrac{2kQp}{r^3}$ עם $p = qd$.' }
+          - { kind: limit, text: 'כש-$d \to 0$ עם $q$ קבוע: $F \to 0$, שני המטענים באותו מקום והזוג נייטרלי לגמרי. כש-$r \to \infty$: $F \propto 1/r^3$, דועך מהר יותר מהכוח על מטען בודד ($1/r^2$). הכוח קיים כי השדה של $Q$ **אינו אחיד**: הוא חזק יותר ליד $-q$ מאשר ליד $+q$. בשדה אחיד, כמו בחלק א, ההפרש הזה אפס, והכוח השקול אפס.' }
+          - { kind: units, text: '$\dfrac{kQqd}{r^3}$ ביחידות $\text{N}\cdot\text{m}^2/\text{C}^2\cdot\text{C}^2\cdot\text{m}/\text{m}^3 = \text{N}$.' }
+          - { kind: substitution, text: 'מדויק: $F = 8.99\cdot10^9\cdot5.0\cdot10^{-8}\cdot3.0\cdot10^{-9}\left[\dfrac{1}{0.49^2} - \dfrac{1}{0.51^2}\right] = 4.32\cdot10^{-7}\,\text{N}$; הקירוב $2kQqd/r^3 = 4.31\cdot10^{-7}\,\text{N}$. על כדור אחד לבדו: $kQq/r^2 = 5.39\cdot10^{-6}\,\text{N}$, גדול פי $r/(2d) = 12.5$.' }
+          - { kind: result, text: '$F = kQq\left[\dfrac{1}{(r - d/2)^2} - \dfrac{1}{(r + d/2)^2}\right] \approx \dfrac{2kQqd}{r^3} = 4.32\cdot10^{-7}\,\text{N}$, אל $Q$: הזוג הנייטרלי נמשך למטען, כי השדה של מטען נקודתי אינו אחיד.' }
+        rubric:
+          - text: 'כתבתי את חוק קולון לכל כדור עם הכיוון הנכון, וחיברתי את הכוחות עם סימנים.'
+          - text: 'פיתחתי ל-$d \ll r$ וקיבלתי $F \approx 2kQqd/r^3$, משיכה אל $Q$.'
+          - text: 'בדקתי את הגבולות $d \to 0$ ו-$r \to \infty$, והסברתי שהכוח נובע מאי־האחידות של השדה.'
+          - text: 'בדקתי יחידות, חישבתי $F \approx 4.3\cdot10^{-7}\,\text{N}$ והשוויתי ל-$5.4\cdot10^{-6}\,\text{N}$ של כדור בודד.'

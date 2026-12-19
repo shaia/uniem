@@ -1,0 +1,9 @@
+# Terms first defined in lesson 6.1. The dipole itself (electric-dipole) and its moment (dipole-moment) are defined
+# in chapter 1; this lesson adds the idealised point dipole. One spelling per concept, course-wide.
+
+- id: c6-point-dipole
+  term: דיפול נקודתי
+  en: point dipole (ideal dipole)
+  symbol: '\vec p'
+  definition: הגבול שבו המרחק d בין שני המטענים של דיפול שואף לאפס והמטען q גדל, כך שמומנט הדיפול p = qd נשאר קבוע. הפוטנציאל שלו k p·r̂/r² והשדה שלו (k/r³)[3(p·r̂)r̂ − p] מדויקים בכל מרחק, ולא רק רחוק מהדיפול. דיפול אמיתי נראה כמו דיפול נקודתי במרחקים גדולים בהרבה מגודלו.
+  lesson: '6.1'

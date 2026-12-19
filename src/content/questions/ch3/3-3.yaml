@@ -1,0 +1,259 @@
+# Lesson 3.3 question bank: the comprehension ladder of "הפוטנציאל החשמלי".
+# Every objective has ≥ 3 questions, one of them qualitative, and the lesson climbs basic → mid → bagrut (exam level).
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed by .scratch/ch3/numbers.ts with src/physics/constants.ts (E_CHARGE = 1.6e-19,
+# M_ELECTRON = 9.11e-31, M_PROTON = 1.67e-27):
+#   E = 3.0 kV/m along x, A = (0.10, 0), B = (0.40, 0.20) m: V_B − V_A = −EΔx = −900 V (sign: +900; distance
+#     0.361 m: −1082; Δy: −600);
+#   electron from rest, V_A = −50 V → V_B = +100 V: ΔK = e·150 V = 2.4·10⁻¹⁷ J = 150 eV, v = √(2eΔV/m) = 7.26·10⁶ m/s
+#     (no factor 2: 5.13·10⁶; 100 V only: 5.93·10⁶; proton mass: 1.70·10⁵; "cannot reach B": 0);
+#   V = α(x² − y²), α = 500 V/m², P = (0.20, 0.10) m: E = (−200, 100) V/m, |E| = 224 V/m (x only: 200;
+#     2α√(x² − y²): 173; sum of components: 300; V/r = 15/0.224: 67.1);
+#   E = (A/s) ŝ, A = 120 V, a = 1.0 cm, b = 4.0 cm: V(a) − V(b) = A ln 4 = 166 V (E(a)(b − a): 360; E(b)(b − a): 90;
+#     sign: −166).
+
+chapter: 3
+questions:
+  # ---------------------------------------------------------------- OBJ-3.3-1 potential as work per charge; E = −∇V
+  - id: Q-3.3-definition
+    type: mc
+    objectives: [OBJ-3.3-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      בוחרים נקודת ייחוס $O$ שבה $V(O) = 0$. מה הפוטנציאל החשמלי $V(P)$ בנקודה $P$, בשדה אלקטרוסטטי $\vec E$?
+    choices:
+      - text: 'העבודה ליחידת מטען שכוח חיצוני עושה כדי להעביר מטען בוחן לאט מ-$O$ ל-$P$, כלומר $V(P) = -\int_O^P\vec E\cdot d\vec l$.'
+        correct: true
+        feedback: >-
+          נכון. הכוח החיצוני מאזן את הכוח החשמלי, ולכן עבודתו ליחידת מטען היא $-\int_O^P\vec E\cdot d\vec l$. האינטגרל לא תלוי
+          במסלול, כי השדה משמר, ולכן $V(P)$ מוגדר היטב. היחידות: $\text{J/C} = \text{V}$.
+      - text: 'העבודה ליחידת מטען שהשדה עושה על מטען בוחן שעובר מ-$O$ ל-$P$.'
+        feedback: >-
+          זה מינוס הפוטנציאל. השדה עושה עבודה חיובית על מטען חיובי שנע **לכיוון** השדה, ושם הפוטנציאל **יורד**. ההגדרה
+          משתמשת בעבודה של הכוח החיצוני, ולכן יש בה מינוס.
+        misconception: MC-3-field-work-vs-external-work
+      - text: 'הכוח ליחידת מטען שפועל על מטען בוחן בנקודה $P$.'
+        feedback: 'זה השדה החשמלי $\vec E(P)$, גודל וקטורי ביחידות $\text{N/C}$. הפוטנציאל הוא סקלר, עבודה ליחידת מטען, ביחידות $\text{J/C} = \text{V}$.'
+      - text: 'העבודה הכוללת שכוח חיצוני עושה כדי להעביר מטען בוחן לאט מ-$O$ ל-$P$.'
+        feedback: 'זה $qV(P)$, האנרגיה הפוטנציאלית של המטען, ביחידות ג׳אול. הפוטנציאל הוא אותה עבודה **ליחידת מטען**, ולכן לא תלוי בגודל מטען הבוחן.'
+    hints:
+      - 'הפוטנציאל נמדד בוולט, $\text{V} = \text{J/C}$. מה זה אומר על הגודל שמגדירים?'
+
+  - id: Q-3.3-field-direction
+    type: vector
+    objectives: [OBJ-3.3-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      באזור קטן המשטחים שווי הפוטנציאל הם מישורים ניצבים לדף. בדף הם נראים כקווים אנכיים במרווחים שווים, והפוטנציאל עליהם
+      עולה משמאל לימין: $10\,\text{V}$, $20\,\text{V}$, $30\,\text{V}$. לאיזה כיוון פונה השדה החשמלי באזור? (למעלה בדף הוא
+      צפון, ימינה הוא מזרח.)
+    answer: w
+    correctFeedback: >-
+      נכון. $\vec E = -\nabla V$: הגרדיאנט פונה לכיוון שבו $V$ עולה הכי מהר, מזרחה, והשדה פונה הפוך, מערבה, ניצב
+      למשטחים שווי הפוטנציאל. מטען חיובי שמשחררים כאן ינוע מערבה, לפוטנציאל נמוך יותר.
+    wrong:
+      - dir: e
+        feedback: 'זה כיוון הגרדיאנט, שבו $V$ עולה. בגלל המינוס ב-$\vec E = -\nabla V$, השדה פונה לכיוון שבו הפוטנציאל **יורד**.'
+        misconception: MC-3-field-points-to-higher-potential
+      - dir: n
+        feedback: 'לאורך הקווים האנכיים הפוטנציאל לא משתנה, ולכן אין לשדה רכיב בכיוון הזה. השדה ניצב למשטחים שווי הפוטנציאל.'
+        misconception: MC-3-equipotential-along-field
+      - dir: s
+        feedback: 'לאורך הקווים האנכיים הפוטנציאל לא משתנה, ולכן אין לשדה רכיב בכיוון הזה. השדה ניצב למשטחים שווי הפוטנציאל.'
+        misconception: MC-3-equipotential-along-field
+      - dir: zero
+        feedback: 'הפוטנציאל משתנה ב-$10\,\text{V}$ בין קו לקו, ולכן הגרדיאנט שלו, וגם השדה, שונים מאפס.'
+    wrongFeedback: 'השדה הוא מינוס הגרדיאנט של הפוטנציאל. לאיזה כיוון $V$ עולה, ולאיזה כיוון פונה $-\nabla V$?'
+    hints:
+      - 'לאורך משטח שווה פוטנציאל $V$ לא משתנה. איזה רכיב של $\vec E$ יכול להיות שם?'
+
+  - id: Q-3.3-reference-shift
+    type: mc
+    objectives: [OBJ-3.3-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      שתי סטודנטיות מתארות את אותה מערכת מטענים. רותם בוחרת את נקודת הייחוס באינסוף. נועה בוחרת נקודת ייחוס $O$ ליד
+      המטענים, שבה לפי רותם $V = 40\,\text{V}$. מה נכון?
+    choices:
+      - text: 'כל ערך פוטנציאל של נועה נמוך ב-$40\,\text{V}$ מזה של רותם, אבל הפרשי הפוטנציאל והשדה זהים אצל שתיהן.'
+        correct: true
+        feedback: >-
+          נכון. $V_{\text{noa}}(P) = -\int_O^P\vec E\cdot d\vec l = V_{\text{rotem}}(P) - V_{\text{rotem}}(O)$, והקבוע
+          $40\,\text{V}$ מתבטל בכל הפרש ונעלם בגרדיאנט. רק הפרשי פוטנציאל ניתנים למדידה.
+      - text: 'כל ערך פוטנציאל של נועה גבוה ב-$40\,\text{V}$ מזה של רותם.'
+        feedback: 'בנקודה $O$ רותם מקבלת $40\,\text{V}$ ונועה $0$. נועה מחסירה $40\,\text{V}$ מכל ערך, לא מוסיפה.'
+      - text: 'גם הפרשי הפוטנציאל אצל נועה שונים, כי היא מודדת מנקודה אחרת.'
+        feedback: 'בהפרש $V(B) - V(A)$ הקבוע שנועה מחסירה מופיע פעמיים ומתבטל. הפרש פוטנציאל לא תלוי בבחירת נקודת הייחוס.'
+        misconception: MC-3-reference-changes-differences
+      - text: 'השדה שנועה מחשבת מהפוטנציאל שלה שונה, כי הפוטנציאל שלה שונה.'
+        feedback: 'הגרדיאנט של קבוע אפס, ולכן $-\nabla V$ זהה. השדה הוא עובדה פיזיקלית; נקודת הייחוס היא בחירה של מי שמתאר אותו.'
+        misconception: MC-3-reference-changes-differences
+    hints:
+      - 'כתבו את $V_{\text{noa}}(P)$ כאינטגרל מ-$O$, ופצלו אותו דרך אינסוף.'
+
+  - id: Q-3.3-zero-potential
+    type: twotier
+    objectives: [OBJ-3.3-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מטען $+q$ נמצא בנקודה $(-d, 0)$ ומטען $-q$ בנקודה $(+d, 0)$. נקודת הייחוס באינסוף. מה נכון לגבי הפוטנציאל $V$ והשדה
+      $\vec E$ בראשית?
+    choices:
+      - text: '$V = 0$, ו-$\vec E$ שונה מאפס ופונה לכיוון $+x$.'
+        correct: true
+        feedback: 'נכון. בחרו את הנימוק.'
+      - text: '$V = 0$ ו-$\vec E = 0$.'
+        feedback: 'הפוטנציאל אכן אפס, אבל השדה לא: שני המטענים יוצרים בראשית שדה בכיוון $+x$, הרחק מ-$+q$ ואל $-q$, והשדות מתחברים.'
+        misconception: MC-3-zero-potential-zero-field
+      - text: '$V \ne 0$ ו-$\vec E = 0$.'
+        feedback: 'הפוטנציאל הוא סכום של סקלרים, $\dfrac{kq}{d} + \dfrac{k(-q)}{d} = 0$. והשדות של שני המטענים בראשית פונים לאותו כיוון, ולכן אינם מתבטלים.'
+    reasons:
+      - text: 'התרומות לפוטנציאל, $\pm kq/d$, מתבטלות, אבל $V$ יורד לאורך ציר $x$ דרך הראשית, ו-$\vec E = -\nabla V$ תלוי בשינוי של $V$, לא בערכו.'
+        correct: true
+        feedback: 'זה הנימוק. $E_x = -\partial V/\partial x \gt 0$ בראשית: משמאל $V$ חיובי, ליד $+q$, ומימין שלילי, ליד $-q$. השדה שם $2kq/d^2$.'
+      - text: 'במקום שבו $V = 0$ לא צריך עבודה כדי להביא מטען מאינסוף, ולכן אין עליו כוח.'
+        feedback: 'עבודה כוללת אפס על כל המסלול מאינסוף לא אומרת שהכוח אפס בנקודת הסוף. השדה קובע את **השיפוע** של $V$, לא את הערך שלו.'
+        misconception: MC-3-zero-potential-zero-field
+      - text: 'השדות של שני המטענים שווים בגודלם בראשית, ולכן מתבטלים.'
+        feedback: 'הם שווים בגודלם, אבל לא הפוכים: מ-$+q$ השדה פונה הרחק ממנו, ימינה, ואל $-q$ השדה פונה אליו, גם ימינה.'
+    hints:
+      - 'שרטטו את $V$ לאורך ציר $x$: חיובי ליד $+q$, שלילי ליד $-q$. מה השיפוע בראשית?'
+
+  - id: Q-3.3-electron-speed
+    type: numeric
+    objectives: [OBJ-3.3-1]
+    level: mid
+    prompt: >-
+      בריק, אלקטרון משתחרר ממנוחה בנקודה $A$ שבה $V_A = -50\,\text{V}$, ומגיע לנקודה $B$ שבה $V_B = +100\,\text{V}$. רק
+      הכוח החשמלי פועל עליו. מה מהירותו ב-$B$?
+    answer: 7.26e6
+    unit: m/s
+    correctFeedback: >-
+      נכון. שימור אנרגיה: $\Delta K = -q\,\Delta V = -(-e)(V_B - V_A) = e\cdot150\,\text{V} = 2.4\cdot10^{-17}\,\text{J}$,
+      כלומר $150\,\text{eV}$. לכן $v = \sqrt{\dfrac{2e\,\Delta V}{m_e}} = \sqrt{\dfrac{2\cdot2.4\cdot10^{-17}}{9.11\cdot10^{-31}}} = 7.26\cdot10^6\,\text{m/s}$.
+      אלקטרון, שמטענו שלילי, מואץ לכיוון הפוטנציאל **הגבוה**.
+    wrongFeedback: 'האנרגיה הפוטנציאלית היא $qV$, עם $q = -e$. כמה אנרגיה פוטנציאלית מאבד האלקטרון בדרך מ-$A$ ל-$B$, ולאן היא הולכת?'
+    commonWrong:
+      - value: 5.13e6
+        feedback: 'שכחתם את ה-$\tfrac12$ באנרגיה הקינטית: $\tfrac12mv^2 = e\,\Delta V$ נותן $v = \sqrt{2e\,\Delta V/m}$.'
+      - value: 5.93e6
+        feedback: 'השתמשתם ב-$100\,\text{V}$ בלבד. ההפרש הוא $V_B - V_A = 100 - (-50) = 150\,\text{V}$.'
+      - value: 0
+        feedback: >-
+          הנחתם שהאלקטרון לא יכול לנוע לפוטנציאל גבוה יותר. מטען **חיובי** נע מעצמו לפוטנציאל נמוך; למטען שלילי האנרגיה
+          הפוטנציאלית $qV$ יורדת דווקא כש-$V$ עולה, ולכן הוא מואץ לכיוון $B$.
+        misconception: MC-3-all-charges-to-lower-potential
+      - value: 1.70e5
+        feedback: 'השתמשתם במסה של פרוטון. האלקטרון קל ממנו פי כ-1830, ולכן מהיר יותר פי כ-43 באותה אנרגיה.'
+    hints:
+      - 'שימור אנרגיה: $\tfrac12mv^2 + qV_B = 0 + qV_A$, עם $q = -e$.'
+
+  - id: Q-3.3-saddle-field
+    type: numeric
+    objectives: [OBJ-3.3-1]
+    level: bagrut
+    prompt: >-
+      באזור ללא מטענים הפוטנציאל הוא $V(x, y) = \alpha\left(x^2 - y^2\right)$, עם $\alpha = 500\,\text{V/m}^2$. מה גודל השדה
+      החשמלי בנקודה $P = (0.20, 0.10)\,\text{m}$?
+    answer: 224
+    unit: V/m
+    correctFeedback: >-
+      נכון. $\vec E = -\nabla V = \left(-2\alpha x,\; 2\alpha y\right) = (-200,\; 100)\,\text{V/m}$, ולכן
+      $|\vec E| = \sqrt{200^2 + 100^2} = 224\,\text{V/m}$. השדה ניצב להיפרבולה $x^2 - y^2 = \text{const}$ שעוברת ב-$P$.
+      **בדיקת גבולות:** בראשית $\vec E = 0$, נקודת אוכף של $V$; ועל הישר $y = x$ הפוטנציאל אפס, אבל השדה $2\sqrt2\,\alpha x$ שונה
+      מאפס: ערך $V$ לא קובע את השדה.
+    wrongFeedback: 'גזרו את $V$ לפי $x$ ולפי $y$, הוסיפו מינוס, ומצאו את גודל הווקטור משני הרכיבים.'
+    commonWrong:
+      - value: 200
+        feedback: 'זה רק $|E_x|$. גם $E_y = -\partial V/\partial y = 2\alpha y = 100\,\text{V/m}$, וגודל השדה $\sqrt{E_x^2 + E_y^2}$.'
+      - value: 173
+        feedback: 'חישבתם $2\alpha\sqrt{x^2 - y^2}$. הגודל הוא $\sqrt{(2\alpha x)^2 + (2\alpha y)^2} = 2\alpha\sqrt{x^2 + y^2}$: ריבועי הרכיבים מתחברים, גם כשבפוטנציאל יש מינוס.'
+      - value: 300
+        feedback: 'חיברתם את גדלי הרכיבים, $200 + 100$. רכיבים ניצבים מתחברים בפיתגורס.'
+      - value: 67.1
+        feedback: >-
+          חילקתם את $V(P) = 15\,\text{V}$ במרחק מהראשית. השדה לא נקבע מערך הפוטנציאל בנקודה אלא מהנגזרות שלו, $\vec E = -\nabla V$.
+        misconception: MC-3-zero-potential-zero-field
+    hints:
+      - '$E_x = -\partial V/\partial x$ ו-$E_y = -\partial V/\partial y$.'
+
+  # ---------------------------------------------------------------- OBJ-3.3-2 ΔV from a field; equipotentials
+  - id: Q-3.3-delta-v-uniform
+    type: numeric
+    objectives: [OBJ-3.3-2]
+    level: basic
+    prompt: >-
+      השדה החשמלי באזור אחיד, $\vec E = 3.0\,\text{kV/m}\,\hat x$. מה הפרש הפוטנציאל $V_B - V_A$ בין הנקודה
+      $A = (0.10, 0)\,\text{m}$ לנקודה $B = (0.40, 0.20)\,\text{m}$?
+    answer: -900
+    unit: V
+    correctFeedback: >-
+      נכון. $V_B - V_A = -\int_A^B\vec E\cdot d\vec l = -E\,(x_B - x_A) = -3000\cdot0.30 = -900\,\text{V}$. $B$ נמצאת "במורד"
+      השדה, ולכן בפוטנציאל נמוך יותר. ההעתק בכיוון $y$ ניצב לשדה ולא משנה את הפוטנציאל.
+    wrongFeedback: 'השתמשו ב-$V_B - V_A = -\int_A^B\vec E\cdot d\vec l$. בשדה אחיד האינטגרל הוא $\vec E\cdot\Delta\vec r$.'
+    commonWrong:
+      - value: 900
+        feedback: 'הסימן הפוך. בכיוון השדה הפוטנציאל יורד: $V_B - V_A = -\vec E\cdot\Delta\vec r$, עם מינוס.'
+        misconception: MC-3-field-points-to-higher-potential
+      - value: -1082
+        feedback: 'כפלתם את $E$ במרחק $AB = 0.361\,\text{m}$. רק רכיב ההעתק בכיוון השדה, $0.30\,\text{m}$, משנה את הפוטנציאל.'
+      - value: -600
+        feedback: 'השתמשתם ב-$\Delta y$. השדה בכיוון $x$, ולכן תזוזה בכיוון $y$ היא לאורך משטח שווה פוטנציאל.'
+    hints:
+      - 'איזה רכיב של $\Delta\vec r$ נשאר במכפלה $\vec E\cdot\Delta\vec r$?'
+
+  - id: Q-3.3-equipotential-map
+    type: mc
+    objectives: [OBJ-3.3-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      במפה של משטחים שווי פוטנציאל מצוירים קווים כל $10\,\text{V}$. ליד הנקודה $P$ הקווים צפופים, $2\,\text{mm}$ זה מזה,
+      והפוטנציאל שם כ-$20\,\text{V}$. ליד הנקודה $Q$ הם במרחק $8\,\text{mm}$ זה מזה, והפוטנציאל שם כ-$90\,\text{V}$. מה נכון?
+    choices:
+      - text: 'השדה חזק יותר ליד $P$, כ-$5\,\text{kV/m}$, והוא ניצב לקווים ופונה לכיוון הפוטנציאל היורד.'
+        correct: true
+        feedback: >-
+          נכון. גודל השדה הוא קצב השינוי של $V$ בכיוון הניצב למשטחים: $10\,\text{V}/2\,\text{mm} = 5\,\text{kV/m}$ ליד $P$,
+          ו-$10\,\text{V}/8\,\text{mm} = 1.25\,\text{kV/m}$ ליד $Q$. השדה ניצב למשטחים, כי לאורכם $V$ לא משתנה.
+      - text: 'השדה חזק יותר ליד $Q$, כי הפוטנציאל שם גבוה יותר.'
+        feedback: 'גודל השדה תלוי בקצב השינוי של הפוטנציאל, לא בערכו. ליד $Q$ הפוטנציאל גבוה אבל משתנה לאט, ולכן השדה חלש.'
+        misconception: MC-3-zero-potential-zero-field
+      - text: 'השדה חזק יותר ליד $P$, והוא פונה לאורך הקווים שווי הפוטנציאל.'
+        feedback: 'לאורך קו שווה פוטנציאל $V$ לא משתנה, ולכן לשדה אין רכיב בכיוון הזה. קווי השדה חוצים את המשטחים שווי הפוטנציאל בזווית ישרה.'
+        misconception: MC-3-equipotential-along-field
+      - text: 'השדה שווה בשתי הנקודות, כי בין כל שני קווים יש אותו הפרש, $10\,\text{V}$.'
+        feedback: 'אותו הפרש פוטנציאל על פני מרחק קטן פי 4 פירושו שדה חזק פי 4. $E \approx \Delta V/\Delta n$, עם $\Delta n$ המרחק הניצב בין הקווים.'
+    hints:
+      - '$|\vec E| \approx \Delta V/\Delta n$, כאשר $\Delta n$ הוא המרחק בין שני משטחים סמוכים, בניצב להם.'
+
+  - id: Q-3.3-coax-log
+    type: numeric
+    objectives: [OBJ-3.3-2]
+    level: bagrut
+    prompt: >-
+      בין שני גלילים ארוכים בעלי ציר משותף, באזור $a \lt s \lt b$ עם $a = 1.0\,\text{cm}$ ו-$b = 4.0\,\text{cm}$, השדה החשמלי
+      רדיאלי מהציר, $\vec E = \dfrac{A}{s}\,\hat s$, עם $A = 120\,\text{V}$ ($s$ המרחק מהציר). מה הפרש הפוטנציאל
+      $V(a) - V(b)$ בין הגליל הפנימי לחיצוני?
+    answer: 166
+    unit: V
+    correctFeedback: >-
+      נכון. לאורך קו רדיאלי, $V(a) - V(b) = \displaystyle\int_a^b\vec E\cdot d\vec l = \int_a^b\frac{A}{s}\,ds = A\ln\frac{b}{a} = 120\ln4 = 166\,\text{V}$.
+      הגליל הפנימי בפוטנציאל גבוה יותר, כי השדה פונה החוצה ממנו. **בדיקת גבולות:** כש-$b \to a$,
+      $\ln(b/a) \approx (b - a)/a$, וההפרש $\approx \dfrac{A}{a}(b - a) = E(a)\,(b - a)$: שדה כמעט אחיד בפער צר.
+    wrongFeedback: 'השדה משתנה עם $s$, ולכן צריך אינטגרל: $V(a) - V(b) = \int_a^b E_s\,ds$. מה האינטגרל של $1/s$?'
+    commonWrong:
+      - value: 360
+        feedback: 'כפלתם את השדה ב-$s = a$, $12\,\text{kV/m}$, ברוחב הפער. השדה חלש יותר רחוק מהציר, ולכן התוצאה קטנה יותר: $A\ln(b/a)$.'
+      - value: 90
+        feedback: 'כפלתם את השדה ב-$s = b$ ברוחב הפער. השדה חזק יותר קרוב לציר; האינטגרל של $1/s$ נותן לוגריתם.'
+      - value: -166
+        feedback: 'חישבתם $V(b) - V(a)$. השדה פונה מ-$a$ אל $b$, ולכן הפוטנציאל יורד בכיוון הזה, ו-$V(a) \gt V(b)$.'
+        misconception: MC-3-field-points-to-higher-potential
+    hints:
+      - '$V(a) - V(b) = -\int_b^a\vec E\cdot d\vec l = \int_a^b E_s\,ds$.'

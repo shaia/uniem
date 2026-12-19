@@ -1,0 +1,16 @@
+# Terms first defined in lesson 1.5. One spelling per concept, course-wide. The torque and energy of a
+# dipole in a field (dipole-torque, dipole-energy) belong to chapter 6.
+
+- id: electric-dipole
+  term: דיפול חשמלי
+  en: electric dipole
+  definition: זוג מטענים שווים בגודלם ומנוגדים בסימנם, +q ו־−q, במרחק קבוע d זה מזה. המטען הכולל שלו אפס, ולכן בשדה אחיד הכוח השקול עליו אפס, אבל השדה מסובב אותו.
+  lesson: '1.5'
+
+- id: dipole-moment
+  term: מומנט דיפול
+  en: dipole moment
+  symbol: '\vec p = q\vec d'
+  unit: C·m
+  definition: הווקטור p = qd, כאשר d הוא הווקטור מהמטען −q אל המטען +q. בשדה אחיד מומנט הכוח על הדיפול גודלו pE sin θ, כאשר θ הזווית בין p לשדה.
+  lesson: '1.5'

@@ -1,0 +1,15 @@
+# Terms first defined in lesson 3.2. One spelling per concept, course-wide (the /question-bank term table).
+
+- id: curl
+  term: רוטור
+  en: curl
+  symbol: '\nabla\times\vec F'
+  definition: שדה וקטורי שמתאר את הסיבוביות המקומית של שדה. הרכיב שלו בכיוון נורמל n הוא הסירקולציה ליחידת שטח סביב לולאה קטנה שניצבת ל-n, מוקפת לפי כלל יד ימין. בקרטזיות, רכיב z שלו הוא ∂F_y/∂x − ∂F_x/∂y.
+  lesson: '3.2'
+
+- id: stokes-theorem
+  term: משפט סטוקס
+  en: Stokes' theorem
+  symbol: '\oint_C\vec F\cdot d\vec l = \int_S(\nabla\times\vec F)\cdot d\vec a'
+  definition: הסירקולציה של שדה חלק סביב מסלול סגור C שווה לשטף של הרוטור שלו דרך כל משטח S ש-C חוסם, כשכיוון ההקפה והנורמל קשורים בכלל יד ימין. ממנו נובע ששדה שהרוטור שלו אפס בכל המרחב הוא שדה משמר.
+  lesson: '3.2'

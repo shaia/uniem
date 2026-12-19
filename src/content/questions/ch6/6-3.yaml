@@ -1,0 +1,298 @@
+# Lesson 6.3 question bank: the comprehension ladder of "כוח ומומנט כוח על דיפול".
+# Every objective has ≥ 3 questions, one of them qualitative, and the lesson climbs basic → mid → bagrut (exam level).
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed with src/physics/constants.ts (K = 8.99e9) by .scratch/ch6/l63.ts:
+#   torque-value: p = 6.2e-30 C·m, E = 2.0e5 N/C, 30°: τ = pE sinθ = 6.2e-25 N·m (cos: 1.07e-24, pE: 1.24e-24);
+#   oscillation-period: m = 2.0 g each, ±50 nC, L = 10 cm, E = 3.0e4 N/C: p = qL = 5.0e-9 C·m, I = 2m(L/2)² = 1.0e-5 kg·m²,
+#     pE = 1.5e-4 N·m, ω = 3.87 rad/s, T = 1.62 s; I = 2mL²: 3.24 s; one mass: 1.15 s; 1/ω = 0.258 s; p = qL/2: 2.29 s;
+#     released from 90° (RK4 of θ̈ = −(pE/I) sinθ, dt = 1e-5 s): T = 1.91 s = 1.18 × the small-angle period;
+#   force-point-charge: Q = 10 nC, r = 5.0 cm, p = 1.0e-11 C·m radial: F = 2kQp/r³ = 1.44e-5 N toward Q (forceOn on
+#     the two charges of a d = 1 μm dipole: −1.438e-5 N); kQp/r³ = 7.19e-6; pE = 3.60e-7;
+#   force-direction: p ⊥ the radius: F = kQp/r³ along p (forceOn agrees; the dipole's field at Q is −kp/r³ along p);
+#   induced-scaling: F = −2αk²Q²/r⁵, halving r multiplies it by 32.
+
+chapter: 6
+questions:
+  # ---------------------------------------------------------------- OBJ-6.3-1 torque in a uniform field, oscillations
+  - id: Q-6.3-net-force
+    type: mc
+    objectives: [OBJ-6.3-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      דיפול קשיח, שני מטענים $\pm q$ במרחק קבוע $d$, נמצא בשדה חשמלי **אחיד** $\vec E$, ו-$\vec p$ נטוי ב-$60^\circ$ מכיוון
+      $\vec E$. מה נכון לגבי הכוח השקול ומומנט הכוח על הדיפול?
+    choices:
+      - text: 'הכוח השקול אפס, אבל מומנט הכוח אינו אפס: הדיפול מסתובב, ומרכזו לא מאיץ.'
+        correct: true
+        feedback: >-
+          נכון. על $+q$ פועל $q\vec E$ ועל $-q$ פועל $-q\vec E$: השקול אפס. אבל שני הכוחות לא על אותו קו, והם יוצרים
+          זוג כוחות שמומנטו $\vec\tau = \vec p\times\vec E$, בגודל $pE\sin60^\circ$.
+      - text: 'הכוח השקול $qE$ בכיוון $\vec E$, כי השדה מושך את המטען החיובי.'
+        feedback: >-
+          השדה מושך את $+q$ בכיוון $\vec E$, אבל דוחף את $-q$ באותו כוח בכיוון ההפוך. בשדה אחיד שני הכוחות שווים בדיוק,
+          והשקול אפס. כוח שקול על דיפול מופיע רק כשהשדה משתנה ממקום למקום.
+        misconception: MC-1-dipole-net-force
+      - text: 'גם הכוח השקול וגם מומנט הכוח אפס, כי הכוחות שווים והפוכים.'
+        feedback: >-
+          כוחות שווים והפוכים מבטלים זה את זה בסכום, אבל לא במומנט, אם הם פועלים לאורך קווים שונים. זה זוג כוחות, כמו
+          שתי ידיים על הגה.
+        misconception: MC-1-zero-force-zero-torque
+      - text: 'מומנט הכוח אפס, כי $\vec p$ ו-$\vec E$ לא מאונכים.'
+        feedback: 'מומנט הכוח $pE\sin\theta$ מתאפס רק כש-$\vec p$ **מקביל** או **אנטי־מקביל** ל-$\vec E$. ב-$60^\circ$ הוא $0.87\,pE$.'
+    hints:
+      - 'ציירו את שני הכוחות, $q\vec E$ על $+q$ ו-$-q\vec E$ על $-q$. מה הסכום שלהם? והאם הם על אותו קו?'
+
+  - id: Q-6.3-torque-value
+    type: numeric
+    objectives: [OBJ-6.3-1]
+    level: basic
+    prompt: >-
+      מומנט הדיפול של מולקולת מים הוא $p = 6.2\cdot10^{-30}\,\text{C}\cdot\text{m}$. המולקולה נמצאת בשדה אחיד
+      $E = 2.0\cdot10^{5}\,\text{N/C}$, ו-$\vec p$ נטוי ב-$30^\circ$ מכיוון השדה. מה גודל מומנט הכוח עליה?
+    answer: 6.2e-25
+    unit: N·m
+    correctFeedback: 'נכון: $\tau = pE\sin\theta = 6.2\cdot10^{-30}\cdot2.0\cdot10^{5}\cdot0.5 = 6.2\cdot10^{-25}\,\text{N}\cdot\text{m}$.'
+    wrongFeedback: 'גודל המכפלה הווקטורית $\vec p\times\vec E$ הוא $pE\sin\theta$, עם $\theta$ הזווית בין שני הווקטורים.'
+    commonWrong:
+      - value: 1.074e-24
+        feedback: 'השתמשתם ב-$\cos30^\circ$. מומנט הכוח הוא מכפלה **וקטורית**, וגודלה כולל $\sin\theta$: הוא אפס כש-$\vec p$ מקביל ל-$\vec E$.'
+      - value: 1.24e-24
+        feedback: 'זה $pE$, מומנט הכוח המרבי, כשהדיפול ניצב לשדה. ב-$30^\circ$ יש גורם $\sin30^\circ = 0.5$.'
+    hints:
+      - '$\vec\tau = \vec p\times\vec E$.'
+
+  - id: Q-6.3-max-torque
+    type: mc
+    objectives: [OBJ-6.3-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מסובבים לאט דיפול בשדה אחיד, מהמצב שבו $\vec p$ מקביל ל-$\vec E$ ($\theta = 0$) עד המצב שבו הוא הפוך לו
+      ($\theta = 180^\circ$). באיזו זווית גודל מומנט הכוח של השדה על הדיפול מרבי?
+    choices:
+      - text: '$\theta = 90^\circ$'
+        correct: true
+        feedback: >-
+          נכון. $\tau = pE\sin\theta$ מרבי כשהדיפול ניצב לשדה. בשני הקצוות, $0$ ו-$180^\circ$, מומנט הכוח אפס: אלה שני
+          מצבי שיווי המשקל.
+      - text: '$\theta = 0$, כשהדיפול מיושר עם השדה.'
+        feedback: >-
+          במצב המיושר שני הכוחות, $q\vec E$ ו-$-q\vec E$, פועלים לאורך הקו של הדיפול עצמו, וזרוע המומנט שלהם אפס. זה
+          מצב שיווי משקל, לא מצב של מומנט מרבי.
+        misconception: MC-6-torque-max-when-aligned
+      - text: '$\theta = 180^\circ$, כשהדיפול הכי "רחוק" מהמצב המועדף.'
+        feedback: 'גם ב-$180^\circ$ הכוחות על קו הדיפול, ו-$\sin180^\circ = 0$. זה שיווי משקל, אם כי לא יציב.'
+      - text: מומנט הכוח זהה בכל זווית, כי השדה אחיד.
+        feedback: 'השדה אחיד, אבל הזרוע של זוג הכוחות, $d\sin\theta$, משתנה עם הזווית.'
+    hints:
+      - 'מה זרוע המומנט של זוג הכוחות כשהדיפול נטוי בזווית $\theta$?'
+
+  - id: Q-6.3-torque-direction
+    type: vector
+    objectives: [OBJ-6.3-1]
+    level: mid
+    prompt: >-
+      דיפול נמצא בשדה אחיד במישור הדף. $\vec p$ פונה מזרחה (ימינה), והשדה $\vec E$ פונה צפונה (למעלה). מה הכיוון של
+      מומנט הכוח $\vec\tau = \vec p\times\vec E$ על הדיפול? (⊙ מחוץ לדף, ⊗ לתוך הדף.)
+    answer: out
+    allowOutIn: true
+    correctFeedback: >-
+      נכון. $\hat x\times\hat y = \hat z$, מחוץ לדף. מומנט כוח מחוץ לדף מסובב נגד כיוון השעון, ממזרח לצפון: הוא מסובב את
+      $\vec p$ **אל** $\vec E$.
+    wrong:
+      - dir: in
+        feedback: >-
+          זה $\vec E\times\vec p$, בסדר ההפוך. מומנט כוח לתוך הדף היה מסובב את $\vec p$ עם כיוון השעון, ממזרח לדרום,
+          הרחק מהשדה. בדקו בכוחות: $q\vec E$ דוחף את הקצה החיובי, המזרחי, צפונה.
+      - dir: n
+        feedback: 'מומנט כוח הוא מכפלה וקטורית, והוא ניצב גם ל-$\vec p$ וגם ל-$\vec E$. שניהם במישור הדף, ולכן $\vec\tau$ ניצב לדף.'
+      - dir: zero
+        feedback: '$\vec p$ ניצב ל-$\vec E$, ושם מומנט הכוח **מרבי**, $pE$. הוא מתאפס רק כשהם מקבילים או הפוכים.'
+    wrongFeedback: 'השתמשו בכלל יד ימין ל-$\vec p\times\vec E$: אצבעות לאורך $\vec p$, מתקפלות אל $\vec E$.'
+    hints:
+      - 'הקצה החיובי של הדיפול במזרח. לאן דוחף אותו השדה?'
+
+  - id: Q-6.3-oscillation-period
+    type: numeric
+    objectives: [OBJ-6.3-1]
+    level: bagrut
+    prompt: >-
+      מוט מבודד קל באורך $L = 10\,\text{cm}$ מסתובב במישור אופקי סביב ציר אנכי שעובר במרכזו. בקצותיו שני כדורים קטנים,
+      כל אחד במסה $m = 2.0\,\text{g}$, עם מטענים $+50\,\text{nC}$ ו-$-50\,\text{nC}$. במישור פועל שדה אחיד אופקי
+      $E = 3.0\cdot10^{4}\,\text{N/C}$. מסיטים את המוט בזווית קטנה ממצב שיווי המשקל ומשחררים. מה זמן המחזור של התנודות?
+    answer: 1.622
+    unit: s
+    correctFeedback: >-
+      נכון. $I\ddot\theta = -pE\sin\theta \approx -pE\,\theta$, עם $p = qL = 5.0\cdot10^{-9}\,\text{C}\cdot\text{m}$
+      ו-$I = 2m(L/2)^2 = 1.0\cdot10^{-5}\,\text{kg}\cdot\text{m}^2$. לכן $\omega = \sqrt{pE/I} = \sqrt{2qE/(mL)} = 3.87\,\text{rad/s}$
+      ו-$T = 2\pi/\omega = 1.62\,\text{s}$. **בדיקת גבולות:** כש-$E \to 0$, $T \to \infty$: אין כוח מחזיר. מוט ארוך יותר
+      מתנודד לאט יותר, $T \propto \sqrt{L}$, כי $I$ גדל כמו $L^2$ ו-$p$ רק כמו $L$.
+    wrongFeedback: >-
+      כתבו את משוואת הסיבוב סביב המרכז, $I\ddot\theta = \tau$, עם $\tau = -pE\sin\theta$, וקרבו $\sin\theta \approx \theta$.
+      שני הכדורים במרחק $L/2$ מהציר.
+    commonWrong:
+      - value: 3.245
+        feedback: 'חישבתם את $I$ עם מרחק $L$ מהציר. כל כדור במרחק $L/2$ מהמרכז: $I = 2m(L/2)^2 = mL^2/2$.'
+      - value: 1.147
+        feedback: 'ספרתם רק כדור אחד במומנט ההתמד. שני הכדורים מסתובבים: $I = 2m(L/2)^2$.'
+      - value: 0.2582
+        feedback: 'זה $1/\omega$. זמן המחזור הוא $2\pi/\omega$.'
+      - value: 2.294
+        feedback: 'מומנט הדיפול הוא המטען כפול **כל** המרחק בין המטענים, $p = qL$, לא $qL/2$.'
+    hints:
+      - 'השוו את המשוואה $I\ddot\theta = -pE\,\theta$ למתנד הרמוני, $\ddot x = -\omega^2x$.'
+      - 'מומנט ההתמד של שתי מסות נקודתיות במרחק $L/2$ מהציר הוא $2m(L/2)^2$.'
+
+  - id: Q-6.3-large-angle
+    type: twotier
+    objectives: [OBJ-6.3-1]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      דיפול קשיח שמסתובב סביב מרכזו בשדה אחיד מתנודד בתנודות קטנות בזמן מחזור $T_0$. עכשיו משחררים אותו ממנוחה
+      כשהוא **ניצב** לשדה, $\theta_0 = 90^\circ$. מה נכון לגבי התנועה?
+    choices:
+      - text: 'הוא מתנודד בין $+90^\circ$ ל-$-90^\circ$, בזמן מחזור **ארוך** מ-$T_0$.'
+        correct: true
+        feedback: >-
+          נכון. האנרגיה הפוטנציאלית ב-$90^\circ$, $U = -pE\cos\theta = 0$, נמוכה מזו של $180^\circ$, $+pE$, ולכן הדיפול
+          לא עובר את המצב ההפוך: הוא חוזר ב-$-90^\circ$. אינטגרציה נומרית (RK4) נותנת זמן מחזור $1.18\,T_0$.
+      - text: 'הוא מתנודד באותו זמן מחזור $T_0$: זמן המחזור של תנודה לא תלוי במשרעת.'
+        feedback: 'זה נכון רק לכוח מחזיר ליניארי. כאן מומנט הכוח $pE\sin\theta$, והקירוב $\sin\theta \approx \theta$ לא תקף ב-$90^\circ$.'
+      - text: 'הוא מתנודד בזמן מחזור **קצר** מ-$T_0$, כי ב-$90^\circ$ מומנט הכוח מרבי.'
+        feedback: >-
+          מומנט הכוח ב-$90^\circ$ הוא $pE$, אבל במתנד הרמוני עם אותה קשיחות הוא היה $pE\cdot\pi/2$. הכוח המחזיר חלש
+          מההרמוני, ולכן התנועה איטית יותר.
+      - text: הוא מסתובב סביב מרכזו ללא הפסקה.
+        feedback: 'כדי לעבור את $180^\circ$ הוא צריך להגיע לאנרגיה $+pE$, והוא התחיל ב-$U = 0$ ובמנוחה. אין לו מספיק אנרגיה.'
+    reasons:
+      - text: '$pE\sin\theta < pE\,\theta$ לכל $\theta > 0$: מומנט הכוח המחזיר חלש מזה של מתנד הרמוני, בדיוק כמו במטוטלת.'
+        correct: true
+        feedback: 'זה הנימוק. משוואת התנועה $I\ddot\theta = -pE\sin\theta$ זהה למשוואת המטוטלת, עם $pE$ במקום $mg\ell$.'
+      - text: זמן המחזור של כל תנודה נקבע רק על ידי המסה והקשיחות.
+        feedback: 'זה נכון רק כשהכוח המחזיר ליניארי בהסטה. $\sin\theta$ ליניארי רק בזוויות קטנות.'
+      - text: ככל שמומנט הכוח ההתחלתי גדול יותר, הדיפול חוזר מהר יותר.
+        feedback: 'מומנט כוח גדול יותר מאיץ יותר, אבל גם הדרך ארוכה יותר. מה שקובע הוא איך מומנט הכוח גדל עם ההסטה, ו-$\sin\theta$ גדל לאט מ-$\theta$.'
+    hints:
+      - 'השוו את $pE\sin\theta$ ל-$pE\,\theta$ ב-$\theta = 90^\circ$.'
+
+  # ---------------------------------------------------------------- OBJ-6.3-2 force in a non-uniform field
+  - id: Q-6.3-neutral-attraction
+    type: twotier
+    objectives: [OBJ-6.3-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מקרבים מוט טעון במטען חיובי אל פיסת נייר קטנה ונייטרלית, בלי לגעת בה. מה קורה לנייר?
+    choices:
+      - text: הוא נמשך אל המוט.
+        correct: true
+        feedback: 'נכון. וגם מוט טעון במטען שלילי היה מושך אותו: הדיפול המושרה מתהפך יחד עם השדה.'
+      - text: לא קורה כלום, כי הנייר נייטרלי.
+        feedback: >-
+          השדה של המוט מזיז מעט את המטענים בתוך המולקולות של הנייר ויוצר בו דיפולים. דיפול בשדה **לא אחיד** מרגיש כוח שקול.
+        misconception: MC-6-neutral-body-no-force
+      - text: הוא נדחה מהמוט.
+        feedback: 'המטען השלילי המושרה נמשך אל המוט ונמצא קרוב אליו, ושם השדה חזק יותר. המשיכה גוברת על הדחייה.'
+      - text: הוא נמשך אל מוט חיובי, אבל היה נדחה ממוט שלילי.
+        feedback: 'מוט שלילי הופך את כיוון השדה, ואיתו את הדיפול המושרה. הדיפול שוב מיושר עם השדה, ושוב נמשך אל האזור שבו השדה חזק.'
+    reasons:
+      - text: >-
+          השדה משרה בנייר דיפול שמיושר עם השדה. השדה חזק יותר קרוב למוט, ולכן הכוח על הקצה הקרוב גדול מהכוח על הקצה
+          הרחוק: $\vec F = (\vec p\cdot\nabla)\vec E$ פונה אל השדה החזק.
+        correct: true
+        feedback: 'זה הנימוק. בשדה אחיד שני הכוחות היו מתבטלים; כאן השדה משתנה לאורך הדיפול, וההפרש הוא הכוח השקול.'
+      - text: המטען הכולל של הנייר אפס, ולכן הכוח השקול עליו אפס.
+        feedback: 'זה נכון בשדה אחיד. בשדה של המוט, הקצה הקרוב של הדיפול נמצא בשדה חזק יותר מהקצה הרחוק.'
+        misconception: MC-6-neutral-body-no-force
+      - text: המוט מעביר לנייר מטען שלילי, ושני מטענים הפוכים נמשכים.
+        feedback: 'המוט לא נוגע בנייר, ולכן לא עובר מטען. הנייר נשאר נייטרלי; רק ההתפלגות של המטען בתוכו משתנה.'
+    hints:
+      - 'איפה השדה של המוט חזק יותר: ליד הקצה הקרוב של הנייר או ליד הרחוק?'
+
+  - id: Q-6.3-force-point-charge
+    type: numeric
+    objectives: [OBJ-6.3-2]
+    level: mid
+    prompt: >-
+      מטען נקודתי $Q = 10\,\text{nC}$ נמצא בראשית. דיפול קטן $p = 1.0\cdot10^{-11}\,\text{C}\cdot\text{m}$ נמצא במרחק
+      $r = 5.0\,\text{cm}$ ממנו, ו-$\vec p$ פונה רדיאלית, הרחק מ-$Q$. מה גודל הכוח השקול על הדיפול?
+    answer: 1.438e-5
+    unit: N
+    correctFeedback: >-
+      נכון. $\vec p$ מקביל ל-$\hat r$, ולכן $F_r = p\,\dfrac{dE}{dr} = p\,\dfrac{d}{dr}\left(\dfrac{kQ}{r^2}\right) = -\dfrac{2kQp}{r^3}$,
+      בגודל $\dfrac{2\cdot8.99\cdot10^9\cdot10^{-8}\cdot10^{-11}}{0.05^3} = 1.44\cdot10^{-5}\,\text{N}$, **אל** $Q$: הדיפול נמשך אל
+      השדה החזק.
+    wrongFeedback: 'בשדה לא אחיד $\vec F = (\vec p\cdot\nabla)\vec E$. כאן $\vec p$ רדיאלי, ולכן $F_r = p\,dE/dr$.'
+    commonWrong:
+      - value: 7.19e-6
+        feedback: 'שכחתם את הגורם 2 מהגזירה: $\dfrac{d}{dr}\left(r^{-2}\right) = -2r^{-3}$.'
+      - value: 3.596e-7
+        feedback: >-
+          זה $pE$, ביחידות $\text{N}\cdot\text{m}$: מומנט הכוח המרבי או האנרגיה, לא כוח. הכוח על דיפול תלוי בשינוי של
+          השדה, לא בשדה עצמו.
+    hints:
+      - 'הכוח על דיפול מיושר הוא $p$ כפול הנגזרת של גודל השדה לאורך $\vec p$.'
+
+  - id: Q-6.3-force-direction
+    type: vector
+    objectives: [OBJ-6.3-2]
+    level: bagrut
+    prompt: >-
+      מטען נקודתי חיובי $Q$ נמצא בראשית. דיפול קטן נמצא במרחק $r$ מזרחה ממנו, בנקודה $(r, 0)$, ו-$\vec p$ פונה צפונה,
+      **ניצב** לקו שמחבר אותו ל-$Q$. הדיפול מוחזק כך שאינו מסתובב. מה הכיוון של הכוח השקול על הדיפול?
+    answer: n
+    correctFeedback: >-
+      נכון. $\vec F = (\vec p\cdot\nabla)\vec E = p\,\dfrac{\partial\vec E}{\partial y}$. כשזזים צפונה מ-$(r, 0)$, השדה של
+      $Q$ נטוי צפונה: $E_y = kQy/r^3$, ולכן $\vec F = \dfrac{kQp}{r^3}\,\hat y$, צפונה. **בדיקה בחוק השלישי:** $Q$ נמצא על
+      האנך האמצעי של הדיפול, ושם השדה של הדיפול הפוך ל-$\vec p$, $-k\vec p/r^3$. הכוח על $Q$ דרומה, בגודל $kQp/r^3$, ולכן
+      הכוח על הדיפול צפונה, באותו גודל.
+    wrong:
+      - dir: e
+        feedback: >-
+          זה כיוון **השדה** של $Q$ במקום הדיפול. הכוח על דיפול לא פונה בכיוון השדה: הוא תלוי באיך השדה משתנה לאורך
+          $\vec p$. כאן $\vec p$ צפונה, ולכן מה שקובע הוא $\partial\vec E/\partial y$.
+        misconception: MC-6-dipole-force-along-field
+      - dir: w
+        feedback: >-
+          דיפול נמשך אל השדה החזק כשהוא **מיושר** עם השדה. כאן $\vec p$ ניצב לשדה, והכוח הרדיאלי מתבטל: על $+q$ ועל
+          $-q$ פועלים רכיבים רדיאליים שווים, כי שניהם באותו מרחק מ-$Q$.
+      - dir: zero
+        feedback: >-
+          $\vec p\cdot\vec E = 0$ בנקודה הזו, אבל הכוח הוא הגרדיאנט של $\vec p\cdot\vec E$, לא ערכו. כשזזים צפונה, השדה
+          נטוי צפונה ו-$\vec p\cdot\vec E$ גדל.
+      - dir: s
+        feedback: 'דרומה פועל הכוח על $Q$, מהשדה של הדיפול. לפי החוק השלישי הכוח על הדיפול הפוך לו.'
+    wrongFeedback: 'חשבו את הכוחות על $+q$ ועל $-q$ בנפרד: הם במרחק שווה מ-$Q$, אבל הכיוונים שלהם נטויים בזוויות הפוכות.'
+    hints:
+      - 'הקצה החיובי מעט צפונה מ-$(r, 0)$, והשלילי מעט דרומה. לאן דוחף $Q$ כל אחד מהם?'
+      - 'אפשר גם לבדוק מהחוק השלישי: מה השדה של הדיפול במקומו של $Q$?'
+
+  - id: Q-6.3-induced-scaling
+    type: mc
+    objectives: [OBJ-6.3-2]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      אטום נייטרלי נמצא במרחק $r$ ממטען נקודתי $Q$. השדה של $Q$ משרה באטום מומנט דיפול $\vec p = \alpha\vec E$, כאשר
+      $\alpha > 0$ קבוע. איך תלוי הכוח על האטום ב-$Q$ וב-$r$?
+    choices:
+      - text: '$F \propto \alpha Q^2/r^5$, ותמיד משיכה, לכל סימן של $Q$.'
+        correct: true
+        feedback: >-
+          נכון. $\vec p$ מיושר עם $\vec E$, ולכן $F_r = p\,\dfrac{dE}{dr} = \alpha\,\dfrac{kQ}{r^2}\cdot\left(-\dfrac{2kQ}{r^3}\right) = -\dfrac{2\alpha k^2Q^2}{r^5}$.
+          **בדיקת גבולות:** כש-$\alpha \to 0$ אין דיפול ואין כוח; החלפת $Q$ ב-$-Q$ הופכת גם את $\vec E$ וגם את $\vec p$,
+          והכוח לא משתנה. חצי מרחק מגדיל אותו פי 32.
+      - text: '$F \propto Q/r^3$: משיכה כש-$Q > 0$ ודחייה כש-$Q < 0$.'
+        feedback: >-
+          כך מתנהג דיפול **קבוע**, שכיוונו לא תלוי בשדה. כאן $\vec p = \alpha\vec E$ גדל עם $Q$, מתהפך איתו ודועך
+          כמו $1/r^2$, ולכן מקבלים $Q^2/r^5$.
+      - text: '$F \propto Q/r^2$, כמו חוק קולון.'
+        feedback: 'חוק קולון חל על גוף טעון. לאטום נייטרלי אין מטען כולל, והכוח נובע מההפרש בשדה בין שני קצות הדיפול: דעיכה מהירה בהרבה.'
+      - text: אין כוח, כי האטום נייטרלי.
+        feedback: 'האטום נייטרלי, אבל מקוטב: הקצה הקרוב ל-$Q$ נמשך יותר משהרחוק נדחה, כי השדה לא אחיד.'
+        misconception: MC-6-neutral-body-no-force
+    hints:
+      - 'הציבו $p = \alpha E$ ב-$F = p\,dE/dr$. כמה פעמים מופיע $E$?'

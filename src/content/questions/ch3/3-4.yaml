@@ -1,0 +1,259 @@
+# Lesson 3.4 question bank: the comprehension ladder of "פוטנציאל של התפלגויות".
+# Every objective has ≥ 3 questions, one of them qualitative, and the lesson climbs basic → mid → bagrut (exam level).
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed by .scratch/ch3/numbers.ts with src/physics/constants.ts (K = 8.99e9); the rod by Simpson
+# integration as well:
+#   square a = 0.20 m, charges +2, +3, +2, −1 nC: r = a/√2 = 0.141 m, V = kΣq/r = 381 V (r = a: 270; opposite +2 nC
+#     "cancelled": 127; 1/r²: 2697);
+#   ring R = 0.10 m, Q = 5.0 nC, z = 0.20 m: V = kQ/√(R² + z²) = 201 V (kQ/z: 225; kQ/R: 450; field kQz/(R² + z²)^(3/2): 804);
+#   rod L = 0.40 m, Q = 8.0 nC, d = 0.10 m before its end: V = (kQ/L) ln((L + d)/d) = 179.8·ln 5 = 289 V (Simpson 289.4;
+#     near end as point: 719; centre as point: 240; far end: 144);
+#   ball Q = 6.0 nC, R = 3.0 cm: V(0) = 3kQ/(2R) = 2697 V (kQ/R: 1798; kQ/2R: 899);
+#   rank, in units of kQ/R: ball centre 1.5, ball at R/2 (3 − 1/4)/2 = 1.375, shell inside 1, ball surface 1, r = 2R 0.5;
+#   line λ = 2.0 nC/m, reference s₀ = 1.0 m, s = 2.0 cm: V = 2kλ ln(s₀/s) = 35.96·ln 50 = 141 V (kλ/s: 899; 2kλ/s: 1798;
+#     sign: −141).
+
+chapter: 3
+questions:
+  # ---------------------------------------------------------------- OBJ-3.4-1 point charges and continuous: scalar sum
+  - id: Q-3.4-square-center
+    type: numeric
+    objectives: [OBJ-3.4-1]
+    level: basic
+    prompt: >-
+      ארבעה מטענים נקודתיים יושבים בקודקודי ריבוע שצלעו $a = 0.20\,\text{m}$. לפי הסדר סביב הריבוע:
+      $q_A = +2.0\,\text{nC}$, $q_B = +3.0\,\text{nC}$, $q_C = +2.0\,\text{nC}$, $q_D = -1.0\,\text{nC}$ (כלומר $A$ ו-$C$
+      בקודקודים מנוגדים). נקודת הייחוס באינסוף. מה הפוטנציאל במרכז הריבוע?
+    answer: 381
+    unit: V
+    correctFeedback: >-
+      נכון. כל הקודקודים במרחק $r = a/\sqrt2 = 0.141\,\text{m}$ מהמרכז, והפוטנציאל הוא סכום של סקלרים:
+      $V = \dfrac{k}{r}\sum q_i = \dfrac{8.99\cdot10^9\cdot6.0\cdot10^{-9}}{0.141} = 381\,\text{V}$. אין כאן רכיבים ואין כיוונים.
+    wrongFeedback: 'הפוטנציאל של כל מטען הוא $kq_i/r_i$, עם הסימן של $q_i$. מה המרחק מקודקוד למרכז, ומה סכום המטענים?'
+    commonWrong:
+      - value: 270
+        feedback: 'השתמשתם במרחק $a$. המרחק מקודקוד למרכז הוא חצי האלכסון, $a/\sqrt2$.'
+      - value: 127
+        feedback: >-
+          ביטלתם את שני המטענים $+2.0\,\text{nC}$ שבקודקודים המנוגדים, כאילו היו וקטורים הפוכים. השדות שלהם במרכז אכן
+          מתבטלים, אבל הפוטנציאלים שלהם סקלרים חיוביים, והם מתחברים.
+        misconception: MC-3-potential-add-as-vectors
+      - value: 2697
+        feedback: 'חילקתם ב-$r^2$. הפוטנציאל של מטען נקודתי יורד כמו $1/r$; $kq/r^2$ הוא גודל השדה.'
+        misconception: MC-3-potential-falls-as-r2
+    hints:
+      - '$V = \sum_i \dfrac{kq_i}{r_i}$, וכל $r_i$ כאן שווים.'
+
+  - id: Q-3.4-ring-center
+    type: mc
+    objectives: [OBJ-3.4-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      טבעת דקה ברדיוס $R$ נושאת מטען $Q \gt 0$ המפוזר עליה באופן אחיד. נקודת הייחוס באינסוף. מה השדה $\vec E$ ומה הפוטנציאל
+      $V$ במרכז הטבעת?
+    choices:
+      - text: '$\vec E = 0$ ו-$V = kQ/R$.'
+        correct: true
+        feedback: >-
+          נכון. כל אלמנט מטען $dq$ נמצא במרחק $R$ מהמרכז. השדות שלהם מתבטלים בזוגות מנוגדים, אבל הפוטנציאלים הם סקלרים
+          חיוביים ומתחברים: $V = \int\dfrac{k\,dq}{R} = \dfrac{kQ}{R}$.
+      - text: '$\vec E = 0$ ו-$V = 0$, כי התרומות מצדדים מנוגדים של הטבעת מתבטלות.'
+        feedback: 'שדות מצדדים מנוגדים מתבטלים כי הם וקטורים הפוכים. לפוטנציאל אין כיוון: כל $dq$ חיובי תורם $k\,dq/R \gt 0$, ושום דבר לא מתבטל.'
+        misconception: MC-3-potential-add-as-vectors
+      - text: '$\vec E = 0$ ו-$V = kQ/R^2$.'
+        feedback: 'בדקו יחידות: $kQ/R^2$ ביחידות $\text{V/m}$, של שדה. הפוטנציאל של כל אלמנט יורד כמו $1/R$.'
+        misconception: MC-3-potential-falls-as-r2
+      - text: '$\vec E \ne 0$ ו-$V = kQ/R$.'
+        feedback: 'הפוטנציאל נכון, אבל השדה במרכז אפס: לכל אלמנט יש אלמנט מנוגד שהשדה שלו הפוך.'
+    hints:
+      - 'מה ההבדל בין חיבור של וקטורים לחיבור של סקלרים?'
+
+  - id: Q-3.4-ring-axis
+    type: numeric
+    objectives: [OBJ-3.4-1]
+    level: mid
+    prompt: >-
+      טבעת דקה ברדיוס $R = 0.10\,\text{m}$ במישור $xy$, שמרכזה בראשית, נושאת מטען $Q = 5.0\,\text{nC}$ באופן אחיד. נקודת
+      הייחוס באינסוף. מה הפוטנציאל על ציר הטבעת, בגובה $z = 0.20\,\text{m}$ מעל מרכזה?
+    answer: 201
+    unit: V
+    correctFeedback: >-
+      נכון. כל אלמנט $dq$ נמצא באותו מרחק $\sqrt{R^2 + z^2} = 0.224\,\text{m}$ מהנקודה, ולכן האינטגרל פשוט:
+      $V = \dfrac{kQ}{\sqrt{R^2 + z^2}} = \dfrac{44.95}{0.224} = 201\,\text{V}$. בלי פירוק לרכיבים, כמו שצריך בשדה.
+      רחוק מאוד, $z \gg R$, זה $kQ/z$, מטען נקודתי.
+    wrongFeedback: 'מה המרחק מאלמנט מטען על הטבעת לנקודה על הציר? האם הוא תלוי באיזה אלמנט בוחרים?'
+    commonWrong:
+      - value: 225
+        feedback: 'השתמשתם במרחק $z$ מהמרכז, כאילו כל המטען במרכז. המטען על הטבעת, במרחק $\sqrt{R^2 + z^2}$ מהנקודה.'
+      - value: 450
+        feedback: 'זה $kQ/R$, הפוטנציאל במרכז הטבעת. בגובה $z$ המרחק לכל אלמנט הוא $\sqrt{R^2 + z^2}$.'
+      - value: 804
+        feedback: 'חישבתם את גודל השדה, $kQz/(R^2 + z^2)^{3/2}$, ביחידות $\text{V/m}$. לפוטנציאל לא צריך את רכיב $z$: רק $k\,dq/r$.'
+    hints:
+      - 'כל $dq$ על הטבעת נמצא באותו מרחק מהנקודה. אז $\int k\,dq/r = (k/r)\int dq$.'
+
+  - id: Q-3.4-rod-axis
+    type: numeric
+    objectives: [OBJ-3.4-1]
+    level: bagrut
+    prompt: >-
+      מוט דק באורך $L = 0.40\,\text{m}$ מונח על ציר $x$ בין $x = 0$ ל-$x = L$, ונושא מטען $Q = 8.0\,\text{nC}$ המפוזר עליו באופן
+      אחיד. נקודת הייחוס באינסוף. מה הפוטנציאל בנקודה $x = -d$ על ציר המוט, עם $d = 0.10\,\text{m}$?
+    answer: 289
+    unit: V
+    correctFeedback: >-
+      נכון. עם $\lambda = Q/L$, אלמנט $dq = \lambda\,dx$ במקום $x$ נמצא במרחק $x + d$, ולכן
+      $V = \displaystyle\int_0^L\frac{k\lambda\,dx}{x + d} = \frac{kQ}{L}\ln\frac{L + d}{d} = 179.8\cdot\ln5 = 289\,\text{V}$.
+      **בדיקת גבולות:** כש-$d \gg L$, $\ln(1 + L/d) \approx L/d$, ו-$V \to kQ/d$: מטען נקודתי. התוצאה בין $kQ/(d + L) = 144\,\text{V}$
+      ל-$kQ/d = 719\,\text{V}$, כמו שצריך.
+    wrongFeedback: 'כתבו $dq = (Q/L)\,dx$ ואת המרחק של האלמנט מהנקודה, $x + d$, ובצעו אינטגרציה מ-0 עד $L$.'
+    commonWrong:
+      - value: 719
+        feedback: 'שמתם את כל המטען בקצה הקרוב, במרחק $d$. רוב המוט רחוק יותר, ולכן הפוטנציאל קטן מזה.'
+      - value: 240
+        feedback: >-
+          שמתם את כל המטען במרכז המוט, במרחק $d + L/2$. זה טוב רק רחוק מהמוט. קרוב אליו, $1/r$ לא ליניארי, והחלק הקרוב
+          תורם יותר ממה שהחלק הרחוק מחסיר.
+      - value: 144
+        feedback: 'שמתם את כל המטען בקצה הרחוק, במרחק $d + L$. זה הגבול התחתון; צריך אינטגרל על כל המוט.'
+    hints:
+      - '$V = \int\dfrac{k\,dq}{r}$, עם $dq = \lambda\,dx$ ו-$r = x + d$.'
+
+  # ---------------------------------------------------------------- OBJ-3.4-2 shell, ball, infinite line; reference
+  - id: Q-3.4-line-reference
+    type: mc
+    objectives: [OBJ-3.4-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      השדה של תיל ישר אינסופי עם צפיפות מטען קווית $\lambda$ הוא $\vec E = \dfrac{2k\lambda}{s}\,\hat s$. למה אי אפשר לבחור
+      את נקודת הייחוס של הפוטנציאל שלו באינסוף?
+    choices:
+      - text: 'כי $\displaystyle\int_s^\infty\frac{2k\lambda}{s''}\,ds''$ מתבדר: הפוטנציאל של כל נקודה ביחס לאינסוף היה אינסופי.'
+        correct: true
+        feedback: >-
+          נכון. האינטגרל של $1/s$ הוא לוגריתם, שגדל בלי גבול. לכן בוחרים נקודת ייחוס במרחק סופי $s_0$, ומקבלים
+          $V(s) = 2k\lambda\ln(s_0/s)$. הפרשי הפוטנציאל בין שתי נקודות סופיים ולא תלויים ב-$s_0$.
+      - text: 'כי השדה של התיל לא מתאפס באינסוף.'
+        feedback: 'השדה מתאפס באינסוף, כמו $1/s$. הבעיה שהוא דועך **לאט מדי**: אינטגרל של $1/s$ מתבדר, ואינטגרל של $1/s^2$, כמו אצל מטען נקודתי, מתכנס.'
+      - text: 'אפשר: הפוטנציאל הוא $k\lambda/s$, והוא מתאפס באינסוף.'
+        feedback: 'זה מנסה להעתיק את $kq/r$ של מטען נקודתי. $k\lambda/s$ אפילו לא ביחידות של פוטנציאל ($\lambda$ במטען ליחידת אורך), ומינוס הגרדיאנט שלו לא נותן את השדה $2k\lambda/s$.'
+        misconception: MC-3-infinite-line-reference-at-infinity
+      - text: 'כי המטען הכולל אינסופי, ולכן אין משמעות לשום הפרש פוטנציאל.'
+        feedback: 'הפרשי פוטנציאל בין שתי נקודות במרחק סופי הם סופיים, $2k\lambda\ln(s_2/s_1)$. רק ההשוואה לאינסוף מתבדרת.'
+    hints:
+      - 'כתבו $V(s) - V(\infty)$ כאינטגרל של השדה. מה האינטגרל של $1/s$ עד אינסוף?'
+
+  - id: Q-3.4-shell-inside
+    type: twotier
+    objectives: [OBJ-3.4-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      קליפה כדורית דקה ברדיוס $R$ נושאת מטען $Q \gt 0$ באופן אחיד. נקודת הייחוס באינסוף. מה השדה ומה הפוטנציאל בנקודה
+      בתוך הקליפה, במרחק $R/2$ מהמרכז?
+    choices:
+      - text: '$E = 0$ ו-$V = kQ/R$.'
+        correct: true
+        feedback: 'נכון. בחרו את הנימוק.'
+      - text: '$E = 0$ ו-$V = 0$.'
+        feedback: 'השדה אכן אפס בפנים, אבל הפוטנציאל לא: כדי להגיע מאינסוף לקליפה צריך עבודה, וזה הפוטנציאל בפנים.'
+        misconception: MC-3-zero-field-zero-potential
+      - text: '$E = 0$ ו-$V = 2kQ/R$.'
+        feedback: 'השתמשתם במרחק מהמרכז, $R/2$. כל המטען יושב על הקליפה, ולא במרכז. בפנים הפוטנציאל קבוע ושווה לערכו על הקליפה.'
+    reasons:
+      - text: '$V(r) = -\int_\infty^r\vec E\cdot d\vec l$. מחוץ לקליפה האינטגרל נותן $kQ/R$, ובפנים השדה אפס ולא מוסיף דבר.'
+        correct: true
+        feedback: 'זה הנימוק. הפוטנציאל רציף בקליפה ושטוח בתוכה. שדה אפס פירושו פוטנציאל **קבוע**, לא פוטנציאל אפס.'
+      - text: 'במקום שבו השדה אפס אין כוח, ולכן גם הפוטנציאל אפס.'
+        feedback: 'השדה הוא השיפוע של $V$. שיפוע אפס פירושו ש-$V$ לא משתנה, לא ש-$V = 0$. הערך נקבע מהאינטגרל מאינסוף.'
+        misconception: MC-3-zero-field-zero-potential
+      - text: 'בתוך הקליפה הפוטנציאל של מטען נקודתי במרכז, $kQ/r$.'
+        feedback: '$kQ/r$ נכון רק מחוץ לקליפה. בפנים, $kQ/r$ היה נותן שדה שונה מאפס, בסתירה לחוק גאוס.'
+    hints:
+      - 'בצעו אינטגרציה של השדה מאינסוף עד $R/2$, בשני חלקים: מחוץ לקליפה ובתוכה.'
+
+  - id: Q-3.4-ball-center
+    type: numeric
+    objectives: [OBJ-3.4-2]
+    level: mid
+    prompt: >-
+      כדור ברדיוס $R = 3.0\,\text{cm}$ טעון באופן אחיד בכל נפחו במטען $Q = 6.0\,\text{nC}$. בתוכו השדה
+      $E(r) = \dfrac{kQr}{R^3}$, ומחוצה לו $E = \dfrac{kQ}{r^2}$, רדיאלי. נקודת הייחוס באינסוף. מה הפוטנציאל במרכז הכדור?
+    answer: 2697
+    unit: V
+    correctFeedback: >-
+      נכון. $V(0) = \displaystyle\int_0^\infty E\,dr = \frac{kQ}{R} + \int_0^R\frac{kQr}{R^3}\,dr = \frac{kQ}{R} + \frac{kQ}{2R} = \frac{3kQ}{2R}$,
+      כלומר $1.5\cdot1798 = 2697\,\text{V}$. במרכז השדה אפס, והפוטנציאל בו הגבוה ביותר.
+    wrongFeedback: 'פצלו את האינטגרל מאינסוף לשני חלקים: מאינסוף עד $R$, עם שדה של מטען נקודתי, ומ-$R$ עד 0, עם $kQr/R^3$.'
+    commonWrong:
+      - value: 1798
+        feedback: >-
+          זה $kQ/R$, הפוטנציאל על פני הכדור. בתוך כדור **מלא** השדה לא אפס, ולכן הפוטנציאל ממשיך לעלות עד המרכז. (שטוח בפנים
+          זה רק בקליפה.)
+      - value: 899
+        feedback: 'זה רק החלק הפנימי, $kQ/(2R)$. צריך להוסיף את העבודה מאינסוף עד פני הכדור, $kQ/R$.'
+      - value: 0
+        feedback: 'במרכז השדה אפס, אבל זה לא אומר שהפוטנציאל אפס. הפוטנציאל הוא העבודה מאינסוף, והיא חיובית לאורך כל הדרך.'
+        misconception: MC-3-zero-field-zero-potential
+    hints:
+      - '$V(0) - V(\infty) = \int_0^\infty E_r\,dr$.'
+
+  - id: Q-3.4-rank-potentials
+    type: rank
+    objectives: [OBJ-3.4-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      לכדור מלא הטעון באופן אחיד ולקליפה כדורית דקה אותו מטען $Q \gt 0$ ואותו רדיוס $R$. נקודת הייחוס באינסוף. סדרו את
+      הפוטנציאלים מהגדול לקטן (ערכים שווים באותה דרגה).
+    items:
+      - id: ball-center
+        label: 'במרכז הכדור המלא'
+      - id: ball-half
+        label: 'בכדור המלא, במרחק $R/2$ מהמרכז'
+      - id: shell-inside
+        label: 'בתוך הקליפה, במרחק $R/2$ מהמרכז'
+      - id: ball-surface
+        label: 'על פני הכדור המלא'
+      - id: far
+        label: 'במרחק $2R$ ממרכז הקליפה'
+    order: [ball-center, ball-half, [shell-inside, ball-surface], far]
+    correctFeedback: >-
+      נכון. ביחידות של $kQ/R$: מרכז הכדור $1.5$; בכדור ב-$R/2$, $\dfrac{3 - 1/4}{2} = 1.375$; בתוך הקליפה $1$, כמו על פני
+      הכדור; וב-$2R$, $0.5$. בחוץ שני הגופים נותנים $kQ/r$. בפנים הקליפה שטוחה, והכדור ממשיך לעלות כי יש בו שדה.
+    wrongFeedback: >-
+      מחוץ לשני הגופים $V = kQ/r$. בתוך הקליפה $E = 0$ ולכן $V$ קבוע, $kQ/R$. בתוך הכדור המלא $E \ne 0$, ו-$V$ ממשיך לעלות
+      עד $1.5\,kQ/R$ במרכז: $V(r) = \dfrac{kQ}{2R^3}\left(3R^2 - r^2\right)$.
+    hints:
+      - 'איפה השדה אפס, ואיפה לא? איפה שהוא לא אפס, הפוטנציאל ממשיך לעלות כשמתקרבים פנימה.'
+
+  - id: Q-3.4-line-value
+    type: numeric
+    objectives: [OBJ-3.4-2]
+    level: bagrut
+    prompt: >-
+      תיל ישר אינסופי נושא צפיפות מטען קווית $\lambda = 2.0\,\text{nC/m}$. בוחרים את נקודת הייחוס במרחק $s_0 = 1.0\,\text{m}$
+      מהתיל, כלומר $V(s_0) = 0$. מה הפוטנציאל במרחק $s = 2.0\,\text{cm}$ מהתיל?
+    answer: 141
+    unit: V
+    correctFeedback: >-
+      נכון. מחוק גאוס $E = \dfrac{2k\lambda}{s}$, ולכן $V(s) = -\displaystyle\int_{s_0}^{s}\frac{2k\lambda}{s'}\,ds' = 2k\lambda\ln\frac{s_0}{s} = 35.96\cdot\ln50 = 141\,\text{V}$.
+      **בדיקת גבולות:** כש-$s \to s_0$ הפוטנציאל מתאפס, כמו שבחרנו; הפרש בין שני מרחקים, $2k\lambda\ln(s_2/s_1)$, לא תלוי
+      ב-$s_0$; וכש-$s_0 \to \infty$, $V(s) \to \infty$: זו הסיבה שאי אפשר לבחור את האפס באינסוף.
+    wrongFeedback: 'בצעו אינטגרציה של השדה $2k\lambda/s$ מנקודת הייחוס $s_0$ עד $s$, עם מינוס. האינטגרל של $1/s$ הוא לוגריתם.'
+    commonWrong:
+      - value: 899
+        feedback: >-
+          השתמשתם ב-$k\lambda/s$, כאילו התיל מטען נקודתי והאפס באינסוף. לתיל אינסופי הפוטנציאל לוגריתמי, ותלוי בנקודת
+          הייחוס הסופית.
+        misconception: MC-3-infinite-line-reference-at-infinity
+      - value: 1798
+        feedback: 'זה $2k\lambda/s$, גודל השדה ב-$s$, ביחידות $\text{V/m}$. הפוטנציאל הוא האינטגרל שלו.'
+      - value: -141
+        feedback: 'הסימן הפוך. השדה פונה הרחק מהתיל החיובי, ולכן הפוטנציאל עולה כשמתקרבים אליו: $V(s) \gt 0$ ל-$s \lt s_0$.'
+        misconception: MC-3-field-points-to-higher-potential
+    hints:
+      - '$V(s) - V(s_0) = -\int_{s_0}^{s}E_s\,ds$.'

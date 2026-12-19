@@ -1,0 +1,17 @@
+# Terms first defined in lesson 0.4. One spelling per concept, course-wide; `reject` lists spellings
+# that must not appear in course text (lint-content enforces it).
+
+- id: gradient
+  term: גרדיאנט
+  en: gradient
+  symbol: '\nabla f'
+  definition: השדה הווקטורי של הנגזרות החלקיות של פונקציה סקלרית, ∇f = (∂f/∂x, ∂f/∂y, ∂f/∂z). בכל נקודה הוא מצביע לכיוון העלייה המהירה ביותר של f, גודלו הוא קצב העלייה הזה, והוא ניצב לקווי הגובה ולמשטחי הגובה. האינטגרל הקווי שלו בין שתי נקודות הוא ההפרש בערכי f, בכל מסלול.
+  reject: [גראדיאנט]
+  lesson: '0.4'
+
+- id: directional-derivative
+  term: נגזרת כיוונית
+  en: directional derivative
+  symbol: 'D_{\hat u}f = \nabla f\cdot\hat u'
+  definition: קצב השינוי של פונקציה, ליחידת מרחק, כשנעים מנקודה בכיוון וקטור יחידה û. היא שווה ל-∇f·û = |∇f| cos α, ולכן מקסימלית בכיוון הגרדיאנט ואפס לאורך קו הגובה.
+  lesson: '0.4'

@@ -1,0 +1,294 @@
+# Lesson 6.4 question bank: the comprehension ladder of "אנרגיה של דיפול".
+# Every objective has ≥ 3 questions, one of them qualitative, and the lesson climbs basic → mid → bagrut (exam level).
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed with src/physics/constants.ts (K = 8.99e9) by .scratch/ch6/l64.ts:
+#   energy-value: p = 6.2e-30 C·m, E = 2.0e5 N/C, 120°: U = −pE cos120° = +6.2e-25 J (sign: −6.2e-25;
+#     pE sinθ = 1.07e-24; aligned −pE = −1.24e-24);
+#   work-to-flip: p = 3.0e-9 C·m, E = 4.0e4 N/C, 0 → 180°: W = 2pE = 2.4e-4 J (pE = 1.2e-4);
+#   omega-max: m = 2.0 g each, ±50 nC, L = 10 cm, E = 3.0e4 N/C: pE = 1.5e-4 N·m, I = 1.0e-5 kg·m², from 90°:
+#     ω_max = √(2pE/I) = 5.48 rad/s (RK4 of θ̈ = −(pE/I) sinθ agrees); ω₀ = 3.87; from 180°: 7.75; I with L: 2.74;
+#   interaction-value: p = 6.2e-30 C·m head-to-tail, r = 0.30 nm: U = −2kp²/r³ = −2.56e-20 J = −0.160 eV (sum over the
+#     four charge pairs of two d = 1e-13 m dipoles: −2.5598e-20); p₁·p₂ term alone +1.28e-20; −3(…) term alone −3.84e-20;
+#   rank-configs (units kp²/r³): head-to-head +2, side-by-side parallel +1, T 0, side-by-side antiparallel −1,
+#     head-to-tail −2;
+#   force-between: p = 4.0e-12 C·m head-to-tail, r = 0.10 m: F = 6kp²/r⁴ = 8.63e-9 N (central difference of U agrees);
+#     |U|/r = 2.88e-9, side-by-side 3kp²/r⁴ = 4.32e-9, 6kp²/r³ = 8.63e-10.
+
+chapter: 6
+questions:
+  # ---------------------------------------------------------------- OBJ-6.4-1 U = −p·E, equilibria and stability
+  - id: Q-6.4-min-energy
+    type: mc
+    objectives: [OBJ-6.4-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      האנרגיה הפוטנציאלית של דיפול בשדה חיצוני אחיד היא $U = -\vec p\cdot\vec E = -pE\cos\theta$, כאשר $\theta$ הזווית בין
+      $\vec p$ ל-$\vec E$. באיזה כיוון של הדיפול האנרגיה הנמוכה ביותר?
+    choices:
+      - text: '$\vec p$ מקביל ל-$\vec E$, $\theta = 0$.'
+        correct: true
+        feedback: 'נכון. שם $U = -pE$, הערך הנמוך ביותר. דיפול "רוצה" להתיישר עם השדה, כמו מחט מצפן.'
+      - text: '$\vec p$ הפוך ל-$\vec E$, $\theta = 180^\circ$.'
+        feedback: >-
+          ב-$\theta = 180^\circ$, $\cos\theta = -1$ ו-$U = +pE$: זו האנרגיה **הגבוהה** ביותר. שימו לב לסימן המינוס
+          בהגדרה $U = -\vec p\cdot\vec E$.
+        misconception: MC-6-dipole-energy-sign
+      - text: '$\vec p$ ניצב ל-$\vec E$, כי שם $U = 0$.'
+        feedback: 'אפס הוא לא המינימום: $U$ יכולה להיות שלילית. ב-$\theta = 0$ היא $-pE$, נמוכה מאפס.'
+      - text: בשדה אחיד לכל הכיוונים אותה אנרגיה, כי הכוח השקול אפס.
+        feedback: 'הכוח השקול אפס, ולכן האנרגיה לא תלויה ב**מקום**. אבל מומנט הכוח לא אפס, והאנרגיה תלויה ב**כיוון**.'
+    hints:
+      - 'מתי $-\cos\theta$ הכי שלילי?'
+
+  - id: Q-6.4-energy-value
+    type: numeric
+    objectives: [OBJ-6.4-1]
+    level: basic
+    prompt: >-
+      מולקולת מים, $p = 6.2\cdot10^{-30}\,\text{C}\cdot\text{m}$, נמצאת בשדה אחיד $E = 2.0\cdot10^{5}\,\text{N/C}$, והזווית
+      בין $\vec p$ ל-$\vec E$ היא $120^\circ$. מה האנרגיה הפוטנציאלית שלה, $U = -\vec p\cdot\vec E$ (עם הסימן)?
+    answer: 6.2e-25
+    unit: J
+    correctFeedback: >-
+      נכון: $U = -pE\cos120^\circ = -6.2\cdot10^{-30}\cdot2.0\cdot10^{5}\cdot(-0.5) = +6.2\cdot10^{-25}\,\text{J}$. הזווית
+      גדולה מ-$90^\circ$, ולכן האנרגיה חיובית: גבוהה מהמצב הניצב.
+    wrongFeedback: 'הציבו ב-$U = -pE\cos\theta$, ושימו לב ש-$\cos120^\circ$ שלילי.'
+    commonWrong:
+      - value: -6.2e-25
+        feedback: 'איבדתם סימן: $\cos120^\circ = -0.5$, והמינוס שבהגדרה הופך אותו לחיובי. דיפול שפונה "נגד" השדה נמצא באנרגיה גבוהה.'
+        misconception: MC-6-dipole-energy-sign
+      - value: 1.074e-24
+        feedback: 'זה $pE\sin\theta$, גודל מומנט הכוח. האנרגיה היא מכפלה **סקלרית**, עם $\cos\theta$.'
+      - value: -1.24e-24
+        feedback: 'זה $-pE$, האנרגיה של דיפול מיושר עם השדה. כאן הזווית $120^\circ$.'
+    hints:
+      - '$\vec p\cdot\vec E = pE\cos\theta$.'
+
+  - id: Q-6.4-work-to-flip
+    type: numeric
+    objectives: [OBJ-6.4-1]
+    level: mid
+    prompt: >-
+      דיפול $p = 3.0\cdot10^{-9}\,\text{C}\cdot\text{m}$ נמצא בשדה אחיד $E = 4.0\cdot10^{4}\,\text{N/C}$, מיושר איתו.
+      מסובבים אותו לאט, בלי לשנות את האנרגיה הקינטית שלו, עד שהוא הפוך לשדה. כמה עבודה עושה הכוח החיצוני שמסובב אותו?
+    answer: 2.4e-4
+    unit: J
+    correctFeedback: >-
+      נכון. $W = U(180^\circ) - U(0) = (+pE) - (-pE) = 2pE = 2.4\cdot10^{-4}\,\text{J}$. אותה תוצאה מאינטגרל מומנט
+      הכוח: $\displaystyle\int_0^\pi pE\sin\theta\,d\theta = 2pE$.
+    wrongFeedback: 'העבודה של הכוח החיצוני בסיבוב איטי שווה לשינוי באנרגיה הפוטנציאלית, $U(180^\circ) - U(0)$.'
+    commonWrong:
+      - value: 1.2e-4
+        feedback: 'זה $pE$, רק האנרגיה הסופית. האנרגיה ההתחלתית אינה אפס אלא $-pE$, ולכן השינוי $2pE$.'
+      - value: -2.4e-4
+        feedback: 'זו העבודה של **השדה**, שמתנגד לסיבוב. הכוח החיצוני עושה עבודה חיובית, ומעלה את האנרגיה.'
+        misconception: MC-3-field-work-vs-external-work
+      - value: 0
+        feedback: 'בשני המצבים מומנט הכוח אפס, אבל באמצע הדרך לא, והאנרגיה הפוטנציאלית בהם שונה: $-pE$ לעומת $+pE$.'
+    hints:
+      - 'מה $U$ בהתחלה ומה בסוף?'
+
+  - id: Q-6.4-stability
+    type: twotier
+    objectives: [OBJ-6.4-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      דיפול שיכול להסתובב סביב מרכזו נמצא בשדה אחיד. מומנט הכוח עליו מתאפס בשני כיוונים: $\theta = 0$ ($\vec p$ מקביל
+      ל-$\vec E$) ו-$\theta = 180^\circ$. איזה מהם מצב שיווי משקל **יציב**?
+    choices:
+      - text: 'רק $\theta = 0$.'
+        correct: true
+        feedback: 'נכון. סטייה קטנה מ-$\theta = 0$ מחזירה את הדיפול; סטייה קטנה מ-$180^\circ$ מרחיקה אותו עוד יותר.'
+      - text: שניהם יציבים, כי בשניהם מומנט הכוח אפס.
+        feedback: >-
+          מומנט כוח אפס מגדיר שיווי משקל, אבל לא אומר אם הוא יציב. היציבות נקבעת לפי מה שקורה **אחרי** סטייה קטנה: האם
+          מומנט הכוח מחזיר או מרחיק.
+        misconception: MC-6-zero-torque-stable
+      - text: 'רק $\theta = 180^\circ$.'
+        feedback: 'ב-$180^\circ$ האנרגיה $U = +pE$, מרבית. מצב של אנרגיה מרבית הוא שיווי משקל לא יציב, כמו כדור על ראש גבעה.'
+        misconception: MC-6-dipole-energy-sign
+      - text: אף אחד מהם, כי בשדה אחיד אין כוח מחזיר.
+        feedback: 'אין כוח שקול, אבל יש מומנט כוח מחזיר, $-pE\sin\theta$, סביב $\theta = 0$. הדיפול מתנודד סביב המצב המיושר.'
+    reasons:
+      - text: '$U(\theta) = -pE\cos\theta$ מינימלית ב-$\theta = 0$ ומקסימלית ב-$\theta = 180^\circ$.'
+        correct: true
+        feedback: 'זה הנימוק. $U''''(0) = pE > 0$ (מינימום, יציב) ו-$U''''(\pi) = -pE < 0$ (מקסימום, לא יציב).'
+      - text: כשמומנט הכוח אפס, הדיפול נשאר במקומו גם אחרי שמזיזים אותו מעט.
+        feedback: 'מומנט הכוח אפס רק בנקודת שיווי המשקל עצמה. מעט ממנה הוא כבר לא אפס, והשאלה היא לאיזה כיוון הוא מסובב.'
+        misconception: MC-6-zero-torque-stable
+      - text: 'ב-$180^\circ$ הדיפול הפוך לשדה, ולכן האנרגיה שלו הכי נמוכה.'
+        feedback: 'הפוך: $U = -\vec p\cdot\vec E$, וב-$180^\circ$ המכפלה הסקלרית שלילית, ולכן $U$ חיובית ומרבית.'
+        misconception: MC-6-dipole-energy-sign
+    hints:
+      - 'שרטטו את $U(\theta) = -pE\cos\theta$ בין $0$ ל-$360^\circ$. איפה הבורות ואיפה הפסגות?'
+
+  - id: Q-6.4-omega-max
+    type: numeric
+    objectives: [OBJ-6.4-1]
+    level: bagrut
+    prompt: >-
+      מוט מבודד קל באורך $L = 10\,\text{cm}$ מסתובב במישור אופקי סביב ציר אנכי במרכזו. בקצותיו שני כדורים קטנים, כל אחד
+      במסה $m = 2.0\,\text{g}$, עם מטענים $+50\,\text{nC}$ ו-$-50\,\text{nC}$, ובמישור שדה אחיד אופקי
+      $E = 3.0\cdot10^{4}\,\text{N/C}$. משחררים את המוט ממנוחה כשהוא ניצב לשדה. מה המהירות הזוויתית המרבית שלו?
+    answer: 5.477
+    unit: rad/s
+    correctFeedback: >-
+      נכון. שימור אנרגיה: $\tfrac12I\omega_{\max}^2 = U(90^\circ) - U(0) = 0 - (-pE) = pE$, עם $p = qL = 5.0\cdot10^{-9}\,\text{C}\cdot\text{m}$
+      ו-$I = 2m(L/2)^2 = 1.0\cdot10^{-5}\,\text{kg}\cdot\text{m}^2$. לכן $\omega_{\max} = \sqrt{2pE/I} = \sqrt{30} = 5.48\,\text{rad/s}$, כשהמוט
+      עובר דרך הכיוון של השדה. **בדיקת גבולות:** משחרור מזווית קטנה $\theta_0$, האנרגיה $pE(1 - \cos\theta_0) \approx \tfrac12pE\theta_0^2$,
+      ו-$\omega_{\max} \approx \theta_0\sqrt{pE/I}$: המשרעת כפול התדירות הזוויתית, כמו במתנד הרמוני.
+    wrongFeedback: 'השוו את האנרגיה הקינטית של הסיבוב במצב המיושר לירידה באנרגיה הפוטנציאלית $U = -pE\cos\theta$ מ-$90^\circ$ ל-$0$.'
+    commonWrong:
+      - value: 3.873
+        feedback: >-
+          זו התדירות הזוויתית של תנודות קטנות, $\sqrt{pE/I}$: כמה מהר חוזרת התנודה, לא המהירות הזוויתית של המוט. היא
+          לא תלויה במשרעת, ו-$\omega_{\max}$ כן.
+      - value: 7.746
+        feedback: 'זה $\sqrt{4pE/I}$, כאילו שוחרר מ-$180^\circ$, שם $U = +pE$. ב-$90^\circ$, $U = 0$, והירידה באנרגיה רק $pE$.'
+      - value: 2.739
+        feedback: 'חישבתם את $I$ עם המרחק $L$ במקום $L/2$. כל כדור במרחק $L/2$ מהציר: $I = 2m(L/2)^2$.'
+    hints:
+      - 'מה $U$ ב-$90^\circ$ ומה ב-$0$?'
+
+  # ---------------------------------------------------------------- OBJ-6.4-2 interaction energy of two dipoles
+  - id: Q-6.4-distance-scaling
+    type: mc
+    objectives: [OBJ-6.4-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      שני דיפולים קטנים נמצאים במרחק $r$ זה מזה, בכיוונים קבועים. אנרגיית האינטראקציה ביניהם היא $U_0$. מה האנרגיה
+      אם מגדילים את המרחק ל-$2r$ בלי לשנות את הכיוונים?
+    choices:
+      - text: '$U_0/8$'
+        correct: true
+        feedback: >-
+          נכון. האנרגיה של דיפול 2 בשדה של דיפול 1 היא $-\vec p_2\cdot\vec E_1$, והשדה של דיפול דועך כמו $1/r^3$. לכן
+          $U = \dfrac{k}{r^3}\left[\vec p_1\cdot\vec p_2 - 3(\vec p_1\cdot\hat r)(\vec p_2\cdot\hat r)\right]$.
+      - text: '$U_0/2$, כמו האנרגיה של שני מטענים.'
+        feedback: >-
+          $kq_1q_2/r$ היא האנרגיה של שני מטענים. כאן כל צד נייטרלי, והאנרגיה היא של דיפול בשדה של דיפול, $-\vec p_2\cdot\vec E_1$,
+          עם $E_1 \propto 1/r^3$.
+        misconception: MC-6-dipole-interaction-inverse-r
+      - text: '$U_0/4$'
+        feedback: 'דעיכה כמו $1/r^2$ היא של השדה של מטען נקודתי, או של אנרגיית מטען ודיפול. בשני דיפולים, $1/r^3$.'
+      - text: '$U_0/16$'
+        feedback: 'זו הדעיכה של **הכוח** בין שני דיפולים, $F = -dU/dr \propto 1/r^4$. האנרגיה דועכת בחזקה אחת פחות.'
+    hints:
+      - 'האנרגיה היא $-\vec p_2\cdot\vec E_1$. איך דועך $\vec E_1$?'
+
+  - id: Q-6.4-interaction-value
+    type: numeric
+    objectives: [OBJ-6.4-2]
+    level: mid
+    prompt: >-
+      אנרגיית האינטראקציה של שני דיפולים נקודתיים, כאשר $\vec r$ הווקטור מהראשון לשני, היא
+      $$U = \frac{k}{r^3}\left[\vec p_1\cdot\vec p_2 - 3\left(\vec p_1\cdot\hat r\right)\left(\vec p_2\cdot\hat r\right)\right]$$
+      שתי מולקולות מים, כל אחת עם $p = 6.2\cdot10^{-30}\,\text{C}\cdot\text{m}$, נמצאות במרחק $r = 0.30\,\text{nm}$, ושני
+      הדיפולים מכוונים לאורך הקו שמחבר ביניהם, באותו כיוון (ראש אל זנב). מה אנרגיית האינטראקציה?
+    answer: -2.56e-20
+    unit: J
+    correctFeedback: >-
+      נכון. $\vec p_1\cdot\vec p_2 = p^2$ ו-$(\vec p_1\cdot\hat r)(\vec p_2\cdot\hat r) = p^2$, ולכן
+      $U = \dfrac{k}{r^3}\left(p^2 - 3p^2\right) = -\dfrac{2kp^2}{r^3} = -2.56\cdot10^{-20}\,\text{J}$, כ-$0.16\,\text{eV}$.
+      האנרגיה שלילית: הדיפולים נמשכים. חישוב ישיר עם ארבעת זוגות המטענים נותן אותו ערך.
+    wrongFeedback: 'בתצורת ראש אל זנב שני הדיפולים מקבילים ל-$\hat r$. חשבו כל מכפלה סקלרית בנפרד, והציבו $r$ במטרים.'
+    commonWrong:
+      - value: 1.28e-20
+        feedback: 'זה רק האיבר $k\,\vec p_1\cdot\vec p_2/r^3$. כשהדיפולים לאורך הקו, האיבר $-3(\vec p_1\cdot\hat r)(\vec p_2\cdot\hat r)$ שולט והופך את הסימן.'
+      - value: 2.56e-20
+        feedback: 'הגודל נכון, הסימן לא: $p^2 - 3p^2 = -2p^2$. בתצורת ראש אל זנב המטען השלילי של אחד קרוב לחיובי של השני, והם נמשכים.'
+      - value: -3.84e-20
+        feedback: 'השמטתם את האיבר $\vec p_1\cdot\vec p_2 = p^2$, ונשאר רק $-3p^2$.'
+    hints:
+      - 'כש-$\vec p_1$ ו-$\vec p_2$ שניהם בכיוון $\hat r$, כל מכפלה סקלרית שווה ל-$p^2$.'
+
+  - id: Q-6.4-rank-configs
+    type: rank
+    objectives: [OBJ-6.4-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      שני דיפולים זהים, $\vec p_1$ בראשית ו-$\vec p_2$ בנקודה $(r, 0)$, כך ש-$\hat r = \hat x$. אנרגיית האינטראקציה היא
+      $U = \dfrac{k}{r^3}\left[\vec p_1\cdot\vec p_2 - 3(\vec p_1\cdot\hat r)(\vec p_2\cdot\hat r)\right]$. דרגו את חמש
+      התצורות לפי $U$, מהגבוהה (החיובית ביותר) לנמוכה.
+    items:
+      - { id: HT, label: '$\vec p_1 = p\hat x$, $\vec p_2 = p\hat x$ (ראש אל זנב)' }
+      - { id: HH, label: '$\vec p_1 = p\hat x$, $\vec p_2 = -p\hat x$ (ראש מול ראש)' }
+      - { id: SP, label: '$\vec p_1 = p\hat y$, $\vec p_2 = p\hat y$ (זה לצד זה, מקבילים)' }
+      - { id: SA, label: '$\vec p_1 = p\hat y$, $\vec p_2 = -p\hat y$ (זה לצד זה, הפוכים)' }
+      - { id: T, label: '$\vec p_1 = p\hat x$, $\vec p_2 = p\hat y$ (בצורת T)' }
+    order: [HH, SP, T, SA, HT]
+    correctFeedback: >-
+      נכון. ביחידות של $kp^2/r^3$: ראש מול ראש $+2$, זה לצד זה מקבילים $+1$, T אפס, זה לצד זה הפוכים $-1$, ראש אל זנב
+      $-2$. דיפולים מקבילים נמשכים רק בשורה, ראש אל זנב; זה לצד זה הם נדחים, ומעדיפים להיות הפוכים.
+    wrongFeedback: >-
+      חשבו לכל תצורה את $\vec p_1\cdot\vec p_2$ ואת $(\vec p_1\cdot\hat x)(\vec p_2\cdot\hat x)$. כשאחד הדיפולים ניצב
+      ל-$\hat x$, האיבר השני אפס.
+    hints:
+      - 'רק בתצורות שבהן שני הדיפולים לאורך $\hat x$ האיבר עם המקדם 3 תורם.'
+
+  - id: Q-6.4-equator-partner
+    type: twotier
+    objectives: [OBJ-6.4-2]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      דיפול $\vec p_1$ קבוע בראשית ופונה בכיוון $+x$. דיפול שני, באותו גודל, נמצא בנקודה $(0, r)$, במרחק גדול בהרבה
+      מגודלם, ויכול רק להסתובב סביב מרכזו. לאיזה כיוון יפנה $\vec p_2$ במצב שיווי המשקל היציב?
+    choices:
+      - text: '$-x$, הפוך ל-$\vec p_1$.'
+        correct: true
+        feedback: >-
+          נכון. האנרגיה $-\vec p_2\cdot\vec E_1$ מינימלית כש-$\vec p_2$ מיושר עם $\vec E_1$ במקומו. שם, על האנך האמצעי
+          של $\vec p_1$, $\vec E_1 = -k\vec p_1/r^3$, ולכן $\vec p_2$ פונה ל-$-x$, ו-$U = -kp^2/r^3$. **בדיקה:** בנוסחה
+          הכללית, עם $\hat r = \hat y$, $U = \dfrac{k}{r^3}\vec p_1\cdot\vec p_2 = -\dfrac{kp^2}{r^3}$, הערך הנמוך ביותר.
+      - text: '$+x$, מקביל ל-$\vec p_1$.'
+        feedback: >-
+          דיפולים מקבילים נמשכים כשהם בשורה, ראש אל זנב. כאן הם זה לצד זה, ובתצורה הזו מקבילים נדחים: $U = +kp^2/r^3$,
+          אנרגיה מרבית.
+        misconception: MC-6-parallel-dipoles-attract
+      - text: '$-y$, אל $\vec p_1$.'
+        feedback: 'בכיוון הזה $\vec p_2\cdot\hat r \ne 0$ אבל $\vec p_1\cdot\hat r = 0$, ולכן $U = 0$: לא מינימום. גם מומנט הכוח לא אפס.'
+      - text: '$+y$, הרחק מ-$\vec p_1$.'
+        feedback: 'גם כאן $U = \dfrac{k}{r^3}\vec p_1\cdot\vec p_2 = 0$. השדה של $\vec p_1$ בנקודה הזו לא בכיוון $y$, ולכן הוא מסובב את $\vec p_2$.'
+    reasons:
+      - text: '$\vec p_2$ מתיישר עם $\vec E_1$, ובמישור הניצב ל-$\vec p_1$ השדה הזה הפוך ל-$\vec p_1$.'
+        correct: true
+        feedback: זה הנימוק. כל שאלה על כיוון של דיפול חופשי היא שאלה על כיוון השדה במקומו.
+      - text: '$\vec E_1$ פונה בכיוון $\vec p_1$ בכל מקום, ו-$\vec p_2$ מתיישר איתו.'
+        feedback: 'על הציר של $\vec p_1$ השדה בכיוונו, אבל במישור הניצב קווי השדה חוזרים אל המטען השלילי, הפוך ל-$\vec p_1$.'
+        misconception: MC-6-equatorial-field-along-p
+      - text: דיפולים מקבילים תמיד נמשכים, ולכן האנרגיה שלהם הכי נמוכה.
+        feedback: 'זה תלוי במקום: בשורה, ראש אל זנב, מקבילים נמשכים ($-2kp^2/r^3$); זה לצד זה, מקבילים נדחים ($+kp^2/r^3$).'
+        misconception: MC-6-parallel-dipoles-attract
+    hints:
+      - 'מה כיוון השדה של $\vec p_1$ בנקודה $(0, r)$?'
+
+  - id: Q-6.4-force-between
+    type: numeric
+    objectives: [OBJ-6.4-2]
+    level: bagrut
+    prompt: >-
+      שני דיפולים, כל אחד $p = 4.0\cdot10^{-12}\,\text{C}\cdot\text{m}$, נמצאים על ציר משותף במרחק $r = 10\,\text{cm}$
+      זה מזה, ראש אל זנב, וכיווניהם קבועים. אנרגיית האינטראקציה שלהם $U(r) = -\dfrac{2kp^2}{r^3}$. מה גודל הכוח ביניהם?
+    answer: 8.63e-9
+    unit: N
+    correctFeedback: >-
+      נכון. $F_r = -\dfrac{dU}{dr} = -\dfrac{6kp^2}{r^4}$, משיכה, בגודל
+      $\dfrac{6\cdot8.99\cdot10^9\cdot\left(4.0\cdot10^{-12}\right)^2}{0.10^4} = 8.63\cdot10^{-9}\,\text{N}$.
+      **בדיקת גבולות:** הכוח דועך כמו $1/r^4$, מהר יותר מהכוח בין מטען לדיפול, $1/r^3$, וזה מהר יותר מחוק קולון, $1/r^2$:
+      כל "רמה" של ביטול בין מטענים הפוכים מוסיפה חזקה אחת. ובדיקת יחידות: $kp^2/r^4$ ביחידות $\text{N}\cdot\text{m}^2/\text{C}^2\cdot\text{C}^2\text{m}^2/\text{m}^4 = \text{N}$.
+    wrongFeedback: 'גזרו את $U(r)$ לפי $r$: $\dfrac{d}{dr}\left(r^{-3}\right) = -3r^{-4}$.'
+    commonWrong:
+      - value: 2.88e-9
+        feedback: 'חילקתם את $|U|$ ב-$r$. הכוח הוא הנגזרת, והגזירה של $r^{-3}$ מוציאה גורם 3.'
+      - value: 4.32e-9
+        feedback: 'זה $3kp^2/r^4$, הכוח בין שני דיפולים זה לצד זה, $U = +kp^2/r^3$. כאן הם ראש אל זנב, עם $-2kp^2/r^3$.'
+      - value: 8.63e-10
+        feedback: 'חילקתם ב-$r^3$ במקום ב-$r^4$. בדקו יחידות: $kp^2/r^3$ הוא ג׳אול, לא ניוטון.'
+    hints:
+      - '$F = -dU/dr$.'

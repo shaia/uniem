@@ -1,0 +1,287 @@
+# Lesson 0.4 question bank: the comprehension ladder of "הגרדיאנט".
+# Strings may hold $inline$ / $$display$$ TeX and **bold**; never use "…" for TeX.
+#
+# Every number was computed with src/physics/constants.ts and vectorcalc.ts (gradient2, gradient3) by
+# .scratch/ch0/l04.ts:
+#   V = 2x² + 3yz at (1, 2, −1): ∇V = (4, −3, 6) V/m, |∇V| = √61 = 7.81 V/m (sum of components 7.00, ∂V/∂x alone 4);
+#   cxy at (2, −2): ∇ = c(−2, 2), north-west; the level curve there runs ne–sw;
+#   kq/r, q = 4.0 nC, r = 0.30 m: |∇V| = kq/r² = 400 V/m (numeric gradient agrees; kq/r = 120, kq/r³ = 1332);
+#   ∇V = (300, −400) V/m along (1, 1)/√2: −70.7 V/m (unnormalized −100, |∇V| = 500);
+#   f = x²y + z, ∫∇f·dl from (0,0,0) to (1,2,3) along r(t) = (t + 0.5 sin πt, 2t², 3t + sin 2πt): 5.000 = f(B) − f(A);
+#   ∇f = (2xy + z, x², x), f(0,0,0) = 1: f = x²y + xz + 1 (gradient checked at a random point), f(2,1,3) = 11
+#   (without the constant 10, summing the three antiderivatives 21; straight-line integral 10 + 1 = 11).
+
+chapter: 0
+questions:
+  # ---------------------------------------------------------------- OBJ-0.4-1 gradient: steepest ascent, ⟂ level curves
+  - id: Q-0.4-gradient-and-contours
+    type: mc
+    objectives: [OBJ-0.4-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      מפה מראה את קווי הגובה של פונקציה $f(x, y)$: קווים שעל כל אחד מהם $f$ קבועה. בנקודה $P$ על אחד הקווים,
+      לאן מצביע $\nabla f$?
+    choices:
+      - text: ניצב לקו הגובה שעובר ב-$P$, לכיוון שבו $f$ גדלה.
+        correct: true
+        feedback: >-
+          נכון. לאורך קו הגובה $f$ לא משתנה, ולכן $\nabla f\cdot d\vec l = 0$ לכל צעד לאורכו: הגרדיאנט ניצב לקו. מבין שני
+          הכיוונים הניצבים, הוא מצביע לכיוון העלייה המהירה ביותר.
+      - text: לאורך קו הגובה, משיק לו.
+        feedback: >-
+          לאורך קו הגובה $f$ לא משתנה כלל, ולכן זה הכיוון שבו הנגזרת הכיוונית **אפס**. הגרדיאנט מצביע לכיוון השינוי המהיר
+          ביותר, ניצב לקו.
+        misconception: MC-0-gradient-along-contour
+      - text: ניצב לקו הגובה, לכיוון שבו $f$ קטנה.
+        feedback: >-
+          הגרדיאנט מצביע **במעלה** המדרון, לכיוון העלייה המהירה ביותר. (בפרק 3 תראו שהשדה החשמלי הוא **מינוס** הגרדיאנט
+          של הפוטנציאל, ולכן הוא זה שמצביע במורד.)
+        misconception: MC-0-gradient-points-downhill
+      - text: אל הנקודה שבה $f$ מקסימלית על המפה.
+        feedback: >-
+          הגרדיאנט הוא תכונה מקומית: הוא מצביע לכיוון העלייה המהירה ביותר **ליד** $P$. במפה עם עמק מפותל, הכיוון הזה לא
+          חייב להצביע אל הפסגה.
+    hints:
+      - 'מה הנגזרת של $f$ בכיוון שמשיק לקו הגובה?'
+
+  - id: Q-0.4-gradient-magnitude
+    type: numeric
+    objectives: [OBJ-0.4-1]
+    level: basic
+    prompt: >-
+      פונקציה סקלרית במרחב היא $V(x, y, z) = 2x^2 + 3yz$, כאשר $V$ בוולט ו-$x, y, z$ במטרים (המקדמים ביחידות
+      $\text{V/m}^2$). מה גודל הגרדיאנט $|\nabla V|$ בנקודה $(1, 2, -1)\,\text{m}$?
+    answer: 7.81
+    unit: V/m
+    correctFeedback: >-
+      נכון. $\nabla V = \left(\dfrac{\partial V}{\partial x}, \dfrac{\partial V}{\partial y}, \dfrac{\partial V}{\partial z}\right) = (4x,\ 3z,\ 3y) = (4, -3, 6)\,\text{V/m}$,
+      ו-$|\nabla V| = \sqrt{16 + 9 + 36} = \sqrt{61} = 7.81\,\text{V/m}$.
+    wrongFeedback: 'גזרו לפי כל משתנה בנפרד, כשהאחרים קבועים. אחר כך גודל הווקטור: שורש סכום הריבועים.'
+    commonWrong:
+      - value: 7.0
+        feedback: 'חיברתם את הרכיבים, $4 - 3 + 6$. הגודל של וקטור הוא $\sqrt{V_x^2 + V_y^2 + V_z^2}$.'
+      - value: 4.0
+        feedback: 'זה רק $\partial V/\partial x$. האיבר $3yz$ תורם רכיבים בכיוון $y$ ובכיוון $z$.'
+    hints:
+      - '$\dfrac{\partial}{\partial y}(3yz) = 3z$.'
+
+  - id: Q-0.4-saddle-direction
+    type: vector
+    objectives: [OBJ-0.4-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      במישור $xy$ (ציר $x$ ימינה, ציר $y$ למעלה) נתונה הפונקציה $V(x, y) = cxy$ עם $c \gt 0$. לאן מצביע $\nabla V$ בנקודה
+      $(x, y) = (2, -2)$?
+    answer: nw
+    correctFeedback: >-
+      נכון. $\nabla V = c\,(y,\ x) = c\,(-2,\ 2)$: שמאלה ולמעלה. בדיקה: מהנקודה $(2, -2)$, שבה $V = -4c$, צעד שמאלה ולמעלה
+      מקרב את $x$ ואת $y$ לאפס, ו-$V$ עולה לעבר 0.
+    wrongFeedback: >-
+      חשבו את שתי הנגזרות החלקיות, $\partial V/\partial x = cy$ ו-$\partial V/\partial y = cx$, והציבו את הנקודה.
+    wrong:
+      - dir: se
+        feedback: 'זה $-\nabla V$, כיוון הירידה המהירה ביותר. הגרדיאנט מצביע לכיוון העלייה.'
+        misconception: MC-0-gradient-points-downhill
+      - dir: ne
+        feedback: >-
+          קו הגובה שעובר בנקודה, $xy = -4$, משיק שם לכיוון הזה, ולכן $V$ לא משתנה לאורכו. הגרדיאנט ניצב לקו הגובה.
+        misconception: MC-0-gradient-along-contour
+      - dir: sw
+        feedback: 'זה כיוון לאורך קו הגובה $xy = -4$, שעליו $V$ קבועה. הגרדיאנט ניצב לו.'
+        misconception: MC-0-gradient-along-contour
+    hints:
+      - '$\nabla(cxy) = c\,(y,\ x)$, לא $c\,(x,\ y)$.'
+
+  - id: Q-0.4-contour-spacing
+    type: twotier
+    objectives: [OBJ-0.4-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      במפת קווי גובה של $f(x, y)$, ההפרש בין כל שני קווים סמוכים הוא אותו $\Delta f$. בנקודה $A$ הקווים צפופים, ובנקודה
+      $B$ הם רחוקים זה מזה. הערך של $f$ ב-$B$ גדול מהערך ב-$A$. היכן $|\nabla f|$ גדול יותר?
+    choices:
+      - text: ב-$A$
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: ב-$B$
+        feedback: '$|\nabla f|$ מודד כמה מהר $f$ משתנה, לא כמה היא גדולה. ב-$B$ צריך ללכת רחוק כדי לעבור קו אחד.'
+        misconception: MC-0-gradient-large-where-f-large
+      - text: בשתי הנקודות שווה, כי ההפרש בין הקווים זהה.
+        feedback: 'ההפרש $\Delta f$ זהה, אבל המרחק שבו הוא מצטבר שונה. השיפוע הוא הפרש חלקי מרחק.'
+    reasons:
+      - text: '$|\nabla f| \approx \Delta f/\Delta n$, כאשר $\Delta n$ המרחק בין הקווים בכיוון הניצב להם.'
+        correct: true
+        feedback: >-
+          זה הנימוק. לאורך הניצב לקווים, $\Delta f = |\nabla f|\,\Delta n$. קווים צפופים, $\Delta n$ קטן, פירושם שיפוע תלול,
+          בדיוק כמו במפה טופוגרפית.
+      - text: הגרדיאנט גדול איפה שהפונקציה גדולה.
+        feedback: >-
+          פונקציה יכולה להיות גדולה ושטוחה, כמו רמה גבוהה, או קטנה ותלולה. הגרדיאנט תלוי בקצב השינוי, ולכן הוספה של
+          קבוע ל-$f$ לא משנה אותו כלל.
+        misconception: MC-0-gradient-large-where-f-large
+      - text: כשהקווים רחוקים זה מזה, יש יותר מקום לשינוי.
+        feedback: 'בין כל שני קווים סמוכים $f$ משתנה באותו $\Delta f$, לא יותר. מרחק גדול יותר לאותו שינוי פירושו שינוי איטי.'
+    hints:
+      - 'כמה צריך ללכת מכל נקודה כדי ש-$f$ תשתנה ב-$\Delta f$?'
+
+  - id: Q-0.4-point-charge-gradient
+    type: numeric
+    objectives: [OBJ-0.4-1]
+    level: bagrut
+    prompt: >-
+      הפונקציה $V(r) = \dfrac{kq}{r}$, עם $q = 4.0\,\text{nC}$ ו-$k = 8.99\cdot10^9\,\text{N}\cdot\text{m}^2/\text{C}^2$, תלויה רק
+      במרחק $r$ מהראשית. מצאו ביטוי ל-$\nabla V$ ואת גודלו במרחק $r = 0.30\,\text{m}$.
+    answer: 400
+    unit: V/m
+    correctFeedback: >-
+      נכון. $V$ תלויה רק ב-$r$, ולכן הגרדיאנט רדיאלי: $\nabla V = \dfrac{dV}{dr}\,\hat r = -\dfrac{kq}{r^2}\,\hat r$. בקרטזיות
+      אותו דבר: $\dfrac{\partial}{\partial x}\dfrac1r = -\dfrac{x}{r^3}$, וכך לכל רכיב, ולכן $\nabla\dfrac1r = -\dfrac{\vec r}{r^3}$. הגודל
+      $kq/r^2 = 8.99\cdot10^9\cdot4.0\cdot10^{-9}/0.09 = 400\,\text{V/m}$, והכיוון אל הראשית, לשם $V$ גדלה.
+      **בדיקת גבולות:** הגודל $kq/r^2$ הוא בדיוק השדה של מטען נקודתי; כש-$r \to \infty$ הוא מתאפס, וקווי הגובה (כדורים)
+      מתרחקים זה מזה.
+    wrongFeedback: >-
+      ל-$V$ שתלויה רק ב-$r$, $\nabla V = \dfrac{dV}{dr}\,\hat r$. גזרו את $1/r$ לפי $r$ והציבו.
+    commonWrong:
+      - value: 120
+        feedback: 'זה $kq/r$, הערך של $V$ עצמה. הגרדיאנט הוא נגזרת: $\left|\dfrac{d}{dr}\dfrac{kq}{r}\right| = \dfrac{kq}{r^2}$.'
+        misconception: MC-0-gradient-large-where-f-large
+      - value: 1332
+        feedback: >-
+          חילקתם ב-$r^3$. בקרטזיות $\nabla(1/r) = -\vec r/r^3$, אבל $|\vec r| = r$, ולכן הגודל $1/r^2$. ההבדל הוא בין הווקטור
+          $\vec r$ לבין וקטור היחידה $\hat r$.
+    hints:
+      - 'בקואורדינטות כדוריות, לפונקציה של $r$ בלבד: $\nabla V = (dV/dr)\,\hat r$.'
+
+  # ---------------------------------------------------------------- OBJ-0.4-2 directional derivative, ∫∇f·dl = Δf
+  - id: Q-0.4-directional-derivative
+    type: numeric
+    objectives: [OBJ-0.4-2]
+    level: basic
+    prompt: >-
+      בנקודה מסוימת הגרדיאנט של פונקציה $V(x, y)$ הוא $\nabla V = (300\,\hat x - 400\,\hat y)\,\text{V/m}$. באיזה קצב משתנה $V$,
+      ליחידת מרחק, כשנעים מהנקודה בכיוון $\hat u = (\hat x + \hat y)/\sqrt2$?
+    answer: -70.7
+    unit: V/m
+    correctFeedback: >-
+      נכון. $D_{\hat u}V = \nabla V\cdot\hat u = \dfrac{300 - 400}{\sqrt2} = -70.7\,\text{V/m}$. הסימן שלילי: בכיוון הזה $V$ יורדת,
+      כי הזווית בין $\hat u$ ל-$\nabla V$ גדולה מ-$90^\circ$.
+    wrongFeedback: 'הנגזרת הכיוונית היא מכפלה סקלרית של הגרדיאנט בווקטור **יחידה** בכיוון התנועה.'
+    commonWrong:
+      - value: -100
+        feedback: >-
+          כפלתם ב-$\hat x + \hat y$, שגודלו $\sqrt2$. נגזרת כיוונית היא קצב ליחידת מרחק, ולכן הווקטור חייב להיות וקטור יחידה.
+        misconception: MC-0-directional-unnormalized
+      - value: 500
+        feedback: 'זה $|\nabla V|$, הקצב המקסימלי, בכיוון הגרדיאנט עצמו. בכיוון אחר הקצב הוא $|\nabla V|\cos\alpha$.'
+      - value: 70.7
+        feedback: 'בדקו את הסימן: $300 - 400 \lt 0$. בכיוון הזה $V$ יורדת.'
+    hints:
+      - '$D_{\hat u}V = \nabla V\cdot\hat u$, עם $|\hat u| = 1$.'
+
+  - id: Q-0.4-directional-facts
+    type: mc
+    objectives: [OBJ-0.4-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בנקודה $P$, $\nabla f \ne 0$. נעים מ-$P$ בכיוון וקטור יחידה $\hat u$ שיוצר זווית $\alpha$ עם $\nabla f$. מה נכון לגבי
+      הנגזרת הכיוונית $D_{\hat u}f$?
+    choices:
+      - text: 'היא $|\nabla f|\cos\alpha$: מקסימלית כש-$\alpha = 0$, אפס כש-$\alpha = 90^\circ$ (לאורך קו הגובה), ומינימלית כש-$\alpha = 180^\circ$.'
+        correct: true
+        feedback: >-
+          נכון. $D_{\hat u}f = \nabla f\cdot\hat u = |\nabla f|\cos\alpha$. מזה נובעות שתי התכונות של הגרדיאנט: כיוונו הוא כיוון העלייה
+          המהירה ביותר, וגודלו הוא קצב העלייה הזה.
+      - text: היא מקסימלית כשנעים לאורך קו הגובה שעובר ב-$P$.
+        feedback: 'לאורך קו הגובה $f$ לא משתנה, ולכן שם $D_{\hat u}f = 0$, הקצב **הקטן** ביותר בערכו המוחלט.'
+        misconception: MC-0-gradient-along-contour
+      - text: בכיוון מתאים היא יכולה להיות גדולה מ-$|\nabla f|$.
+        feedback: '$|\cos\alpha| \le 1$, ולכן $|D_{\hat u}f| \le |\nabla f|$ בכל כיוון. הגרדיאנט כבר מצביע לכיוון הקצב המקסימלי.'
+      - text: היא תלויה גם במהירות שבה נעים, ולכן אין לה ערך מוגדר בנקודה.
+        feedback: >-
+          הנגזרת הכיוונית היא קצב ליחידת **מרחק**, $df/ds$, ולא ליחידת זמן. היא תלויה רק בנקודה ובכיוון. (אם נעים במהירות
+          $v$, הקצב בזמן הוא $v\,D_{\hat u}f$.)
+        misconception: MC-0-directional-unnormalized
+    hints:
+      - 'כתבו $\nabla f\cdot\hat u$ בעזרת הזווית בין הווקטורים.'
+
+  - id: Q-0.4-fundamental-theorem
+    type: numeric
+    objectives: [OBJ-0.4-2]
+    level: mid
+    prompt: >-
+      נתונה הפונקציה $f(x, y, z) = x^2y + z$. חשבו את $\displaystyle\int_C\nabla f\cdot d\vec l$, כאשר $C$ הוא המסלול המפותל
+      $$\vec r(t) = \left(t + 0.5\sin\pi t,\ \ 2t^2,\ \ 3t + \sin2\pi t\right),\qquad 0 \le t \le 1$$
+    answer: 5
+    unit: ''
+    correctFeedback: >-
+      נכון. לפי המשפט היסודי של הגרדיאנט, $\displaystyle\int_A^B\nabla f\cdot d\vec l = f(B) - f(A)$ לכל מסלול. המסלול מתחיל ב-$A = (0, 0, 0)$
+      ומסתיים ב-$B = (1, 2, 3)$, ולכן התשובה $f(B) - f(A) = (1\cdot2 + 3) - 0 = 5$. הפיתולים בדרך לא משנים כלום.
+    wrongFeedback: >-
+      אל תבצעו פרמטריזציה: האינטגרל של גרדיאנט תלוי רק בנקודות הקצה. הציבו $t = 0$ ו-$t = 1$ במסלול, והשתמשו ב-$f(B) - f(A)$.
+    commonWrong:
+      - value: -5
+        feedback: 'הפכתם את הסדר: האינטגרל מ-$A$ ל-$B$ הוא $f(B) - f(A)$, ערך הסוף פחות ערך ההתחלה.'
+    hints:
+      - 'איפה המסלול מתחיל ואיפה הוא נגמר?'
+
+  - id: Q-0.4-closed-loop
+    type: twotier
+    objectives: [OBJ-0.4-2]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      עבור השדה $\vec F = c\,(-y\,\hat x + x\,\hat y)$, האינטגרל סביב מעגל ברדיוס $R$ סביב הראשית, נגד כיוון השעון, הוא
+      $\oint\vec F\cdot d\vec l = 2\pi cR^2 \ne 0$. האם קיימת פונקציה $f$ כך ש-$\vec F = \nabla f$?
+    choices:
+      - text: לא.
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: כן, $f = cxy$.
+        feedback: '$\nabla(cxy) = c\,(y,\ x)$, ולא $c\,(-y,\ x)$. הסימן של הרכיב הראשון שונה, וזה כל ההבדל.'
+      - text: כן, כי לכל שדה וקטורי חלק יש פונקציה שהוא הגרדיאנט שלה.
+        feedback: >-
+          לא לכל שדה. שדה שהוא גרדיאנט הוא מקרה מיוחד, ויש לו סימן היכר: האינטגרל שלו סביב כל מסלול סגור אפס.
+        misconception: MC-0-line-integral-path-independent
+    reasons:
+      - text: 'לכל $f$, $\oint\nabla f\cdot d\vec l = f(A) - f(A) = 0$, כי מסלול סגור מתחיל ונגמר באותה נקודה. כאן האינטגרל אינו אפס.'
+        correct: true
+        feedback: >-
+          זה הנימוק. מהמשפט היסודי, אינטגרל של גרדיאנט סביב כל מסלול סגור מתאפס. מספיק מסלול סגור אחד עם אינטגרל שונה
+          מאפס כדי לפסול כל $f$. בפרק 3 זה יהיה ההבדל בין שדה משמר לשדה שאינו משמר.
+      - text: השדה מסתובב סביב הראשית, ושדה שמסתובב לא יכול להיות גרדיאנט אף פעם.
+        feedback: >-
+          זו אינטואיציה, לא הוכחה. ההוכחה היא האינטגרל הסגור: הוא נמדד כאן ושונה מאפס, ולגרדיאנט הוא חייב להתאפס.
+      - text: הגרדיאנט תמיד מצביע הרחק מהראשית, ו-$\vec F$ משיק למעגלים.
+        feedback: 'הגרדיאנט יכול להצביע לכל כיוון, תלוי בפונקציה: לדוגמה $\nabla(cxy)$ בנקודה $(2, -2)$ מצביע צפון־מערב.'
+    hints:
+      - 'מה נותן המשפט היסודי של הגרדיאנט למסלול שמתחיל ונגמר באותה נקודה?'
+
+  - id: Q-0.4-reconstruct-function
+    type: numeric
+    objectives: [OBJ-0.4-2]
+    level: bagrut
+    prompt: >-
+      הגרדיאנט של פונקציה $f(x, y, z)$ הוא $\nabla f = (2xy + z)\,\hat x + x^2\,\hat y + x\,\hat z$, ו-$f(0, 0, 0) = 1$. מה
+      $f(2, 1, 3)$?
+    answer: 11
+    unit: ''
+    correctFeedback: >-
+      נכון. מ-$\partial f/\partial x = 2xy + z$: $f = x^2y + xz + g(y, z)$. גזירה לפי $y$ נותנת $x^2 + \partial g/\partial y = x^2$,
+      ולפי $z$: $x + \partial g/\partial z = x$, ולכן $g$ קבוע, $g = f(0,0,0) = 1$. $f = x^2y + xz + 1$, ו-$f(2, 1, 3) = 4 + 6 + 1 = 11$.
+      **בדיקה בדרך שנייה:** אינטגרל קווי לאורך הישר $\vec r = t\,(2, 1, 3)$: $\int_0^1(12t^2 + 12t)\,dt = 4 + 6 = 10 = f(B) - f(A)$.
+    wrongFeedback: >-
+      בצעו אינטגרציה של הרכיב הראשון לפי $x$, עם "קבוע" שהוא פונקציה של $y$ ו-$z$, וקבעו אותו מהרכיבים האחרים. או: חשבו
+      אינטגרל קווי של $\nabla f$ לאורך קו ישר מהראשית והוסיפו $f(0,0,0)$.
+    commonWrong:
+      - value: 10
+        feedback: 'זה $f(B) - f(A)$. שכחתם להוסיף את $f(0, 0, 0) = 1$.'
+      - value: 21
+        feedback: >-
+          חיברתם את שלוש האנטי־נגזרות, $(x^2y + xz) + x^2y + xz$, וספרתם כל איבר פעמיים. כל רכיב של $\nabla f$ הוא נגזרת של
+          **אותה** פונקציה, ולכן האיברים שחוזרים נכתבים פעם אחת.
+    hints:
+      - 'התחילו מ-$f = \int(2xy + z)\,dx = x^2y + xz + g(y, z)$.'

@@ -1,0 +1,245 @@
+# Lesson 2.5 question bank: the comprehension ladder of "הדיברגנץ ומשפט הדיברגנץ".
+# Model: src/content/questions/ch2/2-2.yaml. Every objective has ≥ 3 questions, one of them qualitative, and the
+# lesson climbs basic → mid → bagrut (exam level).
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed by .scratch/ch2/numbers.ts, with divergence3 and cubeFlux (vectorcalc.ts) as checks:
+#   div-compute: F = (3x²y, −2xy², 4z) at (1, 2, 3): 6xy − 4xy + 4 = 8 (divergence3: 8.00; cross derivatives
+#     ∂Fx/∂y + ∂Fy/∂x = −5; all by x: 6xy − 2y² = 4; sum of components 10);
+#   small-cube: div = 2.0e5 N/(C·m), a = 1.0 mm: div·a³ = 2.0e-4 N·m²/C (div·a² = 0.20, div·6a² = 1.2);
+#   cube-both-sides: E = (b x², c y, 0), b = 2.0e5 N/(C·m²), c = 4.0e4 N/(C·m), cube 0 ≤ x, y, z ≤ 0.10 m:
+#     b a⁴ + c a³ = 20 + 40 = 60.0 N·m²/C (cubeFlux 60.0; div at the far corner × V = 80; c a³ = 40; b a⁴ = 20);
+#   sphere-shortcut: E = κ(xy², yz², zx²), κ = 5.0e6 N/(C·m³), R = 0.10 m: div = κr², Φ = 4πκR⁵/5 = 126 N·m²/C
+#     (Fibonacci-lattice surface flux 125.7; κR²·(4/3)πR³ = 209; κR²·4πR² = 6280).
+
+chapter: 2
+questions:
+  # ---------------------------------------------------------------- OBJ-2.5-1 the divergence in Cartesian coordinates; flux per volume
+  - id: Q-2.5-div-compute
+    type: numeric
+    objectives: [OBJ-2.5-1]
+    level: basic
+    prompt: >-
+      חשבו את הדיברגנץ של השדה $\vec F = \left(3x^2y,\; -2xy^2,\; 4z\right)$ בנקודה $(1, 2, 3)$. (בשאלה הזו אין יחידות.)
+    answer: 8
+    unit: ''
+    correctFeedback: >-
+      נכון. $\nabla\cdot\vec F = \dfrac{\partial(3x^2y)}{\partial x} + \dfrac{\partial(-2xy^2)}{\partial y} + \dfrac{\partial(4z)}{\partial z} = 6xy - 4xy + 4 = 2xy + 4$,
+      וב-$(1, 2, 3)$: $2\cdot1\cdot2 + 4 = 8$.
+    wrongFeedback: 'גזרו כל רכיב לפי **הציר שלו**: $F_x$ לפי $x$, $F_y$ לפי $y$, $F_z$ לפי $z$. ואז הציבו את הנקודה.'
+    commonWrong:
+      - value: -5
+        feedback: >-
+          חישבתם $\partial F_x/\partial y + \partial F_y/\partial x$, נגזרות "צולבות". אלה שייכות לרוטור, לא לדיברגנץ.
+          בדיברגנץ כל רכיב נגזר לפי הציר שלו.
+        misconception: MC-2-divergence-cross-derivatives
+      - value: 4
+        feedback: 'גזרתם את כל הרכיבים לפי $x$. $F_y$ נגזר לפי $y$, ו-$F_z$ לפי $z$.'
+        misconception: MC-2-divergence-cross-derivatives
+      - value: 10
+        feedback: 'זה הסכום של רכיבי $\vec F$ עצמם בנקודה, $6 - 8 + 12$. הדיברגנץ הוא סכום של **נגזרות** של הרכיבים.'
+    hints:
+      - '$\nabla\cdot\vec F = \partial F_x/\partial x + \partial F_y/\partial y + \partial F_z/\partial z$.'
+
+  - id: Q-2.5-div-scalar
+    type: mc
+    objectives: [OBJ-2.5-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $\vec E$ הוא שדה חשמלי, ביחידות $\text{N/C}$. איזה סוג של גודל הוא $\nabla\cdot\vec E$, ומה היחידות שלו?
+    choices:
+      - text: 'סקלר, ביחידות $\text{N/(C}\cdot\text{m)}$.'
+        correct: true
+        feedback: >-
+          נכון. הדיברגנץ הוא סכום של שלוש נגזרות, כל אחת של רכיב לפי אורך, ולכן הוא מספר אחד בכל נקודה, ביחידות של
+          השדה חלקי מטר. זה גם שטף ($\text{N}\cdot\text{m}^2/\text{C}$) חלקי נפח ($\text{m}^3$).
+      - text: 'וקטור, ביחידות $\text{N/(C}\cdot\text{m)}$, שמצביע לכיוון שאליו השדה מתפשט.'
+        feedback: >-
+          היחידות נכונות, אבל הדיברגנץ הוא סכום של שלושה מספרים, $\partial E_x/\partial x + \partial E_y/\partial y + \partial E_z/\partial z$:
+          סקלר. הוא אומר **כמה** שטף יוצא מנפח קטן, לא לאן.
+        misconception: MC-2-divergence-is-vector
+      - text: 'סקלר, ביחידות $\text{N/C}$.'
+        feedback: 'גזירה לפי $x$ מחלקת ביחידות של אורך. היחידות של הדיברגנץ הן של השדה חלקי מטר.'
+      - text: 'וקטור, ביחידות $\text{N/C}$, כי הוא פועל על וקטור.'
+        feedback: '$\nabla$ "פועל" על $\vec E$ במכפלה סקלרית, והתוצאה סקלר. (במכפלה וקטורית, $\nabla\times\vec E$, התוצאה וקטור: זה הרוטור.)'
+        misconception: MC-2-divergence-is-vector
+    hints:
+      - 'כתבו את $\nabla\cdot\vec E$ כסכום של נגזרות. כמה מספרים יוצאים בכל נקודה?'
+
+  - id: Q-2.5-which-diverge
+    type: multi
+    objectives: [OBJ-2.5-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      לאילו מהשדות הבאים יש דיברגנץ **שונה מאפס**? ($E_0$ ו-$c$ קבועים חיוביים.) סמנו את כל הנכונים.
+    choices:
+      - text: '$\vec E = c\left(x,\; y,\; z\right)$, שדה שפונה הרחק מהראשית'
+        correct: true
+        feedback: 'נכון. $\nabla\cdot\vec E = c + c + c = 3c$, קבוע בכל מקום: מכל קובייה קטנה יוצא יותר ממה שנכנס.'
+      - text: '$\vec E = cx\,\hat x$, שדה בכיוון $x$ שגדל עם $x$'
+        correct: true
+        feedback: 'נכון. $\partial(cx)/\partial x = c$. בקובייה קטנה השדה בפאת היציאה חזק מבפאת הכניסה.'
+      - text: '$\vec E = E_0\,\hat x$, שדה אחיד'
+        feedback: >-
+          שדה אחיד נכנס לקובייה ויוצא ממנה באותו גודל: הדיברגנץ אפס, אף שהשדה עצמו לא אפס. הדיברגנץ מודד מקורות,
+          לא את גודל השדה.
+        misconception: MC-2-zero-divergence-zero-field
+      - text: '$\vec E = c\left(y,\; -x,\; 0\right)$, שדה שמסתובב סביב ציר $z$'
+        feedback: >-
+          $\partial(cy)/\partial x = 0$ ו-$\partial(-cx)/\partial y = 0$: דיברגנץ אפס. בשדה הזה הקווים מסתובבים במעגלים, ואין
+          מהם התחלה או סוף. מי שגזר $F_x$ לפי $y$ קיבל $c$, אבל זו נגזרת צולבת.
+        misconception: MC-2-divergence-cross-derivatives
+      - text: '$\vec E = cx\,\hat y$, שדה בכיוון $y$ שגדל עם $x$'
+        feedback: >-
+          $E_y = cx$ לא תלוי ב-$y$, ולכן $\partial E_y/\partial y = 0$. השדה חזק יותר בצד אחד של הקובייה, אבל שם הוא
+          מקביל לפאות, והשטף שנכנס בתחתית שווה לשטף שיוצא למעלה.
+        misconception: MC-2-divergence-cross-derivatives
+    hints:
+      - 'לכל שדה חשבו $\partial E_x/\partial x + \partial E_y/\partial y + \partial E_z/\partial z$, ושימו לב לפי מה גוזרים כל רכיב.'
+
+  - id: Q-2.5-small-cube
+    type: numeric
+    objectives: [OBJ-2.5-1]
+    level: mid
+    prompt: >-
+      בנקודה $P$ הדיברגנץ של שדה חשמלי הוא $\nabla\cdot\vec E = 2.0\cdot10^5\,\text{N/(C}\cdot\text{m)}$. מה בקירוב השטף
+      החשמלי דרך קובייה סגורה קטנה שאורך צלעה $1.0\,\text{mm}$ ומרכזה ב-$P$, עם נורמל חיצוני?
+    answer: 2.0e-4
+    unit: N·m²/C
+    correctFeedback: >-
+      נכון. הדיברגנץ הוא שטף ליחידת נפח, $\nabla\cdot\vec E = \lim_{V\to0}\Phi/V$, ולכן בנפח קטן
+      $\Phi \approx (\nabla\cdot\vec E)\,V = 2.0\cdot10^5\cdot\left(1.0\cdot10^{-3}\right)^3 = 2.0\cdot10^{-4}\,\text{N}\cdot\text{m}^2/\text{C}$.
+      **בדיקת יחידות:** $\text{N/(C}\cdot\text{m)}\cdot\text{m}^3 = \text{N}\cdot\text{m}^2/\text{C}$, יחידות של שטף.
+    wrongFeedback: 'הדיברגנץ הוא שטף חלקי **נפח**. מה הנפח של הקובייה, במטרים מעוקבים?'
+    commonWrong:
+      - value: 0.2
+        feedback: 'כפלתם בשטח של פאה, $a^2$. הדיברגנץ הוא שטף ליחידת **נפח**: כפלו ב-$a^3$. בדקו יחידות: $\text{N/(C}\cdot\text{m)}\cdot\text{m}^2$ אינו שטף.'
+      - value: 1.2
+        feedback: 'כפלתם בשטח הפנים של הקובייה, $6a^2$. הדיברגנץ כבר "סכם" את כל הפאות: כופלים בנפח.'
+    hints:
+      - '$\Phi \approx (\nabla\cdot\vec E)\,V$ כשהנפח קטן מספיק שהדיברגנץ כמעט קבוע בתוכו.'
+
+  # ---------------------------------------------------------------- OBJ-2.5-2 the divergence theorem, both sides
+  - id: Q-2.5-theorem-statement
+    type: mc
+    objectives: [OBJ-2.5-2]
+    qualitative: true
+    level: basic
+    prompt: איזה ניסוח של משפט הדיברגנץ נכון?
+    choices:
+      - text: 'השטף של $\vec F$ דרך משטח **סגור** $S$, עם נורמל חיצוני, שווה לאינטגרל של $\nabla\cdot\vec F$ על הנפח $V$ ש-$S$ סוגר.'
+        correct: true
+        feedback: >-
+          נכון. $\oint_S \vec F\cdot d\vec A = \int_V \nabla\cdot\vec F\,dV$. האינטואיציה: מחלקים את $V$ לקוביות קטנות.
+          השטף דרך פאה משותפת לשתי קוביות נספר פעם עם פלוס ופעם עם מינוס, ונשאר רק השטף דרך הפאות החיצוניות, כלומר
+          דרך $S$.
+      - text: 'השטף של $\vec F$ דרך כל משטח $S$, פתוח או סגור, שווה לאינטגרל של $\nabla\cdot\vec F$ על נפח שליד $S$.'
+        feedback: >-
+          למשטח פתוח אין נפח שהוא סוגר, ולכן אין לו צד ימין במשפט. המשפט מדבר רק על משטח סגור והנפח שבתוכו.
+        misconception: MC-2-div-theorem-open-surface
+      - text: 'האינטגרל של $\vec F$ לאורך מסלול סגור שווה לאינטגרל של $\nabla\cdot\vec F$ על המשטח שהמסלול חוסם.'
+        feedback: 'כאן התערבבו שני משפטים: מסלול סגור ומשטח שהוא חוסם שייכים למשפט סטוקס, ושם מופיע הרוטור, לא הדיברגנץ.'
+      - text: 'האינטגרל של $\vec F$ על הנפח $V$ שווה לשטף של $\nabla\cdot\vec F$ דרך $S$.'
+        feedback: '$\nabla\cdot\vec F$ הוא סקלר, ואין לו שטף. הדיברגנץ נמצא באינטגרל הנפחי, והשדה עצמו באינטגרל המשטחי.'
+    hints:
+      - 'איזה צד של המשפט הוא אינטגרל משטחי ואיזה נפחי? מה צריך המשטח להיות כדי שיהיה לו "נפח שבתוכו"?'
+
+  - id: Q-2.5-cube-both-sides
+    type: numeric
+    objectives: [OBJ-2.5-2]
+    level: mid
+    prompt: >-
+      השדה החשמלי באזור מסוים הוא $\vec E = \left(bx^2,\; cy,\; 0\right)$, עם $b = 2.0\cdot10^5\,\text{N/(C}\cdot\text{m}^2)$
+      ו-$c = 4.0\cdot10^4\,\text{N/(C}\cdot\text{m)}$. מה השטף דרך הקובייה $0 \le x, y, z \le 10\,\text{cm}$, עם נורמל חיצוני?
+      חשבו בעזרת משפט הדיברגנץ, ובדקו בחישוב ישיר דרך הפאות.
+    answer: 60
+    unit: N·m²/C
+    correctFeedback: >-
+      נכון. $\nabla\cdot\vec E = 2bx + c$, ו-$\displaystyle\int_V(2bx + c)\,dV = a^2\int_0^a 2bx\,dx + ca^3 = ba^4 + ca^3 = 20 + 40 = 60\,\text{N}\cdot\text{m}^2/\text{C}$.
+      ובדרך הישירה: בפאה $x = a$ השטף $ba^2\cdot a^2 = 20$, בפאה $y = a$ הוא $ca\cdot a^2 = 40$, ובפאות $x = 0$, $y = 0$
+      ובשתי פאות $z$ הוא אפס, כי שם השדה הניצב אפס. שני הצדדים שווים, כמו שהמשפט מבטיח.
+    wrongFeedback: 'הדיברגנץ כאן לא קבוע: הוא תלוי ב-$x$. צריך את האינטגרל שלו על הקובייה, לא ערך בנקודה אחת כפול הנפח.'
+    commonWrong:
+      - value: 80
+        feedback: 'זה $(2ba + c)a^3$, הדיברגנץ בפינה הרחוקה כפול הנפח. הדיברגנץ גדל עם $x$, ובפינה הזו הוא מרבי. הממוצע שלו על הקובייה הוא הערך באמצע, $x = a/2$.'
+      - value: 40
+        feedback: 'זה $ca^3$ בלבד: הדיברגנץ בראשית כפול הנפח, או השטף דרך פאת $y$ בלבד. חסרה התרומה של $bx^2$, שהיא $20$.'
+      - value: 20
+        feedback: 'זה $ba^4$, התרומה של הרכיב $x$ בלבד. גם לרכיב $cy$ יש דיברגנץ, $c$, ודרך הפאה $y = a$ הוא יוצא.'
+    hints:
+      - '$\nabla\cdot\vec E = 2bx + c$. שלבו על $x$ מ-0 עד $a$, ועל $y$ ו-$z$ פשוט כפלו ב-$a^2$.'
+
+  - id: Q-2.5-sphere-shortcut
+    type: numeric
+    objectives: [OBJ-2.5-2]
+    level: bagrut
+    prompt: >-
+      השדה החשמלי באזור מסוים הוא $\vec E = \kappa\left(xy^2,\; yz^2,\; zx^2\right)$, עם $\kappa = 5.0\cdot10^6\,\text{N/(C}\cdot\text{m}^3)$.
+      מה השטף דרך כדור ברדיוס $R = 10\,\text{cm}$ שמרכזו בראשית, עם נורמל חיצוני?
+    answer: 126
+    unit: N·m²/C
+    correctFeedback: >-
+      נכון. האינטגרל המשטחי הישיר מסובך, אבל $\nabla\cdot\vec E = \kappa\left(y^2 + z^2 + x^2\right) = \kappa r^2$, ובקואורדינטות
+      כדוריות
+      $$\Phi = \int_0^R \kappa r^2\cdot4\pi r^2\,dr = \frac{4\pi\kappa R^5}{5} = \frac{4\pi\cdot5.0\cdot10^6\cdot0.10^5}{5} = 126\,\text{N}\cdot\text{m}^2/\text{C}$$
+      **בדיקת גבולות:** כש-$R \to 0$, $\Phi/V = \tfrac35\kappa R^2 \to 0$, הדיברגנץ בראשית, כמו שצריך. **יחידות:**
+      $\text{N/(C}\cdot\text{m}^3)\cdot\text{m}^5 = \text{N}\cdot\text{m}^2/\text{C}$.
+    wrongFeedback: >-
+      חשבו קודם את הדיברגנץ, ושימו לב שהוא תלוי רק ב-$r$. אז שלבו על קליפות כדוריות, $dV = 4\pi r^2\,dr$.
+    commonWrong:
+      - value: 209
+        feedback: >-
+          זה $\kappa R^2\cdot\tfrac43\pi R^3$, הדיברגנץ על פני הכדור כפול הנפח. הדיברגנץ גדל כמו $r^2$, ורוב הנפח
+          לא נמצא על השפה: צריך אינטגרל, והוא נותן $\tfrac35$ מזה.
+      - value: 6280
+        feedback: 'כפלתם את הדיברגנץ בשטח הפנים, $4\pi R^2$. במשפט הדיברגנץ משלבים את הדיברגנץ על **הנפח**. גם היחידות לא יוצאות שטף.'
+      - value: 0
+        feedback: >-
+          כל רכיב של השדה אכן מחליף סימן בשיקוף של קואורדינטה אחת, אבל השטף לא מתאפס: $\vec E\cdot\hat n$ על הכדור הוא
+          $\kappa\left(x^2y^2 + y^2z^2 + z^2x^2\right)/R$, חיובי בכל מקום.
+    hints:
+      - '$\nabla\cdot\vec E = \partial(\kappa xy^2)/\partial x + \dots$ מה יוצא?'
+      - 'אינטגרל נפחי של פונקציה של $r$ בלבד: $\int_0^R f(r)\,4\pi r^2\,dr$.'
+
+  - id: Q-2.5-open-surface
+    type: twotier
+    objectives: [OBJ-2.5-2]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      באזור מסוים $\nabla\cdot\vec E = 0$ בכל מקום, והשדה לא אפס. באזור יש דיסקה שטוחה אופקית, וכיפה (חצי כדור פתוח)
+      שהשפה שלה היא שפת הדיסקה, מעליה. לשני המשטחים בוחרים נורמל כלפי מעלה. מה נכון לגבי השטף דרך הכיפה?
+    choices:
+      - text: 'הוא שווה לשטף דרך הדיסקה, אבל לא בהכרח אפס.'
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: 'הוא אפס, כי הדיברגנץ אפס בכל מקום.'
+        feedback: >-
+          משפט הדיברגנץ מדבר על משטח **סגור**. הכיפה פתוחה: בשדה אחיד כלפי מעלה, למשל, הדיברגנץ אפס, והשטף דרך
+          הכיפה $\pi R^2E$.
+        misconception: MC-2-div-theorem-open-surface
+      - text: 'הוא אפס, כי בלי דיברגנץ אין שדה שיעבור דרכה.'
+        feedback: 'השדה לא אפס, כך נתון. דיברגנץ אפס אומר רק שאין מקורות: כל מה שנכנס לנפח קטן יוצא ממנו.'
+        misconception: MC-2-zero-divergence-zero-field
+      - text: 'הוא שווה ל**מינוס** השטף דרך הדיסקה.'
+        feedback: >-
+          הסימן תלוי בנורמלים. עם נורמל **חיצוני** למשטח הסגור, הנורמל של הדיסקה פונה כלפי מטה, ואז הסכום אפס. אבל
+          כאן שני הנורמלים כלפי מעלה, והשטפים שווים.
+    reasons:
+      - text: >-
+          הכיפה והדיסקה סוגרות יחד חצי כדור. עם נורמל חיצוני (כלפי מעלה בכיפה, כלפי מטה בדיסקה) השטף הכולל הוא
+          $\int_V\nabla\cdot\vec E\,dV = 0$, ולכן $\Phi_{\text{dome}} - \Phi_{\text{disk}}^{\uparrow} = 0$.
+        correct: true
+        feedback: >-
+          זה הנימוק. בשדה בלי מקורות, כל שני משטחים פתוחים עם אותה שפה מקבלים אותו שטף, כשהנורמלים "באותו כיוון".
+          לכן אפשר להחליף משטח מסובך במשטח פשוט עם אותה שפה.
+      - text: 'משפט הדיברגנץ חל על כל משטח, ולכן השטף דרך כל משטח באזור אפס.'
+        feedback: 'אם זה היה נכון, השטף של שדה אחיד דרך דיסקה ניצבת לו היה אפס, אבל הוא $EA$.'
+        misconception: MC-2-div-theorem-open-surface
+      - text: 'דיברגנץ אפס פירושו שהשדה אפס באזור, ולכן כל שטף בו אפס.'
+        feedback: 'שדה אחיד הוא דוגמה נגדית: הדיברגנץ שלו אפס והוא לא אפס.'
+        misconception: MC-2-zero-divergence-zero-field
+    hints:
+      - 'איזה משטח סגור יוצרים הכיפה והדיסקה יחד? מה הנורמל החיצוני של כל חלק שלו?'

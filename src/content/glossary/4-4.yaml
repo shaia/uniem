@@ -1,0 +1,14 @@
+# Terms first defined in lesson 4.4. One spelling per concept, course-wide; `reject` lists spellings
+# that must not appear in course text (lint-content enforces it).
+
+- id: relaxation-method
+  term: שיטת ההרפיה
+  en: relaxation method
+  definition: פתרון נומרי של משוואת לפלאס או פואסון על רשת. צמתי השפה מוחזקים בערכים הנתונים, וכל צומת פנימי מוחלף שוב ושוב בממוצע של ארבעת שכניו (ועוד h²ρ/4ε₀ במשוואת פואסון), עד שהשינוי בסריקה זניח. בשיטת יעקובי כל סריקה משתמשת בערכים של הסריקה הקודמת, ובשיטת גאוס־זיידל בערכים שכבר עודכנו.
+  lesson: '4.4'
+
+- id: c4-discretization-error
+  term: שגיאת דיסקרטיזציה
+  en: discretization error
+  definition: ההבדל בין הפתרון המדויק של משוואות הרשת לבין הפתרון האמיתי של המשוואה הרציפה. היא נובעת מהחלפת הנגזרות בהפרשים סופיים ומהקירוב של השפה על הרשת, ובנוסחת ארבעת השכנים היא קטנה כמו h². סריקות נוספות לא מקטינות אותה, רק רשת עדינה יותר.
+  lesson: '4.4'

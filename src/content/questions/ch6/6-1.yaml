@@ -1,0 +1,313 @@
+# Lesson 6.1 question bank: the comprehension ladder of "הדיפול החשמלי".
+# Every objective has ≥ 3 questions, one of them qualitative, and the lesson climbs basic → mid → bagrut (exam level).
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed with src/physics/constants.ts (K = 8.99e9) by .scratch/ch6/l61.ts, the far-field
+# formulas checked against fieldAt/potentialAt of the two point charges:
+#   moment-value: q = 2.0 nC, d = 4.0 mm: p = 8.0e-12 C·m (qd/2 = 4.0e-12, 2qd = 1.6e-11, d in mm: 8.0e-9);
+#   axis-field: p = 8.0e-12 C·m, z = 0.20 m: 2kp/z³ = 18.0 N/C (two charges, d = 4 mm: 17.98); kp/z³ = 8.99,
+#     2kp/z² = 3.60, kp/z² = 1.80;
+#   field-off-axis: p = 5.0e-12 C·m, r = 0.10 m, θ = 60°: kp/r³ = 44.95 N/C, E_r = 44.95, E_θ = 38.9,
+#     |E| = 59.5 N/C (fieldAt with d = 10 μm: 59.46), angle to r̂ 40.9°; wrongs E_r alone 45.0, E_r + E_θ 83.9,
+#     2kp/r³ = 89.9, kp cosθ/r³ = 22.5;
+#   approx-accuracy: exact/dipole on the axis = (1 − (d/2z)²)⁻², = 1.01 at z/d = 7.10 (fieldAt agrees: 1.0100);
+#     z/(d/2) = 14.2, first-order guess d/(2z) = 0.01 → 50; at z = 5d the ratio is 1.020;
+#   rank-points (units kp/r³): D equator r/2 = 8, A axis r = 2, E 45° = √2.5 = 1.58, B equator r = 1, C axis 2r = 0.25;
+#   field-turns: E_z ∝ 3cos²θ − 1 = 0 at θ = 54.7° (fieldAt: E along p / |E| = 8e-11 there); 90 − 54.7 = 35.3.
+
+chapter: 6
+questions:
+  # ---------------------------------------------------------------- OBJ-6.1-1 dipole moment, far potential and field
+  - id: Q-6.1-moment-direction
+    type: vector
+    objectives: [OBJ-6.1-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      שני מטענים נקודתיים, $q_1 = +q$ ו-$q_2 = -q$, נמצאים במישור הדף במרחק $d$ זה מזה, על קו אנכי: $q_1$ למעלה
+      ו-$q_2$ למטה. למעלה בדף הוא צפון. מה הכיוון של מומנט הדיפול $\vec p$ של הזוג?
+    answer: n
+    correctFeedback: >-
+      נכון. לפי ההגדרה $\vec p = \sum_i q_i\vec r_i = q\vec r_1 - q\vec r_2 = q\left(\vec r_1 - \vec r_2\right)$: הווקטור
+      **מהמטען השלילי אל החיובי**, כאן כלפי מעלה, וגודלו $p = qd$.
+    wrong:
+      - dir: s
+        feedback: >-
+          זה הכיוון מהחיובי אל השלילי, הכיוון של השדה **בין** המטענים. מומנט הדיפול מוגדר הפוך:
+          $\vec p = q\left(\vec r_1 - \vec r_2\right)$, מהמטען השלילי אל החיובי.
+        misconception: MC-6-dipole-points-plus-to-minus
+      - dir: zero
+        feedback: >-
+          המטען הכולל אפס, אבל מומנט הדיפול לא: הוא סוכם את המטענים **כפול מקומם**, $\sum_i q_i\vec r_i$, ושני
+          המטענים יושבים במקומות שונים.
+      - dir: e
+        feedback: 'המטענים על קו אנכי, ו-$\vec r_1 - \vec r_2$ מצביע לאורך הקו הזה. אין לו רכיב אופקי.'
+    wrongFeedback: 'חשבו $\vec p = q_1\vec r_1 + q_2\vec r_2$ עם $q_2 = -q_1$. לאן מצביע $\vec r_1 - \vec r_2$?'
+    hints:
+      - 'כתבו $\vec p = \sum_i q_i\vec r_i$ עבור שני המטענים, והוציאו את $q$ כגורם משותף.'
+
+  - id: Q-6.1-moment-value
+    type: numeric
+    objectives: [OBJ-6.1-1]
+    level: basic
+    prompt: >-
+      שני מטענים נקודתיים, $q_1 = +2.0\,\text{nC}$ ו-$q_2 = -2.0\,\text{nC}$, נמצאים במרחק $d = 4.0\,\text{mm}$ זה מזה.
+      מה גודל מומנט הדיפול של הזוג?
+    answer: 8.0e-12
+    unit: C·m
+    correctFeedback: 'נכון: $p = qd = 2.0\cdot10^{-9}\cdot4.0\cdot10^{-3} = 8.0\cdot10^{-12}\,\text{C}\cdot\text{m}$, מ-$q_2$ אל $q_1$.'
+    wrongFeedback: 'מומנט הדיפול של זוג מטענים שווים והפוכים הוא $p = qd$: גודל **אחד** המטענים כפול המרחק ביניהם, ביחידות SI.'
+    commonWrong:
+      - value: 4.0e-12
+        feedback: >-
+          זה $q\cdot d/2$, התרומה של מטען אחד כשהראשית באמצע. גם המטען השני תורם: $q\cdot\tfrac d2 + (-q)\cdot\left(-\tfrac d2\right) = qd$.
+      - value: 1.6e-11
+        feedback: 'כפלתם בסכום הגדלים, $4.0\,\text{nC}$. ב-$p = qd$ המטען הוא גודל **אחד** המטענים: $\sum_i q_i\vec r_i = q(\vec r_1 - \vec r_2)$.'
+      - value: 8.0e-9
+        feedback: 'השארתם את $d$ במילימטרים. ביחידות SI, $d = 4.0\cdot10^{-3}\,\text{m}$.'
+    hints:
+      - 'איזה מטען נכנס ל-$p = qd$: אחד מהם, או הסכום?'
+
+  - id: Q-6.1-far-potential
+    type: mc
+    objectives: [OBJ-6.1-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      דיפול בנוי ממטען $+q$ בנקודה $z = d/2$ וממטען $-q$ בנקודה $z = -d/2$. בנקודה P במרחק $r \gg d$ מהראשית,
+      בזווית $\theta$ מציר $z$, המרחקים של P מהמטענים הם בקירוב $r_\pm \approx r \mp \tfrac d2\cos\theta$. מה הפוטנציאל
+      ב-P, עם נקודת ייחוס באינסוף, בסדר המוביל ב-$d/r$?
+    choices:
+      - text: '$V \approx \dfrac{kqd\cos\theta}{r^2}$'
+        correct: true
+        feedback: >-
+          נכון. $\dfrac1{r_\pm} \approx \dfrac1r\left(1 \pm \dfrac{d}{2r}\cos\theta\right)$, ולכן
+          $V = kq\left(\dfrac1{r_+} - \dfrac1{r_-}\right) \approx \dfrac{kqd\cos\theta}{r^2} = \dfrac{k\,\vec p\cdot\hat r}{r^2}$.
+          האיברים מסדר $1/r$ מתבטלים, ומה שנשאר הוא ההפרש בין המרחקים.
+      - text: '$V \approx 0$, כי המטענים שווים והפוכים, ומרחוק הם כמעט באותו מרחק מ-P.'
+        feedback: >-
+          רק האיבר מסדר $1/r$ מתבטל. המרחקים שונים ב-$d\cos\theta$, וההפרש הזה נותן איבר מסדר $d/r^2$. גוף נייטרלי
+          לא מתנהג כמו "כלום": הוא מתנהג כמו דיפול.
+        misconception: MC-6-neutral-means-no-field
+      - text: '$V \approx \dfrac{kqd\cos\theta}{r}$'
+        feedback: >-
+          בדקו יחידות: $kqd/r$ הוא וולט כפול מטר, לא וולט. בפיתוח של $1/r_\pm$ ההפרש $d\cos\theta$ מתחלק ב-$r^2$,
+          והפוטנציאל של דיפול דועך כמו $1/r^2$, מהר יותר משל מטען נקודתי.
+        misconception: MC-6-dipole-decays-as-inverse-square
+      - text: '$V \approx \dfrac{kqd\sin\theta}{r^2}$'
+        feedback: >-
+          בדקו את המישור הניצב, $\theta = 90^\circ$: כל נקודה בו באותו מרחק משני המטענים, ולכן שם $V = 0$. הביטוי
+          הזה היה נותן שם ערך מרבי. הפוטנציאל מתאפס ב-$\theta = 90^\circ$ ומרבי על הציר: $\cos\theta$.
+    hints:
+      - 'פתחו $\dfrac{1}{r(1 - x)} \approx \dfrac1r(1 + x)$ עבור $x \ll 1$, עם $x = \pm\dfrac{d}{2r}\cos\theta$.'
+
+  - id: Q-6.1-axis-field
+    type: numeric
+    objectives: [OBJ-6.1-1]
+    level: mid
+    prompt: >-
+      דיפול קטן (באורך של כמה מילימטרים) שמומנט הדיפול שלו $p = 8.0\cdot10^{-12}\,\text{C}\cdot\text{m}$ נמצא בראשית
+      ופונה בכיוון $+z$. מה גודל השדה החשמלי שלו בנקודה $z = 20\,\text{cm}$ על הציר?
+    answer: 17.98
+    unit: N/C
+    correctFeedback: >-
+      נכון. על הציר $V(z) = \dfrac{kp}{z^2}$, ולכן $E_z = -\dfrac{dV}{dz} = \dfrac{2kp}{z^3} = \dfrac{2\cdot8.99\cdot10^9\cdot8.0\cdot10^{-12}}{0.20^3} = 18.0\,\text{N/C}$,
+      בכיוון $\vec p$. החישוב המדויק עם שני מטענים במרחק $4\,\text{mm}$ נותן $17.98\,\text{N/C}$: התיקון מסדר $(d/z)^2$ זניח כאן.
+    wrongFeedback: 'על הציר $\theta = 0$, ו-$V = kp/z^2$. גזרו לפי $z$, ושימו לב לחזקה של $z$ במכנה.'
+    commonWrong:
+      - value: 8.99
+        feedback: >-
+          זה $kp/z^3$, השדה **במישור הניצב** באותו מרחק. על הציר הגזירה של $1/z^2$ מוציאה גורם 2: $E = 2kp/z^3$.
+      - value: 3.60
+        feedback: >-
+          חילקתם ב-$z^2$, כמו בשדה של מטען נקודתי. השדה של דיפול דועך כמו $1/z^3$: הנגזרת של $kp/z^2$ היא $2kp/z^3$.
+        misconception: MC-6-dipole-decays-as-inverse-square
+      - value: 1.80
+        feedback: 'זה $kp/z^2$, הפוטנציאל בוולט, לא השדה. השדה הוא מינוס הנגזרת שלו: $2kp/z^3$.'
+    hints:
+      - 'על הציר $V(z) = kp/z^2$. השדה הוא $E_z = -dV/dz$.'
+
+  - id: Q-6.1-field-off-axis
+    type: numeric
+    objectives: [OBJ-6.1-1]
+    level: bagrut
+    prompt: >-
+      דיפול נקודתי $p = 5.0\cdot10^{-12}\,\text{C}\cdot\text{m}$ נמצא בראשית ופונה בכיוון $+z$, והפוטנציאל שלו
+      $V = \dfrac{kp\cos\theta}{r^2}$, כאשר $\theta$ היא הזווית מכיוון $\vec p$. הנקודה P נמצאת במרחק $r = 10\,\text{cm}$
+      מהראשית, בזווית $\theta = 60^\circ$. בקואורדינטות כדוריות $E_r = -\dfrac{\partial V}{\partial r}$
+      ו-$E_\theta = -\dfrac1r\dfrac{\partial V}{\partial\theta}$. מה גודל השדה ב-P?
+    answer: 59.46
+    unit: N/C
+    correctFeedback: >-
+      נכון. $E_r = \dfrac{2kp\cos\theta}{r^3}$ ו-$E_\theta = \dfrac{kp\sin\theta}{r^3}$, ולכן
+      $|\vec E| = \dfrac{kp}{r^3}\sqrt{3\cos^2\theta + 1} = 44.95\cdot\sqrt{1.75} = 59.5\,\text{N/C}$. השדה נטוי
+      ב-$40.9^\circ$ מ-$\hat r$, כי $\tan\alpha = E_\theta/E_r = \tfrac12\tan\theta$.
+      **בדיקת גבולות:** ב-$\theta = 0$ מתקבל $2kp/r^3$, השדה על הציר, וב-$\theta = 90^\circ$ מתקבל $kp/r^3$, השדה
+      במישור הניצב. בשני המקרים הדעיכה $1/r^3$.
+    wrongFeedback: >-
+      גזרו את $V$ פעם לפי $r$ ופעם לפי $\theta$, וחברו את שני הרכיבים הניצבים כווקטור: $|\vec E| = \sqrt{E_r^2 + E_\theta^2}$.
+    commonWrong:
+      - value: 44.95
+        feedback: 'זה $E_r$ לבד. מחוץ לציר יש לשדה גם רכיב $E_\theta = kp\sin\theta/r^3 = 38.9\,\text{N/C}$.'
+      - value: 83.88
+        feedback: '$E_r$ ו-$E_\theta$ ניצבים זה לזה, ולכן מחברים אותם בפיתגורס, לא כמספרים: $\sqrt{44.95^2 + 38.9^2}$.'
+      - value: 89.9
+        feedback: 'זה $2kp/r^3$, השדה על הציר. ב-$60^\circ$ השדה חלש יותר: $\dfrac{kp}{r^3}\sqrt{3\cos^2\theta + 1}$.'
+      - value: 22.47
+        feedback: 'שכחתם את הגורם 2 שהגזירה של $1/r^2$ מוציאה: $-\partial_r\left(1/r^2\right) = 2/r^3$.'
+    hints:
+      - '$\partial_r\left(r^{-2}\right) = -2r^{-3}$ ו-$\partial_\theta\cos\theta = -\sin\theta$.'
+      - '$\hat r$ ו-$\hat\theta$ ניצבים זה לזה.'
+
+  - id: Q-6.1-approx-accuracy
+    type: numeric
+    objectives: [OBJ-6.1-1]
+    level: bagrut
+    prompt: >-
+      דיפול בנוי ממטען $+q$ בנקודה $z = d/2$ וממטען $-q$ בנקודה $z = -d/2$. השדה המדויק על הציר, בנקודה $z > d/2$, הוא
+      $$E = kq\left[\frac{1}{(z - d/2)^2} - \frac{1}{(z + d/2)^2}\right]$$
+      והקירוב הדיפולי הוא $E_{\text{dip}} = 2kqd/z^3$. מאיזה מרחק $z$ הקירוב הדיפולי נמוך מהשדה המדויק בפחות מ-1%?
+      תנו את התשובה כמנה $z/d$.
+    answer: 7.10
+    unit: ''
+    correctFeedback: >-
+      נכון. על מכנה משותף $E = \dfrac{2kqd\,z}{\left(z^2 - d^2/4\right)^2}$, ולכן
+      $\dfrac{E}{E_{\text{dip}}} = \left(1 - \dfrac{d^2}{4z^2}\right)^{-2}$. מ-$1.01$ מקבלים
+      $\dfrac{d^2}{4z^2} = 1 - 1.01^{-1/2} = 4.96\cdot10^{-3}$, ו-$z/d = 7.10$.
+      **בדיקת גבולות:** כש-$z/d \to \infty$ היחס שואף ל-1. התיקון הוא מסדר $(d/z)^2$ ולא $d/z$: הפיתוח של שני
+      האיברים מבטל את כל החזקות הזוגיות של $1/z$, ולכן כבר בכמה אורכי דיפול הקירוב מצוין.
+    wrongFeedback: >-
+      כתבו את ההפרש על מכנה משותף, חלקו ב-$E_{\text{dip}}$, ופתרו כשהיחס שווה ל-$1.01$.
+    commonWrong:
+      - value: 14.2
+        feedback: 'זו המנה $z/(d/2)$, המרחק ביחידות של חצי הדיפול. השאלה שואלת על $z/d$.'
+      - value: 50
+        feedback: >-
+          הנחתם שהשגיאה היחסית היא מסדר ראשון, $d/(2z) = 0.01$. בגלל הסימטריה האיבר הזה מתבטל, והשגיאה היא
+          $\tfrac12(d/z)^2$ בקירוב: הקירוב טוב בהרבה ממה שהייתם מנחשים.
+    hints:
+      - '$\dfrac{1}{(z - a)^2} - \dfrac{1}{(z + a)^2} = \dfrac{4az}{\left(z^2 - a^2\right)^2}$, עם $a = d/2$.'
+
+  # ---------------------------------------------------------------- OBJ-6.1-2 field lines and the 1/r³ decay
+  - id: Q-6.1-decay-doubling
+    type: mc
+    objectives: [OBJ-6.1-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      על הציר של דיפול קטן, במרחק $r$ גדול בהרבה מגודלו, השדה הוא $E_0$. מה השדה על הציר במרחק $2r$, ומה היה
+      קורה לשדה של מטען נקודתי באותה הכפלה של המרחק?
+    choices:
+      - text: 'השדה של הדיפול $E_0/8$; השדה של מטען נקודתי קטן פי 4.'
+        correct: true
+        feedback: >-
+          נכון. השדה של דיפול דועך כמו $1/r^3$, ושל מטען נקודתי כמו $1/r^2$. הדיפול "נעלם" מהר יותר, כי מרחוק השדות
+          של שני המטענים ההפוכים כמעט מבטלים זה את זה.
+      - text: 'השדה של הדיפול $E_0/4$, כמו של מטען נקודתי.'
+        feedback: >-
+          זו הדעיכה של מטען **בודד**. בדיפול השדות של $+q$ ושל $-q$ כמעט מתבטלים, ומה שנשאר קטן בגורם נוסף של $d/r$:
+          $E \propto qd/r^3$.
+        misconception: MC-6-dipole-decays-as-inverse-square
+      - text: 'השדה של הדיפול $E_0/2$; השדה של מטען נקודתי קטן פי 4.'
+        feedback: 'דעיכה כמו $1/r$ היא של הפוטנציאל של מטען נקודתי, לא של שדה. השדה של דיפול דועך מהר יותר משל מטען, לא לאט יותר.'
+      - text: 'השדה של הדיפול $E_0/16$; השדה של מטען נקודתי קטן פי 4.'
+        feedback: 'דעיכה כמו $1/r^4$ שייכת לשדה של קוודרופול, התפלגות שגם המטען הכולל וגם מומנט הדיפול שלה אפס. כאן $p \ne 0$.'
+    hints:
+      - 'השדה על הציר הוא $2kp/r^3$.'
+
+  - id: Q-6.1-equator-direction
+    type: twotier
+    objectives: [OBJ-6.1-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      דיפול נמצא בראשית, ו-$\vec p$ פונה מזרחה (ימינה בדף). הנקודה P נמצאת צפונית לדיפול (למעלה בדף), על האנך
+      האמצעי לקו שבין המטענים, במרחק גדול בהרבה מגודל הדיפול. מה הכיוון של השדה החשמלי ב-P?
+    choices:
+      - text: מערבה, הפוך ל-$\vec p$.
+        correct: true
+        feedback: 'נכון. במישור הניצב לדיפול $\vec E = -k\vec p/r^3$: קווי השדה שיצאו מ-$+q$ חוזרים כאן אל $-q$.'
+      - text: מזרחה, בכיוון $\vec p$.
+        feedback: >-
+          על הציר, מעבר ל-$+q$, השדה אכן בכיוון $\vec p$. אבל קווי השדה מתעקלים וחוזרים אל $-q$, ובמישור הניצב הם
+          עוברים בכיוון ההפוך: מהצד של $+q$ אל הצד של $-q$.
+        misconception: MC-6-equatorial-field-along-p
+      - text: צפונה, הרחק מהדיפול.
+        feedback: >-
+          כך נראה השדה של מטען חיובי בודד. כאן התרומות הרדיאליות של $+q$ ו-$-q$ שוות בגודלן והפוכות, ומבטלות זו את זו.
+      - text: אין שדה ב-P, כי הפוטנציאל על האנך האמצעי אפס.
+        feedback: >-
+          הפוטנציאל אכן אפס לאורך כל האנך, ולכן אין לשדה רכיב **לאורך** האנך. אבל $\vec E = -\nabla V$ יכול להיות ניצב
+          לקו שעליו $V$ קבוע, וכאן הוא כזה.
+        misconception: MC-3-zero-potential-zero-field
+    reasons:
+      - text: >-
+          השדות של $+q$ ושל $-q$ ב-P שווים בגודלם. רכיביהם לאורך האנך מתבטלים, ורכיביהם במקביל לציר מצטרפים, מהצד
+          של $+q$ לצד של $-q$.
+        correct: true
+        feedback: 'זה הנימוק. ובחישוב: $\vec E = \dfrac{k}{r^3}\left[3(\vec p\cdot\hat r)\hat r - \vec p\right]$, ובמישור הניצב $\vec p\cdot\hat r = 0$.'
+      - text: קווי השדה יוצאים מהדיפול בכיוון $\vec p$, וממשיכים בכיוון הזה בכל מקום.
+        feedback: >-
+          קווי שדה מתחילים ב-$+q$ ונגמרים ב-$-q$, ולכן הם חייבים להסתובב ולחזור. בדיפול הם יוצרים לולאות, ובמישור
+          הניצב הם פונים הפוך ל-$\vec p$.
+        misconception: MC-6-equatorial-field-along-p
+      - text: על האנך $V = 0$ בכל נקודה, ולכן $\vec E = -\nabla V = 0$ שם.
+        feedback: >-
+          $V = 0$ לאורך קו קובע רק שהנגזרת **לאורך הקו** אפס. הנגזרת בכיוון הניצב לקו, לאורך הציר, אינה אפס.
+        misconception: MC-3-zero-potential-zero-field
+    hints:
+      - 'ציירו את שני וקטורי השדה ב-P, אחד מ-$+q$ (הרחק ממנו) ואחד מ-$-q$ (אליו), וחברו אותם.'
+
+  - id: Q-6.1-rank-points
+    type: rank
+    objectives: [OBJ-6.1-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      דיפול קטן $\vec p$ נמצא בראשית ופונה בכיוון $+x$. כל המרחקים גדולים בהרבה מגודל הדיפול. דרגו את גודל השדה
+      החשמלי בחמש הנקודות, מהגדול לקטן.
+    items:
+      - { id: A, label: 'על הציר, במרחק $r$' }
+      - { id: B, label: 'במישור הניצב, במרחק $r$' }
+      - { id: C, label: 'על הציר, במרחק $2r$' }
+      - { id: D, label: 'במישור הניצב, במרחק $r/2$' }
+      - { id: E, label: 'במרחק $r$, בזווית $45^\circ$ מהציר' }
+    order: [D, A, E, B, C]
+    correctFeedback: >-
+      נכון. ביחידות של $kp/r^3$, עם $|\vec E| = \dfrac{kp}{r^3}\sqrt{3\cos^2\theta + 1}$: D $= 8$, A $= 2$,
+      E $= \sqrt{2.5} = 1.58$, B $= 1$, C $= 2/8 = 0.25$. המרחק שולט, כי הוא בחזקה שלישית; הזווית משנה לכל היותר פי 2.
+    wrongFeedback: >-
+      השתמשו ב-$|\vec E| = \dfrac{kp}{r^3}\sqrt{3\cos^2\theta + 1}$: על הציר $2kp/r^3$, במישור הניצב $kp/r^3$, והמרחק
+      בחזקה שלישית. חצי מרחק מגדיל את השדה פי 8.
+    hints:
+      - 'השוו קודם נקודות באותו מרחק, ואחר כך את השפעת המרחק, $1/r^3$.'
+
+  - id: Q-6.1-field-turns
+    type: numeric
+    objectives: [OBJ-6.1-2]
+    level: bagrut
+    prompt: >-
+      דיפול נקודתי $\vec p$ נמצא בראשית ופונה בכיוון $+z$. השדה שלו הוא
+      $E_r = \dfrac{2kp\cos\theta}{r^3}$ ו-$E_\theta = \dfrac{kp\sin\theta}{r^3}$, כאשר $\theta$ היא הזווית מ-$\vec p$.
+      קו שדה שיוצא מהדיפול כלפי מעלה מתרחק מציר $z$, מגיע למרחק מרבי ממנו, וחוזר אל הדיפול מלמטה. בנקודה של המרחק
+      המרבי השדה ניצב ל-$\vec p$, כלומר $E_z = 0$. באיזו זווית $\theta$, בין $0^\circ$ ל-$90^\circ$, זה קורה?
+    answer: 54.74
+    unit: °
+    correctFeedback: >-
+      נכון. $\hat z = \cos\theta\,\hat r - \sin\theta\,\hat\theta$, ולכן
+      $E_z = E_r\cos\theta - E_\theta\sin\theta = \dfrac{kp}{r^3}\left(3\cos^2\theta - 1\right)$. הוא מתאפס כש-$\cos^2\theta = 1/3$,
+      ב-$\theta = 54.7^\circ$, בכל מרחק. **בדיקה:** ב-$\theta = 0$, $E_z = 2kp/r^3 > 0$ (על הציר, בכיוון $\vec p$), וב-$\theta = 90^\circ$,
+      $E_z = -kp/r^3 < 0$ (במישור הניצב, הפוך ל-$\vec p$). $E_z$ משנה סימן, ולכן הוא חייב להתאפס ביניהן.
+    wrongFeedback: >-
+      הטילו את $E_r\hat r + E_\theta\hat\theta$ על $\hat z$, בעזרת $\hat z = \cos\theta\,\hat r - \sin\theta\,\hat\theta$, ודרשו $E_z = 0$.
+    commonWrong:
+      - value: 90
+        feedback: >-
+          במישור הניצב השדה **מקביל** לציר, בכיוון הפוך ל-$\vec p$: שם $E_z = -kp/r^3$, וקו השדה כבר בדרכו חזרה. הנקודה
+          המרוחקת ביותר מהציר קודמת לו.
+      - value: 35.26
+        feedback: 'זו הזווית מהמישור הניצב, $90^\circ - 54.7^\circ$. $\theta$ נמדדת מ-$\vec p$.'
+      - value: 45
+        feedback: 'ב-$45^\circ$, $3\cos^2\theta - 1 = 0.5 > 0$: השדה עוד פונה מעט בכיוון $\vec p$. פתרו את $3\cos^2\theta = 1$.'
+    hints:
+      - 'מה הרכיב של $\hat r$ בכיוון $\hat z$, ומה הרכיב של $\hat\theta$?'

@@ -1,0 +1,17 @@
+# Terms first defined in lesson 2.1. One spelling per concept, course-wide; `reject` lists spellings that must not
+# appear in course text (lint-content enforces it).
+
+- id: electric-flux
+  term: שטף חשמלי
+  en: electric flux
+  symbol: '\Phi_E = \int \vec E\cdot d\vec A'
+  unit: N·m²/C
+  definition: האינטגרל המשטחי של הרכיב של השדה החשמלי בכיוון הנורמל למשטח, Φ = ∫E·n̂ dA. בשדה אחיד ומשטח שטוח הוא EA cos θ, כאשר θ הזווית בין השדה לנורמל. הסימן שלו תלוי בכיוון שבוחרים לנורמל, ולכן כל חישוב שטף מתחיל בבחירת הכיוון.
+  lesson: '2.1'
+
+- id: outward-normal
+  term: נורמל חיצוני
+  en: outward normal
+  symbol: '\hat n'
+  definition: וקטור יחידה שניצב למשטח סגור בכל נקודה שלו ופונה החוצה מהנפח שהמשטח סוגר. זו המוסכמה לשטף דרך משטח סגור, ובזכותה לשטף יש משמעות - חיובי כשיותר יוצא ממה שנכנס.
+  lesson: '2.1'

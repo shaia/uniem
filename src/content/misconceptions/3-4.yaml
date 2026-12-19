@@ -1,0 +1,26 @@
+# Misconceptions first detected in lesson 3.4. Each is detected by at least one distractor (its `misconception:`
+# tag) and has a remedy: the lesson that refutes it. Anchors are added once the lesson is written.
+
+- id: MC-3-potential-add-as-vectors
+  title: פוטנציאלים מתבטלים כמו וקטורים
+  belief: תרומות לפוטנציאל ממטענים שווים בצדדים מנוגדים של נקודה מתבטלות, כמו השדות שלהם.
+  truth: הפוטנציאל הוא סקלר. כל מטען תורם kq/r עם הסימן של q בלבד, בלי כיוון. מטענים חיוביים בצדדים מנוגדים מבטלים את השדות זה של זה, אבל הפוטנציאלים שלהם מתחברים.
+  remedy: { lesson: '3.4', label: 'שיעור 3.4: פוטנציאל כסכום סקלרי' }
+
+- id: MC-3-potential-falls-as-r2
+  title: הפוטנציאל של מטען נקודתי יורד כמו 1/r²
+  belief: הפוטנציאל של מטען נקודתי הוא kq/r², כמו השדה שלו.
+  truth: הפוטנציאל הוא האינטגרל של השדה, ולכן יורד כמו 1/r. kq/r² הוא גודל השדה, ביחידות V/m.
+  remedy: { lesson: '3.4', label: 'שיעור 3.4: הפוטנציאל של מטען נקודתי' }
+
+- id: MC-3-zero-field-zero-potential
+  title: שדה אפס פירושו פוטנציאל אפס
+  belief: בנקודה או באזור שבהם השדה החשמלי אפס, גם הפוטנציאל אפס.
+  truth: שדה אפס פירושו שהפוטנציאל לא משתנה שם, כלומר קבוע. בתוך קליפה טעונה השדה אפס והפוטנציאל kQ/R, ובמרכז כדור טעון השדה אפס והפוטנציאל הגבוה ביותר.
+  remedy: { lesson: '3.4', label: 'שיעור 3.4: הפוטנציאל בתוך קליפה ובתוך כדור' }
+
+- id: MC-3-infinite-line-reference-at-infinity
+  title: גם לתיל אינסופי האפס באינסוף
+  belief: אפשר לכתוב את הפוטנציאל של תיל אינסופי כמו של מטען נקודתי, כך שיתאפס באינסוף.
+  truth: השדה של תיל אינסופי דועך כמו 1/s, והאינטגרל שלו עד אינסוף מתבדר. בוחרים נקודת ייחוס במרחק סופי s₀, ו-V(s) = 2kλ ln(s₀/s).
+  remedy: { lesson: '3.4', label: 'שיעור 3.4: תיל אינסופי ונקודת ייחוס סופית' }

@@ -1,0 +1,14 @@
+# Misconceptions first detected in lesson 6.2. Each is detected by at least one distractor (its
+# `misconception:` tag) and has a remedy: the lesson that refutes it. Anchors are added once the lesson is written.
+
+- id: MC-6-expansion-valid-anywhere
+  title: פיתוח המולטיפולים נכון בכל מקום
+  belief: אם לוקחים מספיק איברים, פיתוח המולטיפולים נותן את הפוטנציאל בכל נקודה, גם בתוך ההתפלגות.
+  truth: הפיתוח הוא טור בחזקות של r′/r, והוא מתכנס רק מחוץ לכדור שמכיל את כל המטענים. בתוך ההתפלגות יש מטענים עם r′ > r, והטור מתבדר.
+  remedy: { lesson: '6.2', label: 'שיעור 6.2: הפיתוח של 1/|r − r′| ותחום ההתכנסות' }
+
+- id: MC-6-dipole-moment-origin-free
+  title: מומנט הדיפול לעולם לא תלוי בראשית
+  belief: מומנט הדיפול הוא תכונה של ההתפלגות בלבד, ולכן הוא יוצא אותו דבר בכל בחירה של ראשית.
+  truth: הזזת הראשית בווקטור a משנה את מומנט הדיפול ל-p − Qa. הוא לא תלוי בראשית רק כשהמטען הכולל Q אפס.
+  remedy: { lesson: '6.2', label: 'שיעור 6.2: מומנט הדיפול והזזת הראשית' }

@@ -1,0 +1,9 @@
+# Terms first defined in lesson 6.3. One spelling per concept, course-wide.
+
+- id: dipole-torque
+  term: מומנט כוח על דיפול
+  en: torque on a dipole
+  symbol: '\vec\tau = \vec p\times\vec E'
+  unit: N·m
+  definition: מומנט הכוח שהשדה החשמלי מפעיל על דיפול, τ = p × E, בגודל pE sin θ, כאשר θ הזווית בין p ל-E. הוא מסובב את p אל כיוון השדה, ומתאפס כש-p מקביל או הפוך לשדה. בשדה אחיד זה כל מה שהשדה עושה לדיפול, כי הכוח השקול אפס.
+  lesson: '6.3'

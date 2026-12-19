@@ -1,0 +1,332 @@
+# Lesson 4.1 question bank: the comprehension ladder of "משוואות פואסון ולפלאס".
+# Every objective has ≥ 3 questions, one of them qualitative, and the lesson climbs basic → mid → bagrut (exam level).
+# Strings may hold $inline$ / $$display$$ TeX and **bold**; lint-content and the build render them.
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed with src/physics/constants.ts (K = 8.99e9, EPS0 = 1/(4πK) = 8.852e-12), script
+# .scratch/ch4/l41.ts:
+#   rho-from-v: V = α(x² + y² + z²), α = 500 V/m²: ∇²V = 6α = 3000 V/m², ρ = −6αε₀ = −2.66e-8 C/m³
+#     (sign flipped +2.66e-8; ∇² = 2α: −8.85e-9; ∇² = 3α: −1.33e-8);
+#   screened: V = kq e^(−r/a)/r, q = 2.0 nC, a = 0.10 m: ρ(r) = −q e^(−r/a)/(4πa²r), ρ(a) = −5.85e-8 C/m³
+#     (finite-difference radial Laplacian agrees; the cloud's total charge integrates to −q; sign +5.85e-8;
+#     without e⁻¹ −1.59e-7; d²V/dr² alone, 5×: −2.93e-7);
+#   plates: V0 = 12 V, d = 4.0 mm, x = 1.0 mm: V = 3.00 V (from the other plate 9.00; quadratic 0.750);
+#   slab: ρ = 2.0e-6 C/m³, a = 1.0 cm: V(0) − V(a) = ρa²/(2ε₀) = 11.3 V (no ½: 22.6; sphere's /6: 3.77);
+#     E(a) = ρa/ε₀ = 2.26e3 V/m;
+#   coax: a = 1.0 mm, b = 5.0 mm, V0 = 100 V, s = 2.0 mm: V = V0 ln(b/s)/ln(b/a) = 56.9 V (linear 75.0;
+#     spherical 1/s form 37.5; ln(s/a)/ln(b/a), the profile upside down: 43.1);
+#   ball: ρ = 1.0e-6 C/m³, R = 0.10 m: V(0) = ρR²/(2ε₀) = 565 V = (3/2)kQ/R, V(R) = ρR²/(3ε₀) = 377 V = kQ/R,
+#     V(0) − V(R) = 188 V, ρR²/ε₀ = 1130 V.
+
+chapter: 4
+questions:
+  # ---------------------------------------------------------------- OBJ-4.1-1 Poisson's equation from Gauss's law
+  - id: Q-4.1-poisson-sign
+    type: mc
+    objectives: [OBJ-4.1-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      חוק גאוס בצורה הדיפרנציאלית הוא $\nabla\cdot\vec E = \rho/\varepsilon_0$, והשדה האלקטרוסטטי נגזר מהפוטנציאל לפי
+      $\vec E = -\nabla V$. איזו משוואה מקיים הפוטנציאל $V$?
+    choices:
+      - text: '$\nabla^2 V = -\rho/\varepsilon_0$'
+        correct: true
+        feedback: >-
+          נכון. מציבים $\vec E = -\nabla V$ בחוק גאוס: $\nabla\cdot(-\nabla V) = -\nabla^2 V = \rho/\varepsilon_0$. זו
+          משוואת פואסון, והמינוס בא ישר מהמינוס שבקשר בין השדה לפוטנציאל.
+      - text: '$\nabla^2 V = \rho/\varepsilon_0$'
+        feedback: >-
+          איבדתם את המינוס של $\vec E = -\nabla V$. בדקו במקרה מוכר: ליד מטען חיובי הפוטנציאל בשיא, ושם הנגזרות השניות
+          שליליות, כמו בראש גבעה. לכן $\nabla^2 V$ שלילי כש-$\rho$ חיובי.
+        misconception: MC-4-poisson-sign
+      - text: '$\nabla V = -\rho/\varepsilon_0$'
+        feedback: >-
+          באגף שמאל יש וקטור ובאגף ימין סקלר, ולכן זו לא משוואה אפשרית. הדיברגנץ של הגרדיאנט, $\nabla\cdot\nabla V$, הוא
+          הסקלר $\nabla^2 V$.
+      - text: '$\nabla^2 V = -\rho\,\varepsilon_0$'
+        feedback: >-
+          בדקו יחידות: $\nabla^2 V$ ביחידות $\text{V/m}^2$, ו-$\rho/\varepsilon_0$ ביחידות $\dfrac{\text{C/m}^3}{\text{C/(V}\cdot\text{m)}} = \text{V/m}^2$.
+          הכפל ב-$\varepsilon_0$ לא נותן את היחידות האלה. חוק גאוס מחלק ב-$\varepsilon_0$.
+    hints:
+      - 'הציבו $\vec E = -\nabla V$ בתוך $\nabla\cdot\vec E$. מה הוא $\nabla\cdot\nabla V$?'
+
+  - id: Q-4.1-empty-region
+    type: twotier
+    objectives: [OBJ-4.1-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      בין שני לוחות מקבילים גדולים, אחד בפוטנציאל $0$ והשני בפוטנציאל $200\,\text{V}$, אין מטען, ולכן הפוטנציאל שם
+      מקיים את משוואת לפלאס, $\nabla^2 V = 0$. מה נכון לגבי האזור שבין הלוחות?
+    choices:
+      - text: הפוטנציאל משתנה בין 0 ל-$200\,\text{V}$, והשדה שם שונה מאפס.
+        correct: true
+        feedback: >-
+          נכון. בין הלוחות $V$ עולה קווית מלוח ללוח, ולכן $dV/dx$ קבוע ושונה מאפס, והשדה אחיד. מה שמתאפס הוא רק
+          הנגזרת **השנייה**, ולכן $\nabla^2 V = 0$.
+      - text: השדה שם אפס, כי אין שם מטען.
+        feedback: >-
+          משוואת לפלאס אומרת שסכום הנגזרות **השניות** אפס, לא שהנגזרות הראשונות אפס. השדה קשור לנגזרת הראשונה, והיא
+          כאן קבועה ושונה מאפס.
+        misconception: MC-4-laplace-means-zero
+      - text: הפוטנציאל שם אפס, כי $\nabla^2 V = 0$.
+        feedback: >-
+          גם $V = 100\,\text{V}$ קבוע, וגם $V$ שעולה קווית, מקיימים $\nabla^2 V = 0$. המשוואה לא קובעת את הערך של $V$:
+          את זה קובעים הלוחות שעל השפה.
+        misconception: MC-4-laplace-means-zero
+    reasons:
+      - text: '$\nabla^2 V = 0$ מתאפס עבור $V = V_0x/d$, ואילו השדה הוא $-dV/dx = -V_0/d$.'
+        correct: true
+        feedback: >-
+          זה הנימוק. פונקציה ליניארית מקיימת את משוואת לפלאס בממד אחד, והשיפוע שלה הוא השדה.
+      - text: באזור בלי מטען אין מקור לשדה.
+        feedback: >-
+          המקורות של השדה הם המטענים שעל הלוחות, מחוץ לאזור. חוק גאוס הדיפרנציאלי מתאר את הדיברגנץ של השדה במקום, לא
+          את הגודל שלו.
+        misconception: MC-4-laplace-means-zero
+      - text: הפוטנציאל שווה לממוצע של שני הלוחות בכל נקודה.
+        feedback: 'אם $V$ היה $100\,\text{V}$ בכל מקום, הוא לא היה מגיע ל-0 ול-$200\,\text{V}$ על הלוחות.'
+    hints:
+      - 'פתרו $d^2V/dx^2 = 0$ עם $V(0) = 0$ ו-$V(d) = 200\,\text{V}$. מה הנגזרת הראשונה?'
+
+  - id: Q-4.1-rho-from-v
+    type: numeric
+    objectives: [OBJ-4.1-1]
+    level: mid
+    prompt: >-
+      באזור מסוים בחלל הפוטנציאל הוא $V(x, y, z) = \alpha\left(x^2 + y^2 + z^2\right)$, עם $\alpha = 500\,\text{V/m}^2$.
+      מה צפיפות המטען הנפחית $\rho$ באזור הזה? (השתמשו ב-$\varepsilon_0 = 8.85\cdot10^{-12}\,\text{C}^2/(\text{N}\cdot\text{m}^2)$, ותנו
+      את התשובה עם הסימן שלה.)
+    answer: -2.66e-8
+    unit: C/m³
+    correctFeedback: >-
+      נכון. כל אחת משלוש הנגזרות השניות שווה $2\alpha$, ולכן $\nabla^2 V = 6\alpha = 3000\,\text{V/m}^2$. ממשוואת פואסון
+      $\rho = -\varepsilon_0\nabla^2 V = -6\alpha\varepsilon_0 = -2.66\cdot10^{-8}\,\text{C/m}^3$. הפוטנציאל כאן בשקע (מינימום
+      בראשית), וזה מה שמטען שלילי עושה.
+    wrongFeedback: >-
+      חשבו את $\partial^2 V/\partial x^2$, את $\partial^2 V/\partial y^2$ ואת $\partial^2 V/\partial z^2$, חברו, והציבו
+      ב-$\rho = -\varepsilon_0\nabla^2 V$.
+    commonWrong:
+      - value: 2.66e-8
+        feedback: 'איבדתם את הסימן. $\nabla^2 V = -\rho/\varepsilon_0$, ולכן $\nabla^2 V$ חיובי פירושו $\rho$ שלילי.'
+        misconception: MC-4-poisson-sign
+      - value: -8.85e-9
+        feedback: 'גזרתם רק לפי $x$. הלפלסיאן הוא סכום של **שלוש** נגזרות שניות, כל אחת $2\alpha$: יחד $6\alpha$.'
+      - value: -1.33e-8
+        feedback: 'הנגזרת השנייה של $\alpha x^2$ היא $2\alpha$, לא $\alpha$. יחד שלושת הכיוונים נותנים $6\alpha$, לא $3\alpha$.'
+    hints:
+      - 'הלפלסיאן בקואורדינטות קרטזיות: $\nabla^2 V = \dfrac{\partial^2 V}{\partial x^2} + \dfrac{\partial^2 V}{\partial y^2} + \dfrac{\partial^2 V}{\partial z^2}$.'
+
+  - id: Q-4.1-which-harmonic
+    type: multi
+    objectives: [OBJ-4.1-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      אילו מהפוטנציאלים הבאים יכולים להיות הפוטנציאל באזור **בלי מטען**? ($V_0$ ו-$a$ קבועים חיוביים, ו-$x, y, z$
+      קואורדינטות קרטזיות.) סמנו את כל האפשרויות הנכונות.
+    choices:
+      - text: '$V = V_0\,\dfrac{x^2 - y^2}{a^2}$'
+        correct: true
+        feedback: 'כן. $\partial_x^2 V = 2V_0/a^2$ ו-$\partial_y^2 V = -2V_0/a^2$, והסכום אפס.'
+      - text: '$V = V_0\,\dfrac{x^2 + y^2 - 2z^2}{a^2}$'
+        correct: true
+        feedback: 'כן. $2 + 2 - 4 = 0$ (כפול $V_0/a^2$). ההתעקמות כלפי מעלה בשני כיוונים מאוזנת בהתעקמות כלפי מטה בשלישי.'
+      - text: '$V = V_0\,e^{-x/a}\cos(y/a)$'
+        correct: true
+        feedback: 'כן. $\partial_x^2 V = V/a^2$ ו-$\partial_y^2 V = -V/a^2$, והסכום אפס.'
+      - text: '$V = V_0\,\dfrac{x^2 + y^2}{a^2}$'
+        feedback: >-
+          לא. $\nabla^2 V = 4V_0/a^2 \neq 0$: הפוטנציאל מתעקם כלפי מעלה בשני כיוונים ולא מתעקם בשלישי, ולכן יש באזור
+          מטען, $\rho = -4\varepsilon_0V_0/a^2$.
+      - text: '$V = V_0$, פוטנציאל קבוע שונה מאפס'
+        correct: true
+        feedback: 'כן. כל הנגזרות אפס. משוואת לפלאס לא דורשת ש-$V$ יהיה אפס, רק שסכום הנגזרות השניות יתאפס.'
+    hints:
+      - 'חשבו לכל פונקציה את $\partial_x^2 V + \partial_y^2 V + \partial_z^2 V$.'
+
+  - id: Q-4.1-screened
+    type: numeric
+    objectives: [OBJ-4.1-1]
+    level: bagrut
+    prompt: >-
+      בפלזמה, הפוטנציאל סביב מטען נקודתי $q$ שבראשית הוא פוטנציאל דבאי
+      $$V(r) = \frac{kq}{r}\,e^{-r/a},$$
+      כאשר $a$ אורך דבאי. את הפוטנציאל הזה יוצרים יחד המטען $q$ וענן מטען שהפלזמה בונה סביבו. חשבו את צפיפות המטען $\rho$ של
+      הענן במרחק $r = a$, עבור $q = 2.0\,\text{nC}$ ו-$a = 0.10\,\text{m}$, עם הסימן שלה. בקואורדינטות כדוריות, לפוטנציאל
+      שתלוי רק ב-$r$:
+      $$\nabla^2 V = \frac{1}{r^2}\frac{d}{dr}\left(r^2\frac{dV}{dr}\right)$$
+    answer: -5.85e-8
+    unit: C/m³
+    correctFeedback: >-
+      נכון. $r^2\,\dfrac{dV}{dr} = -kq\left(1 + \dfrac{r}{a}\right)e^{-r/a}$, וגזירה נוספת נותנת
+      $\dfrac{d}{dr}\left(r^2\dfrac{dV}{dr}\right) = \dfrac{kq\,r}{a^2}e^{-r/a}$. לכן $\nabla^2 V = \dfrac{kq}{a^2r}e^{-r/a}$, ומשוואת פואסון נותנת
+      $$\rho = -\varepsilon_0\nabla^2 V = -\frac{q}{4\pi a^2 r}\,e^{-r/a}$$
+      ב-$r = a$: $\rho = -\dfrac{q\,e^{-1}}{4\pi a^3} = -5.85\cdot10^{-8}\,\text{C/m}^3$. הענן מנוגד בסימן ל-$q$.
+      **בדיקת גבולות:** כש-$a \to \infty$ הענן נעלם, $\rho \to 0$ מחוץ לראשית, ונשאר הפוטנציאל של מטען נקודתי
+      $kq/r$. ואינטגרל של $\rho$ על כל המרחב נותן בדיוק $-q$: הענן מנטרל את המטען, ולכן הפוטנציאל דועך מהר יותר
+      מ-$1/r$.
+    wrongFeedback: >-
+      גזרו את $V$ פעם אחת, כפלו ב-$r^2$, גזרו שוב וחלקו ב-$r^2$. אחר כך $\rho = -\varepsilon_0\nabla^2 V$, ושימו לב
+      ש-$k\varepsilon_0 = 1/(4\pi)$.
+    commonWrong:
+      - value: 5.85e-8
+        feedback: 'איבדתם את הסימן של משוואת פואסון. הענן סביב מטען חיובי שלילי: הוא זה שמנטרל אותו.'
+        misconception: MC-4-poisson-sign
+      - value: -2.93e-7
+        feedback: >-
+          חישבתם רק $d^2V/dr^2$, כאילו $r$ היה ציר קרטזי. בסימטריה כדורית הלפלסיאן כולל גם את האיבר
+          $\dfrac{2}{r}\dfrac{dV}{dr}$, והוא מקטין את התוצאה פי 5 כאן.
+      - value: -1.59e-7
+        feedback: 'שכחתם את הגורם $e^{-r/a}$, שב-$r = a$ שווה $e^{-1} \approx 0.368$.'
+    hints:
+      - 'נוח לגזור את $r^2\,dV/dr$ כמכפלה: $r^2\dfrac{dV}{dr} = -kq\left(1 + r/a\right)e^{-r/a}$.'
+      - '$k\varepsilon_0 = \dfrac{1}{4\pi}$, ולכן $\varepsilon_0 kq = q/(4\pi)$.'
+
+  # ---------------------------------------------------------------- OBJ-4.1-2 solving with symmetry and boundary conditions
+  - id: Q-4.1-plates-linear
+    type: numeric
+    objectives: [OBJ-4.1-2]
+    level: basic
+    prompt: >-
+      שני לוחות מקבילים גדולים נמצאים ב-$x = 0$ וב-$x = d = 4.0\,\text{mm}$. הלוח ב-$x = 0$ בפוטנציאל $0$, והלוח ב-$x = d$
+      בפוטנציאל $V_0 = 12\,\text{V}$. בין הלוחות אין מטען. מה הפוטנציאל ב-$x = 1.0\,\text{mm}$?
+    answer: 3.0
+    unit: V
+    correctFeedback: >-
+      נכון. בממד אחד משוואת לפלאס היא $d^2V/dx^2 = 0$, והפתרון הכללי $V = Ax + B$. התנאים $V(0) = 0$ ו-$V(d) = V_0$ נותנים
+      $V = V_0x/d = 12\cdot\dfrac{1.0}{4.0} = 3.00\,\text{V}$.
+    wrongFeedback: 'פתרו $V'''' = 0$: הפתרון ליניארי, $V = Ax + B$. קבעו את $A$ ואת $B$ משני הלוחות.'
+    commonWrong:
+      - value: 9.0
+        feedback: 'זה $V_0(d - x)/d$: מדדתם את $x$ מהלוח שב-$12\,\text{V}$. ב-$x = 0$ הפוטנציאל אפס, ומשם הוא עולה.'
+      - value: 0.75
+        feedback: >-
+          הנחתם $V \propto x^2$. פונקציה כזו מקיימת $V'''' \neq 0$, כלומר יש באזור מטען. בלי מטען $V$ ליניארי.
+    hints:
+      - 'מה הפתרון הכללי של $d^2V/dx^2 = 0$?'
+
+  - id: Q-4.1-cavity-constant
+    type: mc
+    objectives: [OBJ-4.1-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      הפתרון הכללי של משוואת לפלאס לפוטנציאל שתלוי רק במרחק $r$ ממרכז הוא $V(r) = A + \dfrac{B}{r}$. קליפה כדורית דקה ברדיוס
+      $R$ טעונה באחידות, ובתוכה, כולל במרכז, אין מטען. מה הפוטנציאל בתוך הקליפה?
+    choices:
+      - text: 'קבוע: $B = 0$, כי הפוטנציאל צריך להיות סופי במרכז, שבו אין מטען.'
+        correct: true
+        feedback: >-
+          נכון. האיבר $B/r$ מתבדר ב-$r = 0$, וזה הפוטנציאל של מטען נקודתי במרכז. אין שם מטען, ולכן $B = 0$ ו-$V = A$:
+          קבוע, והשדה בתוך הקליפה אפס. את $A$ קובעת הרציפות של $V$ על הקליפה.
+      - text: 'אפס: בתוך הקליפה אין מטען, ולכן $V = 0$.'
+        feedback: >-
+          אין מטען בפנים, אבל המטען על הקליפה קובע את $V$ גם בפנים: $V = kQ/R$, ולא אפס. מה שמתאפס בפנים הוא השדה, לא
+          הפוטנציאל.
+        misconception: MC-4-laplace-means-zero
+      - text: '$V = B/r$, כמו מחוץ לקליפה.'
+        feedback: >-
+          $B/r$ הוא הפוטנציאל של מטען שיושב במרכז. בפנים אין מטען כזה, ופוטנציאל שמתבדר ב-$r = 0$ לא מתאים לאזור
+          ריק.
+      - text: 'יורד ליניארית מהקליפה אל המרכז, כמו בין לוחות.'
+        feedback: >-
+          הפתרון הליניארי $V = Ax + B$ שייך לבעיה בממד אחד, בקואורדינטה קרטזית. בסימטריה כדורית הפתרון הוא $A + B/r$, ופונקציה
+          ליניארית ב-$r$ לא מקיימת בה את משוואת לפלאס.
+        misconception: MC-4-laplace-always-linear
+    hints:
+      - 'מה עושה האיבר $B/r$ כש-$r \to 0$? איזה מקור יוצר אותו?'
+
+  - id: Q-4.1-slab
+    type: numeric
+    objectives: [OBJ-4.1-2]
+    level: mid
+    prompt: >-
+      לוח עבה ואינסופי, $-a \le x \le a$, טעון באחידות בצפיפות $\rho = 2.0\,\mu\text{C/m}^3$, עם $a = 1.0\,\text{cm}$. הפוטנציאל
+      תלוי רק ב-$x$ וסימטרי סביב $x = 0$. פתרו את משוואת פואסון בתוך הלוח, ומצאו את הפרש הפוטנציאל $V(0) - V(a)$ בין מרכז
+      הלוח לפני השטח שלו. (השתמשו ב-$\varepsilon_0 = 8.85\cdot10^{-12}\,\text{C}^2/(\text{N}\cdot\text{m}^2)$.)
+    answer: 11.3
+    unit: V
+    correctFeedback: >-
+      נכון. $\dfrac{d^2V}{dx^2} = -\dfrac{\rho}{\varepsilon_0}$, ולכן $V = -\dfrac{\rho x^2}{2\varepsilon_0} + Cx + D$. מהסימטריה $V'(0) = 0$,
+      כלומר $C = 0$ (השדה במרכז אפס). לכן
+      $V(0) - V(a) = \dfrac{\rho a^2}{2\varepsilon_0} = \dfrac{2.0\cdot10^{-6}\cdot(0.010)^2}{2\cdot8.85\cdot10^{-12}} = 11.3\,\text{V}$.
+    wrongFeedback: >-
+      בצעו אינטגרציה של $V'' = -\rho/\varepsilon_0$ פעמיים. את קבוע האינטגרציה הראשון קובעת הסימטריה: השדה במרכז אפס.
+    commonWrong:
+      - value: 22.6
+        feedback: 'שכחתם את ה-½: אינטגרל של $x$ הוא $x^2/2$.'
+      - value: 3.77
+        feedback: >-
+          חילקתם ב-6, כמו בתוך כדור טעון. לכדור יש שלושה כיוונים שהפוטנציאל מתעקם בהם, וללוח רק אחד:
+          $\rho a^2/(2\varepsilon_0)$.
+      - value: 2260
+        feedback: 'זה $\rho a/\varepsilon_0$, גודל השדה על פני הלוח ביחידות $\text{V/m}$. הפרש הפוטנציאל הוא האינטגרל של השדה מ-0 עד $a$.'
+    hints:
+      - 'בממד אחד $\nabla^2 V = d^2V/dx^2$. מה ערך השדה, $-dV/dx$, במרכז הסימטרי?'
+
+  - id: Q-4.1-coax
+    type: numeric
+    objectives: [OBJ-4.1-2]
+    level: bagrut
+    prompt: >-
+      שני גלילים מוליכים ארוכים וקו־ציריים: הפנימי ברדיוס $a = 1.0\,\text{mm}$ בפוטנציאל $V_0 = 100\,\text{V}$, והחיצוני
+      ברדיוס $b = 5.0\,\text{mm}$ בפוטנציאל $0$. ביניהם אין מטען. בקואורדינטות גליליות, לפוטנציאל שתלוי רק במרחק $s$
+      מהציר, $\nabla^2 V = \dfrac{1}{s}\dfrac{d}{ds}\left(s\dfrac{dV}{ds}\right)$. מה הפוטנציאל ב-$s = 2.0\,\text{mm}$?
+    answer: 56.9
+    unit: V
+    correctFeedback: >-
+      נכון. $s\,dV/ds$ קבוע, ולכן $V = A\ln s + B$. התנאים על שני הגלילים נותנים
+      $$V(s) = V_0\,\frac{\ln(b/s)}{\ln(b/a)} = 100\cdot\frac{\ln 2.5}{\ln 5} = 56.9\,\text{V}$$
+      יותר ממחצית ה-$100\,\text{V}$ כבר ב-$2\,\text{mm}$: רוב הירידה של הפוטנציאל קורית ליד הגליל הפנימי, שם השדה
+      $E = V_0/(s\ln(b/a))$ חזק. **בדיקת גבולות:** כשהמרווח צר, $b = a + d$ עם $d \ll a$, $\ln(b/s) \approx (b - s)/a$,
+      והפתרון הופך לליניארי, כמו בין לוחות.
+    wrongFeedback: 'מ-$\dfrac{d}{ds}\left(s\dfrac{dV}{ds}\right) = 0$ מקבלים $V = A\ln s + B$. קבעו את $A$ ואת $B$ משני הגלילים.'
+    commonWrong:
+      - value: 75
+        feedback: >-
+          זו אינטרפולציה ליניארית, הפתרון של לוחות מקבילים. בגליל השדה גדל לכיוון הציר, ולכן הפוטנציאל לוגריתמי, לא
+          ליניארי.
+        misconception: MC-4-laplace-always-linear
+      - value: 37.5
+        feedback: 'השתמשתם בצורה $A + B/s$, שהיא פתרון של סימטריה **כדורית**. בסימטריה גלילית הפתרון $A\ln s + B$.'
+      - value: 43.1
+        feedback: >-
+          זה $V_0\ln(s/a)/\ln(b/a)$: הפתרון שבו הגליל **החיצוני** ב-$V_0$ והפנימי בפוטנציאל 0. בדקו את התנאי ב-$s = a$: שם
+          צריך לצאת $V_0$.
+    hints:
+      - 'אם $\dfrac{d}{ds}\left(s\,V''\right) = 0$, אז $s\,V''$ קבוע. מה האינטגרל של $1/s$?'
+
+  - id: Q-4.1-ball
+    type: numeric
+    objectives: [OBJ-4.1-2]
+    level: bagrut
+    prompt: >-
+      כדור ברדיוס $R = 0.10\,\text{m}$ טעון באחידות בצפיפות $\rho = 1.0\,\mu\text{C/m}^3$. פתרו את משוואת פואסון בתוך
+      הכדור ואת משוואת לפלאס מחוצה לו, עם נקודת ייחוס באינסוף ($V(\infty) = 0$), ומצאו את הפוטנציאל במרכז הכדור.
+      (השתמשו ב-$\varepsilon_0 = 8.85\cdot10^{-12}\,\text{C}^2/(\text{N}\cdot\text{m}^2)$.)
+    answer: 565
+    unit: V
+    correctFeedback: >-
+      נכון. בפנים $\dfrac{1}{r^2}\dfrac{d}{dr}\left(r^2V'\right) = -\dfrac{\rho}{\varepsilon_0}$ נותן $V = -\dfrac{\rho r^2}{6\varepsilon_0} + \dfrac{C}{r} + D$,
+      ו-$C = 0$ כי במרכז אין מטען נקודתי. בחוץ $V = kQ/r$ (כדי ש-$V(\infty) = 0$), עם $Q = \tfrac43\pi R^3\rho$. רציפות
+      של $V$ ב-$R$ נותנת $D = \dfrac{\rho R^2}{2\varepsilon_0}$, ולכן
+      $$V(0) = \frac{\rho R^2}{2\varepsilon_0} = \frac{1.0\cdot10^{-6}\cdot0.010}{2\cdot8.85\cdot10^{-12}} = 565\,\text{V}$$
+      **בדיקת גבולות:** $V(0) = \tfrac32\,kQ/R$, ובשפה $V(R) = kQ/R = 377\,\text{V}$, הפוטנציאל של מטען נקודתי $Q$, כמו
+      שצריך מחוץ לכל התפלגות כדורית.
+    wrongFeedback: >-
+      יש שני אזורים. פתרו בכל אחד, השתמשו בסופיות במרכז ובתנאי $V(\infty) = 0$, וחברו את הפתרונות ברציפות של $V$
+      ושל $dV/dr$ ב-$r = R$.
+    commonWrong:
+      - value: 377
+        feedback: 'זה הפוטנציאל על פני הכדור, $kQ/R$. בתוך הכדור הפוטנציאל ממשיך לעלות עד המרכז.'
+      - value: 188
+        feedback: >-
+          זה $\rho R^2/(6\varepsilon_0)$, ההפרש $V(0) - V(R)$ בלבד: הנחתם שהשפה של הכדור בפוטנציאל אפס. נקודת הייחוס
+          באינסוף, ושם $V$ מתאפס.
+      - value: 1130
+        feedback: 'זה $\rho R^2/\varepsilon_0$. בדקו את הגורם: האינטגרל של $\nabla^2 V = -\rho/\varepsilon_0$ בכדור נותן $r^2/6$, ולא $r^2$.'
+    hints:
+      - 'בתוך הכדור נסו $V = -\dfrac{\rho r^2}{6\varepsilon_0} + D$. בדקו שהוא מקיים את משוואת פואסון.'
+      - 'מחוץ לכדור $V = kQ/r$. מה $D$ אם $V$ רציף ב-$r = R$?'

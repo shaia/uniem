@@ -1,0 +1,40 @@
+# Terms first defined in lesson 1.1. One spelling per concept, course-wide; `reject` lists spellings
+# that must not appear in course text (lint-content enforces it).
+
+- id: coulombs-law
+  term: חוק קולון
+  en: Coulomb's law
+  symbol: '\vec F_{12} = k\dfrac{q_1q_2}{r^2}\hat r_{12}'
+  definition: הכוח שמטען נקודתי q₁ מפעיל על מטען נקודתי q₂ במרחק r ממנו. גודלו k|q₁q₂|/r², והוא פועל לאורך הקו שמחבר ביניהם, דחייה בין מטענים בסימנים שווים ומשיכה בין מטענים בסימנים הפוכים. r̂₁₂ הוא וקטור היחידה מ־q₁ אל q₂.
+  lesson: '1.1'
+
+- id: coulomb-constant
+  term: קבוע קולון
+  en: Coulomb constant
+  symbol: 'k = \dfrac{1}{4\pi\varepsilon_0}'
+  unit: N·m²/C²
+  definition: הקבוע שבחוק קולון ביחידות SI, k = 8.99·10⁹ N·m²/C². הוא אינו קבוע נפרד מ־ε₀ אלא אותו קבוע בכתיבה אחרת, k = 1/(4πε₀).
+  lesson: '1.1'
+
+- id: vacuum-permittivity
+  term: המקדם החשמלי של הריק
+  en: vacuum permittivity
+  symbol: '\varepsilon_0'
+  unit: C²/(N·m²)
+  definition: הקבוע ε₀ = 8.85·10⁻¹² C²/(N·m²), שמופיע במשוואות השדה החשמלי ביחידות SI, כמו חוק גאוס. קבוע קולון נגזר ממנו, k = 1/(4πε₀). ה־4π נכתב בחוק קולון כדי שמשוואות השדה ייכתבו בלעדיו.
+  reject: [פרמיטיביות הריק]
+  lesson: '1.1'
+
+- id: point-charge
+  term: מטען נקודתי
+  en: point charge
+  symbol: 'q'
+  unit: C
+  definition: גוף טעון שממדיו קטנים מאוד לעומת המרחקים שבבעיה, כך שאפשר לתאר אותו כמטען שמרוכז בנקודה אחת. גוף טעון כדורי ואחיד מתנהג מבחוץ בדיוק כמו מטען נקודתי במרכזו.
+  lesson: '1.1'
+
+- id: c1-gaussian-units
+  term: יחידות גאוס
+  en: Gaussian units
+  definition: מערכת יחידות שבה הקבוע בחוק קולון הוא 1, F = q₁q₂/r², ויחידת המטען (esu) מוגדרת בהתאם, 1 C ≈ 3.0·10⁹ esu. הספר של פרסל (מהדורה 2) כתוב בה. הקורס כותב כל נוסחה ביחידות SI בלבד.
+  lesson: '1.1'

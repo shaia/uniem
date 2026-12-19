@@ -1,0 +1,16 @@
+# Terms first defined in lesson 5.3. One spelling per concept, course-wide; `reject` lists spellings that
+# must not appear in course text (lint-content enforces it).
+
+- id: image-charge
+  term: מטען תמונה
+  en: image charge
+  definition: מטען דמיוני, מחוץ לאזור שבו פותרים, שנבחר כך שיחד עם המטענים האמיתיים הוא נותן את תנאי השפה על המוליך. מול מישור מוליך מוארק, מטען התמונה של q בגובה d הוא −q בעומק d.
+  reject: [מטען דמות]
+  lesson: '5.3'
+
+- id: method-of-images
+  term: שיטת התמונות
+  en: method of images
+  definition: דרך לפתור בעיה של מטענים ליד מוליכים, שבה מחליפים את המוליך במטעני תמונה מחוץ לאזור הפתרון. אם הפוטנציאל של המטענים האמיתיים ומטעני התמונה מקיים את תנאי השפה, הוא הפתרון באזור, לפי משפט היחידות.
+  reject: [שיטת הדמויות]
+  lesson: '5.3'

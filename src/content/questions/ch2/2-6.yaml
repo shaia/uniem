@@ -1,0 +1,263 @@
+# Lesson 2.6 question bank: the comprehension ladder of "חוק גאוס הדיפרנציאלי".
+# Model: src/content/questions/ch2/2-2.yaml. Every objective has ≥ 3 questions, one of them qualitative, and the
+# lesson climbs basic → mid → bagrut (exam level).
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed with src/physics/constants.ts by .scratch/ch2/numbers.ts, divergence3 (vectorcalc.ts) as a check:
+#   rho-linear: E = α(x, y, z), α = 2.0e3 N/(C·m): ρ = 3ε0α = 5.31e-8 C/m³ (ε0α = 1.77e-8, 2ε0α = 3.54e-8,
+#     3α/ε0 = 6.78e14);
+#   slab: E = E0 x/d inside, E0 = 6.0e4 N/C, d = 0.020 m: ρ = ε0E0/d = 2.66e-5 C/m³ (ε0E0 = 5.31e-7,
+#     ε0E0/(2d) = 1.33e-5);
+#   rho-spherical: E = κr² r̂, κ = 4.0e6 N/(C·m²), r = 0.050 m: ρ = 4ε0κr = 7.08e-6 C/m³ (ε0 · divergence3 of
+#     the Cartesian field at r = 0.05: 7.08e-6; ε0 dE/dr = 3.54e-6, 3ε0κr = 5.31e-6, ε0E/r = 1.77e-6).
+
+chapter: 2
+questions:
+  # ---------------------------------------------------------------- OBJ-2.6-1 derive ∇·E = ρ/ε₀ and find ρ from E
+  - id: Q-2.6-empty-region
+    type: mc
+    objectives: [OBJ-2.6-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      באזור מסוים אין מטען, $\rho = 0$, אבל יש בו שדה חשמלי לא אחיד, למשל ליד מטען נקודתי שנמצא מחוץ לאזור. מה
+      $\nabla\cdot\vec E$ באזור הזה?
+    choices:
+      - text: אפס, בכל נקודה של האזור.
+        correct: true
+        feedback: >-
+          נכון. חוק גאוס הדיפרנציאלי, $\nabla\cdot\vec E = \rho/\varepsilon_0$, הוא קשר **מקומי**: הדיברגנץ בנקודה
+          נקבע רק על ידי צפיפות המטען באותה נקודה. מטענים במקומות אחרים קובעים את השדה, לא את הדיברגנץ שלו כאן.
+      - text: שונה מאפס, כי יש בו שדה.
+        feedback: >-
+          הדיברגנץ לא מודד אם יש שדה, אלא אם קווי שדה מתחילים או נגמרים בנקודה. בלי מטען, כל קו שנכנס לנפח קטן
+          יוצא ממנו.
+        misconception: MC-2-zero-divergence-zero-field
+      - text: חיובי, כי קווי השדה מתרחקים זה מזה ככל שמתרחקים מהמטען.
+        feedback: >-
+          הקווים מתרחקים, אבל אף קו לא מתחיל באזור. השדה נחלש בדיוק בקצב שבו השטח גדל, והשטף שיוצא מכל נפח קטן שווה
+          לשטף שנכנס.
+        misconception: MC-2-spreading-means-divergence
+      - text: אי אפשר לדעת בלי לדעת את השדה בדיוק.
+        feedback: 'אין צורך: $\nabla\cdot\vec E = \rho/\varepsilon_0$, ו-$\rho = 0$ נתון.'
+    hints:
+      - 'כתבו את חוק גאוס הדיפרנציאלי. מה נמצא באגף ימין?'
+
+  - id: Q-2.6-rho-linear
+    type: numeric
+    objectives: [OBJ-2.6-1]
+    level: basic
+    prompt: >-
+      באזור מסוים השדה החשמלי הוא $\vec E = \alpha\left(x,\; y,\; z\right)$, עם $\alpha = 2.0\cdot10^3\,\text{N/(C}\cdot\text{m)}$.
+      מה צפיפות המטען הנפחית $\rho$ באזור? ($\varepsilon_0 = 8.85\cdot10^{-12}\,\text{C}^2/(\text{N}\cdot\text{m}^2)$)
+    answer: 5.31e-8
+    unit: C/m³
+    correctFeedback: >-
+      נכון. $\nabla\cdot\vec E = \alpha + \alpha + \alpha = 3\alpha$, ולכן $\rho = \varepsilon_0\nabla\cdot\vec E = 3\varepsilon_0\alpha = 3\cdot8.85\cdot10^{-12}\cdot2.0\cdot10^3 = 5.31\cdot10^{-8}\,\text{C/m}^3$,
+      אחידה. זה השדה בתוך כדור טעון אחיד, $E = \rho r/(3\varepsilon_0)$, כמו בשיעור 2.3.
+    wrongFeedback: 'חשבו את $\nabla\cdot\vec E$ (שלושה רכיבים), ואז $\rho = \varepsilon_0\,\nabla\cdot\vec E$.'
+    commonWrong:
+      - value: 1.77e-8
+        feedback: 'זה $\varepsilon_0\alpha$, מרכיב אחד בלבד. לשדה שלושה רכיבים, וכל אחד תורם $\alpha$ לדיברגנץ.'
+      - value: 3.54e-8
+        feedback: 'זה $2\varepsilon_0\alpha$: שכחתם את הרכיב $z$. גם $\partial(\alpha z)/\partial z = \alpha$.'
+      - value: 6.78e14
+        feedback: 'חילקתם ב-$\varepsilon_0$ במקום לכפול: $\nabla\cdot\vec E = \rho/\varepsilon_0$, ולכן $\rho = \varepsilon_0\,\nabla\cdot\vec E$.'
+    hints:
+      - '$\rho = \varepsilon_0\,\nabla\cdot\vec E$.'
+
+  - id: Q-2.6-derive-step
+    type: twotier
+    objectives: [OBJ-2.6-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מחוק גאוס האינטגרלי ומשפט הדיברגנץ מקבלים, לכל נפח $V$:
+      $$\int_V \nabla\cdot\vec E\,dV = \int_V \frac{\rho}{\varepsilon_0}\,dV$$
+      מה אפשר להסיק מכאן?
+    choices:
+      - text: '$\nabla\cdot\vec E = \rho/\varepsilon_0$ בכל נקודה (שבה השדה גזיר).'
+        correct: true
+        feedback: נכון. זה חוק גאוס הדיפרנציאלי. בחרו את הנימוק.
+      - text: 'רק שהממוצע של $\nabla\cdot\vec E$ על הנפח שווה לממוצע של $\rho/\varepsilon_0$.'
+        feedback: 'על נפח **אחד** זה כל מה שאפשר להסיק. אבל השוויון נכון לכל נפח, גם לנפחים קטנים כרצוננו, ולכן הוא נכון נקודה נקודה.'
+      - text: '$\nabla\cdot\vec E = \rho/\varepsilon_0$ רק בנקודות שבהן יש מטען.'
+        feedback: 'גם בנקודות בלי מטען השוויון מתקיים: שני האגפים אפס.'
+      - text: '$\nabla\cdot\vec E = \rho/\varepsilon_0$ רק כשהנפח כדורי.'
+        feedback: 'משפט הדיברגנץ וחוק גאוס נכונים לכל צורה של נפח, ולכן גם המסקנה.'
+    reasons:
+      - text: >-
+          אילו בנקודה כלשהי $\nabla\cdot\vec E - \rho/\varepsilon_0$ היה חיובי, היה כדור קטן סביבה שבו ההפרש חיובי
+          בכל מקום, והאינטגרל של ההפרש על הכדור הזה היה חיובי, בסתירה לשוויון.
+        correct: true
+        feedback: >-
+          זה הנימוק: "לכל נפח" הוא מה שמאפשר לעבור מאינטגרלים לנקודה. אותו צעד יחזור בכל משוואות מקסוול
+          הדיפרנציאליות.
+      - text: שני אינטגרלים על אותו נפח שווים רק אם הפונקציות שבתוכם שוות.
+        feedback: >-
+          לא נכון: $\int_{-1}^{1}x\,dx = \int_{-1}^{1}0\,dx$, והפונקציות שונות. רק שוויון על **כל** נפח מבטיח שוויון של
+          הפונקציות.
+      - text: משפט הדיברגנץ עצמו הוא שוויון בין שתי פונקציות בכל נקודה.
+        feedback: 'משפט הדיברגנץ הוא שוויון בין שני **אינטגרלים**, משטחי ונפחי. המעבר לנקודה הוא צעד נוסף.'
+    hints:
+      - 'נסו נפח זעיר סביב נקודה אחת. מה נשאר משני האינטגרלים?'
+
+  - id: Q-2.6-slab
+    type: numeric
+    objectives: [OBJ-2.6-1]
+    level: mid
+    prompt: >-
+      השדה החשמלי של לוח עבה ואינסופי, $|x| \le d$, הוא $\vec E = E_0\,\dfrac{x}{d}\,\hat x$ בתוך הלוח, ו-$\vec E = \pm E_0\,\hat x$
+      מחוצה לו (פלוס מימין, מינוס משמאל), עם $E_0 = 6.0\cdot10^4\,\text{N/C}$ ו-$d = 2.0\,\text{cm}$. מה צפיפות המטען
+      הנפחית בתוך הלוח?
+    answer: 2.66e-5
+    unit: C/m³
+    correctFeedback: >-
+      נכון. בתוך הלוח $\nabla\cdot\vec E = \dfrac{d}{dx}\left(E_0\dfrac{x}{d}\right) = \dfrac{E_0}{d}$, ולכן
+      $\rho = \dfrac{\varepsilon_0E_0}{d} = \dfrac{8.85\cdot10^{-12}\cdot6.0\cdot10^4}{0.020} = 2.66\cdot10^{-5}\,\text{C/m}^3$.
+      מחוץ ללוח השדה קבוע, ולכן $\rho = 0$ שם, אף שהשדה לא אפס. **בדיקת גבולות:** המטען ליחידת שטח של הלוח הוא
+      $\rho\cdot2d = 2\varepsilon_0E_0$, וכש-$d \to 0$ הלוח הופך למשטח טעון בצפיפות $\sigma = 2\varepsilon_0E_0$, שהשדה
+      שלו $\sigma/(2\varepsilon_0) = E_0$: בדיוק השדה שבחוץ.
+    wrongFeedback: 'השדה תלוי רק ב-$x$ ויש לו רק רכיב $x$. גזרו את $E_x$ לפי $x$, וכפלו ב-$\varepsilon_0$.'
+    commonWrong:
+      - value: 5.31e-7
+        feedback: 'זה $\varepsilon_0E_0$. הצפיפות נקבעת על ידי **הנגזרת** של השדה, $E_0/d$, לא על ידי השדה עצמו.'
+        misconception: MC-2-zero-divergence-zero-field
+      - value: 1.33e-5
+        feedback: 'חילקתם בעובי הלוח, $2d$. הנגזרת של $E_0x/d$ לפי $x$ היא $E_0/d$.'
+    hints:
+      - '$\rho = \varepsilon_0\,\partial E_x/\partial x$, כשזה הרכיב היחיד.'
+
+  - id: Q-2.6-rho-spherical
+    type: numeric
+    objectives: [OBJ-2.6-1]
+    level: bagrut
+    prompt: >-
+      בתוך כדור טעון השדה החשמלי רדיאלי, $\vec E = \kappa r^2\,\hat r$, עם $\kappa = 4.0\cdot10^6\,\text{N/(C}\cdot\text{m}^2)$.
+      הדיברגנץ של שדה רדיאלי $E_r(r)\,\hat r$ בקואורדינטות כדוריות הוא
+      $$\nabla\cdot\vec E = \frac{1}{r^2}\frac{d}{dr}\left(r^2E_r\right)$$
+      מה צפיפות המטען הנפחית במרחק $r = 5.0\,\text{cm}$ מהמרכז?
+    answer: 7.08e-6
+    unit: C/m³
+    correctFeedback: >-
+      נכון. $\nabla\cdot\vec E = \dfrac{1}{r^2}\dfrac{d}{dr}\left(\kappa r^4\right) = 4\kappa r$, ולכן
+      $\rho = 4\varepsilon_0\kappa r = 4\cdot8.85\cdot10^{-12}\cdot4.0\cdot10^6\cdot0.050 = 7.08\cdot10^{-6}\,\text{C/m}^3$.
+      **בדיקה בדרך השנייה:** עם $\rho = 4\varepsilon_0\kappa r$, המטען הכלוא בכדור ברדיוס $r$ הוא
+      $\int_0^r 4\varepsilon_0\kappa r'\cdot4\pi r'^2\,dr' = 4\pi\varepsilon_0\kappa r^4$, וחוק גאוס האינטגרלי נותן
+      $E = \dfrac{Q_{\text{enc}}}{4\pi\varepsilon_0r^2} = \kappa r^2$. **בדיקת גבולות:** $\rho \propto r$ מתאפסת במרכז,
+      ולכן השדה שם עולה לאט, כמו $r^2$, ולא כמו $r$ בכדור אחיד.
+    wrongFeedback: 'הציבו $E_r = \kappa r^2$ בנוסחה: קודם כפלו ב-$r^2$, אחר כך גזרו, ובסוף חלקו ב-$r^2$.'
+    commonWrong:
+      - value: 3.54e-6
+        feedback: >-
+          זה $\varepsilon_0\,dE_r/dr = 2\varepsilon_0\kappa r$. בשדה רדיאלי הדיברגנץ אינו $dE_r/dr$: חסר האיבר
+          $2E_r/r$, שבא מכך ששטח הקליפה גדל עם $r$.
+        misconception: MC-2-spherical-divergence-naive
+      - value: 5.31e-6
+        feedback: >-
+          זה $3\varepsilon_0\kappa r$: כתבתם $\vec E = \kappa r\,(x, y, z)$ וגזרתם כל רכיב כאילו $r$ קבוע. אבל $r$ תלוי
+          ב-$x$, $y$ ו-$z$, וזה מוסיף עוד $\kappa r$.
+      - value: 1.77e-6
+        feedback: 'זה $\varepsilon_0E_r/r$. השתמשו בנוסחה במלואה: $\dfrac{1}{r^2}\dfrac{d}{dr}\left(r^2\cdot\kappa r^2\right)$.'
+    hints:
+      - '$r^2E_r = \kappa r^4$. מה הנגזרת שלו לפי $r$?'
+
+  # ---------------------------------------------------------------- OBJ-2.6-2 the point charge: zero divergence except at the charge
+  - id: Q-2.6-point-div
+    type: mc
+    objectives: [OBJ-2.6-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      השדה של מטען נקודתי $q$ בראשית הוא $\vec E = \dfrac{kq}{r^2}\,\hat r$. מה $\nabla\cdot\vec E$ בנקודה כלשהי שאינה
+      הראשית? (הדיברגנץ של שדה רדיאלי הוא $\dfrac{1}{r^2}\dfrac{d}{dr}\left(r^2E_r\right)$.)
+    choices:
+      - text: אפס.
+        correct: true
+        feedback: >-
+          נכון. $r^2E_r = kq$ קבוע, והנגזרת שלו אפס. במילים: השטף דרך כל קליפה סביב המטען זהה, $q/\varepsilon_0$,
+          ולכן בין שתי קליפות לא מתחיל ולא נגמר שום קו. אין שם מטען, כמו שחוק גאוס הדיפרנציאלי דורש.
+      - text: חיובי, כי קווי השדה מתפזרים כשמתרחקים מהמטען.
+        feedback: >-
+          הקווים אכן מתרחקים זה מזה, אבל השדה נחלש בדיוק בקצב שבו השטח גדל. מנפח קטן שלא מכיל את המטען יוצא בדיוק מה
+          שנכנס אליו.
+        misconception: MC-2-spreading-means-divergence
+      - text: '$dE_r/dr = -2kq/r^3$, הנגזרת של השדה לפי $r$.'
+        feedback: >-
+          זו $dE_r/dr$, ולא הדיברגנץ. בשדה רדיאלי יש עוד איבר, $2E_r/r = 2kq/r^3$, שמבטל אותה בדיוק.
+        misconception: MC-2-spherical-divergence-naive
+      - text: 'אינסופי בכל מקום, כי השדה של מטען נקודתי סינגולרי.'
+        feedback: 'השדה סינגולרי רק בראשית. בכל נקודה אחרת הוא חלק וגזיר, והדיברגנץ שלו שם אפס.'
+    hints:
+      - 'מה $r^2E_r$ בשדה הזה?'
+
+  - id: Q-2.6-paradox
+    type: twotier
+    objectives: [OBJ-2.6-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      הדיברגנץ של השדה של מטען נקודתי $q$ אפס בכל נקודה מלבד המטען עצמו. מצד שני, השטף דרך כדור סביב המטען הוא
+      $q/\varepsilon_0 \ne 0$. האם זו סתירה למשפט הדיברגנץ?
+    choices:
+      - text: 'לא. כל הדיברגנץ מרוכז בנקודה שבה נמצא המטען, והאינטגרל שלו על כל נפח שמכיל אותה הוא $q/\varepsilon_0$.'
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: 'כן. משפט הדיברגנץ לא חל על מטענים נקודתיים, וזה חריג ידוע.'
+        feedback: >-
+          המשפט חל, כשמתייחסים נכון לנקודה הסינגולרית: הצפיפות של מטען נקודתי היא $q\,\delta^3(\vec r)$, והדיברגנץ
+          $(q/\varepsilon_0)\,\delta^3(\vec r)$. שני הצדדים של המשפט נותנים $q/\varepsilon_0$.
+        misconception: MC-2-point-charge-no-source
+      - text: 'לא, כי השטף דרך הכדור הוא בעצם אפס, ו-$q/\varepsilon_0$ הוא רק קירוב.'
+        feedback: 'השטף הוא $\dfrac{kq}{R^2}\cdot4\pi R^2 = q/\varepsilon_0$, בדיוק, בכל רדיוס. מה שצריך לתקן הוא את צד הנפח.'
+        misconception: MC-2-point-charge-no-source
+      - text: 'לא, כי הדיברגנץ בעצם חיובי בכל המרחב, ובסך הכול נותן $q/\varepsilon_0$.'
+        feedback: 'הדיברגנץ אפס בכל נקודה שאינה המטען: $r^2E_r$ קבוע. אם היה חיובי בכל המרחב, השטף היה גדל עם הרדיוס.'
+        misconception: MC-2-spreading-means-divergence
+    reasons:
+      - text: >-
+          כשמקטינים את הכדור, השטף נשאר $q/\varepsilon_0$ והנפח שואף לאפס, ולכן השטף ליחידת נפח בראשית אינסופי, עם
+          אינטגרל סופי: פונקציית דלתא, $\nabla\cdot\vec E = (q/\varepsilon_0)\,\delta^3(\vec r)$.
+        correct: true
+        feedback: >-
+          זה הנימוק. אותה תמונה מתאימה לחוק גאוס הדיפרנציאלי: הצפיפות של מטען נקודתי היא $q\,\delta^3(\vec r)$, ו-$\rho/\varepsilon_0$
+          נותן בדיוק את הדיברגנץ.
+      - text: מטען נקודתי הוא חסר נפח, ולכן צפיפות המטען אפס בכל מקום והוא לא נכנס לשום אינטגרל נפחי.
+        feedback: >-
+          אם הצפיפות הייתה אפס בכל מקום, המטען הכולל היה אפס. מטען סופי בנקודה אחת פירושו צפיפות אינסופית בה, עם
+          אינטגרל $q$.
+        misconception: MC-2-point-charge-no-source
+      - text: מחוץ למטען הקווים מתפזרים, וזה הדיברגנץ שנותן את השטף.
+        feedback: 'התפזרות של קווים אינה דיברגנץ: דרך כל קליפה עובר אותו שטף, ולכן בין הקליפות אין מקור.'
+        misconception: MC-2-spreading-means-divergence
+    hints:
+      - 'מה קורה לשטף דרך כדור סביב המטען כשהרדיוס שואף לאפס? ומה קורה לנפח?'
+
+  - id: Q-2.6-which-power
+    type: mc
+    objectives: [OBJ-2.6-2]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      שדה רדיאלי $\vec E = Cr^n\,\hat r$ מוגדר בכל המרחב מלבד הראשית ($C \ne 0$ קבוע). לאיזה ערך של $n$ הדיברגנץ שלו
+      אפס בכל $r \gt 0$? (הדיברגנץ של שדה רדיאלי הוא $\dfrac{1}{r^2}\dfrac{d}{dr}\left(r^2E_r\right)$.)
+    choices:
+      - text: 'רק $n = -2$.'
+        correct: true
+        feedback: >-
+          נכון. $\nabla\cdot\vec E = \dfrac{1}{r^2}\dfrac{d}{dr}\left(Cr^{n+2}\right) = (n + 2)\,Cr^{n-1}$, שמתאפס רק
+          כש-$n = -2$: השדה של מטען נקודתי. **בדיקת גבולות:** $n = 1$ נותן $3C$, קבוע: $\rho = 3\varepsilon_0C$, השדה
+          בתוך כדור טעון אחיד. ו-$n = 0$, שדה רדיאלי בגודל קבוע, דורש $\rho = 2\varepsilon_0C/r$, מטען שממלא את כל המרחב.
+      - text: '$n = -1$, השדה של קו טעון.'
+        feedback: >-
+          לשדה של קו טעון, $1/s$, אין דיברגנץ בקואורדינטות **גליליות**, כש-$s$ הוא המרחק מהציר. כאן השדה רדיאלי
+          מנקודה, ו-$n = -1$ נותן $\nabla\cdot\vec E = C/r^2 \ne 0$.
+      - text: 'כל $n \lt 0$: אם השדה נחלש עם המרחק, שום קו לא נוצר בדרך.'
+        feedback: >-
+          שדה שנחלש לאט מדי, למשל $n = -1$, דורש קווים חדשים בדרך: $r^2E_r$ גדל עם $r$. שדה שנחלש מהר מדי, $n = -3$,
+          מאבד קווים: $r^2E_r$ קטן. רק $n = -2$ שומר על השטף דרך כל קליפה.
+      - text: 'אף $n$: שדה רדיאלי תמיד מתפזר, ולכן הדיברגנץ שלו תמיד חיובי.'
+        feedback: 'התפזרות של קווים אינה דיברגנץ. בשדה $1/r^2$ הקווים מתפזרים, ו-$r^2E_r$ קבוע: הדיברגנץ אפס.'
+        misconception: MC-2-spreading-means-divergence
+    hints:
+      - 'הציבו $E_r = Cr^n$ בנוסחה. מתי $r^2E_r$ לא תלוי ב-$r$?'

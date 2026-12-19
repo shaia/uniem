@@ -1,0 +1,29 @@
+# Terms first defined in lesson 6.2. One spelling per concept, course-wide.
+
+- id: multipole-expansion
+  term: פיתוח מולטיפולים
+  en: multipole expansion
+  definition: כתיבת הפוטנציאל של התפלגות מטען, מחוץ לכדור שמכיל אותה, כטור בחזקות של 1/r. האיבר הראשון הוא המונופול, kQ/r, השני הוא איבר הדיפול, k p·r̂/r², השלישי הקוודרופול, שדועך כמו 1/r³, וכן הלאה. במרחק גדול האיבר הראשון שאינו אפס שולט.
+  reject: [פיתוח רב־קטבי]
+  lesson: '6.2'
+
+- id: monopole
+  term: מונופול
+  en: monopole
+  symbol: 'kQ/r'
+  definition: האיבר הראשון בפיתוח המולטיפולים, kQ/r, שבו Q המטען הכולל של ההתפלגות. מרחוק התפלגות טעונה נראית כמו מטען נקודתי Q. האיבר מתאפס כשההתפלגות נייטרלית.
+  lesson: '6.2'
+
+- id: quadrupole
+  term: קוודרופול
+  en: quadrupole
+  definition: האיבר השלישי בפיתוח המולטיפולים, שדועך כמו 1/r³, ושבו כל מטען תורם q r′² P₂(cos α). הוא האיבר המוביל כשגם המטען הכולל וגם מומנט הדיפול אפס, כמו בשני דיפולים הפוכים זה לצד זה, או במטען −2q בין שני מטענים +q.
+  reject: [קואדרופול]
+  lesson: '6.2'
+
+- id: c6-legendre-polynomial
+  term: פולינום לז׳נדר
+  en: Legendre polynomial
+  symbol: 'P_n(\cos\alpha)'
+  definition: הפולינומים Pₙ שמופיעים כמקדמים בפיתוח 1/|r − r′| = (1/r) Σ (r′/r)ⁿ Pₙ(cos α), כאשר α הזווית בין r ל-r′. שלושת הראשונים P₀ = 1, P₁(x) = x ו-P₂(x) = (3x² − 1)/2, ולכולם Pₙ(1) = 1.
+  lesson: '6.2'

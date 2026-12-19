@@ -1,0 +1,309 @@
+# Lesson 0.3 question bank: the comprehension ladder of "אינטגרלים קוויים, משטחיים ונפחיים".
+# Conventions stated in every prompt that needs them: cylindrical (s, φ, z), spherical (r, θ, φ) with θ from +z.
+# Strings may hold $inline$ / $$display$$ TeX and **bold**; never use "…" for TeX.
+#
+# Every number was computed with src/physics/coords.ts (simpson, capArea) and a midpoint line-integral routine in
+# .scratch/ch0/l03.ts:
+#   E = (300, 400) N/C along (0,0) → (3,1) m: 1300 N·m/C (|E||Δl| = 1581, swapped components 1500);
+#   F = c(−y, x), c = 2.0 N/(C·m), R = 0.50 m: quarter arc cR²π/2 = 0.785, chord cR² = 0.500 (cRπ/2 = 1.57,
+#   full circle 3.14);
+#   F = b(y, 2x), b = 1.0 N/(C·m), (0,0) → (1,1) m: along y = x² 1.67, along y = x 1.50, with dy = dx on the
+#   parabola 1.33;
+#   spherical cap R = 2.0 m, θ ≤ 60°: 2πR²(1 − cos60°) = 12.6 m² (no sinθ 26.3, hemisphere 25.1, flat disc 9.42);
+#   ρ = ρ₀r/R, ρ₀ = 3.0 μC/m³, R = 0.10 m: Q = πρ₀R³ = 9.42 nC (uniform 12.6, no r² 1885, no 4π 0.750, ρ₀/2
+#   times the volume 6.28);
+#   E₀ẑ over the hemisphere z ≥ 0, R = 0.30 m, E₀ = 200 N/C, outward normal: πR²E₀ = 56.5 N·m²/C (2πR²E₀ = 113).
+
+chapter: 0
+questions:
+  # ---------------------------------------------------------------- OBJ-0.3-1 line integrals by parametrization
+  - id: Q-0.3-perpendicular-path
+    type: mc
+    objectives: [OBJ-0.3-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      שדה אחיד $\vec E = E_0\,\hat x$ ממלא את המרחב. מה האינטגרל הקווי $\displaystyle\int\vec E\cdot d\vec l$ לאורך קטע
+      ישר מהנקודה $(0, 0)$ לנקודה $(0, 3\,\text{m})$?
+    choices:
+      - text: אפס
+        correct: true
+        feedback: >-
+          נכון. לאורך הקטע $d\vec l = dy\,\hat y$, ו-$\vec E\cdot d\vec l = E_0\,\hat x\cdot\hat y\,dy = 0$ בכל נקודה. האינטגרל הקווי
+          סוכם רק את הרכיב של השדה **לאורך** המסלול.
+      - text: $3E_0\,\text{m}$
+        feedback: >-
+          זה $|\vec E|$ כפול אורך המסלול, כאילו השדה מקביל למסלול. במכפלה הסקלרית נכנס $\cos 90^\circ = 0$: השדה ניצב
+          למסלול בכל נקודה.
+        misconception: MC-0-dot-product-dropped
+      - text: $E_0\,\hat y\cdot3\,\text{m}$
+        feedback: 'האינטגרל של מכפלה סקלרית הוא מספר, לא וקטור. ומכפלה סקלרית של שני וקטורים ניצבים היא אפס.'
+      - text: אי אפשר לדעת בלי פרמטריזציה מפורשת.
+        feedback: 'אפשר: על כל המסלול $d\vec l \parallel \hat y$ ו-$\vec E \parallel \hat x$, ולכן האיבר שבתוך האינטגרל אפס בכל נקודה.'
+    hints:
+      - 'לאיזה כיוון מצביע $d\vec l$ על המסלול הזה?'
+
+  - id: Q-0.3-uniform-line-integral
+    type: numeric
+    objectives: [OBJ-0.3-1]
+    level: basic
+    prompt: >-
+      שדה אחיד $\vec E = (300\,\hat x + 400\,\hat y)\,\text{N/C}$. חשבו את $\displaystyle\int\vec E\cdot d\vec l$ לאורך קטע
+      ישר מהראשית לנקודה $(x, y) = (3, 1)\,\text{m}$.
+    answer: 1300
+    unit: N·m/C
+    correctFeedback: >-
+      נכון. השדה קבוע, ולכן $\displaystyle\int\vec E\cdot d\vec l = \vec E\cdot\Delta\vec l = 300\cdot3 + 400\cdot1 = 1300\,\text{N}\cdot\text{m/C}$.
+      בפרמטריזציה $\vec l(t) = (3t, t)$ עם $0 \le t \le 1$ מקבלים אותו דבר: $\int_0^1(300\cdot3 + 400\cdot1)\,dt$.
+    wrongFeedback: >-
+      כשהשדה אחיד, האינטגרל הוא מכפלה סקלרית של השדה בווקטור ההעתק: $E_x\Delta x + E_y\Delta y$.
+    commonWrong:
+      - value: 1581
+        feedback: >-
+          זה $|\vec E|\cdot|\Delta\vec l| = 500\cdot\sqrt{10}$, כאילו השדה מקביל לקטע. הם לא מקבילים: הזווית ביניהם נכנסת
+          דרך המכפלה הסקלרית.
+        misconception: MC-0-dot-product-dropped
+      - value: 1500
+        feedback: 'החלפתם בין הרכיבים: $E_x$ נכפל ב-$\Delta x = 3\,\text{m}$ ו-$E_y$ ב-$\Delta y = 1\,\text{m}$.'
+    hints:
+      - '$\vec E\cdot d\vec l = E_x\,dx + E_y\,dy$.'
+
+  - id: Q-0.3-quarter-arc
+    type: numeric
+    objectives: [OBJ-0.3-1]
+    level: mid
+    prompt: >-
+      שדה וקטורי במישור $xy$ הוא $\vec F = c\,(-y\,\hat x + x\,\hat y)$, עם $c = 2.0\,\text{N}/(\text{C}\cdot\text{m})$ ו-$x, y$
+      במטרים. חשבו את $\displaystyle\int\vec F\cdot d\vec l$ לאורך רבע מעגל ברדיוס $R = 0.50\,\text{m}$ סביב הראשית, מהנקודה
+      $(R, 0)$ לנקודה $(0, R)$, נגד כיוון השעון.
+    answer: 0.785
+    unit: N·m/C
+    correctFeedback: >-
+      נכון. הפרמטריזציה $x = R\cos t$, $y = R\sin t$, $0 \le t \le \pi/2$, נותנת $d\vec l = R(-\sin t\,\hat x + \cos t\,\hat y)\,dt$
+      ו-$\vec F = cR(-\sin t\,\hat x + \cos t\,\hat y)$. המכפלה $\vec F\cdot d\vec l = cR^2\,dt$, ולכן האינטגרל
+      $cR^2\cdot\dfrac{\pi}{2} = 2.0\cdot0.25\cdot1.571 = 0.785\,\text{N}\cdot\text{m/C}$. על המעגל השדה משיק למסלול, ולכן
+      זה פשוט גודל השדה, $cR$, כפול אורך הקשת, $R\pi/2$.
+    wrongFeedback: >-
+      כתבו $x(t), y(t)$ על המעגל, גזרו כדי לקבל $d\vec l$, והציבו את $x(t), y(t)$ גם בתוך $\vec F$.
+    commonWrong:
+      - value: 1.57
+        feedback: 'שכחתם את $R$ באחד המקומות: גם $\vec F$ על המעגל וגם $d\vec l$ פרופורציוניים ל-$R$, והמכפלה ל-$R^2$.'
+      - value: 3.14
+        feedback: 'זה המעגל השלם, $2\pi cR^2$. המסלול הוא רבע מעגל, מ-$t = 0$ עד $t = \pi/2$.'
+      - value: 0.5
+        feedback: >-
+          זה האינטגרל לאורך המיתר, הקטע הישר בין שתי הנקודות. עבור השדה הזה האינטגרל תלוי במסלול, וכאן המסלול הוא
+          הקשת.
+        misconception: MC-0-line-integral-path-independent
+    hints:
+      - '$x = R\cos t$, $y = R\sin t$. מה $dx$ ומה $dy$?'
+
+  - id: Q-0.3-arc-vs-chord
+    type: twotier
+    objectives: [OBJ-0.3-1]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      לאותו שדה, $\vec F = c\,(-y\,\hat x + x\,\hat y)$, חישבתם לאורך רבע המעגל מ-$(R, 0)$ ל-$(0, R)$ את הערך $cR^2\pi/2$.
+      מה יוצא לאורך הקטע הישר בין אותן שתי נקודות?
+    choices:
+      - text: $cR^2$, פחות מלאורך הקשת.
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: $cR^2\pi/2$, אותו ערך, כי לשני המסלולים אותן נקודות קצה.
+        feedback: >-
+          אינטגרל קווי תלוי בדרך כלל במסלול. רק לשדות מסוג מיוחד, כמו גרדיאנט של פונקציה, הוא תלוי רק בנקודות הקצה. השדה
+          הזה, שמסתובב סביב הראשית, אינו כזה.
+        misconception: MC-0-line-integral-path-independent
+      - text: אפס, כי על הקטע הישר השדה ניצב למסלול.
+        feedback: >-
+          השדה ניצב לקטע רק באמצע שלו, לא בכל נקודה. חשבו: על הקטע $\vec F\cdot d\vec l$ קבוע ושונה מאפס.
+    reasons:
+      - text: 'בפרמטריזציה $(x, y) = R(1 - t,\,t)$: $\vec F\cdot d\vec l = cR^2\,dt$, והאינטגרל מ-0 עד 1 הוא $cR^2$.'
+        correct: true
+        feedback: >-
+          זה הנימוק. $\vec F = cR(-t,\,1 - t)$ ו-$d\vec l = R(-1,\,1)\,dt$, ולכן $\vec F\cdot d\vec l = cR^2(t + 1 - t)\,dt = cR^2\,dt$.
+          ההפרש בין שני המסלולים, $cR^2(\pi/2 - 1)$, הוא האינטגרל סביב המסלול הסגור קשת־מיתר, והוא שונה מאפס.
+      - text: הקטע הישר קצר מהקשת, ולכן האינטגרל עליו קטן יותר.
+        feedback: >-
+          אורך המסלול לבדו לא קובע את האינטגרל, כי גם הזווית בין השדה למסלול משתנה. מסלול ארוך יותר יכול לתת אינטגרל
+          קטן יותר, ואפילו אפס.
+      - text: האינטגרל תלוי רק בנקודות הקצה, ולכן לא צריך לחשב.
+        feedback: 'זה נכון רק לשדות שהם גרדיאנט. כאן החישוב בשני המסלולים נותן ערכים שונים.'
+        misconception: MC-0-line-integral-path-independent
+    hints:
+      - 'פרמטריזציה של הקטע: $(x, y) = R(1 - t,\,t)$, $0 \le t \le 1$.'
+
+  - id: Q-0.3-parabola-path
+    type: numeric
+    objectives: [OBJ-0.3-1]
+    level: bagrut
+    prompt: >-
+      שדה וקטורי $\vec F = b\,(y\,\hat x + 2x\,\hat y)$, עם $b = 1.0\,\text{N}/(\text{C}\cdot\text{m})$ ו-$x, y$ במטרים. חשבו את
+      $\displaystyle\int\vec F\cdot d\vec l$ מהראשית לנקודה $(1, 1)\,\text{m}$ לאורך הפרבולה $y = x^2$.
+    answer: 1.67
+    unit: N·m/C
+    correctFeedback: >-
+      נכון. עם $x = t$, $y = t^2$, $0 \le t \le 1$: $dx = dt$ ו-$dy = 2t\,dt$, ולכן
+      $\vec F\cdot d\vec l = b\left(t^2 + 2t\cdot2t\right)dt = 5bt^2\,dt$, והאינטגרל $5b/3 = 1.67\,\text{N}\cdot\text{m/C}$.
+      **בדיקת גבולות:** לאורך הישר $y = x$ יוצא $\int_0^1 3bt\,dt = 1.50$, ערך אחר. ההפרש אומר שהשדה אינו גרדיאנט:
+      לגרדיאנט היה $\partial F_x/\partial y = \partial F_y/\partial x$, וכאן $b \ne 2b$.
+    wrongFeedback: >-
+      בחרו פרמטר, $x = t$, וכתבו את $y$, $dx$ ו-$dy$ בעזרתו. אז $\vec F\cdot d\vec l = F_x\,dx + F_y\,dy$ הוא אינטגרל
+      רגיל ב-$t$.
+    commonWrong:
+      - value: 1.5
+        feedback: >-
+          זה האינטגרל לאורך הקטע הישר $y = x$. לשדה הזה האינטגרל תלוי במסלול, וצריך לחשב לאורך הפרבולה.
+        misconception: MC-0-line-integral-path-independent
+      - value: 1.33
+        feedback: 'הצבתם $y = t^2$ בתוך $\vec F$, אבל השארתם $dy = dt$. על הפרבולה $dy = 2t\,dt$.'
+    hints:
+      - '$x = t$, $y = t^2$, ולכן $dy = 2t\,dt$.'
+
+  # ---------------------------------------------------------------- OBJ-0.3-2 area and volume elements
+  - id: Q-0.3-sphere-area-element
+    type: mc
+    objectives: [OBJ-0.3-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      על כדור ברדיוס $R$, בקואורדינטות כדוריות ($\theta$ מציר $z$), מה השטח של טלאי קטן בין $\theta$ ל-$\theta + d\theta$
+      ובין $\varphi$ ל-$\varphi + d\varphi$?
+    choices:
+      - text: $dA = R^2\sin\theta\,d\theta\,d\varphi$
+        correct: true
+        feedback: >-
+          נכון. הצלע לאורך $\theta$ היא קשת של מעגל גדול, $R\,d\theta$. הצלע לאורך $\varphi$ היא קשת של מעגל רוחב שרדיוסו
+          $R\sin\theta$, ולכן אורכה $R\sin\theta\,d\varphi$. המכפלה היא אלמנט השטח.
+      - text: $dA = d\theta\,d\varphi$
+        feedback: >-
+          זוויות אינן אורכים: $d\theta\,d\varphi$ חסר ממדים, ולא יכול להיות שטח. כל זווית צריך לכפול ברדיוס של המעגל שעליו
+          היא נמדדת.
+        misconception: MC-0-area-element-no-jacobian
+      - text: $dA = R^2\,d\theta\,d\varphi$
+        feedback: >-
+          חסר $\sin\theta$. המעגלים שלאורך $\varphi$ קטנים ליד הקטבים: רדיוסם $R\sin\theta$. בלי $\sin\theta$ טלאי ליד הקוטב
+          היה גדול כמו טלאי על קו המשווה.
+        misconception: MC-0-area-element-no-jacobian
+      - text: $dA = R\sin\theta\,d\theta\,d\varphi$
+        feedback: 'בדקו יחידות: זה אורך, לא שטח. גם הצלע לאורך $\theta$, $R\,d\theta$, תורמת $R$.'
+    hints:
+      - 'מה הרדיוס של המעגל ש-$\varphi$ מסתובבת עליו בגובה $\theta$?'
+
+  - id: Q-0.3-cylinder-volume-element
+    type: twotier
+    objectives: [OBJ-0.3-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בקואורדינטות גליליות $(s, \varphi, z)$, מהו אלמנט הנפח $dV$?
+    choices:
+      - text: $dV = s\,ds\,d\varphi\,dz$
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: $dV = ds\,d\varphi\,dz$
+        feedback: >-
+          בדקו יחידות: $ds\,dz$ הוא שטח, ו-$d\varphi$ חסר ממדים. חסר אורך אחד. התיבה הקטנה הולכת ומתרחבת ככל שמתרחקים
+          מהציר.
+        misconception: MC-0-area-element-no-jacobian
+      - text: $dV = s^2\,ds\,d\varphi\,dz$
+        feedback: '$s^2$ נכנס לאלמנט הנפח הכדורי בצורה $r^2\sin\theta$, כי שם שתי צלעות הן קשתות. בגליליות רק צלע אחת היא קשת.'
+    reasons:
+      - text: התיבה הקטנה היא $ds$ ברדיוס, $dz$ בגובה, וקשת באורך $s\,d\varphi$ בכיוון $\varphi$.
+        correct: true
+        feedback: >-
+          זה הנימוק. זווית של $d\varphi$ במרחק $s$ מהציר מקיפה קשת באורך $s\,d\varphi$. לכן קליפה גלילית דקה בגובה $h$ נפחה
+          $2\pi s\,h\,ds$: ההיקף כפול העובי כפול הגובה.
+      - text: צריך להכפיל ב-$s$ כדי שהיחידות יצאו נכונות.
+        feedback: >-
+          בדיקת יחידות טובה לתפוס טעות, אבל היא לא מסבירה **איזה** אורך חסר: גם $z$ או קבוע כלשהו היו מתקנים את היחידות.
+          הסיבה גאומטרית: הקשת $s\,d\varphi$.
+      - text: '$\varphi$ נמדדת ברדיאנים, ורדיאן הוא אורך הקשת חלקי הרדיוס, ולכן תמיד כופלים בו ב-$s$.'
+        feedback: >-
+          ההגדרה של רדיאן נכונה, אבל "תמיד כופלים ב-$s$" לא מסביר למה. מה שחשוב הוא שהצלע של התיבה בכיוון $\varphi$ היא קשת
+          ברדיוס $s$.
+    hints:
+      - 'כמה ארוכה הצלע של התיבה בכיוון $\varphi$, אם היא נמצאת במרחק $s$ מהציר?'
+
+  - id: Q-0.3-spherical-cap
+    type: numeric
+    objectives: [OBJ-0.3-2]
+    level: mid
+    prompt: >-
+      חשבו בעזרת אינטגרל משטחי את השטח של כיפה על כדור ברדיוס $R = 2.0\,\text{m}$: כל הנקודות שבהן $0 \le \theta \le 60^\circ$
+      ($\theta$ נמדדת מציר $z$).
+    answer: 12.6
+    unit: m²
+    correctFeedback: >-
+      נכון. $A = \displaystyle\int_0^{2\pi}\!\!\int_0^{\pi/3}R^2\sin\theta\,d\theta\,d\varphi = 2\pi R^2\left(1 - \cos60^\circ\right) = 2\pi\cdot4\cdot0.5 = 12.6\,\text{m}^2$.
+      בדיקה: עם $\theta_0 = 180^\circ$ אותו ביטוי נותן $4\pi R^2$, כל הכדור.
+    wrongFeedback: 'השתמשו ב-$dA = R^2\sin\theta\,d\theta\,d\varphi$, ובצעו אינטגרציה על $\varphi$ מ-0 עד $2\pi$ ועל $\theta$ מ-0 עד $60^\circ$.'
+    commonWrong:
+      - value: 26.3
+        feedback: 'השמטתם את $\sin\theta$: יצא $R^2\cdot\dfrac{\pi}{3}\cdot2\pi$. בלי $\sin\theta$, הטלאים ליד הקוטב גדולים מדי.'
+        misconception: MC-0-area-element-no-jacobian
+      - value: 25.1
+        feedback: 'זה חצי כדור, $2\pi R^2$. הכיפה מגיעה רק עד $\theta = 60^\circ$, לא עד קו המשווה.'
+      - value: 9.42
+        feedback: >-
+          זה שטח העיגול השטוח שסוגר את הכיפה, $\pi(R\sin60^\circ)^2$. הכיפה מעוקלת, ושטחה גדול יותר.
+    hints:
+      - '$\int_0^{\theta_0}\sin\theta\,d\theta = 1 - \cos\theta_0$.'
+
+  - id: Q-0.3-nonuniform-ball
+    type: numeric
+    objectives: [OBJ-0.3-2]
+    level: bagrut
+    prompt: >-
+      כדור ברדיוס $R = 0.10\,\text{m}$ טעון בצפיפות מטען נפחית שגדלה ליניארית מהמרכז, $\rho(r) = \rho_0\,\dfrac{r}{R}$, עם
+      $\rho_0 = 3.0\,\mu\text{C/m}^3$. מה המטען הכולל של הכדור?
+    answer: 9.42
+    unit: nC
+    correctFeedback: >-
+      נכון. הצפיפות תלויה רק ב-$r$, ולכן מחלקים לקליפות דקות בנפח $4\pi r^2\,dr$:
+      $Q = \displaystyle\int_0^R\rho_0\frac{r}{R}\,4\pi r^2\,dr = \frac{4\pi\rho_0}{R}\cdot\frac{R^4}{4} = \pi\rho_0R^3 = 9.42\,\text{nC}$.
+      **בדיקת גבולות:** הצפיפות הממוצעת יוצאת $Q/V = \tfrac34\rho_0$, בין 0 במרכז ל-$\rho_0$ בשפה, וקרובה ל-$\rho_0$ כי רוב
+      הנפח נמצא ליד השפה.
+    wrongFeedback: >-
+      חלקו את הכדור לקליפות דקות ברדיוס $r$ ובעובי $dr$. מה הנפח של קליפה כזו? הכפילו בצפיפות בה, ובצעו אינטגרציה מ-0 עד $R$.
+    commonWrong:
+      - value: 12.6
+        feedback: 'זה $\rho_0\cdot\frac43\pi R^3$, כאילו הצפיפות $\rho_0$ בכל הכדור. היא $\rho_0$ רק בשפה, וקטנה יותר בפנים.'
+      - value: 6.28
+        feedback: >-
+          לקחתם צפיפות ממוצעת $\rho_0/2$, ממוצע פשוט בין המרכז לשפה. אבל לקליפות החיצוניות, שבהן הצפיפות גדולה, יש
+          נפח גדול יותר, והממוצע הנכון $\tfrac34\rho_0$.
+      - value: 1885
+        feedback: 'השמטתם את $r^2$ מאלמנט הנפח: $\int\rho\,4\pi\,dr$ אינו נפח. נפח הקליפה הוא $4\pi r^2\,dr$.'
+        misconception: MC-0-area-element-no-jacobian
+      - value: 0.75
+        feedback: 'שכחתם את $4\pi$: נפח קליפה ברדיוס $r$ הוא שטח הפנים שלה, $4\pi r^2$, כפול העובי.'
+    hints:
+      - 'נפח של קליפה כדורית דקה: $dV = 4\pi r^2\,dr$.'
+
+  - id: Q-0.3-hemisphere-integral
+    type: numeric
+    objectives: [OBJ-0.3-2]
+    level: bagrut
+    prompt: >-
+      שדה אחיד $\vec E = E_0\,\hat z$, עם $E_0 = 200\,\text{N/C}$. חשבו את האינטגרל המשטחי $\displaystyle\int\vec E\cdot d\vec A$ על
+      חצי הכדור העליון ($z \ge 0$) ברדיוס $R = 0.30\,\text{m}$ שמרכזו בראשית, כאשר $d\vec A = \hat r\,dA$ מצביע החוצה מהכדור.
+    answer: 56.5
+    unit: N·m²/C
+    correctFeedback: >-
+      נכון. $\hat z\cdot\hat r = \cos\theta$ ו-$dA = R^2\sin\theta\,d\theta\,d\varphi$, ולכן
+      $\displaystyle\int\vec E\cdot d\vec A = E_0R^2\int_0^{2\pi}\!\!d\varphi\int_0^{\pi/2}\cos\theta\sin\theta\,d\theta = E_0R^2\cdot2\pi\cdot\frac12 = \pi R^2E_0 = 56.5\,\text{N}\cdot\text{m}^2/\text{C}$.
+      **בדיקת גבולות:** התוצאה היא $E_0$ כפול השטח של העיגול השטוח שסוגר את חצי הכדור, ההיטל שלו על מישור $xy$. אילו השדה
+      היה לאורך $\hat x$, החצי הקדמי והאחורי היו מבטלים זה את זה, והאינטגרל היה אפס.
+    wrongFeedback: >-
+      $\vec E\cdot d\vec A = E_0\cos\theta\,dA$: רק הרכיב של השדה בכיוון הנורמל נספר. כתבו את $dA$ בכדוריות ובצעו אינטגרציה
+      על $\theta$ מ-0 עד $\pi/2$.
+    commonWrong:
+      - value: 113
+        feedback: >-
+          זה $E_0\cdot2\pi R^2$, השדה כפול השטח של חצי הכדור, כאילו הנורמל מקביל לשדה בכל נקודה. ליד קו המשווה הנורמל
+          כמעט ניצב לשדה, ושם התרומה כמעט אפס: צריך $\cos\theta$.
+        misconception: MC-0-dot-product-dropped
+    hints:
+      - '$\hat z\cdot\hat r = \cos\theta$. ומה $dA$ על הכדור?'

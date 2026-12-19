@@ -1,0 +1,322 @@
+# Lesson 0.5 question bank: the comprehension ladder of "כלים נומריים: גזירה, אינטגרציה ומשוואות דיפרנציאליות".
+# Euler's method in every prompt that uses it: x_{n+1} = x_n + v_n Δt, v_{n+1} = v_n + a_n Δt.
+# Strings may hold $inline$ / $$display$$ TeX and **bold**; never use "…" for TeX.
+#
+# Every number was computed with src/physics/constants.ts, calculus.ts (riemann) and motion.ts (rk4Step) by
+# .scratch/ch0/l05.ts:
+#   x³ at 1, h = 0.1: forward 3.31 (central 3.01, exact 3, without /h 0.331);
+#   central-difference error 4.0·10⁻³ at h = 0.1 → h = 0.025: ÷16 = 2.50·10⁻⁴ (÷4 1.00·10⁻³, ÷256 1.56·10⁻⁵);
+#   (sin at 1: 9.00·10⁻⁴, 2.25·10⁻⁴, 5.63·10⁻⁵, the h² law confirmed);
+#   ∫₀¹x² dx, n = 2: trapezoid 0.375 (left 0.125, right 0.625, midpoint 0.3125, exact 0.333);
+#   trapezoid I(h) = 2.480, I(h/2) = 2.420: error of I(h/2) ≈ |ΔI|/3 = 0.0200 (first order 0.060, fourth 0.0040,
+#   ÷4 0.015), extrapolated 2.400; (e^x on [0,1]: estimate −2.234·10⁻³ vs true 2.237·10⁻³ in magnitude);
+#   proton in E = 1.0·10⁴ N/C: a = 9.58·10¹¹ m/s², one Euler step of 1.0 ns: v₁ = 958 m/s (electron mass 1.76·10⁶,
+#   without Δt 9.58·10¹¹);
+#   RK4 error 3.0·10⁻⁶ m → Δt/2: 1.88·10⁻⁷ m (first order 1.5·10⁻⁶, second 7.5·10⁻⁷); RK4 on a proton in B over one
+#   period: error ratio 16.0 between N = 40 and N = 80;
+#   Euler in uniform B, ωΔt = 0.1, 63 steps (≈ 2π/0.1 = 62.8, one turn): K/K₀ = 1.01⁶³ = 1.87, the same by direct
+#   stepping (speed ratio 1.37, linear 1.63);
+#   constant force from rest, N = 10 Euler steps: x_N / x_exact = (N − 1)/N = 0.900 (Euler–Cromer 1.10).
+
+chapter: 0
+questions:
+  # ---------------------------------------------------------------- OBJ-0.5-1 differences and sums, error vs step
+  - id: Q-0.5-forward-difference
+    type: numeric
+    objectives: [OBJ-0.5-1]
+    level: basic
+    prompt: >-
+      הערכה של נגזרת בהפרש קדמי: $f'(x) \approx \dfrac{f(x + h) - f(x)}{h}$. מה ההערכה הזו נותנת לנגזרת של $f(x) = x^3$ בנקודה
+      $x = 1$, עם $h = 0.1$?
+    answer: 3.31
+    unit: ''
+    correctFeedback: >-
+      נכון. $\dfrac{1.1^3 - 1^3}{0.1} = \dfrac{1.331 - 1}{0.1} = 3.31$. הנגזרת המדויקת היא $3x^2 = 3$, והשגיאה $0.31 \approx 3h$:
+      בהפרש קדמי השגיאה פרופורציונית ל-$h$.
+    wrongFeedback: 'הציבו $x = 1$ ו-$x + h = 1.1$ בנוסחה, וחלקו ב-$h$.'
+    commonWrong:
+      - value: 3.0
+        feedback: 'זו הנגזרת המדויקת, $3x^2$. השאלה מבקשת את ההערכה של ההפרש הקדמי, וההבדל ביניהן הוא השגיאה.'
+      - value: 0.331
+        feedback: 'זה $f(1.1) - f(1)$, ההפרש בלי חלוקה ב-$h$. נגזרת היא הפרש חלקי מרחק.'
+    hints:
+      - '$1.1^3 = 1.331$.'
+
+  - id: Q-0.5-central-scaling
+    type: numeric
+    objectives: [OBJ-0.5-1]
+    level: mid
+    prompt: >-
+      מעריכים נגזרת בהפרש מרכזי, $\dfrac{f(x + h) - f(x - h)}{2h}$, שהשגיאה שלו פרופורציונית ל-$h^2$. עם $h = 0.1$ השגיאה
+      $4.0\cdot10^{-3}$. מה תהיה השגיאה עם $h = 0.025$?
+    answer: 2.5e-4
+    unit: ''
+    correctFeedback: >-
+      נכון. $h$ קטן פי 4, והשגיאה פרופורציונית ל-$h^2$, ולכן היא קטנה פי 16: $4.0\cdot10^{-3}/16 = 2.5\cdot10^{-4}$. זו המשמעות
+      של "סדר שני": כל חציה של הצעד מקטינה את השגיאה פי 4.
+    wrongFeedback: 'פי כמה קטן $h$? ופי כמה קטן $h^2$?'
+    commonWrong:
+      - value: 1.0e-3
+        feedback: >-
+          חילקתם ב-4, כאילו השגיאה פרופורציונית ל-$h$. זה נכון בהפרש **קדמי**, שהוא מסדר ראשון. בהפרש מרכזי השגיאות מסדר
+          ראשון משני הצדדים מבטלות זו את זו, והשגיאה פרופורציונית ל-$h^2$.
+        misconception: MC-0-error-always-linear-in-step
+      - value: 1.56e-5
+        feedback: 'חילקתם ב-$4^4 = 256$, סדר רביעי. כאן הסדר שני: $4^2 = 16$.'
+    hints:
+      - '$\dfrac{\varepsilon_2}{\varepsilon_1} = \left(\dfrac{h_2}{h_1}\right)^2$.'
+
+  - id: Q-0.5-roundoff
+    type: twotier
+    objectives: [OBJ-0.5-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      במחשב, עם מספרים בדיוק של כ-16 ספרות, מעריכים $f'(1)$ בהפרש מרכזי ומקטינים את $h$ שוב ושוב: $10^{-1}$, $10^{-2}$, …,
+      $10^{-12}$. מה קורה לשגיאה?
+    choices:
+      - text: היא קטנה עד $h$ מסוים, ומשם היא גדלה שוב.
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: היא קטנה כל הזמן, כמו $h^2$, עד אפס.
+        feedback: >-
+          $h^2$ הוא רק שגיאת הקירוב. יש גם שגיאת עיגול, שגדלה כש-$h$ קטן, ובסוף היא שולטת. "צעד קטן יותר תמיד טוב יותר" נכון
+          רק כל עוד שגיאת העיגול זניחה.
+        misconception: MC-0-smaller-step-always-better
+      - text: היא לא משתנה, כי המחשב מחשב את $f$ בדיוק.
+        feedback: 'המחשב מחשב את $f$ בדיוק של כ-16 ספרות, לא בדיוק מושלם. ושגיאת הקירוב $h^2$ ודאי משתנה עם $h$.'
+    reasons:
+      - text: 'מחסרים שני מספרים כמעט שווים, ושגיאת העיגול בהם, כ-$10^{-16}$, מתחלקת ב-$2h$: שגיאה של בערך $10^{-16}/h$ שגדלה כש-$h$ קטן.'
+        correct: true
+        feedback: >-
+          זה הנימוק. השגיאה הכוללת בערך $Ch^2 + 10^{-16}/h$, ויש לה מינימום, בסביבות $h \sim 10^{-5}$ בהפרש מרכזי. מתחת לו
+          כל הקטנה של $h$ רק מוסיפה רעש.
+      - text: נוסחת ההפרש המרכזי נכונה רק כש-$h$ גדול.
+        feedback: 'הנוסחה מתקרבת לנגזרת דווקא כש-$h \to 0$. הבעיה היא לא הנוסחה אלא החשבון בדיוק סופי.'
+      - text: כש-$h$ קטן מאוד, הפונקציה כבר לא גזירה.
+        feedback: 'גזירות היא תכונה של $f$, והיא לא תלויה ב-$h$ שבחרנו. מה שמשתנה הוא היחס בין השגיאה בחיסור לבין $h$.'
+        misconception: MC-0-smaller-step-always-better
+    hints:
+      - 'כמה ספרות משותפות יש ל-$f(1 + h)$ ול-$f(1 - h)$ כש-$h = 10^{-12}$?'
+
+  - id: Q-0.5-trapezoid
+    type: numeric
+    objectives: [OBJ-0.5-1]
+    level: mid
+    prompt: >-
+      העריכו את $\displaystyle\int_0^1x^2\,dx$ בכלל הטרפז עם שני קטעים, $h = 0.5$:
+      $$I \approx h\left[\tfrac12f(x_0) + f(x_1) + \tfrac12f(x_2)\right]$$
+    answer: 0.375
+    unit: ''
+    correctFeedback: >-
+      נכון. $0.5\cdot\left[\tfrac12\cdot0 + 0.25 + \tfrac12\cdot1\right] = 0.375$. הערך המדויק $1/3$, והשגיאה $0.042$: הטרפזים
+      נמצאים מעל הפרבולה הקמורה, ולכן ההערכה גבוהה מדי.
+    wrongFeedback: 'הנקודות הן $x_0 = 0$, $x_1 = 0.5$, $x_2 = 1$. לנקודות הקצה משקל חצי.'
+    commonWrong:
+      - value: 0.125
+        feedback: 'זה סכום רימן שמאלי, $h[f(0) + f(0.5)]$. בכלל הטרפז כל קטע מקבל את הממוצע של שני הקצוות שלו.'
+      - value: 0.625
+        feedback: 'זה סכום רימן ימני, $h[f(0.5) + f(1)]$. בכלל הטרפז לנקודות הקצה משקל חצי.'
+      - value: 0.3125
+        feedback: 'זה כלל נקודת האמצע, $h[f(0.25) + f(0.75)]$. כלל הטרפז משתמש בערכים בקצוות הקטעים.'
+    hints:
+      - '$f(0) = 0$, $f(0.5) = 0.25$, $f(1) = 1$.'
+
+  - id: Q-0.5-error-estimate
+    type: numeric
+    objectives: [OBJ-0.5-1]
+    level: bagrut
+    prompt: >-
+      מחשבים בכלל הטרפז את $\displaystyle\int\vec E\cdot d\vec l$ לאורך מסלול, בשדה שנמדד בנקודות. עם צעד $h$ מקבלים
+      $I(h) = 2.480\,\text{N}\cdot\text{m/C}$, ועם צעד $h/2$ מקבלים $I(h/2) = 2.420\,\text{N}\cdot\text{m/C}$. השגיאה של כלל
+      הטרפז פרופורציונית ל-$h^2$. הערכו את גודל השגיאה של $I(h/2)$, בלי לדעת את הערך המדויק.
+    answer: 0.02
+    unit: N·m/C
+    correctFeedback: >-
+      נכון. נסמן $I(h) = I + 4\varepsilon$ ו-$I(h/2) = I + \varepsilon$, כי בחציית הצעד השגיאה קטנה פי 4. ההפרש
+      $I(h) - I(h/2) = 3\varepsilon = 0.060$, ולכן $|\varepsilon| = 0.020\,\text{N}\cdot\text{m/C}$, והערך המשופר
+      $I \approx I(h/2) - \varepsilon = 2.400\,\text{N}\cdot\text{m/C}$ (אקסטרפולציה של ריצ׳רדסון).
+      **בדיקת גבולות:** אילו השגיאה הייתה מסדר $p$, ההפרש היה $(2^p - 1)\varepsilon$. ב-$p = 1$ ההפרש כולו שגיאה, וככל ש-$p$ גדל
+      חלק קטן יותר מההפרש הוא השגיאה של הערך העדין.
+    wrongFeedback: >-
+      כתבו את שתי ההערכות כערך המדויק ועוד שגיאה, כשהשגיאה בצעד $h$ גדולה פי $2^2$ מהשגיאה בצעד $h/2$. חסרו, ובודדו את
+      השגיאה הקטנה.
+    commonWrong:
+      - value: 0.06
+        feedback: >-
+          זה ההפרש כולו, $I(h) - I(h/2)$. הוא שווה לשגיאה של הערך העדין רק בשיטה מסדר ראשון, שבה השגיאה קטנה פי 2 בחציית
+          הצעד. בכלל הטרפז היא קטנה פי 4, וההפרש הוא $3\varepsilon$.
+        misconception: MC-0-error-always-linear-in-step
+      - value: 0.004
+        feedback: 'חילקתם ב-15, כאילו השיטה מסדר רביעי (כמו כלל סימפסון). כלל הטרפז מסדר שני: $2^2 - 1 = 3$.'
+      - value: 0.015
+        feedback: >-
+          חילקתם את ההפרש ב-4. היחס בין **השגיאות** הוא 4, אבל ההפרש בין ההערכות הוא $4\varepsilon - \varepsilon = 3\varepsilon$.
+    hints:
+      - '$I(h) = I + 4\varepsilon$, $I(h/2) = I + \varepsilon$. חסרו.'
+
+  # ---------------------------------------------------------------- OBJ-0.5-2 stepping a charge, checking the result
+  - id: Q-0.5-what-to-check
+    type: mc
+    objectives: [OBJ-0.5-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      סימולציה מחשבת בצעדים את התנועה של פרוטון בשדה מגנטי אחיד וקבוע. הכוח המגנטי ניצב בכל רגע למהירות, ולכן הפתרון
+      המדויק הוא תנועה במעגל. איזה גודל כדאי לבדוק בכל צעד כדי לזהות שגיאה נומרית?
+    choices:
+      - text: גודל המהירות, $|\vec v|$, שחייב להישאר קבוע.
+        correct: true
+        feedback: >-
+          נכון. כוח שניצב למהירות לא עושה עבודה, ולכן האנרגיה הקינטית וגודל המהירות קבועים. סטייה שלהם מהערך ההתחלתי
+          מודדת ישירות את השגיאה של השיטה.
+      - text: וקטור המהירות, $\vec v$, שחייב להישאר קבוע.
+        feedback: 'בתנועה מעגלית כיוון המהירות משתנה כל הזמן. רק הגודל שלה נשמר.'
+      - text: המיקום, שחייב לחזור לנקודת ההתחלה אחרי כל צעד.
+        feedback: 'המיקום חוזר לנקודת ההתחלה רק אחרי סיבוב שלם, לא אחרי כל צעד. ואחרי סיבוב, השוואה כזו היא דווקא בדיקה טובה.'
+      - text: שום דבר. אם הצעד קטן, התוצאה נכונה.
+        feedback: >-
+          "קטן" ביחס למה? בלי בדיקה מול חוק שימור או פתרון ידוע אי אפשר לדעת אם הצעד קטן מספיק. וגם צעד קטן מאוד לא פוטר
+          משגיאות עיגול.
+        misconception: MC-0-numerical-respects-conservation
+    hints:
+      - 'מה הכוח המגנטי לא יכול לשנות בתנועה?'
+
+  - id: Q-0.5-one-euler-step
+    type: numeric
+    objectives: [OBJ-0.5-2]
+    level: basic
+    prompt: >-
+      פרוטון ($m_p = 1.67\cdot10^{-27}\,\text{kg}$, $e = 1.6\cdot10^{-19}\,\text{C}$) נמצא במנוחה בשדה חשמלי אחיד
+      $E = 1.0\cdot10^4\,\text{N/C}$, והכוח עליו $eE$. מבצעים צעד אוילר אחד, $v_1 = v_0 + a\,\Delta t$, עם $\Delta t = 1.0\,\text{ns}$.
+      מה $v_1$?
+    answer: 958
+    unit: m/s
+    correctFeedback: >-
+      נכון. $a = \dfrac{eE}{m_p} = \dfrac{1.6\cdot10^{-19}\cdot1.0\cdot10^4}{1.67\cdot10^{-27}} = 9.58\cdot10^{11}\,\text{m/s}^2$, ו-$v_1 = a\,\Delta t = 958\,\text{m/s}$.
+      בשדה אחיד התאוצה קבועה, ולכן במהירות צעד אוילר מדויק; במיקום הוא לא.
+    wrongFeedback: 'קודם התאוצה מהחוק השני, $a = eE/m_p$, ואחר כך $v_1 = 0 + a\,\Delta t$ עם $\Delta t = 10^{-9}\,\text{s}$.'
+    commonWrong:
+      - value: 1.76e6
+        feedback: 'הצבתם את מסת האלקטרון. הפרוטון כבד ממנו פי כ-1800, ולכן מאיץ לאט יותר.'
+      - value: 9.58e11
+        feedback: 'זו התאוצה, ביחידות $\text{m/s}^2$. כפלו ב-$\Delta t$ כדי לקבל את השינוי במהירות.'
+    hints:
+      - '$1\,\text{ns} = 10^{-9}\,\text{s}$.'
+
+  - id: Q-0.5-rk4-scaling
+    type: numeric
+    objectives: [OBJ-0.5-2]
+    level: mid
+    prompt: >-
+      מחשבים בשיטת RK4 את המסלול של מטען בשדה, ומשווים לפתרון האנליטי בזמן סופי קבוע $T$. עם צעד $\Delta t$ השגיאה במיקום
+      הסופי $3.0\cdot10^{-6}\,\text{m}$. מה תהיה השגיאה עם צעד $\Delta t/2$? (השגיאה הכוללת של RK4 פרופורציונית ל-$\Delta t^4$.)
+    answer: 1.88e-7
+    unit: m
+    correctFeedback: >-
+      נכון. $3.0\cdot10^{-6}/2^4 = 1.88\cdot10^{-7}\,\text{m}$. כפול מספר צעדים, פי 16 פחות שגיאה. בשיטת אוילר, מסדר ראשון,
+      אותו מחיר היה קונה רק פי 2.
+    wrongFeedback: 'פי כמה קטן $\Delta t^4$ כש-$\Delta t$ קטן פי 2?'
+    commonWrong:
+      - value: 1.5e-6
+        feedback: >-
+          חילקתם ב-2: כך מתנהגת שיטת אוילר, שהשגיאה הכוללת שלה פרופורציונית ל-$\Delta t$. ב-RK4 השגיאה פרופורציונית ל-$\Delta t^4$.
+        misconception: MC-0-error-always-linear-in-step
+      - value: 7.5e-7
+        feedback: 'חילקתם ב-4, סדר שני. RK4 היא שיטה מסדר רביעי: $2^4 = 16$.'
+    hints:
+      - '$\left(\tfrac12\right)^4 = \tfrac1{16}$.'
+
+  - id: Q-0.5-euler-in-b
+    type: twotier
+    objectives: [OBJ-0.5-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מחשבים בשיטת אוילר את התנועה של פרוטון בשדה מגנטי אחיד. הכוח המגנטי ניצב בכל רגע למהירות, והפתרון המדויק הוא
+      מעגל במהירות קבועה. מה רואים בסימולציה אחרי סיבובים רבים, עם צעד קבוע?
+    choices:
+      - text: ספירלה שמתרחבת, והמהירות גדלה בכל צעד.
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: מעגל מושלם, כי הכוח המגנטי לא עושה עבודה.
+        feedback: >-
+          הכוח המגנטי לא עושה עבודה בתנועה **המדויקת**. שיטת אוילר לא מקיימת את חוק השימור הזה מעצמה: היא מקרבת את המסלול
+          בקטעים ישרים, וכל קטע מוסיף קצת מהירות.
+        misconception: MC-0-numerical-respects-conservation
+      - text: ספירלה שמתכווצת אל המרכז, כי האנרגיה הולכת לאיבוד.
+        feedback: 'במשוואה אין שום איבוד אנרגיה (לא גרר ולא קרינה). והשגיאה של אוילר כאן דווקא **מוסיפה** אנרגיה.'
+    reasons:
+      - text: 'בכל צעד $\vec v_{n+1} = \vec v_n + \vec a_n\Delta t$ עם $\vec a_n \perp \vec v_n$, ולכן $|\vec v_{n+1}|^2 = |\vec v_n|^2 + |\vec a_n|^2\Delta t^2 > |\vec v_n|^2$.'
+        correct: true
+        feedback: >-
+          זה הנימוק, משפט פיתגורס. עם $|\vec a| = \omega|\vec v|$ (כאשר $\omega$ התדירות הזוויתית של התנועה המעגלית) כל צעד מגדיל
+          את $|\vec v|^2$ פי $1 + (\omega\Delta t)^2$, והמסלול מתרחב.
+      - text: שיטת אוילר תמיד מגדילה את האנרגיה, בכל מערכת.
+        feedback: 'לא בכל מערכת: בנפילה עם גרר, למשל, היא יכולה גם להקטין אותה. כאן הגדילה נובעת מכך שהתאוצה ניצבת למהירות.'
+      - text: שגיאות עיגול במחשב מצטברות ומגדילות את המהירות.
+        feedback: 'שגיאות עיגול קטנות בהרבה (כ-$10^{-16}$ בצעד). הגדילה היא שגיאת השיטה עצמה, והיא קיימת גם בחשבון מדויק.'
+    hints:
+      - 'אם $\vec a \perp \vec v$, מה הגודל של $\vec v + \vec a\,\Delta t$?'
+
+  - id: Q-0.5-euler-energy-growth
+    type: numeric
+    objectives: [OBJ-0.5-2]
+    level: bagrut
+    prompt: >-
+      בשיטת אוילר, לפרוטון בשדה מגנטי אחיד, כל צעד מכפיל את $|\vec v|^2$ ב-$1 + (\omega\Delta t)^2$, כאשר $\omega$ התדירות הזוויתית
+      של התנועה המעגלית המדויקת. בוחרים $\omega\Delta t = 0.10$ ומבצעים 63 צעדים, בערך סיבוב אחד. פי כמה גדלה האנרגיה
+      הקינטית?
+    answer: 1.87
+    unit: ''
+    correctFeedback: >-
+      נכון. $K \propto |\vec v|^2$, ולכן $K_{63}/K_0 = (1 + 0.01)^{63} = 1.87$. אחרי סיבוב אחד בלבד האנרגיה גדלה ב-87%, והרדיוס,
+      שפרופורציוני למהירות, ב-37%.
+      **בדיקת גבולות:** בסיבוב אחד יש $N = 2\pi/(\omega\Delta t)$ צעדים, ו-$(1 + \omega^2\Delta t^2)^N \approx e^{2\pi\omega\Delta t}$.
+      כש-$\Delta t \to 0$ זה שואף ל-1, האנרגיה נשמרת; והשגיאה בסיבוב, כ-$2\pi\omega\Delta t$, פרופורציונית ל-$\Delta t$, כמו
+      שצריך לשיטה מסדר ראשון.
+    wrongFeedback: 'הגורם בכל צעד הוא $1 + 0.10^2 = 1.01$, והוא מוכפל 63 פעמים.'
+    commonWrong:
+      - value: 1.0
+        feedback: >-
+          בתנועה המדויקת האנרגיה הקינטית נשמרת, אבל השאלה היא על הסימולציה. שיטה נומרית לא מקיימת חוקי שימור מעצמה, ולכן
+          בודקים אותם.
+        misconception: MC-0-numerical-respects-conservation
+      - value: 1.37
+        feedback: 'זה היחס בין **המהירויות**, $\sqrt{1.87}$. האנרגיה הקינטית פרופורציונית לריבוע המהירות.'
+      - value: 1.63
+        feedback: 'חיברתם $63\cdot0.01$ במקום לכפול: כל צעד מכפיל את מה שהצטבר עד אליו, ולכן הגדילה מעריכית.'
+    hints:
+      - '$1.01^{63}$: אפשר לחשב כ-$e^{63\ln1.01}$.'
+
+  - id: Q-0.5-euler-constant-force
+    type: numeric
+    objectives: [OBJ-0.5-2]
+    level: bagrut
+    prompt: >-
+      מטען מתחיל ממנוחה בשדה חשמלי אחיד, ולכן התאוצה שלו $a$ קבועה, והמיקום המדויק בזמן $T$ הוא $aT^2/2$. מחשבים את
+      התנועה ב-$N = 10$ צעדי אוילר בגודל $\Delta t = T/N$: $x_{n+1} = x_n + v_n\Delta t$, $v_{n+1} = v_n + a\Delta t$. מה היחס בין
+      המיקום שנותנת שיטת אוילר בזמן $T$ לבין המיקום המדויק?
+    answer: 0.9
+    unit: ''
+    correctFeedback: >-
+      נכון. $v_n = na\Delta t$ מדויק, אבל המיקום מתעדכן במהירות של **תחילת** כל צעד:
+      $x_N = \sum_{n=0}^{N-1}na\Delta t^2 = a\Delta t^2\,\dfrac{N(N-1)}{2} = \dfrac{aT^2}{2}\cdot\dfrac{N - 1}{N}$. עם $N = 10$ היחס $0.9$.
+      **בדיקת גבולות:** כש-$N \to \infty$ היחס שואף ל-1, הפתרון המדויק; והשגיאה היחסית $1/N$ פרופורציונית ל-$\Delta t$, שיטה
+      מסדר ראשון. וכש-$N = 1$, $x_1 = 0$: בצעד הראשון המטען עוד "עומד".
+    wrongFeedback: >-
+      כתבו את $v_n$ אחרי $n$ צעדים, ואז סכמו $x_N = \sum v_n\Delta t$ מ-$n = 0$ עד $N - 1$. שימו לב איזו מהירות משמשת בכל צעד.
+    commonWrong:
+      - value: 1.0
+        feedback: >-
+          המהירות של אוילר אכן מדויקת כשהכוח קבוע, אבל המיקום לא: בכל צעד הוא משתמש במהירות של תחילת הצעד, שקטנה מהממוצע
+          על הצעד. השגיאה מצטברת ל-$1/N$ מהמרחק.
+        misconception: MC-0-numerical-respects-conservation
+      - value: 1.1
+        feedback: >-
+          זה מה שיוצא אם מעדכנים קודם את המהירות ואז משתמשים בה למיקום (אוילר־קרומר): $(N + 1)/N$. בשיטה שבשאלה המיקום
+          מתעדכן במהירות **הישנה**.
+      - value: 0.1
+        feedback: 'זו השגיאה היחסית, $1/N$. השאלה מבקשת את היחס עצמו, $1 - 1/N$.'
+    hints:
+      - '$\sum_{n=0}^{N-1}n = N(N-1)/2$.'

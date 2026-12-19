@@ -1,0 +1,258 @@
+# Lesson 2.4 question bank: the comprehension ladder of "משטח טעון וקפיצת השדה".
+# Model: src/content/questions/ch2/2-2.yaml. Every objective has ≥ 3 questions, one of them qualitative, and the
+# lesson climbs basic → mid → bagrut (exam level).
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed with src/physics/constants.ts by .scratch/ch2/numbers.ts:
+#   sheet-field: σ = 4.0 µC/m²: σ/(2ε0) = 2.26e5 N/C (σ/ε0 = 4.52e5, σ/(4ε0) = 1.13e5, kσ = 3.60e4);
+#   external-plus-sheet: 5.0e4 N/C above, 2.0e4 N/C below, both up: σ = ε0 ΔE = 2.66e-7 C/m² (2ε0ΔE = 5.31e-7,
+#     ε0 × sum = 6.20e-7); external field 3.5e4 N/C, the sheet adds ±1.5e4 N/C;
+#   same-sign-plates: σ1 = 5.0, σ2 = 2.0 µC/m²: between (σ1 − σ2)/(2ε0) = 1.69e5 N/C ((σ1 + σ2)/(2ε0) = 3.95e5,
+#     (σ1 − σ2)/ε0 = 3.39e5, σ1/(2ε0) = 2.82e5);
+#   three-regions: +2σ and −σ: |E| = σ/(2ε0) left, 3σ/(2ε0) between, σ/(2ε0) right;
+#   unequal-plates: A = 0.040 m², +6.0 nC and −2.0 nC: σ1 = 1.5e-7, σ2 = −5.0e-8 C/m²; outside
+#     (σ1 + σ2)/(2ε0) = 5650 N/C; between (σ1 − σ2)/(2ε0) = 1.13e4 = (σ1 + σ2)/ε0; σ1/ε0 = 1.69e4; (σ1 − σ2)/ε0 = 2.26e4.
+
+chapter: 2
+questions:
+  # ---------------------------------------------------------------- OBJ-2.4-1 the normal component jumps by σ/ε₀
+  - id: Q-2.4-pillbox-jump
+    type: mc
+    objectives: [OBJ-2.4-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      משטח טעון אופקי, בצפיפות מטען משטחית $\sigma$, נמצא בשדה כלשהו. קופסת גאוס דקה (גליל נמוך) חוצה אותו: מכסה אחד
+      ממש מעליו ומכסה אחד ממש מתחתיו, כל אחד בשטח $A$, וגובה הקופסה שואף לאפס. $E_{\perp}^{\uparrow}$ ו-$E_{\perp}^{\downarrow}$
+      הם רכיבי השדה כלפי מעלה, ממש מעל המשטח וממש מתחתיו. מה נותן חוק גאוס על הקופסה?
+    choices:
+      - text: '$E_{\perp}^{\uparrow} - E_{\perp}^{\downarrow} = \sigma/\varepsilon_0$'
+        correct: true
+        feedback: >-
+          נכון. הנורמל החיצוני של המכסה העליון כלפי מעלה ושל התחתון כלפי מטה, ולכן השטף דרכם
+          $\left(E_{\perp}^{\uparrow} - E_{\perp}^{\downarrow}\right)A$. הדופן של הקופסה שואפת לאפס, ואיתה השטף דרכה. המטען
+          הכלוא $\sigma A$, וכך $E_{\perp}^{\uparrow} - E_{\perp}^{\downarrow} = \sigma/\varepsilon_0$, בכל שדה חיצוני.
+      - text: '$E_{\perp}^{\uparrow} - E_{\perp}^{\downarrow} = \sigma/(2\varepsilon_0)$'
+        feedback: >-
+          $\sigma/(2\varepsilon_0)$ הוא השדה של משטח בודד **בצד אחד** שלו. הקפיצה היא ההפרש בין שני הצדדים: מ-$(-\sigma/2\varepsilon_0)$
+          ל-$+\sigma/(2\varepsilon_0)$, כלומר $\sigma/\varepsilon_0$.
+        misconception: MC-2-sheet-field-vs-jump
+      - text: 'אפס: הקופסה דקה מאוד, ולכן היא לא מקיפה שום מטען.'
+        feedback: >-
+          הקופסה דקה, אבל המשטח עובר בתוכה: הוא דק עוד יותר. המטען הכלוא הוא $\sigma A$ בכל גובה של הקופסה. מה שנעלם
+          כשהגובה שואף לאפס הוא השטף דרך הדופן.
+      - text: '$E_{\perp}^{\uparrow} + E_{\perp}^{\downarrow} = \sigma/\varepsilon_0$'
+        feedback: >-
+          עם נורמל חיצוני, המכסה התחתון פונה כלפי מטה, והשטף דרכו $(-E_{\perp}^{\downarrow}A)$. הסכום מופיע רק אם השדה
+          מתחת פונה כלפי מטה ומודדים את גודלו, כמו במשטח בודד בלי שדה חיצוני.
+    hints:
+      - 'מה הנורמל החיצוני של כל מכסה? מה קורה לשטף דרך הדופן כשהגובה שואף לאפס?'
+
+  - id: Q-2.4-sheet-field
+    type: numeric
+    objectives: [OBJ-2.4-1]
+    level: basic
+    prompt: >-
+      משטח גדול מאוד, שאפשר להתייחס אליו כאינסופי, טעון באופן אחיד בצפיפות $\sigma = 4.0\,\mu\text{C/m}^2$. אין מטענים
+      אחרים. מה גודל השדה החשמלי ליד המשטח?
+    answer: 2.26e5
+    unit: N/C
+    correctFeedback: >-
+      נכון. מהסימטריה השדה ניצב למשטח ושווה בגודלו בשני הצדדים, בכיוונים מנוגדים. קופסת גאוס חוצה: $2EA = \sigma A/\varepsilon_0$,
+      ולכן $E = \dfrac{\sigma}{2\varepsilon_0} = \dfrac{4.0\cdot10^{-6}}{2\cdot8.85\cdot10^{-12}} = 2.26\cdot10^5\,\text{N/C}$.
+      הקפיצה, מ-$(-E)$ ל-$(+E)$, היא $\sigma/\varepsilon_0$.
+    wrongFeedback: 'השטף יוצא דרך **שני** המכסים של קופסת גאוס, אחד בכל צד של המשטח.'
+    commonWrong:
+      - value: 4.52e5
+        feedback: >-
+          זה $\sigma/\varepsilon_0$: הקפיצה של השדה, או השדה בין שני לוחות במטענים מנוגדים. משטח בודד שולח חצי מהשטף
+          לכל צד.
+        misconception: MC-2-sheet-field-vs-jump
+      - value: 1.13e5
+        feedback: 'זה $\sigma/(4\varepsilon_0)$. בקופסת גאוס שני מכסים, ולכן $2EA$, לא $4EA$.'
+      - value: 3.6e4
+        feedback: 'זה $k\sigma$. $\dfrac{1}{2\varepsilon_0} = 2\pi k$: חסר לכם $2\pi$.'
+    hints:
+      - 'לאן פונה השדה בכל צד של המשטח? כמה מכסים של קופסת גאוס הוא חוצה?'
+
+  - id: Q-2.4-tangential
+    type: twotier
+    objectives: [OBJ-2.4-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      משטח טעון אופקי ואינסופי, בצפיפות $\sigma \gt 0$, נמצא בשדה חיצוני אחיד $\vec E_0$ שנטוי ב-$45^\circ$ למשטח. מה
+      קורה לשדה הכולל כשעוברים מממש מתחת למשטח לממש מעליו?
+    choices:
+      - text: 'רק הרכיב הניצב למשטח משתנה, והוא גדל ב-$\sigma/\varepsilon_0$; הרכיב המקביל לא משתנה.'
+        correct: true
+        feedback: נכון. השדה גם משנה כיוון, כי רק רכיב אחד שלו משתנה. בחרו את הנימוק.
+      - text: 'שני הרכיבים משתנים, ביחס ששומר על הזווית של $45^\circ$.'
+        feedback: >-
+          אם שני הרכיבים היו משתנים באותו יחס, השדה היה רק מתארך בלי לשנות כיוון. אבל למשטח אין דרך לשנות את הרכיב
+          המקביל: השדה שלו עצמו ניצב לו.
+        misconception: MC-2-tangential-component-jumps
+      - text: 'רק הרכיב המקביל משתנה, כי קווי השדה "נשברים" על המשטח.'
+        feedback: 'קופסת גאוס מראה שקופץ דווקא הרכיב **הניצב**: השטף דרך המכסים תלוי רק בו.'
+        misconception: MC-2-tangential-component-jumps
+      - text: 'שום דבר לא משתנה: השדה החיצוני אחיד, והוא מה שקובע.'
+        feedback: 'השדה הכולל הוא סכום של השדה החיצוני ושל השדה של המשטח, $\pm\sigma/(2\varepsilon_0)$, שמחליף סימן במעבר.'
+    reasons:
+      - text: >-
+          השדה של המשטח עצמו ניצב לו: $\sigma/(2\varepsilon_0)$ כלפי מטה מתחתיו וכלפי מעלה מעליו. הוא מתווסף ל-$\vec E_0$,
+          ולכן משנה רק את הרכיב הניצב, ב-$\sigma/\varepsilon_0$.
+        correct: true
+        feedback: >-
+          זה הנימוק, מסופרפוזיציה. בהמשך הקורס תראו גם נימוק כללי, שעובד לכל משטח טעון: הרכיב המקביל רציף כי
+          האינטגרל של שדה אלקטרוסטטי סביב לולאה סגורה מתאפס.
+      - text: 'קופסת גאוס מראה שכל רכיבי השדה קופצים ב-$\sigma/\varepsilon_0$.'
+        feedback: >-
+          בקופסה הדקה רק המכסים תורמים שטף, ו-$\vec E\cdot\hat n$ על מכסה הוא הרכיב **הניצב**. על הרכיב המקביל חוק גאוס
+          לא אומר דבר.
+        misconception: MC-2-tangential-component-jumps
+      - text: המשטח מסיט את קווי השדה, כמו שזכוכית שוברת אור.
+        feedback: 'לשבירה יש כאן תוצאה דומה, שינוי כיוון, אבל המנגנון פשוט יותר: מוסיפים לשדה החיצוני שדה ניצב שמחליף סימן.'
+    hints:
+      - 'מה הכיוון של השדה של משטח טעון בודד, בכל אחד מצדדיו?'
+
+  - id: Q-2.4-external-plus-sheet
+    type: numeric
+    objectives: [OBJ-2.4-1]
+    level: bagrut
+    prompt: >-
+      משטח אופקי גדול מאוד וטעון באופן אחיד נמצא בשדה חיצוני אחיד ואנכי. ממש מעל המשטח מודדים שדה $5.0\cdot10^4\,\text{N/C}$
+      כלפי מעלה, וממש מתחתיו $2.0\cdot10^4\,\text{N/C}$, גם הוא כלפי מעלה. מה צפיפות המטען המשטחית $\sigma$, כולל סימן?
+    answer: 2.66e-7
+    unit: C/m²
+    correctFeedback: >-
+      נכון. עם ציר כלפי מעלה, הקפיצה ברכיב הניצב היא $E_{\perp}^{\uparrow} - E_{\perp}^{\downarrow} = \sigma/\varepsilon_0$,
+      ולכן $\sigma = \varepsilon_0\left(5.0 - 2.0\right)\cdot10^4 = 8.85\cdot10^{-12}\cdot3.0\cdot10^4 = 2.66\cdot10^{-7}\,\text{C/m}^2$,
+      חיובי. מהצד השני: השדה החיצוני הוא הממוצע, $3.5\cdot10^4\,\text{N/C}$, והמשטח מוסיף $1.5\cdot10^4\,\text{N/C}$ מעליו
+      ומחסיר אותם מתחתיו. **בדיקת גבולות:** כש-$\sigma \to 0$ אין קפיצה, והשדה מעל ומתחת שווים.
+    wrongFeedback: 'קופסת גאוס דקה שחוצה את המשטח: מה הקשר בין ההפרש של הרכיב הניצב משני הצדדים לבין $\sigma$?'
+    commonWrong:
+      - value: 5.31e-7
+        feedback: >-
+          הנחתם שהקפיצה היא $\sigma/(2\varepsilon_0)$. זה השדה של המשטח בצד אחד; הקפיצה, מ-$(-\sigma/2\varepsilon_0)$
+          ל-$+\sigma/(2\varepsilon_0)$, היא $\sigma/\varepsilon_0$.
+        misconception: MC-2-sheet-field-vs-jump
+      - value: 6.2e-7
+        feedback: >-
+          חיברתם את שני השדות. שניהם כלפי מעלה, ולכן בחוק גאוס עם נורמל חיצוני השטף דרך המכסה התחתון הוא
+          $(-2.0\cdot10^4\,A)$: מה שקובע הוא ההפרש.
+    hints:
+      - 'הרכיב הניצב קופץ ב-$\sigma/\varepsilon_0$, לא משנה מה השדה החיצוני.'
+
+  # ---------------------------------------------------------------- OBJ-2.4-2 two parallel plates, three regions
+  - id: Q-2.4-plates-outside
+    type: vector
+    objectives: [OBJ-2.4-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      שני לוחות גדולים מאוד, אנכיים ומקבילים, ניצבים לדף. הלוח השמאלי טעון בצפיפות $+\sigma$ והימני בצפיפות שווה
+      ומנוגדת, $\sigma_2 = -\sigma$. מה הכיוון של השדה החשמלי בנקודה **משמאל** לשני הלוחות?
+    answer: zero
+    correctFeedback: >-
+      נכון, אין שדה. משמאל לשני הלוחות, הלוח החיובי דוחף שמאלה ב-$\sigma/(2\varepsilon_0)$ והלוח השלילי מושך ימינה
+      ב-$\sigma/(2\varepsilon_0)$. השדה של כל לוח לא תלוי במרחק ממנו, ולכן השניים מתבטלים בכל נקודה בחוץ. בין הלוחות
+      הם מתחברים: $\sigma/\varepsilon_0$ ימינה.
+    wrongFeedback: 'כתבו את השדה של כל לוח בנפרד: $\sigma/(2\varepsilon_0)$, הרחק מלוח חיובי ואל לוח שלילי. ואז חברו.'
+    wrong:
+      - dir: w
+        feedback: >-
+          הלוח החיובי קרוב יותר לנקודה, אבל השדה של משטח טעון אינסופי לא תלוי במרחק. הלוח השלילי, הרחוק יותר, מושך
+          ימינה בדיוק באותו גודל.
+        misconception: MC-2-plane-field-decays
+      - dir: e
+        feedback: 'ימינה פונה השדה **בין** הלוחות, מהחיובי אל השלילי. משמאל לשניהם השדות של שני הלוחות מנוגדים.'
+    hints:
+      - 'מה הכיוון של השדה של כל לוח בנקודה שמשמאל לשניהם? והאם הגודל תלוי במרחק?'
+
+  - id: Q-2.4-same-sign-plates
+    type: numeric
+    objectives: [OBJ-2.4-2]
+    level: mid
+    prompt: >-
+      שני לוחות גדולים מאוד ומקבילים טעונים שניהם במטען חיובי: השמאלי בצפיפות $\sigma_1 = 5.0\,\mu\text{C/m}^2$
+      והימני בצפיפות $\sigma_2 = 2.0\,\mu\text{C/m}^2$. מה גודל השדה החשמלי **בין** הלוחות?
+    answer: 1.69e5
+    unit: N/C
+    correctFeedback: >-
+      נכון. בין הלוחות השמאלי דוחף ימינה ב-$\sigma_1/(2\varepsilon_0)$ והימני דוחף שמאלה ב-$\sigma_2/(2\varepsilon_0)$:
+      $E = \dfrac{\sigma_1 - \sigma_2}{2\varepsilon_0} = \dfrac{3.0\cdot10^{-6}}{2\cdot8.85\cdot10^{-12}} = 1.69\cdot10^5\,\text{N/C}$,
+      ימינה. **בדיקת גבולות:** כש-$\sigma_1 = \sigma_2$ השדה בין הלוחות אפס, ומבחוץ $\sigma/\varepsilon_0$: ההפך מקבל.
+    wrongFeedback: 'בין הלוחות, לאיזה כיוון דוחף כל לוח? שניהם חיוביים.'
+    commonWrong:
+      - value: 3.95e5
+        feedback: >-
+          חיברתם את שני השדות. בין הלוחות שני לוחות חיוביים דוחפים בכיוונים מנוגדים: השמאלי ימינה, הימני שמאלה.
+          החיבור, $(\sigma_1 + \sigma_2)/(2\varepsilon_0)$, הוא השדה **מחוץ** ללוחות.
+      - value: 3.39e5
+        feedback: 'השדה של כל לוח הוא $\sigma/(2\varepsilon_0)$, לא $\sigma/\varepsilon_0$. ההפרש הוא $(\sigma_1 - \sigma_2)/(2\varepsilon_0)$.'
+        misconception: MC-2-sheet-field-vs-jump
+      - value: 2.82e5
+        feedback: 'זה השדה של הלוח השמאלי לבדו. גם הימני יוצר שדה בין הלוחות, ובכיוון ההפוך.'
+    hints:
+      - 'השדה של כל לוח: $\sigma/(2\varepsilon_0)$, הרחק ממנו. חברו כווקטורים.'
+
+  - id: Q-2.4-three-regions
+    type: rank
+    objectives: [OBJ-2.4-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      שני לוחות גדולים מאוד ומקבילים: השמאלי טעון בצפיפות $+2\sigma$ והימני בצפיפות $\sigma_2 = -\sigma$ ($\sigma \gt 0$).
+      דרגו את **גודל** השדה החשמלי בשלושת האזורים, מהגדול לקטן.
+    items:
+      - id: left
+        label: משמאל לשני הלוחות
+      - id: between
+        label: בין הלוחות
+      - id: right
+        label: מימין לשני הלוחות
+    order: [between, [left, right]]
+    correctFeedback: >-
+      נכון. ימינה חיובי. השמאלי נותן $\pm\sigma/\varepsilon_0$, הרחק ממנו; הימני נותן $\sigma/(2\varepsilon_0)$, אליו.
+      משמאל: $E = -\sigma/\varepsilon_0 + \sigma/(2\varepsilon_0) = -\sigma/(2\varepsilon_0)$. בין הלוחות:
+      $\sigma/\varepsilon_0 + \sigma/(2\varepsilon_0) = 3\sigma/(2\varepsilon_0)$. מימין: $\sigma/\varepsilon_0 - \sigma/(2\varepsilon_0) = \sigma/(2\varepsilon_0)$.
+      מבחוץ השדה לא אפס, כי המטען הכולל $+\sigma$ ליחידת שטח: רחוק מהלוחות הם נראים כמו משטח אחד בצפיפות $\sigma$.
+    wrongFeedback: >-
+      כתבו בכל אזור את השדה של כל לוח, עם כיוון: לוח חיובי דוחף, שלילי מושך, ושניהם לא תלויים במרחק. שימו לב שהמטענים
+      לא שווים בגודלם.
+    hints:
+      - 'השדה של לוח בצפיפות $2\sigma$ הוא $\sigma/\varepsilon_0$.'
+
+  - id: Q-2.4-unequal-plates
+    type: numeric
+    objectives: [OBJ-2.4-2]
+    level: bagrut
+    prompt: >-
+      שני לוחות מקבילים, כל אחד בשטח $A = 0.040\,\text{m}^2$, קרובים מאוד זה לזה ביחס לגודלם. על אחד מטען
+      $Q_1 = 6.0\,\text{nC}$, ועל השני $Q_2 = -2.0\,\text{nC}$, מפוזרים באופן אחיד. מה גודל השדה החשמלי **מחוץ** ללוחות,
+      ליד מרכזם?
+    answer: 5650
+    unit: N/C
+    correctFeedback: >-
+      נכון. $\sigma_1 = Q_1/A = 1.5\cdot10^{-7}\,\text{C/m}^2$ ו-$\sigma_2 = -5.0\cdot10^{-8}\,\text{C/m}^2$. מחוץ ללוחות,
+      בכל אחד משני הצדדים: $E = \dfrac{\sigma_1 + \sigma_2}{2\varepsilon_0} = \dfrac{1.0\cdot10^{-7}}{2\cdot8.85\cdot10^{-12}} = 5650\,\text{N/C}$,
+      הרחק מהלוחות. בין הלוחות $\dfrac{\sigma_1 - \sigma_2}{2\varepsilon_0} = 1.13\cdot10^4\,\text{N/C}$. **בדיקת גבולות:**
+      כש-$Q_2 = -Q_1$, השדה בחוץ מתאפס ובפנים הוא $\sigma_1/\varepsilon_0$: הקבל. מבחוץ קובע רק המטען הכולל.
+    wrongFeedback: 'מצאו את שתי הצפיפויות, וחברו את השדות של שני הלוחות באזור שמחוץ להם, עם סימנים.'
+    commonWrong:
+      - value: 0
+        feedback: >-
+          השדה בחוץ מתאפס רק כשהמטענים שווים ומנוגדים. כאן המטען הכולל $4.0\,\text{nC}$, ובחוץ הלוחות נראים כמו משטח
+          אחד בצפיפות $(\sigma_1 + \sigma_2)$.
+        misconception: MC-2-plates-outside-always-zero
+      - value: 11300
+        feedback: >-
+          זה $(\sigma_1 + \sigma_2)/\varepsilon_0$, עם שדה $\sigma/\varepsilon_0$ לכל לוח, או השדה **בין** הלוחות,
+          $(\sigma_1 - \sigma_2)/(2\varepsilon_0)$; במקרה הם שווים כאן. בחוץ כל לוח תורם $\sigma/(2\varepsilon_0)$, והשדות
+          של לוח חיובי ולוח שלילי מנוגדים.
+        misconception: MC-2-sheet-field-vs-jump
+      - value: 16900
+        feedback: 'זה $\sigma_1/\varepsilon_0$, השדה בתוך קבל עם מטען $Q_1$ על כל לוח. כאן המטענים לא שווים, והשאלה על האזור שבחוץ.'
+        misconception: MC-2-plates-outside-always-zero
+    hints:
+      - 'מחוץ ללוחות, האם השדות של שני הלוחות באותו כיוון או בכיוונים מנוגדים?'

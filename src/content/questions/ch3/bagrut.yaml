@@ -1,0 +1,496 @@
+# Chapter 3 review problems (שאלות חזרה): a scenario with lettered parts (א, ב, ג…), 25 points each, climbing basic →
+# mid → bagrut (exam level). Each problem joins objectives from at least two lessons, and together they touch every
+# lesson of the chapter: 1 (3.1, 3.2, 3.3), 2 (3.3, 3.4, 3.5, 3.6), 3 (3.3, 3.4, 3.6), 4 (3.1, 3.3, 3.4, 3.5).
+# Open parts carry ≥ 13 of 25 points, the first part is auto-graded, and the last part is a symbolic result with a
+# limit check, in the course format: law → manipulation → limit → units → substitution → result.
+#   1: mc 4, numeric 4, open 7, open 10: open 17
+#   2: numeric 4, open 7, numeric 4, open 10: open 17
+#   3: mc 4, numeric 5, open 8, open 8: open 16
+#   4: numeric 4, twotier 5, open 6, open 10: open 16
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed by .scratch/ch3/numbers.ts with src/physics/constants.ts (K = 8.99e9, EPS0 = 1/(4πK)),
+# line integrals along the stated paths and field-energy integrals by Simpson:
+#   1: E₁ = A(y, x), F₂ = A(y, −x), A = 2.0·10⁴ V/m², q = 5.0 nC, P = (0.10, 0.30) m: curl E₁ = 0, curl F₂ = −2A;
+#      W(E₁) = qAab = 3.0·10⁻⁶ J on both paths (E_x on the vertical leg: qAb²/2 = 4.5·10⁻⁶; sign −3.0·10⁻⁶);
+#      V(P) = −Aab = −600 V; F₂: x first −3.0·10⁻⁶ J, y first +3.0·10⁻⁶ J, difference 6.0·10⁻⁶ J; counterclockwise
+#      circulation −2Aab = −1200 V by the line integral and by Stokes;
+#   2: ball Q = 2.0 μC, R = 0.10 m: V(R) = kQ/R = 1.80·10⁵ V (centre 2.70·10⁵; kQ/R²: 1.80·10⁶); V(0) = 3kQ/2R = 2.70·10⁵ V,
+#      V(R/2) = 2.47·10⁵ V; field energy inside/total = 1/6 = 0.167 (inside/outside 0.2; outside 0.833);
+#      U = 3kQ²/5R = 0.216 J = 0.0360 (inside) + 0.180 (outside); kQ²/R = 0.360 J;
+#   3: coaxial shells a = 1.0 mm (+λ), b = 5.0 mm (−λ), λ = 3.0 nC/m: V(a) − V(b) = 2kλ ln 5 = 86.8 V (kλ ln 5: 43.4;
+#      kλ(1/a − 1/b): 2.16·10⁴; sign −86.8); U/L = kλ² ln(b/a) = 1.30·10⁻⁷ J/m = ½λΔV (Simpson 1.302·10⁻⁷);
+#      E(b) = 2kλ/b = 1.08·10⁴ V/m, force per length kλ²/b = 1.62·10⁻⁵ N/m, pressure kλ²/(2πb²) = ε₀E(b)²/2 = 5.15·10⁻⁴ Pa;
+#   4: Q = 4.0 nC at (±a, 0), a = 3.0 cm, q = 2.0 nC, m = 1.0·10⁻⁶ kg: V(0) = 2kQ/a = 2397 V (one charge: 1199;
+#      2kQ/a²: 7.99·10⁴); V(0, a) = 1695 V, field work q(V(0) − V(0, a)) = 1.40·10⁻⁶ J; U = kQ²/2a + 2kQq/a =
+#      2.40·10⁻⁶ + 4.79·10⁻⁶ = 7.19·10⁻⁶ J, W_ext = qV(0) = 4.79·10⁻⁶ J; released at y₀ = 4.0 cm: V = 2kQ/√(a² + y₀²) =
+#      1438 V, v∞ = √(2qV/m) = 2.40 m/s.
+
+chapter: 3
+questions:
+  # ------------------------------------------------------------ 1: two linear fields: which is electrostatic?
+  - id: Q-3-bagrut-1
+    type: bagrut
+    title: שני שדות במישור
+    prompt: >-
+      במישור $xy$ נתונים שני שדות וקטוריים, ביחידות של שדה חשמלי:
+      $$\vec E_1 = A\left(y\,\hat x + x\,\hat y\right),\qquad \vec F_2 = A\left(y\,\hat x - x\,\hat y\right),$$
+      עם $A = 2.0\cdot10^4\,\text{V/m}^2$. מטען $q = 5.0\,\text{nC}$ מוזז מהראשית $O$ אל הנקודה $P = (a, b)$, עם
+      $a = 0.10\,\text{m}$ ו-$b = 0.30\,\text{m}$. ציר $z$ יוצא מהדף, והקפה "נגד כיוון השעון" נמדדת כשמסתכלים מכיוון $+z$.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        level: basic
+        qualitative: true
+        objectives: [OBJ-3.2-1]
+        prompt: חשבו את הרוטור של שני השדות. איזה מהם יכול להיות שדה אלקטרוסטטי?
+        choices:
+          - text: 'רק $\vec E_1$: הרוטור שלו אפס, ושל $\vec F_2$ הוא $-2A\,\hat z$.'
+            correct: true
+            feedback: >-
+              נכון. $(\nabla\times\vec E_1)_z = \partial_x(Ax) - \partial_y(Ay) = A - A = 0$, ו-$(\nabla\times\vec F_2)_z = \partial_x(-Ax) - \partial_y(Ay) = -2A$.
+              לשדה אלקטרוסטטי הרוטור אפס בכל מקום, ולכן רק $\vec E_1$ יכול להיות כזה.
+          - text: 'רק $\vec F_2$.'
+            feedback: 'בדקו את הסימנים: ב-$\vec F_2$ שני האיברים של הרוטור, $\partial_xF_y = -A$ ו-$-\partial_yF_x = -A$, מתחברים ולא מתבטלים.'
+          - text: 'שניהם, כי שניהם ליניאריים ב-$x$ וב-$y$ ומוגדרים בכל המישור.'
+            feedback: 'ליניאריות לא מבטיחה שדה משמר. צריך לבדוק את הרוטור: של $\vec F_2$ הוא $-2A\,\hat z \ne 0$.'
+            misconception: MC-3-every-field-conservative
+          - text: 'אף אחד מהם, כי קווי השדה של שניהם מתעקלים.'
+            feedback: 'צורת הקווים לא קובעת אם יש רוטור. ל-$\vec E_1$ הרוטור אפס בכל מקום.'
+            misconception: MC-3-curl-means-curved-lines
+        hints:
+          - '$(\nabla\times\vec F)_z = \partial F_y/\partial x - \partial F_x/\partial y$.'
+
+      - label: ב
+        type: numeric
+        points: 4
+        level: mid
+        objectives: [OBJ-3.1-1]
+        prompt: >-
+          המטען מוזז מ-$O$ לאורך ציר $x$ עד $(a, 0)$, ומשם במקביל לציר $y$ עד $P$. מה העבודה שהשדה $\vec E_1$ עושה עליו?
+        answer: 3.0e-6
+        unit: J
+        correctFeedback: >-
+          נכון. על ציר $x$, $y = 0$ ולכן $E_{1x} = 0$: הקטע לא תורם. בקטע האנכי $x = a$ ו-$E_{1y} = Aa$ קבוע, ולכן
+          $W = q\displaystyle\int_0^b Aa\,dy = qAab = 5.0\cdot10^{-9}\cdot2.0\cdot10^4\cdot0.030 = 3.0\cdot10^{-6}\,\text{J}$. כיוון ש-$\vec E_1$
+          משמר, זו העבודה בכל מסלול מ-$O$ ל-$P$.
+        wrongFeedback: 'בכל קטע כתבו את $d\vec l$ ואת רכיב השדה שמקביל לו. בקטע האנכי $d\vec l = dy\,\hat y$, ולכן צריך את $E_{1y}$ ב-$x = a$.'
+        commonWrong:
+          - value: 4.5e-6
+            feedback: 'בקטע האנכי השתמשתם ב-$E_{1x} = Ay$ וקיבלתם $qAb^2/2$. לאורך $d\vec l = dy\,\hat y$ רק הרכיב $E_{1y} = Ax = Aa$ נכנס למכפלה הסקלרית.'
+          - value: -3.0e-6
+            feedback: 'הסימן הפוך. $E_{1y} = Aa \gt 0$ והתזוזה בכיוון $+y$, ולכן השדה עושה עבודה חיובית. מינוס זו העבודה של יד שמזיזה את המטען לאט.'
+            misconception: MC-3-field-work-vs-external-work
+          - value: 0
+            feedback: 'רק הקטע על ציר $x$ לא תורם. בקטע האנכי $E_{1y} = Aa \ne 0$, במקביל לתזוזה.'
+        hints:
+          - 'מה ערכו של $E_{1x}$ על ציר $x$? ומה $E_{1y}$ על הישר $x = a$?'
+
+      - label: ג
+        type: open
+        points: 7
+        level: mid
+        objectives: [OBJ-3.3-1, OBJ-3.3-2]
+        prompt: >-
+          (1) מצאו פוטנציאל $V(x, y)$ של $\vec E_1$, עם נקודת ייחוס בראשית, $V(0, 0) = 0$, ובדקו ש-$-\nabla V = \vec E_1$.
+
+          (2) תארו את המשטחים שווי הפוטנציאל במישור, והראו שהשדה ניצב להם. מה הפוטנציאל על הצירים?
+
+          (3) חשבו את $V(P)$, ובדקו שהוא מתאים לעבודה של חלק ב.
+        hints:
+          - '$V(x, y) = -\int_O^{(x, y)}\vec E_1\cdot d\vec l$, לאורך המסלול של חלק ב עם $(x, y)$ במקום $(a, b)$.'
+        solution:
+          - { kind: law, text: 'לפי חלק א $\vec E_1$ משמר, ולכן $V(x, y) = -\displaystyle\int_O^{(x, y)}\vec E_1\cdot d\vec l$ לא תלוי במסלול. בוחרים את המסלול של חלק ב: לאורך ציר $x$ ואז במקביל לציר $y$.' }
+          - { kind: manipulation, text: 'על ציר $x$ התרומה אפס, ובקטע האנכי $\int_0^y Ax\,dy'' = Axy$. לכן $V(x, y) = -Axy$. בדיקה: $-\nabla(-Axy) = (Ay,\; Ax) = \vec E_1$.' }
+          - { kind: manipulation, text: 'המשטחים שווי הפוטנציאל הם $xy = \text{const}$: היפרבולות במישור, שהאסימפטוטות שלהן הצירים. הנורמל להיפרבולה הוא $\nabla(xy) = (y,\; x)$, מקביל ל-$\vec E_1$, ולכן השדה ניצב למשטחים שווי הפוטנציאל.' }
+          - { kind: limit, text: 'על שני הצירים, $x = 0$ או $y = 0$, הפוטנציאל אפס: הצירים הם המשטח שווה הפוטנציאל $V = 0$. בראשית גם השדה אפס, נקודת אוכף של $V$. בכל נקודה אחרת על הצירים $V = 0$ אבל $\vec E_1 \ne 0$: ערך הפוטנציאל לא קובע את השדה.' }
+          - { kind: units, text: '$A$ ביחידות $\text{V/m}^2$, ו-$xy$ ב-$\text{m}^2$, ולכן $V$ בוולט.' }
+          - { kind: substitution, text: '$V(P) = -Aab = -2.0\cdot10^4\cdot0.10\cdot0.30 = -600\,\text{V}$. העבודה של השדה מ-$O$ ל-$P$: $q\left(V(O) - V(P)\right) = 5.0\cdot10^{-9}\cdot600 = 3.0\cdot10^{-6}\,\text{J}$, כמו בחלק ב.' }
+          - { kind: result, text: '$V(x, y) = -Axy$; המשטחים שווי הפוטנציאל הם ההיפרבולות $xy = \text{const}$, ניצבים לשדה; $V(P) = -600\,\text{V}$.' }
+        rubric:
+          - text: 'השתמשתי בכך ש-$\vec E_1$ משמר, ובחרתי מסלול נוח לאינטגרל.'
+          - text: 'קיבלתי $V = -Axy$, עם המינוס, ובדקתי ש-$-\nabla V = \vec E_1$.'
+          - text: 'הראיתי שהמשטחים שווי הפוטנציאל הם היפרבולות $xy = \text{const}$ ושהשדה מקביל לנורמל שלהן.'
+          - text: 'חישבתי $V(P) = -600\,\text{V}$ ובדקתי שהעבודה $q(V_O - V_P)$ מתאימה לחלק ב.'
+
+      - label: ד
+        type: open
+        points: 10
+        level: bagrut
+        objectives: [OBJ-3.2-2, OBJ-3.1-2]
+        prompt: >-
+          עכשיו השדה הוא $\vec F_2$.
+
+          (1) חשבו את העבודה $q\int\vec F_2\cdot d\vec l$ מ-$O$ ל-$P$ בשני מסלולים: לאורך ציר $x$ ואז במקביל לציר $y$, ולאורך ציר
+          $y$ ואז במקביל לציר $x$.
+
+          (2) חשבו את הסירקולציה של $\vec F_2$ סביב המלבן $0 \le x \le a$, $0 \le y \le b$, נגד כיוון השעון, פעם ישירות ופעם
+          במשפט סטוקס, ובטאו אותה באמצעות $A$, $a$ ו-$b$.
+
+          (3) בדקו את הביטוי בגבול של מלבן קטן מאוד וביחידות, וחשבו את ההפרש בין העבודות בשני המסלולים.
+        hints:
+          - 'בכל קטע, איזה רכיב של $\vec F_2$ מקביל לתזוזה, ומה ערכו על הקטע?'
+          - 'ההקפה נגד כיוון השעון היא המסלול הראשון ועוד המסלול השני בכיוון ההפוך.'
+        solution:
+          - { kind: law, text: 'העבודה היא $q\int\vec F_2\cdot d\vec l$ לאורך המסלול. משפט סטוקס: $\oint\vec F_2\cdot d\vec l = \int(\nabla\times\vec F_2)\cdot d\vec a$, עם נורמל $+z$ להקפה נגד כיוון השעון (כלל יד ימין).' }
+          - { kind: manipulation, text: 'מסלול 1: על ציר $x$, $y = 0$ ו-$F_{2x} = 0$; בקטע האנכי $x = a$ ו-$F_{2y} = -Aa$, ולכן $W_1 = -qAab$. מסלול 2: על ציר $y$, $x = 0$ ו-$F_{2y} = 0$; בקטע האופקי $y = b$ ו-$F_{2x} = Ab$, ולכן $W_2 = +qAab$. העבודה תלויה במסלול.' }
+          - { kind: manipulation, text: 'ההקפה נגד כיוון השעון היא מסלול 1 ואחריו מסלול 2 בכיוון ההפוך: $\oint\vec F_2\cdot d\vec l = W_1/q - W_2/q = -2Aab$. בסטוקס: $(\nabla\times\vec F_2)_z = -2A$, קבוע, כפול השטח $ab$: $-2Aab$. שתי הדרכים מסכימות.' }
+          - { kind: limit, text: 'כש-$a \to 0$ או $b \to 0$ המלבן מתנוון לקטע, והסירקולציה וההפרש בין המסלולים מתאפסים. המנה סירקולציה חלקי שטח, $-2Aab/(ab) = -2A$, לא תלויה בגודל המלבן, וזה בדיוק הרוטור: סירקולציה ליחידת שטח בגבול של לולאה קטנה. ל-$\vec E_1$ אותו חישוב נותן אפס.' }
+          - { kind: units, text: '$A\cdot ab$ ביחידות $\text{V/m}^2\cdot\text{m}^2 = \text{V}$, יחידות של סירקולציה של שדה חשמלי, וכפול $q$ יוצאים $\text{C}\cdot\text{V} = \text{J}$.' }
+          - { kind: substitution, text: '$W_1 = -qAab = -3.0\cdot10^{-6}\,\text{J}$ ו-$W_2 = +3.0\cdot10^{-6}\,\text{J}$, והסירקולציה $-2Aab = -1200\,\text{V}$. ההפרש $W_2 - W_1 = 2qAab = 6.0\cdot10^{-6}\,\text{J}$.' }
+          - { kind: result, text: '$\oint\vec F_2\cdot d\vec l = -2Aab = -1200\,\text{V}$; העבודה תלויה במסלול, $W_2 - W_1 = 6.0\cdot10^{-6}\,\text{J}$, ולכן $\vec F_2$ אינו שדה אלקטרוסטטי.' }
+        rubric:
+          - text: 'חישבתי את העבודה בשני המסלולים, $\mp qAab$, עם הרכיב הנכון של השדה בכל קטע.'
+          - text: 'חישבתי את הסירקולציה גם ישירות וגם בסטוקס, וקיבלתי $-2Aab$, עם הסימן שנובע מההקפה נגד כיוון השעון.'
+          - text: 'בדקתי שהסירקולציה מתאפסת למלבן מנוון ושהמנה שלה בשטח היא הרוטור $-2A$; בדקתי יחידות.'
+          - text: 'חישבתי $W_2 - W_1 = 6.0\cdot10^{-6}\,\text{J}$ והסקתי ש-$\vec F_2$ אינו משמר.'
+
+  # ------------------------------------------------------------ 2: a uniformly charged ball: potential and energy
+  - id: Q-3-bagrut-2
+    type: bagrut
+    title: כדור טעון באופן אחיד
+    prompt: >-
+      כדור ברדיוס $R = 0.10\,\text{m}$ טעון באופן אחיד בכל נפחו במטען $Q = 2.0\,\mu\text{C}$. מחוק גאוס, השדה רדיאלי:
+      $E(r) = \dfrac{kQr}{R^3}$ בתוך הכדור ו-$E(r) = \dfrac{kQ}{r^2}$ מחוצה לו. נקודת הייחוס של הפוטנציאל באינסוף.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        level: basic
+        objectives: [OBJ-3.4-2]
+        prompt: מה הפוטנציאל על פני הכדור?
+        answer: 1.80e5
+        unit: V
+        correctFeedback: >-
+          נכון. מחוץ לכדור השדה הוא של מטען נקודתי, ולכן $V(R) = \dfrac{kQ}{R} = \dfrac{8.99\cdot10^9\cdot2.0\cdot10^{-6}}{0.10} = 1.80\cdot10^5\,\text{V}$.
+        wrongFeedback: 'מאינסוף עד פני הכדור השדה הוא של מטען נקודתי $Q$ במרכז. מה הפוטנציאל של מטען נקודתי?'
+        commonWrong:
+          - value: 2.70e5
+            feedback: 'זה הפוטנציאל במרכז, $\tfrac32kQ/R$. על פני הכדור עוד לא נכנסנו לתוכו, והפוטנציאל $kQ/R$.'
+          - value: 1.80e6
+            feedback: 'חילקתם ב-$R^2$ וקיבלתם את השדה על פני הכדור, ביחידות $\text{V/m}$. הפוטנציאל של מטען נקודתי יורד כמו $1/r$.'
+            misconception: MC-3-potential-falls-as-r2
+        hints:
+          - 'מחוץ לכדור $V(r) = kQ/r$.'
+
+      - label: ב
+        type: open
+        points: 7
+        level: mid
+        objectives: [OBJ-3.4-2, OBJ-3.3-1]
+        prompt: >-
+          (1) מצאו את הפוטנציאל $V(r)$ בתוך הכדור, $r \lt R$.
+
+          (2) בדקו את הביטוי ב-$r = R$ וב-$r = 0$, ובדקו יחידות.
+
+          (3) חשבו את הפוטנציאל במרכז הכדור.
+        hints:
+          - '$V(r) = V(R) + \int_r^R E(r'')\,dr''$, עם השדה הפנימי.'
+        solution:
+          - { kind: law, text: '$V(r) = -\displaystyle\int_\infty^r E\,dr''$. מפצלים: מאינסוף עד $R$ (שדה של מטען נקודתי) ומ-$R$ עד $r$ (השדה הפנימי).' }
+          - { kind: manipulation, text: '$V(r) = \dfrac{kQ}{R} + \displaystyle\int_r^R\frac{kQr''}{R^3}\,dr'' = \frac{kQ}{R} + \frac{kQ}{2R^3}\left(R^2 - r^2\right)$, ולכן $$V(r) = \frac{kQ}{2R^3}\left(3R^2 - r^2\right)$$' }
+          - { kind: limit, text: 'ב-$r = R$: $\dfrac{kQ}{2R^3}\cdot2R^2 = \dfrac{kQ}{R}$, הערך של חלק א, כך שהפוטנציאל רציף על פני הכדור. ב-$r = 0$: $\dfrac{3kQ}{2R}$, המקסימום. $dV/dr = -kQr/R^3 = -E$, ובמרכז הנגזרת אפס: שדה אפס, אבל פוטנציאל מרבי.' }
+          - { kind: units, text: '$kQ/R$ ביחידות $\text{N}\cdot\text{m}^2/\text{C}^2\cdot\text{C}/\text{m} = \text{J/C} = \text{V}$, ו-$(3R^2 - r^2)/R^2$ חסר ממדים.' }
+          - { kind: substitution, text: '$V(0) = 1.5\cdot\dfrac{8.99\cdot10^9\cdot2.0\cdot10^{-6}}{0.10} = 1.5\cdot1.80\cdot10^5 = 2.70\cdot10^5\,\text{V}$.' }
+          - { kind: result, text: '$V(r) = \dfrac{kQ}{2R^3}\left(3R^2 - r^2\right)$ בתוך הכדור, ו-$V(0) = \dfrac{3kQ}{2R} = 2.70\cdot10^5\,\text{V}$.' }
+        rubric:
+          - text: 'פיצלתי את האינטגרל מאינסוף לחלק חיצוני ולחלק פנימי, ולא השתמשתי ב-$kQ/r$ בתוך הכדור.'
+          - text: 'קיבלתי $V(r) = kQ(3R^2 - r^2)/(2R^3)$.'
+          - text: 'בדקתי שהביטוי שווה $kQ/R$ ב-$r = R$, ושבמרכז הוא $\tfrac32kQ/R$; בדקתי יחידות.'
+          - text: 'חישבתי $V(0) \approx 2.70\cdot10^5\,\text{V}$.'
+
+      - label: ג
+        type: numeric
+        points: 4
+        level: mid
+        objectives: [OBJ-3.6-1]
+        prompt: >-
+          האנרגיה האלקטרוסטטית של הכדור היא $\int\tfrac12\varepsilon_0E^2\,d\tau$ על כל המרחב. איזה חלק ממנה אגור **בתוך** הכדור,
+          $r \lt R$?
+        answer: 0.167
+        unit: ''
+        correctFeedback: >-
+          נכון. עם $d\tau = 4\pi r^2dr$ ו-$\varepsilon_0 = 1/(4\pi k)$: בפנים $E^2\cdot r^2 \propto r^4$, והאינטגרל נותן
+          $U_{\text{in}} = \dfrac{kQ^2}{10R}$; בחוץ $E^2\cdot r^2 \propto 1/r^2$, ו-$U_{\text{out}} = \dfrac{kQ^2}{2R}$. החלק הפנימי
+          $\dfrac{1/10}{1/10 + 1/2} = \dfrac16$.
+        wrongFeedback: 'חשבו בנפרד את $\int\tfrac12\varepsilon_0E^2\,4\pi r^2dr$ בתוך הכדור ומחוצה לו, וחלקו את הפנימי בסכום.'
+        commonWrong:
+          - value: 0.2
+            feedback: 'זה היחס בין האנרגיה שבפנים לזו שבחוץ, $\tfrac{1}{10}:\tfrac12$. השאלה שואלת על החלק מתוך **כל** האנרגיה.'
+          - value: 0.833
+            feedback: 'זה החלק שמחוץ לכדור. בפנים השדה גדל מאפס במרכז, ושם רק שישית מהאנרגיה.'
+        hints:
+          - 'בפנים $E^2 \propto r^2$, ואלמנט הנפח $4\pi r^2dr$.'
+
+      - label: ד
+        type: open
+        points: 10
+        level: bagrut
+        objectives: [OBJ-3.5-2, OBJ-3.6-1, OBJ-3.6-2]
+        prompt: >-
+          (1) חשבו את אנרגיית ההרכבה של הכדור, כשבונים אותו שכבה אחר שכבה ומביאים כל שכבה $dq$ מאינסוף.
+
+          (2) הראו שאותה תוצאה מתקבלת מאינטגרל צפיפות האנרגיה, $\int\tfrac12\varepsilon_0E^2\,d\tau$ על כל המרחב.
+
+          (3) השוו לקליפה דקה באותו $Q$ ו-$R$, בדקו מה קורה כש-$R \to 0$ ובדקו יחידות.
+
+          (4) חשבו את האנרגיה.
+        hints:
+          - 'כשהכדור ברדיוס $r$ ומטענו $q(r) = Qr^3/R^3$, הבאת $dq$ אל פניו דורשת $\dfrac{kq(r)}{r}\,dq$.'
+          - '$\varepsilon_0 = 1/(4\pi k)$.'
+        solution:
+          - { kind: law, text: 'הרכבה: הבאת שכבה $dq$ אל פני כדור ברדיוס $r$ שמטענו $q(r)$ דורשת $dW = V(r)\,dq = \dfrac{kq(r)}{r}\,dq$. שדה: $U = \displaystyle\int\tfrac12\varepsilon_0E^2\,d\tau$ על כל המרחב.' }
+          - { kind: manipulation, text: 'עם $q(r) = Q\dfrac{r^3}{R^3}$ ו-$dq = 3Q\dfrac{r^2}{R^3}dr$: $U = \displaystyle\int_0^R\frac{kQr^3}{R^3r}\cdot\frac{3Qr^2}{R^3}\,dr = \frac{3kQ^2}{R^6}\cdot\frac{R^5}{5} = \frac{3}{5}\frac{kQ^2}{R}$.' }
+          - { kind: manipulation, text: 'בשדה, עם $\varepsilon_0 = 1/(4\pi k)$: בפנים $\displaystyle\int_0^R\frac{\varepsilon_0}{2}\frac{k^2Q^2r^2}{R^6}\,4\pi r^2dr = \frac{kQ^2}{10R}$, ובחוץ $\displaystyle\int_R^\infty\frac{\varepsilon_0}{2}\frac{k^2Q^2}{r^4}\,4\pi r^2dr = \frac{kQ^2}{2R}$. הסכום $\dfrac{kQ^2}{10R} + \dfrac{5kQ^2}{10R} = \dfrac35\dfrac{kQ^2}{R}$, כמו בהרכבה.' }
+          - { kind: limit, text: 'לקליפה אין שדה בפנים, ולכן רק החלק החיצוני, $\dfrac{kQ^2}{2R}$, פחות מ-$\dfrac35\dfrac{kQ^2}{R}$: בכדור המלא המטען צפוף יותר. כש-$R \to 0$ באותו $Q$ האנרגיה מתבדרת כמו $1/R$: זו האנרגיה העצמית של מטען נקודתי, שאין לה ערך סופי.' }
+          - { kind: units, text: '$kQ^2/R$ ביחידות $\text{N}\cdot\text{m}^2/\text{C}^2\cdot\text{C}^2/\text{m} = \text{N}\cdot\text{m} = \text{J}$.' }
+          - { kind: substitution, text: '$U = 0.6\cdot\dfrac{8.99\cdot10^9\cdot\left(2.0\cdot10^{-6}\right)^2}{0.10} = 0.6\cdot0.360 = 0.216\,\text{J}$: $0.036\,\text{J}$ בתוך הכדור ו-$0.180\,\text{J}$ מחוצה לו.' }
+          - { kind: result, text: '$U = \dfrac35\dfrac{kQ^2}{R} = 0.216\,\text{J}$, בהרכבה ובשדה כאחד.' }
+        rubric:
+          - text: 'כתבתי את העבודה להבאת שכבה כ-$kq(r)\,dq/r$, עם $q(r)$ ו-$dq$ באמצעות $r$, וקיבלתי $\tfrac35kQ^2/R$.'
+          - text: 'חישבתי את אינטגרל צפיפות האנרגיה בתוך הכדור ומחוצה לו, וקיבלתי את אותו סכום.'
+          - text: 'השוויתי לקליפה, $kQ^2/(2R)$, והסברתי את ההתבדרות כש-$R \to 0$; בדקתי יחידות.'
+          - text: 'חישבתי $U \approx 0.216\,\text{J}$.'
+
+  # ------------------------------------------------------------ 3: a coaxial pair of charged cylindrical shells
+  - id: Q-3-bagrut-3
+    type: bagrut
+    title: שתי קליפות גליליות
+    prompt: >-
+      קליפה גלילית דקה וארוכה מאוד ברדיוס $a = 1.0\,\text{mm}$ נושאת מטען $+\lambda$ ליחידת אורך, המפוזר על פניה באופן אחיד,
+      עם $\lambda = 3.0\,\text{nC/m}$. סביבה, על אותו ציר, קליפה גלילית דקה ברדיוס $b = 5.0\,\text{mm}$ נושאת $-\lambda$ ליחידת
+      אורך. מחוק גאוס, השדה רדיאלי מהציר: $E = \dfrac{2k\lambda}{s}$ ל-$a \lt s \lt b$, ואפס ל-$s \lt a$ ול-$s \gt b$ ($s$ המרחק מהציר).
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        level: basic
+        qualitative: true
+        objectives: [OBJ-3.4-2]
+        prompt: האם אפשר כאן לבחור את נקודת הייחוס של הפוטנציאל באינסוף?
+        choices:
+          - text: 'כן. מחוץ לקליפה החיצונית השדה אפס, ולכן הפוטנציאל שם קבוע, ואפשר לבחור אותו אפס עד אינסוף.'
+            correct: true
+            feedback: >-
+              נכון. המטען הכולל ליחידת אורך אפס, השדה מחוץ ל-$b$ מתאפס, והאינטגרל מאינסוף עד $b$ אפס. לתיל בודד זה לא עובד, כי
+              השדה שלו דועך כמו $1/s$ עד אינסוף; כאן הקליפה החיצונית "סוגרת" אותו.
+          - text: 'לא. בהתפלגות אינסופית אף פעם אי אפשר לבחור את האפס באינסוף.'
+            feedback: 'הבעיה של תיל בודד היא שהאינטגרל של $1/s$ עד אינסוף מתבדר. כאן השדה אפס מחוץ ל-$b$, והאינטגרל סופי, אפס.'
+          - text: 'לא, כי הפוטנציאל של הקליפה הפנימית מתבדר באינסוף.'
+            feedback: 'זה היה נכון לקליפה הפנימית לבדה. השדה של שתי הקליפות יחד אפס מחוץ ל-$b$, ולכן אין התבדרות.'
+          - text: 'כן, והפוטנציאל בין הקליפות הוא $k\lambda/s$.'
+            feedback: 'נקודת הייחוס נכונה, אבל הפוטנציאל לא: מינוס הגרדיאנט של $k\lambda/s$ אינו $2k\lambda/s$. בין הקליפות הפוטנציאל לוגריתמי.'
+            misconception: MC-3-infinite-line-reference-at-infinity
+        hints:
+          - 'מה השדה מחוץ לקליפה החיצונית, ומה אומר הדבר על $\int_\infty^b\vec E\cdot d\vec l$?'
+
+      - label: ב
+        type: numeric
+        points: 5
+        level: mid
+        objectives: [OBJ-3.3-2, OBJ-3.4-2]
+        prompt: מה הפרש הפוטנציאל $V(a) - V(b)$ בין הקליפה הפנימית לחיצונית?
+        answer: 86.8
+        unit: V
+        correctFeedback: >-
+          נכון. $V(a) - V(b) = \displaystyle\int_a^b\frac{2k\lambda}{s}\,ds = 2k\lambda\ln\frac{b}{a} = 53.9\cdot\ln5 = 86.8\,\text{V}$. הקליפה
+          הפנימית, החיובית, בפוטנציאל הגבוה.
+        wrongFeedback: 'בצעו אינטגרציה של $E = 2k\lambda/s$ מ-$a$ עד $b$. האינטגרל של $1/s$ הוא לוגריתם.'
+        commonWrong:
+          - value: 43.4
+            feedback: 'השתמשתם ב-$k\lambda/s$ לשדה. השדה של קו טעון, מחוק גאוס, הוא $\lambda/(2\pi\varepsilon_0s) = 2k\lambda/s$.'
+          - value: 2.16e4
+            feedback: 'השתמשתם בפוטנציאל $k\lambda/s$, כמו של מטען נקודתי, וקיבלתם $k\lambda(1/a - 1/b)$. לקו טעון הפוטנציאל לוגריתמי.'
+            misconception: MC-3-infinite-line-reference-at-infinity
+          - value: -86.8
+            feedback: 'חישבתם $V(b) - V(a)$. השדה פונה מ-$a$ החוצה אל $b$, ולכן הפוטנציאל יורד בכיוון הזה.'
+            misconception: MC-3-field-points-to-higher-potential
+        hints:
+          - '$V(a) - V(b) = \int_a^b E_s\,ds$.'
+
+      - label: ג
+        type: open
+        points: 8
+        level: bagrut
+        standalone: false
+        objectives: [OBJ-3.6-1, OBJ-3.6-2]
+        prompt: >-
+          (1) חשבו את האנרגיה האלקטרוסטטית ליחידת אורך, $U/L$, כאינטגרל של צפיפות האנרגיה, ובטאו אותה באמצעות $k$, $\lambda$, $a$
+          ו-$b$.
+
+          (2) הראו שהיא שווה ל-$\tfrac12\lambda\left(V(a) - V(b)\right)$, עם ההפרש של חלק ב.
+
+          (3) בדקו את הביטוי בגבול $b \to a$ ובגבול $a \to 0$, ובדקו יחידות.
+
+          (4) חשבו את $U/L$.
+        hints:
+          - 'באורך $L$, קליפה גלילית דקה ברדיוס $s$ ובעובי $ds$ היא נפח $2\pi sL\,ds$.'
+        solution:
+          - { kind: law, text: '$U = \displaystyle\int\tfrac12\varepsilon_0E^2\,d\tau$, והשדה שונה מאפס רק ב-$a \lt s \lt b$. באורך $L$: $d\tau = 2\pi sL\,ds$.' }
+          - { kind: manipulation, text: '$\dfrac{U}{L} = \displaystyle\int_a^b\frac{\varepsilon_0}{2}\frac{4k^2\lambda^2}{s^2}\,2\pi s\,ds = 4\pi\varepsilon_0k^2\lambda^2\ln\frac ba = k\lambda^2\ln\frac ba$, עם $4\pi\varepsilon_0 = 1/k$.' }
+          - { kind: manipulation, text: 'מחלק ב, $V(a) - V(b) = 2k\lambda\ln(b/a)$, ולכן $\tfrac12\lambda\left(V(a) - V(b)\right) = k\lambda^2\ln(b/a)$: אותו דבר. זו הנוסחה $\tfrac12\sum qV$ ליחידת אורך, $\tfrac12\left(\lambda V(a) - \lambda V(b)\right)$.' }
+          - { kind: limit, text: 'כש-$b \to a$: $\ln(b/a) \approx (b - a)/a$, ו-$U/L \approx \dfrac{k\lambda^2}{a}(b - a) = \tfrac12\varepsilon_0E(a)^2\cdot2\pi a(b - a)$, צפיפות האנרגיה כפול נפח של שכבה דקה, כמו שצריך; והאנרגיה מתאפסת. כש-$a \to 0$, $\ln(b/a) \to \infty$: לתיל דק באמת אנרגיה עצמית אינסופית ליחידת אורך.' }
+          - { kind: units, text: '$k\lambda^2$ ביחידות $\text{N}\cdot\text{m}^2/\text{C}^2\cdot\text{C}^2/\text{m}^2 = \text{N} = \text{J/m}$, אנרגיה ליחידת אורך, והלוגריתם חסר ממדים.' }
+          - { kind: substitution, text: '$\dfrac UL = 8.99\cdot10^9\cdot\left(3.0\cdot10^{-9}\right)^2\cdot\ln5 = 8.09\cdot10^{-8}\cdot1.609 = 1.30\cdot10^{-7}\,\text{J/m}$, ו-$\tfrac12\cdot3.0\cdot10^{-9}\cdot86.8 = 1.30\cdot10^{-7}\,\text{J/m}$.' }
+          - { kind: result, text: '$U/L = k\lambda^2\ln(b/a) = \tfrac12\lambda\left(V(a) - V(b)\right) = 1.30\cdot10^{-7}\,\text{J/m}$.' }
+        rubric:
+          - text: 'כתבתי את אלמנט הנפח $2\pi sL\,ds$ וביצעתי אינטגרציה רק בין הקליפות.'
+          - text: 'קיבלתי $U/L = k\lambda^2\ln(b/a)$ והראיתי שהוא $\tfrac12\lambda\,\Delta V$.'
+          - text: 'בדקתי את הגבולות $b \to a$ ו-$a \to 0$, ובדקתי שהיחידות $\text{J/m}$.'
+          - text: 'חישבתי $U/L \approx 1.30\cdot10^{-7}\,\text{J/m}$.'
+
+      - label: ד
+        type: open
+        points: 8
+        level: bagrut
+        standalone: false
+        objectives: [OBJ-3.6-2]
+        prompt: >-
+          מטעני הקליפות קבועים. הקליפה החיצונית מורחבת מעט, מרדיוס $b$ ל-$b + db$.
+
+          (1) בעזרת התוצאה של חלק ג, מצאו את הכוח החשמלי ליחידת אורך על הקליפה החיצונית ואת כיוונו, ומשם את הכוח ליחידת שטח
+          (הלחץ) עליה.
+
+          (2) הראו שהלחץ שווה לצפיפות האנרגיה ממש בתוך הקליפה החיצונית, $\tfrac12\varepsilon_0E(b)^2$. בדקו את התוצאה בגבול
+          $b \to \infty$ וביחידות.
+
+          (3) חשבו את הלחץ.
+        hints:
+          - 'במטענים קבועים, העבודה של הכוח החשמלי בהרחבה היא $-dU$.'
+          - 'הכוח ליחידת אורך מתפזר על היקף $2\pi b$.'
+        solution:
+          - { kind: law, text: 'במטענים קבועים אין מקור אנרגיה אחר: העבודה של הכוח החשמלי על הקליפה בהרחבה $db$ היא $f\,db = -d(U/L)$, כאשר $f$ הכוח ליחידת אורך בכיוון $+s$.' }
+          - { kind: manipulation, text: 'מחלק ג: $\dfrac{d(U/L)}{db} = \dfrac{k\lambda^2}{b}$, ולכן $f = -\dfrac{k\lambda^2}{b}$: הכוח פונה **פנימה**, הקליפה השלילית נמשכת אל הפנימית. הלחץ: $P = \dfrac{|f|}{2\pi b} = \dfrac{k\lambda^2}{2\pi b^2}$.' }
+          - { kind: manipulation, text: 'ממש בתוך הקליפה $E(b) = 2k\lambda/b$, ולכן $\tfrac12\varepsilon_0E(b)^2 = \tfrac12\varepsilon_0\dfrac{4k^2\lambda^2}{b^2} = \dfrac{k\lambda^2}{2\pi b^2}$, עם $\varepsilon_0 = 1/(4\pi k)$: שווה ללחץ. השדה מושך את פני המשטח לכיוון האזור שבו יש שדה.' }
+          - { kind: limit, text: 'כש-$b \to \infty$, $P \propto 1/b^2 \to 0$: קליפה רחוקה מאוד מרגישה שדה חלש. ואם $\lambda \to 0$ אין לחץ כלל. התלות ב-$\lambda^2$ מתאימה: הכוח הוא מטען הקליפה כפול השדה של הקליפה הפנימית.' }
+          - { kind: units, text: '$k\lambda^2/b^2$ ביחידות $\text{N}/\text{m}^2 = \text{Pa}$ (מחלק ג, $k\lambda^2$ בניוטון), כמו $\text{J/m}^3$ של צפיפות אנרגיה.' }
+          - { kind: substitution, text: '$P = \dfrac{8.99\cdot10^9\cdot\left(3.0\cdot10^{-9}\right)^2}{2\pi\left(5.0\cdot10^{-3}\right)^2} = \dfrac{8.09\cdot10^{-8}}{1.57\cdot10^{-4}} = 5.15\cdot10^{-4}\,\text{Pa}$. ובדיקה: $E(b) = 1.08\cdot10^4\,\text{V/m}$, ו-$\tfrac12\varepsilon_0E(b)^2 = 5.15\cdot10^{-4}\,\text{J/m}^3$.' }
+          - { kind: result, text: 'על הקליפה החיצונית פועל כוח פנימה, $k\lambda^2/b$ ליחידת אורך, כלומר לחץ $P = \dfrac{k\lambda^2}{2\pi b^2} = \tfrac12\varepsilon_0E(b)^2 = 5.15\cdot10^{-4}\,\text{Pa}$.' }
+        rubric:
+          - text: 'השתמשתי ב-$f\,db = -dU$ במטענים קבועים, וקבעתי שהכוח פונה פנימה.'
+          - text: 'קיבלתי $P = k\lambda^2/(2\pi b^2)$ והראיתי שהוא $\tfrac12\varepsilon_0E(b)^2$.'
+          - text: 'בדקתי את הגבול $b \to \infty$ ואת היחידות.'
+          - text: 'חישבתי $P \approx 5.15\cdot10^{-4}\,\text{Pa}$.'
+
+  # ------------------------------------------------------------ 4: a charge between two fixed charges
+  - id: Q-3-bagrut-4
+    type: bagrut
+    title: מטען בין שני מטענים קבועים
+    prompt: >-
+      שני מטענים $Q = 4.0\,\text{nC}$ קבועים בנקודות $(\pm a, 0)$, עם $a = 3.0\,\text{cm}$. גרגר אבק בעל מסה
+      $m = 1.0\cdot10^{-6}\,\text{kg}$ ומטען $q = 2.0\,\text{nC}$ נע במישור. רק כוחות חשמליים פועלים עליו, ונקודת הייחוס
+      של הפוטנציאל באינסוף.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        level: basic
+        objectives: [OBJ-3.4-1]
+        prompt: מה הפוטנציאל שיוצרים שני המטענים הקבועים בראשית?
+        answer: 2397
+        unit: V
+        correctFeedback: >-
+          נכון. $V(0) = \dfrac{kQ}{a} + \dfrac{kQ}{a} = \dfrac{2\cdot8.99\cdot10^9\cdot4.0\cdot10^{-9}}{0.030} = 2397\,\text{V}$. השדה בראשית אפס, אבל
+          הפוטנציאלים, סקלרים חיוביים, מתחברים.
+        wrongFeedback: 'כל מטען תורם $kQ/a$, בלי כיוון. כמה מטענים יש?'
+        commonWrong:
+          - value: 1199
+            feedback: 'זה מטען אחד. הפוטנציאל של שני המטענים הוא סכום התרומות של שניהם.'
+          - value: 7.99e4
+            feedback: 'חילקתם ב-$a^2$. הפוטנציאל של מטען נקודתי יורד כמו $1/r$.'
+            misconception: MC-3-potential-falls-as-r2
+          - value: 0
+            feedback: 'השדות של שני המטענים מתבטלים בראשית, אבל הפוטנציאלים שלהם לא: הם סקלרים חיוביים, ומתחברים.'
+            misconception: MC-3-potential-add-as-vectors
+        hints:
+          - '$V = \sum kQ_i/r_i$.'
+
+      - label: ב
+        type: twotier
+        points: 5
+        level: mid
+        qualitative: true
+        objectives: [OBJ-3.1-2, OBJ-3.3-1]
+        prompt: >-
+          מעבירים את $q$ מהראשית לנקודה $(0, a)$ בשתי דרכים: בקו ישר לאורך ציר $y$, או במסלול ארוך ומפותל שעובר דרך הנקודות
+          $(a, a)$ ו-$(0, 2a)$ ומשם יורד אל $(0, a)$. מה נכון לגבי העבודה של השדה החשמלי על $q$?
+        choices:
+          - text: 'היא זהה בשני המסלולים, וחיובית.'
+            correct: true
+            feedback: 'נכון. בחרו את הנימוק.'
+          - text: 'היא זהה בשני המסלולים, ואפס, כי בראשית השדה אפס.'
+            feedback: 'השדה אפס רק בנקודת ההתחלה. בכל השאר של המסלול יש שדה, והעבודה היא $q\left(V(0) - V(0, a)\right) \ne 0$.'
+          - text: 'היא גדולה יותר במסלול הארוך.'
+            feedback: 'השדה של מטענים קבועים משמר, ולכן העבודה תלויה רק בנקודת ההתחלה ובנקודת הסוף.'
+            misconception: MC-3-work-depends-on-path
+        reasons:
+          - text: '$W = q\left(V(0) - V(0, a)\right)$ בכל מסלול, ו-$V(0, a) = \dfrac{2kQ}{\sqrt2\,a} \lt V(0) = \dfrac{2kQ}{a}$.'
+            correct: true
+            feedback: >-
+              זה הנימוק. $V(0, a) = 1695\,\text{V}$, ולכן $W = 2.0\cdot10^{-9}\cdot(2397 - 1695) = 1.40\cdot10^{-6}\,\text{J}$. מטען חיובי
+              שמתרחק משני מטענים חיוביים: השדה דוחף אותו ועושה עבודה חיובית.
+          - text: 'בראשית השדה אפס, ולכן גם הפוטנציאל שם אפס, והעבודה $-qV(0, a)$ שלילית.'
+            feedback: 'שדה אפס פירושו ש-$V$ לא משתנה שם, לא ש-$V = 0$. בחלק א מצאתם $V(0) = 2397\,\text{V}$.'
+            misconception: MC-3-zero-field-zero-potential
+          - text: 'העבודה היא כוח כפול דרך, והדרך במסלול הארוך גדולה יותר.'
+            feedback: 'בחלקים של המסלול הארוך שבהם $q$ נע לכיוון המטענים, השדה עושה עבודה שלילית. בסך הכול נשאר רק ההפרש בין הפוטנציאלים.'
+            misconception: MC-3-work-depends-on-path
+        hints:
+          - 'מה הפוטנציאל בנקודה $(0, a)$? מה המרחק שלה מכל אחד מהמטענים?'
+
+      - label: ג
+        type: open
+        points: 6
+        level: mid
+        objectives: [OBJ-3.5-1]
+        prompt: >-
+          (1) בטאו את האנרגיה האלקטרוסטטית של מערכת שלושת המטענים, כש-$q$ בראשית, ואת העבודה שכוח חיצוני צריך לעשות כדי להביא
+          את $q$ לאט מאינסוף לראשית, כששני המטענים $Q$ כבר במקומם.
+
+          (2) בדקו את הביטויים בגבול $q \to 0$ ובדקו יחידות.
+
+          (3) חשבו את שני הגדלים.
+        hints:
+          - 'שלושה זוגות: $Q$ עם $Q$, ו-$q$ עם כל אחד מה-$Q$.'
+        solution:
+          - { kind: law, text: 'האנרגיה של מערכת מטענים נקודתיים היא סכום על הזוגות, $U = \sum_{i \lt j}kq_iq_j/r_{ij}$, כל זוג פעם אחת. העבודה להבאת מטען נוסף היא המטען כפול הפוטנציאל שיוצרים האחרים במקומו.' }
+          - { kind: manipulation, text: 'הזוג $QQ$ במרחק $2a$: $\dfrac{kQ^2}{2a}$. שני הזוגות $qQ$ במרחק $a$: $\dfrac{2kQq}{a}$. לכן $U = \dfrac{kQ^2}{2a} + \dfrac{2kQq}{a}$. העבודה להבאת $q$ היא $W_{\text{ext}} = qV(0) = \dfrac{2kQq}{a}$: רק הזוגות החדשים, כי הזוג $QQ$ כבר היה קיים.' }
+          - { kind: limit, text: 'כש-$q \to 0$: $W_{\text{ext}} \to 0$ ו-$U \to kQ^2/(2a)$, האנרגיה של שני המטענים הקבועים לבד, כמו שצריך: מטען בוחן לא משנה את המערכת.' }
+          - { kind: units, text: '$kQq/a$ ביחידות $\text{N}\cdot\text{m}^2/\text{C}^2\cdot\text{C}^2/\text{m} = \text{J}$.' }
+          - { kind: substitution, text: '$\dfrac{kQ^2}{2a} = \dfrac{8.99\cdot10^9\cdot\left(4.0\cdot10^{-9}\right)^2}{0.060} = 2.40\cdot10^{-6}\,\text{J}$ ו-$\dfrac{2kQq}{a} = 2.0\cdot10^{-9}\cdot2397 = 4.79\cdot10^{-6}\,\text{J}$, ולכן $U = 7.19\cdot10^{-6}\,\text{J}$.' }
+          - { kind: result, text: '$U = \dfrac{kQ^2}{2a} + \dfrac{2kQq}{a} = 7.19\cdot10^{-6}\,\text{J}$, ו-$W_{\text{ext}} = qV(0) = 4.79\cdot10^{-6}\,\text{J}$.' }
+        rubric:
+          - text: 'מניתי שלושה זוגות, כל אחד פעם אחת, עם המרחק $2a$ לזוג $QQ$.'
+          - text: 'הבחנתי שהעבודה להבאת $q$ כוללת רק את הזוגות החדשים, $qV(0)$.'
+          - text: 'בדקתי את הגבול $q \to 0$ ואת היחידות.'
+          - text: 'חישבתי $U \approx 7.19\cdot10^{-6}\,\text{J}$ ו-$W_{\text{ext}} \approx 4.79\cdot10^{-6}\,\text{J}$.'
+
+      - label: ד
+        type: open
+        points: 10
+        level: bagrut
+        objectives: [OBJ-3.4-1, OBJ-3.5-1, OBJ-3.1-2]
+        prompt: >-
+          משחררים את $q$ ממנוחה בנקודה $(0, y_0)$ על ציר $y$, עם $y_0 = 4.0\,\text{cm}$. הוא מתרחק לאורך הציר.
+
+          (1) בטאו את מהירותו $v_\infty$ כשהוא רחוק מאוד, באמצעות $k$, $Q$, $q$, $m$, $a$ ו-$y_0$. האם התשובה תלויה במסלול?
+
+          (2) בדקו את הביטוי בגבול $y_0 \gg a$ ובגבול $y_0 \to 0$, ובדקו יחידות.
+
+          (3) חשבו את $v_\infty$.
+        hints:
+          - 'שימור אנרגיה: $\tfrac12mv^2 + qV$ קבוע, עם $V(\infty) = 0$.'
+          - 'הנקודה $(0, y_0)$ במרחק $\sqrt{a^2 + y_0^2}$ משני המטענים.'
+        solution:
+          - { kind: law, text: 'הכוח החשמלי משמר, ולכן האנרגיה $\tfrac12mv^2 + qV$ נשמרת, והעבודה של השדה תלויה רק בנקודת ההתחלה ובנקודת הסוף, לא במסלול. האנרגיה של הזוג $QQ$ לא משתנה, כי המטענים הקבועים לא זזים.' }
+          - { kind: manipulation, text: '$V(0, y_0) = \dfrac{2kQ}{\sqrt{a^2 + y_0^2}}$ ו-$V(\infty) = 0$. מ-$qV(0, y_0) = \tfrac12mv_\infty^2$: $$v_\infty = \sqrt{\frac{4kQq}{m\sqrt{a^2 + y_0^2}}}$$' }
+          - { kind: limit, text: 'כש-$y_0 \gg a$: $v_\infty \to \sqrt{4kQq/(my_0)}$, כמו דחייה ממטען נקודתי $2Q$ במרחק $y_0$: מרחוק שני המטענים נראים כמטען אחד. כש-$y_0 \to 0$: $v_\infty \to \sqrt{4kQq/(ma)}$, כל האנרגיה $qV(0)$ מחלק ג. (הראשית היא נקודת שיווי משקל, אבל לא יציב לאורך ציר $y$: דחיפה זעירה מספיקה.)' }
+          - { kind: units, text: '$kQq/\sqrt{a^2 + y_0^2}$ ביחידות ג׳אול, ואחרי החלוקה במסה $\text{J/kg} = \text{m}^2/\text{s}^2$; השורש נותן $\text{m/s}$.' }
+          - { kind: substitution, text: '$\sqrt{a^2 + y_0^2} = 0.050\,\text{m}$, $V(0, y_0) = \dfrac{2\cdot8.99\cdot10^9\cdot4.0\cdot10^{-9}}{0.050} = 1438\,\text{V}$, ו-$v_\infty = \sqrt{\dfrac{2\cdot2.0\cdot10^{-9}\cdot1438}{1.0\cdot10^{-6}}} = 2.40\,\text{m/s}$.' }
+          - { kind: result, text: '$v_\infty = \sqrt{\dfrac{4kQq}{m\sqrt{a^2 + y_0^2}}} = 2.40\,\text{m/s}$, בלי תלות במסלול.' }
+        rubric:
+          - text: 'השתמשתי בשימור אנרגיה עם $qV$, והסברתי שהמסלול לא משנה כי הכוח משמר.'
+          - text: 'מצאתי את הפוטנציאל ב-$(0, y_0)$ עם המרחק $\sqrt{a^2 + y_0^2}$ לשני המטענים.'
+          - text: 'בדקתי את הגבולות $y_0 \gg a$ (מטען $2Q$) ו-$y_0 \to 0$, ובדקתי יחידות.'
+          - text: 'חישבתי $v_\infty \approx 2.40\,\text{m/s}$.'

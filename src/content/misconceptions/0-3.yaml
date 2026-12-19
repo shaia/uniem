@@ -1,0 +1,20 @@
+# Misconceptions first detected in lesson 0.3. Each is detected by at least one distractor (its
+# `misconception:` tag) and has a remedy: the lesson that refutes it. No anchors until the lesson is written.
+
+- id: MC-0-dot-product-dropped
+  title: אינטגרל של שדה וקטורי הוא גודל כפול אורך או שטח
+  belief: באינטגרל קווי או משטחי של שדה וקטורי כופלים את גודל השדה באורך המסלול או בשטח המשטח.
+  truth: האינטגרל סוכם מכפלה סקלרית. רק הרכיב של השדה לאורך המסלול, או בכיוון הנורמל למשטח, נספר. שדה ניצב למסלול או מקביל למשטח תורם אפס.
+  remedy: { lesson: '0.3', label: 'שיעור 0.3: המכפלה הסקלרית בתוך האינטגרל' }
+
+- id: MC-0-line-integral-path-independent
+  title: אינטגרל קווי תלוי רק בנקודות הקצה
+  belief: האינטגרל הקווי של כל שדה וקטורי בין שתי נקודות יוצא אותו דבר בכל מסלול.
+  truth: באופן כללי האינטגרל תלוי במסלול. הוא תלוי רק בנקודות הקצה כשהשדה הוא גרדיאנט של פונקציה, וזה מקרה מיוחד שצריך להוכיח, לא להניח.
+  remedy: { lesson: '0.3', label: 'שיעור 0.3: אותן נקודות קצה, מסלולים שונים' }
+
+- id: MC-0-area-element-no-jacobian
+  title: אלמנט השטח הוא מכפלת הדיפרנציאלים
+  belief: בקואורדינטות גליליות או כדוריות, אלמנט השטח או הנפח הוא פשוט מכפלת הדיפרנציאלים, כמו dθ dφ או ds dφ dz.
+  truth: כל צלע של התיבה הקטנה היא אורך. צלע בכיוון של זווית היא קשת, הזווית כפול הרדיוס שלה, ולכן dV = s ds dφ dz בגליליות ו-dV = r² sin θ dr dθ dφ בכדוריות.
+  remedy: { lesson: '0.3', label: 'שיעור 0.3: אלמנטי שטח ונפח' }

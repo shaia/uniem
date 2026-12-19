@@ -1,0 +1,292 @@
+# Lesson 5.6 question bank: the comprehension ladder of "קבלים בטור ובמקביל".
+# Every objective has ≥ 3 questions, one of them qualitative, and the lesson climbs basic → mid → bagrut (exam level).
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed by .scratch/ch5/lessons.ts (section 5.6; no constants needed):
+#   3.0 µF and 6.0 µF: series 2.0 µF, parallel 9.0 µF; parallel on 12 V: Q = 108 µC (wrong 24, 36);
+#   network C1 = 4.0 µF in series with (C2 = 2.0 µF ∥ C3 = 6.0 µF) on 12 V: Ceq = 8/3 µF, Q = 32 µC, V1 = 8.0 V,
+#   V∥ = 4.0 V, Q2 = 8.0 µC, Q3 = 24 µC (wrong 32, 72, 8);
+#   three 2.0 µF rated 100 V, two in parallel + one in series: Vmax = 100 (1 + 2/4) = 150 V (wrong 200, 300);
+#   C1 = 2.0 µF at 100 V joined to an empty C2 = 3.0 µF: Vf = 40 V (wrong 50, 66.7, 100);
+#   energy 10.0 mJ → 4.0 mJ, lost 6.0 mJ = C1C2/(C1 + C2)·V²/2, fraction C2/(C1 + C2) = 0.60;
+#   opposite polarity, C2 at 50 V: Q = 200 − 150 = 50 µC, Vf = 10 V (wrong 70, 25, 75), lost 13.5 mJ.
+
+chapter: 5
+questions:
+  # ---------------------------------------------------------------- OBJ-5.6-1 series and parallel; charges and voltages in a network
+  - id: Q-5.6-series-value
+    type: mc
+    objectives: [OBJ-5.6-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      קבל של $3.0\,\mu\text{F}$ וקבל של $6.0\,\mu\text{F}$ מחוברים בטור. מה הקיבול השקול?
+    choices:
+      - text: $2.0\,\mu\text{F}$
+        correct: true
+        feedback: >-
+          נכון. בטור המטען על שני הקבלים שווה והמתחים מתחברים: $V = \dfrac{Q}{C_1} + \dfrac{Q}{C_2}$, ולכן
+          $\dfrac1C = \dfrac13 + \dfrac16 = \dfrac12$. הקיבול השקול קטן מהקטן שבהם.
+      - text: $9.0\,\mu\text{F}$
+        feedback: >-
+          זה הסכום, הקיבול של חיבור **במקביל**. קבלים בטור מתחברים הפוך מנגדים: ההפכים מתחברים, כי המתחים, $Q/C$,
+          מתחברים.
+        misconception: MC-5-series-adds-like-resistors
+      - text: $4.5\,\mu\text{F}$
+        feedback: 'זה הממוצע. בטור הקיבול השקול קטן מכל אחד מהקבלים: אותו מטען צריך את סכום המתחים.'
+      - text: $18\,\mu\text{F}$
+        feedback: 'זו המכפלה בלי המכנה. $C = \dfrac{C_1C_2}{C_1 + C_2} = \dfrac{18}{9} = 2.0\,\mu\text{F}$.'
+    hints:
+      - 'בטור: איזה גודל משותף לשני הקבלים, המטען או המתח?'
+
+  - id: Q-5.6-parallel-charge
+    type: numeric
+    objectives: [OBJ-5.6-1]
+    level: basic
+    prompt: >-
+      קבל של $3.0\,\mu\text{F}$ וקבל של $6.0\,\mu\text{F}$ מחוברים **במקביל** לסוללה של $12\,\text{V}$. מה המטען הכולל
+      שהסוללה העבירה?
+    answer: 108
+    unit: μC
+    correctFeedback: >-
+      נכון. במקביל המתח על כל קבל $12\,\text{V}$, והמטענים מתחברים: $Q = (3.0 + 6.0)\cdot12 = 108\,\mu\text{C}$, כמו
+      קבל אחד של $9.0\,\mu\text{F}$.
+    wrongFeedback: 'במקביל שני הקבלים על אותו מתח. חשבו את המטען על כל אחד וחברו.'
+    commonWrong:
+      - value: 24
+        feedback: 'השתמשתם בקיבול של חיבור **בטור**, $2.0\,\mu\text{F}$. במקביל הקיבולים מתחברים: $9.0\,\mu\text{F}$.'
+      - value: 36
+        feedback: 'זה המטען על הקבל של $3.0\,\mu\text{F}$ בלבד. הסוללה טוענת את שניהם, וגם הקבל השני מקבל $72\,\mu\text{C}$.'
+    hints:
+      - 'במקביל: $C = C_1 + C_2$.'
+
+  - id: Q-5.6-series-twotier
+    type: twotier
+    objectives: [OBJ-5.6-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      קבל קטן $C_1$ וקבל גדול $C_2 = 3C_1$, שניהם לא טעונים, מחוברים בטור, ומחברים את הצירוף לסוללה. אחרי הטעינה, מה
+      נכון?
+    choices:
+      - text: 'המטען על שני הקבלים שווה, והמתח על $C_1$ גדול פי 3 מהמתח על $C_2$.'
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: 'המתח על שני הקבלים שווה, חצי מהמתח של הסוללה.'
+        feedback: >-
+          המתח מתחלק שווה רק כשהקיבולים שווים. בטור המטען משותף, $V = Q/C$, והקבל הקטן מקבל את המתח הגדול: כאן
+          $\tfrac34$ מהמתח של הסוללה על $C_1$.
+        misconception: MC-5-series-equal-voltage
+      - text: 'המטען על $C_2$ גדול פי 3, כי הקיבול שלו גדול פי 3.'
+        feedback: '$Q = CV$ נותן מטען גדול פי 3 רק באותו מתח, כלומר במקביל. בטור המטענים שווים, והמתחים מסתדרים.'
+    reasons:
+      - text: 'הלוח הימני של $C_1$ והלוח השמאלי של $C_2$, עם התיל ביניהם, הם מוליך מבודד ונייטרלי: מה שמושרה עליו הוא $(-Q)$ בקצה אחד ו-$+Q$ בקצה השני.'
+        correct: true
+        feedback: >-
+          זה הנימוק. המטען על החלק האמצעי לא יכול להשתנות, כי הוא לא מחובר לשום מקור. לכן שני הקבלים נושאים $Q$ זהה,
+          ו-$V_1 = Q/C_1 = 3V_2$.
+      - text: 'בטור, כל רכיב מקבל מתח שווה.'
+        feedback: 'זה נכון רק לרכיבים זהים. בטור הזרם (ולכן המטען שעבר) משותף, לא המתח.'
+        misconception: MC-5-series-equal-voltage
+      - text: 'קבל גדול "תופס" יותר מטען מהסוללה.'
+        feedback: 'בטור יש רק מסלול אחד למטען, דרך שני הקבלים. כל מטען שעובר לאחד עובר גם לשני.'
+    hints:
+      - 'הסתכלו על החלק שבין הקבלים: הלוח הפנימי של כל קבל והתיל ביניהם. האם מטען יכול להגיע אליו?'
+
+  - id: Q-5.6-network
+    type: numeric
+    objectives: [OBJ-5.6-1]
+    level: mid
+    prompt: >-
+      קבל $C_1 = 4.0\,\mu\text{F}$ מחובר בטור לצירוף **במקביל** של $C_2 = 2.0\,\mu\text{F}$ ו-$C_3 = 6.0\,\mu\text{F}$, והכול
+      מחובר לסוללה של $12\,\text{V}$. כל הקבלים היו ריקים. מה המטען על $C_3$?
+    answer: 24
+    unit: μC
+    correctFeedback: >-
+      נכון. $C_2 \parallel C_3 = 8.0\,\mu\text{F}$; בטור עם $4.0\,\mu\text{F}$: $C = \dfrac{4\cdot8}{12} = 2.67\,\mu\text{F}$.
+      המטען שעבר $Q = 2.67\cdot12 = 32\,\mu\text{C}$, על $C_1$ ועל הצירוף. המתח על הצירוף $32/8.0 = 4.0\,\text{V}$ (והמתח על
+      $C_1$ הוא $8.0\,\text{V}$; הסכום $12\,\text{V}$). לכן $Q_3 = 6.0\cdot4.0 = 24\,\mu\text{C}$, ו-$Q_2 = 8.0\,\mu\text{C}$.
+    wrongFeedback: >-
+      צמצמו את הרשת שלב אחר שלב: קודם המקביל, אחר כך הטור. מהמטען הכולל מצאו את המתח על הצירוף, ומשם את המטען על $C_3$.
+    commonWrong:
+      - value: 32
+        feedback: 'זה המטען על $C_1$ ועל הצירוף כולו. הוא מתחלק בין $C_2$ ל-$C_3$ לפי הקיבולים, כי המתח עליהם שווה.'
+      - value: 72
+        feedback: >-
+          חישבתם $C_3\cdot12\,\text{V}$, כאילו כל המתח על $C_3$. $C_3$ בטור עם $C_1$, ולכן הוא מקבל רק חלק מהמתח,
+          $4.0\,\text{V}$.
+        misconception: MC-5-series-equal-voltage
+      - value: 8
+        feedback: 'זה המטען על $C_2$. על $C_3$, שקיבולו גדול פי 3 באותו מתח, יש פי 3.'
+    hints:
+      - 'המטען על $C_1$ שווה למטען הכולל על הצירוף $C_2 \parallel C_3$.'
+
+  - id: Q-5.6-max-voltage
+    type: numeric
+    objectives: [OBJ-5.6-1]
+    level: bagrut
+    prompt: >-
+      יש לכם שלושה קבלים זהים, כל אחד $2.0\,\mu\text{F}$, וכל אחד עומד במתח של $100\,\text{V}$ לכל היותר. מחברים שניים
+      מהם במקביל, ואת הצירוף בטור עם השלישי. מה המתח המרבי שמותר לחבר לצירוף כולו?
+    answer: 150
+    unit: V
+    correctFeedback: >-
+      נכון. הצירוף במקביל $4.0\,\mu\text{F}$, בטור עם $2.0\,\mu\text{F}$. המטען משותף, ולכן המתחים ביחס הפוך לקיבולים:
+      על הקבל הבודד $\tfrac23V$, ועל הזוג $\tfrac13V$. הקבל הבודד מגיע ראשון ל-$100\,\text{V}$, כש-$V = 150\,\text{V}$; על
+      הזוג אז רק $50\,\text{V}$. **בדיקת גבולות:** אם הזוג היה בעל קיבול עצום, כל המתח היה על הבודד, ו-$V_{\max} = 100\,\text{V}$;
+      אם שלושתם היו בטור, $300\,\text{V}$.
+    wrongFeedback: 'מצאו איך המתח מתחלק בין הקבל הבודד לבין הזוג (המטען משותף), ובדקו איזה מהם מגיע קודם ל-$100\,\text{V}$.'
+    commonWrong:
+      - value: 200
+        feedback: >-
+          הנחתם שהמתח מתחלק שווה, $100\,\text{V}$ על הבודד ו-$100\,\text{V}$ על הזוג. בטור המטען משותף, והקבל הקטן (הבודד)
+          מקבל פי 2 מתח מהזוג.
+        misconception: MC-5-series-equal-voltage
+      - value: 300
+        feedback: 'שלושה קבלים, כל אחד $100\,\text{V}$, היו נותנים $300\,\text{V}$ רק אם שלושתם בטור. כאן שניים במקביל, על אותו מתח.'
+    hints:
+      - 'בטור, $V_1/V_2 = C_2/C_1$.'
+
+  # ---------------------------------------------------------------- OBJ-5.6-2 connecting charged capacitors: charge sharing and energy
+  - id: Q-5.6-common-voltage
+    type: numeric
+    objectives: [OBJ-5.6-2]
+    level: basic
+    prompt: >-
+      קבל $C_1 = 2.0\,\mu\text{F}$ טעון ל-$100\,\text{V}$ ומנותק מהסוללה. מחברים אותו לקבל ריק $C_2 = 3.0\,\mu\text{F}$,
+      לוח מול לוח. מה המתח המשותף אחרי החיבור?
+    answer: 40
+    unit: V
+    correctFeedback: >-
+      נכון. המטען נשמר: $Q = C_1V_0 = 200\,\mu\text{C}$ מתחלק בין שני קבלים במקביל, ולכן
+      $V = \dfrac{Q}{C_1 + C_2} = \dfrac{200}{5.0} = 40\,\text{V}$.
+    wrongFeedback: 'מה נשמר כשמחברים, המטען או המתח? מצאו את המטען ההתחלתי וחלקו אותו בקיבול הכולל.'
+    commonWrong:
+      - value: 50
+        feedback: >-
+          זה הממוצע של $100\,\text{V}$ ו-$0$. מה שנשמר הוא המטען, והמתח הסופי הוא ממוצע משוקלל בקיבולים: הקבל הגדול
+          "מושך" אותו לכיוון שלו.
+        misconception: MC-5-connected-voltage-average
+      - value: 66.7
+        feedback: 'חילקתם את המטען ב-$C_2$ בלבד. אחרי החיבור המטען מתחלק בין שני הקבלים, שעל אותו מתח.'
+      - value: 100
+        feedback: 'הקבל מנותק מהסוללה, ולכן המתח לא נשמר. חלק מהמטען עובר ל-$C_2$, והמתח יורד.'
+    hints:
+      - 'אחרי החיבור שני הקבלים במקביל, באותו מתח, והמטען הכולל הוא המטען שהיה על $C_1$.'
+
+  - id: Q-5.6-energy-loss
+    type: numeric
+    objectives: [OBJ-5.6-2]
+    level: mid
+    prompt: >-
+      קבל $C_1 = 2.0\,\mu\text{F}$ טעון ל-$100\,\text{V}$ ומחברים אותו לקבל ריק $C_2 = 3.0\,\mu\text{F}$ (המתח המשותף אחר
+      כך $40\,\text{V}$). כמה אנרגיה חשמלית אבדה בחיבור? רשמו ב-$\text{mJ}$.
+    answer: 6.0
+    unit: mJ
+    correctFeedback: >-
+      נכון. לפני: $\tfrac12C_1V_0^2 = \tfrac12\cdot2.0\cdot10^{-6}\cdot100^2 = 10.0\,\text{mJ}$. אחרי:
+      $\tfrac12(C_1 + C_2)V^2 = \tfrac12\cdot5.0\cdot10^{-6}\cdot40^2 = 4.0\,\text{mJ}$. אבדו $6.0\,\text{mJ}$, $60\%$.
+    wrongFeedback: 'חשבו $\tfrac12CV^2$ לפני (קבל אחד) ואחרי (שניים במקביל), והחסירו.'
+    commonWrong:
+      - value: 0
+        feedback: >-
+          המטען נשמר, לא האנרגיה. $U = Q^2/2C$, והקיבול הכולל גדל מ-$2.0$ ל-$5.0\,\mu\text{F}$ באותו מטען, ולכן האנרגיה
+          קטנה פי 2.5.
+        misconception: MC-5-connected-energy-conserved
+      - value: 4.0
+        feedback: 'זו האנרגיה **אחרי** החיבור. השאלה שואלת כמה אבד: לפני פחות אחרי.'
+      - value: 10
+        feedback: 'זו האנרגיה **לפני** החיבור. אחרי החיבור נשארו $4.0\,\text{mJ}$ בשני הקבלים.'
+    hints:
+      - '$U = \tfrac12CV^2$, ואחרי החיבור $C = C_1 + C_2$.'
+
+  - id: Q-5.6-where-energy
+    type: twotier
+    objectives: [OBJ-5.6-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      כשמחברים קבל טעון לקבל ריק, אנרגיה חשמלית אובדת. מחברים אותם פעם בתילים בעלי התנגדות $1\,\Omega$, ופעם בתילים
+      בעלי התנגדות $0.01\,\Omega$. באיזה מקרה אובדת יותר אנרגיה?
+    choices:
+      - text: באותה כמות בשני המקרים.
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: בתילים של $1\,\Omega$; בתילים של $0.01\,\Omega$ כמעט כלום לא אובד.
+        feedback: >-
+          ההפסד נקבע לפני שמסתכלים על התילים: מהמצב ההתחלתי והסופי, שתלויים רק בשימור המטען. התנגדות קטנה נותנת זרם
+          גדול יותר לזמן קצר יותר, והחום $\int I^2R\,dt$ יוצא אותו דבר.
+        misconception: MC-5-connected-energy-conserved
+      - text: בתילים של $0.01\,\Omega$, כי הזרם גדול יותר.
+        feedback: 'הזרם אכן גדול יותר, אבל הוא זורם זמן קצר יותר ובהתנגדות קטנה יותר. החום הכולל זהה.'
+    reasons:
+      - text: 'המטען נשמר, ולכן המצב הסופי, וגם האנרגיה שנשארת בקבלים, לא תלויים בתילים. ההפרש חייב ללכת לאנשהו: לחום בתילים ולקרינה.'
+        correct: true
+        feedback: >-
+          זה הנימוק. גם בגבול של התנגדות אפס האנרגיה לא חוזרת: היא הולכת לקרינה ולתנודות במעגל. ההפסד היחסי,
+          $C_2/(C_1 + C_2)$, תלוי רק בקיבולים.
+      - text: 'בתילים אידיאליים אין הפסד, ולכן ההפסד פרופורציוני להתנגדות.'
+        feedback: >-
+          אילו כך, בתילים אידיאליים האנרגיה הייתה נשמרת, אבל אז $\tfrac12Q^2/C$ לא היה יכול לרדת, בסתירה לשימור המטען.
+          ההפסד לא תלוי בהתנגדות.
+        misconception: MC-5-connected-energy-conserved
+      - text: 'האנרגיה לא אובדת באמת; היא נשארת בקבלים, אבל במתח נמוך יותר.'
+        feedback: 'האנרגיה בקבלים היא $\tfrac12(C_1 + C_2)V^2$, וזה פחות ממה שהיה. ההפרש יצא מהקבלים.'
+        misconception: MC-5-connected-energy-conserved
+    hints:
+      - 'האם המצב הסופי של הקבלים תלוי בהתנגדות של התילים?'
+
+  - id: Q-5.6-opposite-polarity
+    type: numeric
+    objectives: [OBJ-5.6-2]
+    level: bagrut
+    prompt: >-
+      קבל $C_1 = 2.0\,\mu\text{F}$ טעון ל-$100\,\text{V}$, וקבל $C_2 = 3.0\,\mu\text{F}$ טעון ל-$50\,\text{V}$. מחברים אותם
+      כך שהלוח החיובי של כל אחד מחובר ללוח השלילי של השני. מה גודל המתח המשותף אחרי החיבור?
+    answer: 10
+    unit: V
+    correctFeedback: >-
+      נכון. על כל צד של החיבור המטענים מתקזזים: $Q = C_1V_1 - C_2V_2 = 200 - 150 = 50\,\mu\text{C}$, על קיבול כולל
+      $5.0\,\mu\text{F}$, ולכן $V = 10\,\text{V}$, בקוטביות של $C_1$. האנרגיה יורדת מ-$13.75\,\text{mJ}$ ל-$0.25\,\text{mJ}$:
+      אבדו $13.5\,\text{mJ}$. **בדיקת גבולות:** אם $C_1V_1 = C_2V_2$ המטענים מתקזזים לגמרי, $V = 0$, וכל האנרגיה אובדת.
+    wrongFeedback: >-
+      בחרו צד אחד של החיבור, ובו לוח של $C_1$ ולוח של $C_2$ שמחוברים. מה המטען הכולל עליהם, עם הסימנים? הוא נשמר, ומתחלק
+      על הקיבול הכולל.
+    commonWrong:
+      - value: 70
+        feedback: 'זה המתח בחיבור **בקוטביות שווה**, $(200 + 150)/5.0$. כאן חיובי מחובר לשלילי, והמטענים מחסרים.'
+      - value: 25
+        feedback: >-
+          זה הממוצע של $100$ ו-$(-50)$. המתח הסופי הוא ממוצע משוקלל בקיבולים, כי מה שנשמר הוא המטען:
+          $(C_1V_1 - C_2V_2)/(C_1 + C_2)$.
+        misconception: MC-5-connected-voltage-average
+      - value: 75
+        feedback: 'זה הממוצע של $100$ ו-$50$. גם הקוטביות הפוכה, וגם המתח נקבע משימור מטען, לא מממוצע.'
+        misconception: MC-5-connected-voltage-average
+    hints:
+      - 'המטען על הלוחות שמחוברים זה לזה: $+200\,\mu\text{C}$ ו-$(-150)\,\mu\text{C}$.'
+
+  - id: Q-5.6-fraction-lost
+    type: mc
+    objectives: [OBJ-5.6-2]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      קבל $C_1$ טעון למתח $V_0$ ומחברים אותו לקבל ריק $C_2$. איזה חלק מהאנרגיה ההתחלתית אובד?
+    choices:
+      - text: '$\dfrac{C_2}{C_1 + C_2}$'
+        correct: true
+        feedback: >-
+          נכון. המטען $Q$ נשמר: $U_i = \dfrac{Q^2}{2C_1}$ ו-$U_f = \dfrac{Q^2}{2(C_1 + C_2)}$, ולכן
+          $\dfrac{U_i - U_f}{U_i} = 1 - \dfrac{C_1}{C_1 + C_2} = \dfrac{C_2}{C_1 + C_2}$. **בדיקת גבולות:** כש-$C_2 \to 0$ לא
+          אובד כלום, כי כמעט לא עובר מטען; כש-$C_2 \gg C_1$ כמעט הכול אובד; וקבלים שווים מאבדים בדיוק חצי.
+      - text: 'אפס: המטען נשמר, ולכן גם האנרגיה.'
+        feedback: 'שימור מטען לא גורר שימור אנרגיה: $U = Q^2/2C$ יורדת כשהקיבול גדל באותו מטען.'
+        misconception: MC-5-connected-energy-conserved
+      - text: '$\dfrac{C_1}{C_1 + C_2}$'
+        feedback: >-
+          זה החלק ש**נשאר**. בדקו בגבול $C_2 \to 0$: לא עובר מטען ולא אובדת אנרגיה, אבל הביטוי הזה שואף ל-1.
+      - text: 'תמיד חצי, בלי קשר לקיבולים.'
+        feedback: 'חצי מתקבל רק כש-$C_1 = C_2$. (חצי אובד גם כשטוענים קבל מסוללה במתח קבוע, אבל זה תהליך אחר.)'
+    hints:
+      - 'כתבו את האנרגיה לפני ואחרי בעזרת המטען, $U = Q^2/2C$, שנשמר.'

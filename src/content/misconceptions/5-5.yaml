@@ -1,0 +1,14 @@
+# Misconceptions first detected in lesson 5.5 (קיבול). Each is detected by at least one distractor and has
+# a remedy; no anchors until the lesson is written.
+
+- id: MC-5-capacitance-depends-on-charge
+  title: הקיבול תלוי במטען או במתח
+  belief: קבל שטוענים במטען גדול יותר, או שמחברים למתח גדול יותר, הוא בעל קיבול גדול יותר, כי C = Q/V.
+  truth: כשהמטען גדל פי 2, השדה בכל נקודה גדל פי 2 וגם המתח, ולכן Q/V לא משתנה. הקיבול נקבע רק על ידי הגאומטריה של המוליכים (והחומר שביניהם).
+  remedy: { lesson: '5.5', label: 'שיעור 5.5: למה הקיבול תלוי רק בגאומטריה' }
+
+- id: MC-5-capacitor-net-charge
+  title: קבל טעון נושא מטען כולל
+  belief: קבל "טעון במטען Q" מכיל מטען כולל Q, או 2Q, שאפשר להעביר הלאה.
+  truth: Q הוא המטען על כל אחד מהלוחות, +Q על אחד ו-−Q על השני. המטען הכולל של קבל טעון אפס. טעינה מעבירה מטען מלוח ללוח, לא מוסיפה מטען.
+  remedy: { lesson: '5.5', label: 'שיעור 5.5: מה פירוש "קבל טעון במטען Q"' }

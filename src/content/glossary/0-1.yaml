@@ -1,0 +1,37 @@
+# Terms first defined in lesson 0.1. One spelling per concept, course-wide; `reject` lists spellings
+# that must not appear in course text (lint-content enforces it).
+
+- id: fundamental-forces
+  term: כוחות היסוד
+  en: fundamental forces
+  definition: ארבעת סוגי האינטראקציות שמהם בנויים כל הכוחות בטבע - הכבידה, הכוח האלקטרומגנטי, הכוח הגרעיני החזק והכוח הגרעיני החלש. כמעט כל כוח יומיומי, מהכוח הנורמלי ועד החיכוך, הוא הכוח האלקטרומגנטי בין אטומים.
+  lesson: '0.1'
+
+- id: electric-charge
+  term: מטען חשמלי
+  en: electric charge
+  symbol: q
+  unit: C
+  definition: תכונה של חלקיקים, חיובית או שלילית, שקובעת כמה חזק הם מפעילים כוח חשמלי ומרגישים אותו. מטענים שווי סימן נדחים ומטענים מנוגדים נמשכים. היחידה ב-SI היא קולון.
+  lesson: '0.1'
+
+- id: elementary-charge
+  term: מטען יסודי
+  en: elementary charge
+  symbol: e
+  unit: C
+  definition: גודל המטען של הפרוטון ושל האלקטרון, e = 1.6·10⁻¹⁹ C. המטען של הפרוטון +e ושל האלקטרון −e.
+  reject: [מטען אלמנטרי]
+  lesson: '0.1'
+
+- id: charge-conservation
+  term: שימור מטען
+  en: charge conservation
+  definition: המטען הכולל של מערכת סגורה, הסכום האלגברי של המטענים החיוביים והשליליים בה, לא משתנה בשום תהליך. מטען עובר מגוף לגוף, ואם נוצרים חלקיקים טעונים, הם נוצרים בזוגות שסכום המטענים שלהם אפס.
+  lesson: '0.1'
+
+- id: charge-quantization
+  term: קוונטיזציה של מטען
+  en: charge quantization
+  definition: המטען של כל גוף חופשי הוא כפולה שלמה של המטען היסודי, q = Ne עם N שלם. לקווארקים מטען של שליש ושני שלישים של e, אבל הם לא נמצאים חופשיים.
+  lesson: '0.1'

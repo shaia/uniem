@@ -1,0 +1,20 @@
+# Misconceptions first detected in lesson 6.3. Each is detected by at least one distractor (its
+# `misconception:` tag) and has a remedy: the lesson that refutes it. Anchors are added once the lesson is written.
+
+- id: MC-6-torque-max-when-aligned
+  title: מומנט הכוח על דיפול מרבי כשהוא מיושר עם השדה
+  belief: כשהדיפול מקביל לשדה, השדה "תופס" אותו הכי חזק, ומומנט הכוח עליו מרבי.
+  truth: מומנט הכוח pE sin θ אפס כשהדיפול מקביל או הפוך לשדה, ומרבי כשהוא ניצב לו. המצב המיושר הוא מצב שיווי משקל.
+  remedy: { lesson: '6.3', label: 'שיעור 6.3: מומנט הכוח p×E' }
+
+- id: MC-6-neutral-body-no-force
+  title: על גוף נייטרלי לא פועל כוח חשמלי
+  belief: גוף שהמטען הכולל שלו אפס לא נמשך ולא נדחה בשום שדה חשמלי.
+  truth: שדה משרה בגוף נייטרלי דיפול שמיושר איתו. בשדה לא אחיד הכוח על הקצה שבשדה החזק גדול מהכוח על הקצה השני, והגוף נמשך אל השדה החזק, לכל סימן של המטען שיוצר אותו.
+  remedy: { lesson: '6.3', label: 'שיעור 6.3: למה גוף נייטרלי נמשך לגוף טעון' }
+
+- id: MC-6-dipole-force-along-field
+  title: הכוח על דיפול פונה בכיוון השדה
+  belief: הכוח השקול על דיפול פונה בכיוון השדה במקום שבו הוא נמצא, כמו הכוח על מטען חיובי.
+  truth: הכוח על דיפול הוא (p·∇)E, ונקבע על ידי האופן שבו השדה משתנה לאורך p. הוא יכול לפנות בכל כיוון ביחס לשדה, ובשדה אחיד הוא אפס.
+  remedy: { lesson: '6.3', label: 'שיעור 6.3: הכוח על דיפול בשדה לא אחיד' }

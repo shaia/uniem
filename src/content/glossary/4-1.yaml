@@ -1,0 +1,25 @@
+# Terms first defined in lesson 4.1. One spelling per concept, course-wide; `reject` lists spellings
+# that must not appear in course text (lint-content enforces it).
+
+- id: laplacian
+  term: לפלסיאן
+  en: Laplacian
+  symbol: '\nabla^2'
+  definition: הדיברגנץ של הגרדיאנט, ∇²V = ∇·∇V. בקואורדינטות קרטזיות זה סכום שלוש הנגזרות השניות, ∂²V/∂x² + ∂²V/∂y² + ∂²V/∂z². הוא מודד בכמה הערך של V בנקודה שונה מהממוצע של סביבתה הקרובה.
+  reject: [לפלאסיאן]
+  lesson: '4.1'
+
+- id: poisson-equation
+  term: משוואת פואסון
+  en: Poisson's equation
+  symbol: '\nabla^2 V = -\rho/\varepsilon_0'
+  definition: המשוואה שהפוטנציאל האלקטרוסטטי מקיים בכל מקום, ∇²V = −ρ/ε₀. מקבלים אותה מהצבת E = −∇V בחוק גאוס הדיפרנציאלי, ∇·E = ρ/ε₀.
+  lesson: '4.1'
+
+- id: laplace-equation
+  term: משוואת לפלאס
+  en: Laplace's equation
+  symbol: '\nabla^2 V = 0'
+  definition: משוואת פואסון באזור שאין בו מטען, ∇²V = 0. היא לא אומרת שהפוטנציאל או השדה אפס, אלא שסכום הנגזרות השניות של V אפס; את הפתרון קובעים תנאי השפה.
+  reject: [משוואת לפלס]
+  lesson: '4.1'

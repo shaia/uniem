@@ -1,0 +1,9 @@
+# Terms first defined in lesson 6.4. One spelling per concept, course-wide.
+
+- id: dipole-energy
+  term: אנרגיה של דיפול
+  en: energy of a dipole
+  symbol: 'U = -\vec p\cdot\vec E'
+  unit: J
+  definition: האנרגיה הפוטנציאלית של דיפול קשיח בשדה חיצוני, U = −p·E = −pE cos θ. היא מינימלית כש-p מקביל לשדה (שיווי משקל יציב) ומרבית כשהוא הפוך לו (לא יציב). בשדה לא אחיד הכוח על הדיפול הוא F = ∇(p·E), ובין שני דיפולים U = −p₂·E₁ = (k/r³)[p₁·p₂ − 3(p₁·r̂)(p₂·r̂)].
+  lesson: '6.4'

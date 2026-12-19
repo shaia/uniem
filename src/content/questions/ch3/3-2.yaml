@@ -1,0 +1,232 @@
+# Lesson 3.2 question bank: the comprehension ladder of "הרוטור ומשפט סטוקס".
+# Every objective has ≥ 3 questions, one of them qualitative, and the lesson climbs basic → mid → bagrut (exam level).
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed by .scratch/ch3/numbers.ts (src/physics/vectorcalc.ts curl2 and squareCirculation, and a
+# direct line integral):
+#   F = c(−y, x), c = 3.0 V/m²: (∇×F)_z = 2c = 6.0 V/m² (forgot one term: 3.0; order swapped: −6.0);
+#   circulation 1.6·10⁻⁴ V around a 2.0 mm square: curl ≈ 1.6·10⁻⁴/(2.0·10⁻³)² = 40 V/m² (÷ perimeter: 0.020; ÷ side: 0.080);
+#   F = ax² ŷ, a = 5.0·10³ V/m³, square 0 ≤ x, y ≤ L = 0.20 m, counterclockwise: ∮ = aL³ = 40 V by Stokes, by the
+#     direct line integral and by squareCirculation (curl at x = L times area: 80; clockwise: −40);
+#   vortex κφ̂/s: circulation 2πκ around the axis, 0 (to 1e-10) around a square beside it, curl 0 off the axis;
+#   E = a(2xy, x²): curl 0 (numerically 1e-13), V = −ax²y.
+
+chapter: 3
+questions:
+  # ---------------------------------------------------------------- OBJ-3.2-1 computing the curl; circulation per area
+  - id: Q-3.2-curl-rotation
+    type: numeric
+    objectives: [OBJ-3.2-1]
+    level: basic
+    prompt: >-
+      שדה וקטורי במישור הוא $\vec F = c\left(-y\,\hat x + x\,\hat y\right)$, עם $c = 3.0\,\text{V/m}^2$. קווי השדה הם מעגלים
+      סביב הראשית. חשבו את רכיב $z$ של הרוטור, $(\nabla\times\vec F)_z$.
+    answer: 6.0
+    unit: V/m²
+    correctFeedback: >-
+      נכון. $(\nabla\times\vec F)_z = \dfrac{\partial F_y}{\partial x} - \dfrac{\partial F_x}{\partial y} = c - (-c) = 2c = 6.0\,\text{V/m}^2$,
+      בכל נקודה במישור. שני האיברים תורמים: $F_y$ גדל ימינה, ו-$F_x$ קטן כלפי מעלה, ושניהם מסובבים גלגל משוטים קטן נגד כיוון השעון.
+    wrongFeedback: 'השתמשו ב-$(\nabla\times\vec F)_z = \partial F_y/\partial x - \partial F_x/\partial y$, וגזרו כל רכיב לפי המשתנה הנכון.'
+    commonWrong:
+      - value: 3.0
+        feedback: 'חישבתם רק את $\partial F_y/\partial x = c$. גם $-\partial F_x/\partial y = -(-c) = +c$ תורם, ולכן התוצאה $2c$.'
+      - value: -6.0
+        feedback: 'הפכתם את הסדר: חישבתם $\partial F_x/\partial y - \partial F_y/\partial x$. רכיב $z$ של הרוטור הוא $\partial_x F_y - \partial_y F_x$, כמו בדטרמיננטה עם $\hat x, \hat y, \hat z$.'
+      - value: 0
+        feedback: >-
+          חישבתם את הדיברגנץ, $\partial F_x/\partial x + \partial F_y/\partial y = 0$. הרוטור גוזר כל רכיב לפי הקואורדינטה
+          **האחרת**: $\partial F_y/\partial x - \partial F_x/\partial y$.
+    hints:
+      - '$F_x = -cy$ ו-$F_y = cx$. מה $\partial F_y/\partial x$, ומה $\partial F_x/\partial y$?'
+
+  - id: Q-3.2-small-loop
+    type: numeric
+    objectives: [OBJ-3.2-1]
+    level: basic
+    prompt: >-
+      סביב ריבוע קטן שצלעו $2.0\,\text{mm}$, במישור $xy$, מודדים את הסירקולציה של שדה חלק $\vec F$. הריבוע מוקף נגד כיוון
+      השעון כשמסתכלים מכיוון $+z$, והסירקולציה היא $\oint\vec F\cdot d\vec l = 1.6\cdot10^{-4}\,\text{V}$. העריכו את
+      $(\nabla\times\vec F)_z$ במרכז הריבוע.
+    answer: 40
+    unit: V/m²
+    correctFeedback: >-
+      נכון. רכיב הרוטור בכיוון הנורמל הוא הסירקולציה ליחידת שטח, בגבול של לולאה קטנה:
+      $(\nabla\times\vec F)_z \approx \dfrac{1.6\cdot10^{-4}}{\left(2.0\cdot10^{-3}\right)^2} = 40\,\text{V/m}^2$. הנורמל $+z$ קשור
+      לכיוון ההקפה בכלל יד ימין.
+    wrongFeedback: 'הרוטור הוא סירקולציה ליחידת **שטח**. מה השטח של הריבוע, ביחידות $\text{m}^2$?'
+    commonWrong:
+      - value: 0.020
+        feedback: 'חילקתם בהיקף, $8.0\cdot10^{-3}\,\text{m}$. הרוטור הוא סירקולציה ליחידת שטח, לא ליחידת אורך.'
+      - value: 0.080
+        feedback: 'חילקתם באורך הצלע. מחלקים בשטח, $a^2 = 4.0\cdot10^{-6}\,\text{m}^2$, ובדקו: $\text{V}/\text{m}^2$ הן היחידות של רוטור של שדה חשמלי.'
+    hints:
+      - '$(\nabla\times\vec F)\cdot\hat n = \lim_{A\to0}\dfrac{1}{A}\oint\vec F\cdot d\vec l$.'
+
+  - id: Q-3.2-shear
+    type: twotier
+    objectives: [OBJ-3.2-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      השדה $\vec F = by\,\hat x$, עם $b \gt 0$, באזור $y \gt 0$. כל קווי השדה ישרים ומקבילים לציר $x$, והשדה חזק יותר
+      ככל ש-$y$ גדל. מה נכון לגבי הרוטור שלו? (ציר $x$ ימינה, ציר $y$ כלפי מעלה, ו-$+z$ יוצא מהדף.)
+    choices:
+      - text: הרוטור שונה מאפס ופונה לכיוון $-z$, לתוך הדף.
+        correct: true
+        feedback: 'נכון. $(\nabla\times\vec F)_z = \partial_xF_y - \partial_yF_x = 0 - b = -b$. בחרו את הנימוק.'
+      - text: הרוטור אפס, כי קווי השדה ישרים.
+        feedback: >-
+          הרוטור לא מודד אם הקווים מתעקלים. הוא מודד את הסירקולציה סביב לולאה קטנה, וכאן הצלע העליונה של לולאה כזו עוברת בשדה
+          חזק יותר מהתחתונה, והן לא מתבטלות.
+        misconception: MC-3-curl-means-curved-lines
+      - text: הרוטור שונה מאפס ופונה לכיוון $+z$, מחוץ לדף.
+        feedback: 'בדקו את הסימן: $-\partial F_x/\partial y = -b \lt 0$. גלגל משוטים קטן נדחף ימינה חזק יותר מלמעלה, ולכן מסתובב עם כיוון השעון, לכיוון $-z$.'
+    reasons:
+      - text: גלגל משוטים קטן בשדה נדחף ימינה חזק יותר בצדו העליון מאשר בתחתון, ולכן מסתובב עם כיוון השעון.
+        correct: true
+        feedback: 'זה הנימוק. אותו דבר בחשבון: בריבוע שצלעו $a$, מוקף נגד כיוון השעון, הצלע התחתונה (בגובה $y$, ימינה) תורמת $bya$, והעליונה (בגובה $y + a$, שמאלה) תורמת $-b(y + a)a$. הסירקולציה $-ba^2$, ולחלק בשטח נותן $-b$.'
+      - text: הרוטור מודד כמה קווי השדה מתעקלים, וכאן הם לא מתעקלים כלל.
+        feedback: 'שדה שקוויו ישרים יכול להיות בעל רוטור, כמו כאן, ושדה שקוויו מעגלים יכול להיות בלי רוטור, כמו $\hat\phi/s$ מחוץ לציר.'
+        misconception: MC-3-curl-means-curved-lines
+      - text: הרוטור שונה מאפס בכל מקום שבו גודל השדה משתנה.
+        feedback: 'השדה של מטען נקודתי משתנה בגודלו, ובכל זאת הרוטור שלו אפס. מה שקובע הוא איך הרכיב **המקביל** לצלע משתנה בכיוון **הניצב** לה.'
+    hints:
+      - 'דמיינו גלגל משוטים קטן בשדה. האם הדחיפה על הצד העליון שלו שווה לדחיפה על הצד התחתון?'
+
+  - id: Q-3.2-vortex
+    type: mc
+    objectives: [OBJ-3.2-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      השדה $\vec F = \dfrac{\kappa}{s}\,\hat\phi$, בקואורדינטות גליליות ($s$ המרחק מציר $z$, $\kappa$ קבוע), מוגדר בכל מקום
+      מלבד הציר. קווי השדה הם מעגלים סביב הציר. מה הרוטור שלו בנקודות שאינן על הציר? (ברכיב $z$:
+      $(\nabla\times\vec F)_z = \dfrac{1}{s}\dfrac{\partial\left(sF_\phi\right)}{\partial s}$ כש-$F_\phi$ תלוי רק ב-$s$.)
+    choices:
+      - text: אפס בכל נקודה מחוץ לציר.
+        correct: true
+        feedback: >-
+          נכון. $sF_\phi = \kappa$ קבוע, ונגזרתו אפס. בלולאה קטנה של שתי קשתות ושני קטעים רדיאליים, הקשת החיצונית ארוכה יותר
+          אבל השדה עליה חלש יותר באותו יחס, $F_\phi\cdot s\,\Delta\phi = \kappa\,\Delta\phi$ על שתיהן, והן מתבטלות.
+      - text: שונה מאפס, כי קווי השדה הם מעגלים סגורים.
+        feedback: >-
+          קווים מעגליים לא מבטיחים רוטור. הרוטור הוא הסירקולציה ליחידת שטח סביב לולאה **קטנה** בנקודה, וכאן היא אפס בכל
+          נקודה מחוץ לציר.
+        misconception: MC-3-curl-means-curved-lines
+      - text: 'שונה מאפס, $\kappa/s^2$ בכיוון $z$.'
+        feedback: 'גזרתם את $F_\phi = \kappa/s$ לבד ושכחתם את ה-$s$ שבתוך הנגזרת. בגליליות גוזרים את $sF_\phi$, והוא קבוע.'
+      - text: אפס רק רחוק מהציר, ושונה מאפס ליד הציר.
+        feedback: 'החישוב נותן אפס בכל $s \gt 0$, קרוב ככל שנרצה. רק על הציר עצמו השדה לא מוגדר.'
+    hints:
+      - 'חשבו את $sF_\phi$. במה הוא תלוי?'
+
+  # ---------------------------------------------------------------- OBJ-3.2-2 Stokes; zero curl ⇔ conservative
+  - id: Q-3.2-equivalent
+    type: multi
+    objectives: [OBJ-3.2-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $\vec E$ הוא שדה חלק המוגדר בכל המרחב, ו-$\nabla\times\vec E = 0$ בכל נקודה. סמנו את **כל** הטענות שנובעות מכך.
+    choices:
+      - text: '$\oint_C\vec E\cdot d\vec l = 0$ סביב כל מסלול סגור $C$.'
+        correct: true
+        feedback: 'נכון. לפי משפט סטוקס הסירקולציה שווה לשטף של הרוטור דרך משטח ש-$C$ חוסם, והרוטור אפס על כל משטח כזה.'
+      - text: 'יש פונקציה $V$ כך ש-$\vec E = -\nabla V$.'
+        correct: true
+        feedback: 'נכון. כיוון שהאינטגרל הקווי לא תלוי במסלול, $V(P) = -\int_O^P\vec E\cdot d\vec l$ מוגדר היטב, והגרדיאנט שלו מחזיר את השדה.'
+      - text: העבודה של השדה על מטען בין שתי נקודות לא תלויה במסלול.
+        correct: true
+        feedback: 'נכון. סירקולציה אפס סביב כל לולאה שקולה לאי־תלות במסלול.'
+      - text: '$\nabla\cdot\vec E = 0$ בכל נקודה.'
+        feedback: 'הדיברגנץ והרוטור הם שני דברים שונים. לשדה של מטען נקודתי רוטור אפס, ובתוך כדור טעון הדיברגנץ שלו $\rho/\varepsilon_0 \ne 0$.'
+      - text: קווי השדה ישרים.
+        feedback: 'לשדה של דיפול רוטור אפס, וקוויו מתעקלים. הרוטור לא אומר דבר על צורת הקווים.'
+        misconception: MC-3-curl-means-curved-lines
+    hints:
+      - 'משפט סטוקס: $\oint_C\vec E\cdot d\vec l = \int_S(\nabla\times\vec E)\cdot d\vec a$.'
+
+  - id: Q-3.2-stokes-square
+    type: numeric
+    objectives: [OBJ-3.2-2]
+    level: mid
+    prompt: >-
+      השדה $\vec F = ax^2\,\hat y$, עם $a = 5.0\cdot10^3\,\text{V/m}^3$. חשבו את הסירקולציה $\oint\vec F\cdot d\vec l$ סביב
+      הריבוע $0 \le x \le L$, $0 \le y \le L$, עם $L = 0.20\,\text{m}$, בהקפה נגד כיוון השעון כשמסתכלים מכיוון $+z$. (אפשר
+      ישירות, ואפשר במשפט סטוקס; כדאי בשתי הדרכים.)
+    answer: 40
+    unit: V
+    correctFeedback: >-
+      נכון. במשפט סטוקס, עם נורמל $+z$ לפי כלל יד ימין: $(\nabla\times\vec F)_z = \partial_x(ax^2) = 2ax$,
+      ולכן $\displaystyle\int_0^L\!\!\int_0^L 2ax\,dx\,dy = aL^3 = 5.0\cdot10^3\cdot0.0080 = 40\,\text{V}$. ישירות: בצלעות האופקיות
+      $\vec F\perp d\vec l$; בצלע $x = 0$ השדה אפס; ובצלע $x = L$, כלפי מעלה, $\int_0^L aL^2\,dy = aL^3$. שתי הדרכים מסכימות.
+    wrongFeedback: 'חשבו את $(\nabla\times\vec F)_z$ ובצעו אינטגרציה על הריבוע. הרוטור תלוי ב-$x$, ולכן אי אפשר לכפול ערך אחד בשטח בלי לבחור אותו נכון.'
+    commonWrong:
+      - value: 80
+        feedback: 'כפלתם את הרוטור בצלע $x = L$, $2aL$, בשטח $L^2$. הרוטור גדל קווית מ-0 עד $2aL$, והממוצע שלו על הריבוע $aL$.'
+      - value: -40
+        feedback: 'זו ההקפה עם כיוון השעון. נגד כיוון השעון כשמסתכלים מ-$+z$, הנורמל לפי כלל יד ימין הוא $+z$, והסירקולציה חיובית.'
+      - value: 0
+        feedback: >-
+          קווי השדה ישרים ומקבילים לציר $y$, אבל זה לא אומר שהרוטור אפס: השדה בצלע הימנית חזק מבשמאלית, והן לא מתבטלות.
+        misconception: MC-3-curl-means-curved-lines
+    hints:
+      - '$(\nabla\times\vec F)_z = \partial F_y/\partial x - \partial F_x/\partial y$, ו-$F_x = 0$.'
+
+  - id: Q-3.2-hole
+    type: twotier
+    objectives: [OBJ-3.2-2]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      השדה $\vec F = \dfrac{\kappa}{s}\,\hat\phi$ (בגליליות, $\kappa \gt 0$) מוגדר בכל מקום מלבד ציר $z$, והרוטור שלו אפס
+      בכל נקודה שבה הוא מוגדר. (כך נראה השדה המגנטי של תיל ישר, בפרק 10.) $C_1$ הוא מעגל ברדיוס $1.0\,\text{m}$ במישור
+      $xy$ שמרכזו על הציר; $C_2$ הוא ריבוע במישור $xy$ שאינו מקיף את הציר. שניהם מוקפים נגד כיוון השעון מכיוון $+z$. מה
+      הסירקולציות?
+    choices:
+      - text: '$\oint_{C_1}\vec F\cdot d\vec l = 2\pi\kappa$, ו-$\oint_{C_2}\vec F\cdot d\vec l = 0$.'
+        correct: true
+        feedback: 'נכון. על $C_1$ השדה משיקי וקבוע בגודלו: $\dfrac{\kappa}{s}\cdot2\pi s = 2\pi\kappa$, בכל רדיוס. בחרו את הנימוק שמסביר למה סטוקס לא נותן כאן אפס.'
+      - text: שתיהן אפס, כי הרוטור אפס בכל נקודה של שני המסלולים.
+        feedback: 'משפט סטוקס לא מסתכל על המסלול אלא על **משטח** שהוא חוסם. כל משטח ש-$C_1$ חוסם נחצה על ידי הציר, שבו השדה לא מוגדר, ולכן אי אפשר להסיק אפס.'
+        misconception: MC-3-curl-zero-on-path-enough
+      - text: 'שתיהן $2\pi\kappa$, כי לשדה יש קווים מעגליים בכל מקום.'
+        feedback: 'בריבוע שלא מקיף את הציר, החלקים שבהם המסלול הולך עם השדה ונגדו מתבטלים, כי יש משטח בתוכו שעליו הרוטור אפס.'
+        misconception: MC-3-curl-means-curved-lines
+    reasons:
+      - text: '$C_2$ חוסם משטח שעל כולו הרוטור אפס, ולכן לפי סטוקס הסירקולציה אפס. כל משטח ש-$C_1$ חוסם עובר דרך הציר, שם התנאים של סטוקס לא מתקיימים.'
+        correct: true
+        feedback: 'זה הנימוק. ההסקה "רוטור אפס ולכן משמר" דורשת רוטור אפס על משטח שלם שהלולאה חוסמת, לא רק על הלולאה. השדה הזה אינו משמר באזור שמקיף את הציר.'
+      - text: משפט סטוקס מחשב את הסירקולציה מהרוטור שעל המסלול עצמו.
+        feedback: 'המשפט משווה את הסירקולציה לשטף של הרוטור דרך משטח שהמסלול חוסם. ערכי הרוטור על הקו עצמו לא מספיקים.'
+        misconception: MC-3-curl-zero-on-path-enough
+      - text: הסירקולציה תלויה רק ברדיוס של המסלול.
+        feedback: 'סביב הציר היא $2\pi\kappa$ בכל רדיוס ובכל צורה; ומסלול שלא מקיף את הציר נותן אפס בכל גודל. מה שקובע הוא אם המסלול מקיף את הציר.'
+    hints:
+      - 'חשבו את $\oint_{C_1}$ ישירות: השדה על המעגל משיקי, בגודל $\kappa/s$.'
+      - 'בסטוקס צריך משטח שהלולאה חוסמת. האם יש משטח כזה ל-$C_1$ שלא עובר דרך הציר?'
+
+  - id: Q-3.2-find-potential
+    type: mc
+    objectives: [OBJ-3.2-2]
+    level: bagrut
+    prompt: >-
+      נתון השדה $\vec E = a\left(2xy\,\hat x + x^2\,\hat y\right)$, עם $a$ קבוע. בדקו אם הוא משמר, ואם כן מצאו פונקציה $V$ כך
+      ש-$\vec E = -\nabla V$ ו-$V(0, 0) = 0$.
+    choices:
+      - text: 'הרוטור אפס, ו-$V = -ax^2y$.'
+        correct: true
+        feedback: >-
+          נכון. $(\nabla\times\vec E)_z = \partial_x(ax^2) - \partial_y(2axy) = 2ax - 2ax = 0$, והשדה מוגדר בכל המישור, ולכן הוא
+          משמר. מ-$-\partial V/\partial x = 2axy$: $V = -ax^2y + g(y)$, ומ-$-\partial V/\partial y = ax^2$ נובע $g' = 0$. בדיקה:
+          $-\nabla\left(-ax^2y\right) = \left(2axy,\; ax^2\right)$.
+      - text: 'הרוטור אפס, ו-$V = ax^2y$.'
+        feedback: 'בדקו: $-\nabla(ax^2y) = -a\left(2xy,\; x^2\right)$, השדה ההפוך. בגלל המינוס ב-$\vec E = -\nabla V$, השדה פונה לכיוון שבו $V$ **יורד**.'
+      - text: 'הרוטור אפס, ו-$V = -2ax^2y$.'
+        feedback: >-
+          ביצעתם אינטגרציה של כל רכיב בנפרד וחיברתם: $-ax^2y$ מהרכיב $x$ ועוד $-ax^2y$ מהרכיב $y$. אבל זו אותה פונקציה שנספרה
+          פעמיים. מהאינטגרציה השנייה לוקחים רק את מה שתלוי ב-$y$ בלבד, $g(y)$, וכאן הוא אפס.
+      - text: הרוטור שונה מאפס, ולכן אין פוטנציאל.
+        feedback: 'בדקו את הנגזרות: $\partial E_y/\partial x = 2ax$ ו-$\partial E_x/\partial y = 2ax$. הן שוות, והרוטור אפס.'
+    hints:
+      - 'קודם הרוטור. אחר כך בצעו אינטגרציה של $-E_x$ לפי $x$, והוסיפו פונקציה לא ידועה של $y$.'

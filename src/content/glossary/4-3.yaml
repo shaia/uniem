@@ -1,0 +1,15 @@
+# Terms first defined in lesson 4.3. One spelling per concept, course-wide; `reject` lists spellings
+# that must not appear in course text (lint-content enforces it).
+
+- id: boundary-condition
+  term: תנאי שפה
+  en: boundary condition
+  definition: נתון על הפתרון בשפה של האזור שבו פותרים. באלקטרוסטטיקה - הפוטנציאל על השפה (תנאי דיריכלה), הרכיב הניצב של השדה על השפה (תנאי נוימן), או המטען הכולל של מוליך שהוא משטח שווה פוטנציאל. משוואת פואסון לבדה לא קובעת פתרון; תנאי השפה בוחרים אותו.
+  reject: [תנאי גבול]
+  lesson: '4.3'
+
+- id: uniqueness-theorem
+  term: משפט היחידות
+  en: uniqueness theorem
+  definition: המשפט הראשון - אם ρ ידוע באזור ו-V ידוע על כל השפה שלו, יש פתרון אחד בלבד למשוואת פואסון. המשפט השני - באזור שבין מוליכים, אם ρ ידוע והמטען הכולל של כל מוליך ידוע, השדה נקבע באופן יחיד. לכן ניחוש שמקיים את המשוואה ואת כל התנאים הוא הפתרון.
+  lesson: '4.3'

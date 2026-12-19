@@ -1,0 +1,32 @@
+# Terms first defined in lesson 2.2. One spelling per concept, course-wide; `reject` lists spellings that must not
+# appear in course text (lint-content enforces it).
+
+- id: gauss-law
+  term: חוק גאוס
+  en: Gauss's law
+  symbol: '\oint \vec E\cdot d\vec A = Q_{\text{enc}}/\varepsilon_0'
+  definition: השטף החשמלי דרך כל משטח סגור, עם נורמל חיצוני, שווה למטען הכלוא בתוכו חלקי ε₀. השדה באינטגרל הוא השדה הכולל, של כל המטענים, אבל המטענים שבחוץ תורמים לשטף אפס. החוק נובע מכך שהשדה של מטען נקודתי דועך בדיוק כמו 1/r².
+  lesson: '2.2'
+
+- id: gaussian-surface
+  term: משטח גאוס
+  en: Gaussian surface
+  definition: משטח סגור דמיוני שבוחרים כדי להפעיל עליו את חוק גאוס. הוא לא חייב להיות עשוי מחומר, ומותר לו לחתוך התפלגות מטען. כדי למצוא שדה בוחרים אותו כך שהסימטריה תבטיח שהרכיב הניצב של השדה קבוע עליו, או על חלקים ממנו.
+  reject: [משטח גאוסיאני]
+  lesson: '2.2'
+
+- id: enclosed-charge
+  term: מטען כלוא
+  en: enclosed charge
+  symbol: 'Q_{\text{enc}}'
+  unit: C
+  definition: המטען הכולל, עם הסימנים, שנמצא בתוך משטח סגור. כשהמשטח חותך התפלגות מטען, נכנס רק החלק שבפנים, ומחשבים אותו באינטגרל של הצפיפות על החלק הזה.
+  lesson: '2.2'
+
+- id: c2-solid-angle
+  term: זווית מרחבית
+  en: solid angle
+  symbol: '\Omega'
+  unit: sr
+  definition: השטח שמשטח "תופס" על כדור ברדיוס 1 סביב נקודה, כשמקרינים אותו מהנקודה, ביחידות סטרדיאן. כל המרחב סביב נקודה הוא 4π. השטף של מטען נקודתי דרך משטח שנראה ממנו בזווית מרחבית Ω הוא kqΩ, ולכן השטף לא תלוי במרחק של המשטח אלא רק בזווית.
+  lesson: '2.2'

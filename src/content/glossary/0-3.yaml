@@ -1,0 +1,31 @@
+# Terms first defined in lesson 0.3. One spelling per concept, course-wide; `reject` lists spellings
+# that must not appear in course text (lint-content enforces it).
+
+- id: line-integral
+  term: אינטגרל קווי
+  en: line integral
+  symbol: '\int_C \vec F\cdot d\vec l'
+  definition: הסכום, לאורך מסלול C, של הרכיב של שדה וקטורי בכיוון המסלול כפול אורך הקטע. מחשבים אותו בפרמטריזציה, r(t), שהופכת אותו לאינטגרל רגיל ב-t. בדרך כלל הוא תלוי במסלול, ולא רק בנקודות הקצה.
+  lesson: '0.3'
+
+- id: surface-integral
+  term: אינטגרל משטחי
+  en: surface integral
+  symbol: '\int_S \vec F\cdot d\vec A'
+  definition: הסכום, על משטח S, של הרכיב של שדה וקטורי בכיוון הנורמל כפול שטח הטלאי. וקטור השטח dA ניצב למשטח, וצריך לבחור את כיוונו לפני החישוב. גם אינטגרל של פונקציה סקלרית על משטח, כמו שטח או מטען, נקרא כך.
+  lesson: '0.3'
+
+- id: volume-integral
+  term: אינטגרל נפחי
+  en: volume integral
+  symbol: '\int_V f\,dV'
+  definition: הסכום, על כל הנפח V, של פונקציה כפול אלמנט הנפח, למשל המטען הכולל כאינטגרל של צפיפות המטען. בסימטריה כדורית מחלקים לקליפות, dV = 4πr² dr.
+  lesson: '0.3'
+
+- id: area-element
+  term: אלמנט שטח
+  en: area element
+  symbol: 'dA'
+  unit: m²
+  definition: השטח של טלאי קטן על משטח, מכפלת שתי צלעות שכל אחת מהן אורך. על כדור ברדיוס R, dA = R² sin θ dθ dφ; על מעטפת גליל ברדיוס s, dA = s dφ dz; במישור, dA = dx dy.
+  lesson: '0.3'

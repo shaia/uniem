@@ -1,0 +1,607 @@
+# Chapter 5 review problems (שאלות חזרה): a scenario with lettered parts, 25 points each, climbing basic → mid →
+# bagrut (exam level). Each problem joins objectives from at least two lessons, and together they touch every lesson:
+#   1 (5.1, 5.2, 5.5, 5.7): numeric 4, numeric 4, open 9, open 8 → open 17
+#   2 (5.2, 5.3, 5.4):      mc 4, numeric 5, open 8, open 8 → open 16
+#   3 (5.6, 5.7):           numeric 4, numeric 5, open 7, open 9 → open 16
+#   4 (5.2, 5.5, 5.7):      numeric 4, numeric 4, open 8, open 9 → open 17
+# The first part of each is auto-graded; the last is a symbolic result with a limit check. Open parts follow the
+# course format: law → manipulation → limit → units → substitution → result.
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed with src/physics/constants.ts (K = 8.99e9, EPS0 = 1/(4πK)) by .scratch/ch5/review.ts:
+#   1: sphere a = 2.0 cm, Q = 3.0 nC, neutral shell b = 4.0 cm, c = 5.0 cm: inner −3.0 nC; σ_out = Q/4πc² = 9.549e-8 C/m²
+#      (E just outside = 1.079e4 N/C both as σ/ε0 and kQ/c²; wrong Q/4πb² = 1.492e-7, Q/4πa² = 5.968e-7);
+#      C = 4πε0ab/(b − a) = 4.449 pF, V_sphere − V_shell = Q/C = 674.3 V;
+#      U ungrounded = (kQ²/2)(1/a − 1/b + 1/c) = 1.820 µJ, grounded (kQ²/2)(1/a − 1/b) = Q²/2C = 1.011 µJ,
+#      difference kQ²/2c = 0.8091 µJ, isolated sphere kQ²/2a = 2.023 µJ;
+#   2: q = 5.0 nC, d = 2.0 cm: F = kq²/4d² = 1.405e-4 N (wrong kq²/d² = 5.619e-4, kq²/2d² = 2.809e-4);
+#      σ(0) = −q/2πd² = −1.989e-6 C/m²; ∫σ dA to ρ = 2000 d numerically = −4.998 nC = analytic −q(1 − d/√(ρ² + d²));
+#      sphere R = 10 cm, D = 12 cm: images q' = −qR/D = −4.167 nC at R²/D = 8.333 cm give F = 1.393e-4 N = kq²RD/(D² − R²)² (both routes),
+#      0.992 of the plane value; R = 1, 10, 100 m with D − R = 2 cm: 1.405e-4 N; D = 2 m: exact 2.823e-9 vs kq²R/D³ 2.809e-9;
+#   3: C1 = 6.0 µF at 120 V; C2 = 3.0 µF, C3 = 6.0 µF in series: Cs = 2.0 µF (wrong 9.0, 0.5); Q0 = 720 µC, Vf = 90 V
+#      (wrong 48, 60, 80); Q2 = Q3 = 180 µC, V2 = 60 V, V3 = 30 V, Q1 = 540 µC;
+#      U 43.2 → 32.4 mJ (24.3 + 5.4 + 2.7), lost 10.8 mJ = C1CsV0²/2(C1 + Cs), fraction Cs/(C1 + Cs) = 0.25;
+#   4: A = 0.050 m², d = 2.0 mm, V = 400 V: C = 221.3 pF (wrong 0.2213, 442.6); Q = 88.52 nC, σ = ε0V/d = Q/A = 1.770e-6
+#      C/m² (wrong Q/2A = 8.852e-7, 2ε0V/d = 3.541e-6); E = 2.0e5 V/m;
+#      F = Q²/2ε0A = σ²A/2ε0 = ε0AV²/2d² = 8.852e-3 N (wrong QE = 1.770e-2);
+#      battery held, d → 2d (ε0AV²/d = 35.41 µJ): W_ext = ε0AV²/4d = 8.852 µJ = ∫F dx, ΔU = −8.852 µJ, W_batt = V ΔQ = −17.70 µJ;
+#      disconnected instead: W = U_i = 17.70 µJ.
+
+chapter: 5
+questions:
+  # ------------------------------------------------------------ 1: a charged sphere inside a conducting shell
+  - id: Q-5-bagrut-1
+    type: bagrut
+    title: כדור טעון בתוך קליפה מוליכה
+    prompt: >-
+      כדור מוליך מלא ברדיוס $a = 2.0\,\text{cm}$ טעון במטען $Q = 3.0\,\text{nC}$. סביבו, קונצנטרית, קליפה כדורית מוליכה
+      ועבה, ברדיוס פנימי $b = 4.0\,\text{cm}$ וברדיוס חיצוני $c = 5.0\,\text{cm}$. הקליפה נייטרלית ומבודדת, ובכל מקום
+      אחר ריק. נקודת הייחוס של הפוטנציאל באינסוף.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        level: basic
+        objectives: [OBJ-5.1-2]
+        prompt: מה המטען הכולל על הדופן הפנימית של הקליפה, ברדיוס $b$? (רשמו את הסימן.)
+        answer: -3.0
+        unit: nC
+        correctFeedback: >-
+          נכון. משטח גאוס כדורי בתוך החומר של הקליפה, $b \lt r \lt c$: השדה עליו אפס, ולכן המטען הכלוא אפס,
+          $Q + Q_b = 0$, ו-$Q_b = -3.0\,\text{nC}$.
+        wrongFeedback: 'בחרו משטח גאוס בתוך החומר של הקליפה. מה השדה עליו, ואיזה מטען הוא כולא?'
+        commonWrong:
+          - value: 0
+            feedback: >-
+              הקליפה נייטרלית בסך הכול, אבל המטען בה מופרד. כדי שהשדה בחומר שלה יתאפס, הדופן הפנימית חייבת לבטל את $Q$.
+            misconception: MC-5-hollow-cavity-field-zero
+          - value: 3.0
+            feedback: 'הגודל נכון, הסימן הפוך. הדופן הפנימית מבטלת את $Q$ בחוק גאוס, ולכן נושאת $(-Q)$.'
+        hints:
+          - 'השדה בחומר של מוליך בשיווי משקל אפס.'
+
+      - label: ב
+        type: numeric
+        points: 4
+        level: mid
+        objectives: [OBJ-5.2-1, OBJ-5.1-2]
+        prompt: מה צפיפות המטען המשטחית על הדופן החיצונית של הקליפה, ברדיוס $c$?
+        answer: 9.55e-8
+        unit: C/m²
+        correctFeedback: >-
+          נכון. הקליפה נייטרלית, ולכן על הדופן החיצונית $+Q$, ועל כדור הוא מתפזר באחידות:
+          $\sigma_c = \dfrac{Q}{4\pi c^2} = \dfrac{3.0\cdot10^{-9}}{4\pi\cdot0.050^2} = 9.55\cdot10^{-8}\,\text{C/m}^2$. השדה ממש בחוץ
+          $\sigma_c/\varepsilon_0 = 1.08\cdot10^4\,\text{N/C}$, בדיוק $kQ/c^2$, כמו שחוק גאוס דורש.
+        wrongFeedback: 'כמה מטען נשאר לדופן החיצונית אחרי שהפנימית לקחה $(-Q)$? על איזה שטח הוא מתפזר?'
+        commonWrong:
+          - value: 0
+            feedback: >-
+              הקליפה לא מסתירה את $Q$. היא נייטרלית, ולכן מה שהדופן הפנימית לקחה, $(-Q)$, משאיר $+Q$ על החיצונית.
+            misconception: MC-5-shell-hides-inside-charge
+          - value: 1.49e-7
+            feedback: 'חילקתם בשטח של הדופן **הפנימית**, $4\pi b^2$. המטען $+Q$ יושב על הדופן החיצונית, ברדיוס $c$.'
+          - value: 5.97e-7
+            feedback: 'זו הצפיפות על הכדור הפנימי, $Q/4\pi a^2$. השאלה היא על הדופן החיצונית של הקליפה.'
+        hints:
+          - 'מטען הקליפה: $Q_b + Q_c = 0$.'
+
+      - label: ג
+        type: open
+        points: 9
+        level: bagrut
+        objectives: [OBJ-5.5-1]
+        prompt: >-
+          הכדור והקליפה יוצרים קבל כדורי.
+
+          (1) מצאו את השדה בין הכדור לקליפה ואת הפרש הפוטנציאל ביניהם, וגזרו מהם את הקיבול $C$ בעזרת $a$, $b$ ו-$\varepsilon_0$.
+
+          (2) בדקו את הביטוי בגבול $b \to \infty$ ובגבול של מרווח צר, $b - a \ll a$, ובדקו יחידות.
+
+          (3) חשבו את $C$ ואת הפרש הפוטנציאל בין הכדור לקליפה.
+        hints:
+          - 'חוק גאוס על כדור ברדיוס $r$, $a \lt r \lt b$: מה המטען הכלוא?'
+          - 'הקיבול נקבע רק על ידי המטען $\pm Q$ שעל המשטחים הפונים זה לזה; המטען על הדופן החיצונית לא משנה את ההפרש.'
+        solution:
+          - kind: law
+            text: >-
+              חוק גאוס על כדור ברדיוס $r$, $a \lt r \lt b$, עם נורמל חיצוני: $E\cdot4\pi r^2 = Q/\varepsilon_0$, ולכן
+              $E = \dfrac{Q}{4\pi\varepsilon_0r^2}$, רדיאלי החוצה. הפרש הפוטנציאל: $\Delta V = V(a) - V(b) = \displaystyle\int_a^bE\,dr$.
+          - kind: manipulation
+            text: >-
+              $$\Delta V = \frac{Q}{4\pi\varepsilon_0}\left(\frac1a - \frac1b\right) = \frac{Q}{4\pi\varepsilon_0}\,\frac{b - a}{ab},\qquad
+              C = \frac{Q}{\Delta V} = 4\pi\varepsilon_0\,\frac{ab}{b - a}$$
+              המטען $+Q$ על הדופן החיצונית מוסיף אותו קבוע לפוטנציאל של הכדור ושל הקליפה, ולכן לא משנה את $\Delta V$.
+          - kind: limit
+            text: >-
+              כש-$b \to \infty$: $\dfrac{ab}{b - a} \to a$, ו-$C \to 4\pi\varepsilon_0a$, הקיבול של כדור בודד. כש-$b = a + d$ עם
+              $d \ll a$: $C \approx \dfrac{\varepsilon_0\cdot4\pi a^2}{d} = \dfrac{\varepsilon_0A}{d}$, קבל לוחות בשטח הכדור.
+          - kind: units
+            text: '$\varepsilon_0$ ביחידות $\text{F/m}$, ו-$\dfrac{ab}{b - a}$ ביחידות $\text{m}$, ולכן $C$ ב-$\text{F}$.'
+          - kind: substitution
+            text: >-
+              $C = \dfrac{1}{8.99\cdot10^9}\cdot\dfrac{0.020\cdot0.040}{0.020} = 4.45\cdot10^{-12}\,\text{F}$, ו-
+              $\Delta V = \dfrac{Q}{C} = \dfrac{3.0\cdot10^{-9}}{4.45\cdot10^{-12}} = 674\,\text{V}$.
+          - kind: result
+            text: '$C = 4\pi\varepsilon_0\dfrac{ab}{b - a} = 4.45\,\text{pF}$, והכדור גבוה מהקליפה ב-$674\,\text{V}$.'
+        rubric:
+          - text: 'מצאתי בחוק גאוס $E = Q/(4\pi\varepsilon_0r^2)$ בין הכדור לקליפה, וציינתי את המשטח ואת הנורמל.'
+          - text: 'ביצעתי אינטגרל מ-$a$ עד $b$ וקיבלתי $C = 4\pi\varepsilon_0ab/(b - a)$, בלי תלות ב-$Q$.'
+          - text: 'בדקתי את שני הגבולות: כדור בודד וקבל לוחות. בדקתי יחידות.'
+          - text: 'חישבתי $C \approx 4.45\,\text{pF}$ ו-$\Delta V \approx 674\,\text{V}$.'
+
+      - label: ד
+        type: open
+        points: 8
+        level: bagrut
+        objectives: [OBJ-5.7-1, OBJ-5.1-2]
+        prompt: >-
+          (1) חשבו את האנרגיה האגורה בשדה החשמלי בכל המרחב, כאינטגרל של צפיפות האנרגיה, כשהקליפה מבודדת.
+
+          (2) עכשיו מאריקים את הקליפה. מה האנרגיה האגורה אחרי ההארקה? השוו ל-$Q^2/2C$ מחלק ג.
+
+          (3) בדקו את התוצאה של (1) בגבול של קליפה דקה, $c \to b$, ובגבול $b,\,c \to \infty$; בדקו יחידות, וחשבו את שתי
+          האנרגיות.
+        hints:
+          - 'השדה שונה מאפס בשני אזורים: בין הכדור לקליפה, ומחוץ לקליפה. כמה מטען כלוא בכל אחד מהם?'
+          - 'הארקה מסלקת את המטען מהדופן החיצונית. מה קורה אז לשדה בחוץ?'
+        solution:
+          - kind: law
+            text: >-
+              צפיפות האנרגיה $u = \tfrac12\varepsilon_0E^2$, ו-$U = \displaystyle\int u\,dV$ עם $dV = 4\pi r^2dr$. מחוק גאוס:
+              $E = kQ/r^2$ ב-$a \lt r \lt b$ וב-$r \gt c$ (המטען הכלוא $Q$), ו-$E = 0$ בתוך המוליכים.
+          - kind: manipulation
+            text: >-
+              $\tfrac12\varepsilon_0\left(\dfrac{kQ}{r^2}\right)^24\pi r^2dr = \dfrac{kQ^2}{2}\dfrac{dr}{r^2}$, ולכן
+              $$U = \frac{kQ^2}{2}\left[\int_a^b\frac{dr}{r^2} + \int_c^\infty\frac{dr}{r^2}\right] = \frac{kQ^2}{2}\left(\frac1a - \frac1b + \frac1c\right)$$
+              אחרי ההארקה המטען על הדופן החיצונית זורם לאדמה, השדה בחוץ מתאפס, והאיבר $1/c$ נעלם:
+              $U_g = \dfrac{kQ^2}{2}\left(\dfrac1a - \dfrac1b\right) = \dfrac{Q^2}{2C}$, האנרגיה של הקבל הכדורי מחלק ג.
+          - kind: limit
+            text: >-
+              קליפה דקה, $c \to b$: $U \to \dfrac{kQ^2}{2a}$, האנרגיה של כדור טעון בודד. קליפה דקה ונייטרלית לא משנה את השדה
+              בשום מקום מלבד בעובי שלה, שנעלם. וכש-$b,\,c \to \infty$ מתקבלת אותה תוצאה, כי הקליפה רחוקה.
+          - kind: units
+            text: '$kQ^2$ ביחידות $\text{N}\cdot\text{m}^2$, חלקי מטרים: $\text{N}\cdot\text{m} = \text{J}$.'
+          - kind: substitution
+            text: >-
+              $\dfrac{kQ^2}{2} = \dfrac{8.99\cdot10^9\cdot(3.0\cdot10^{-9})^2}{2} = 4.05\cdot10^{-8}\,\text{J}\cdot\text{m}$. מבודדת:
+              $U = 4.05\cdot10^{-8}\cdot(50 - 25 + 20) = 1.82\,\mu\text{J}$. מוארקת: $U_g = 4.05\cdot10^{-8}\cdot25 = 1.01\,\mu\text{J}$.
+          - kind: result
+            text: >-
+              $U = \dfrac{kQ^2}{2}\left(\dfrac1a - \dfrac1b + \dfrac1c\right) = 1.82\,\mu\text{J}$ כשהקליפה מבודדת, ו-
+              $U_g = \dfrac{Q^2}{2C} = 1.01\,\mu\text{J}$ כשהיא מוארקת. ההפרש, $kQ^2/2c = 0.81\,\mu\text{J}$, הוא האנרגיה של
+              השדה שמחוץ לקליפה, שההארקה מעלימה.
+        rubric:
+          - text: 'זיהיתי ששדה יש רק בין הכדור לקליפה ומחוץ לקליפה, ושבשניהם $E = kQ/r^2$.'
+          - text: 'ביצעתי אינטגרל של $\tfrac12\varepsilon_0E^2$ בקליפות כדוריות וקיבלתי $\tfrac{kQ^2}{2}(1/a - 1/b + 1/c)$.'
+          - text: 'הסברתי שההארקה מעלימה את המטען החיצוני ואת השדה בחוץ, והראיתי ש-$U_g = Q^2/2C$.'
+          - text: 'בדקתי את גבול הקליפה הדקה, שנותן את האנרגיה של כדור בודד, ובדקתי יחידות.'
+          - text: 'חישבתי $1.82\,\mu\text{J}$ ו-$1.01\,\mu\text{J}$.'
+
+  # ------------------------------------------------------------ 2: a charge near a grounded plane, then near a grounded sphere
+  - id: Q-5-bagrut-2
+    type: bagrut
+    title: מטען ליד מישור מוליך וליד כדור מוליך
+    prompt: >-
+      מטען נקודתי $q = 5.0\,\text{nC}$ נמצא בגובה $d = 2.0\,\text{cm}$ מעל מישור מוליך גדול מאוד ומוארק, המישור $z = 0$.
+      בחלק האחרון מחליפים את המישור בכדור מוליך מוארק.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        level: basic
+        qualitative: true
+        objectives: [OBJ-5.3-1]
+        prompt: איזו מערכת מטענים נותנת את הפוטנציאל בחצי המרחב $z > 0$?
+        choices:
+          - text: '$q$ בגובה $d$, ו-$(-q)$ בעומק $d$ מתחת למישור.'
+            correct: true
+            feedback: >-
+              נכון. הפוטנציאל של הזוג מתאפס על כל המישור ובאינסוף, והמטען היחיד בחצי המרחב העליון הוא $q$. לפי משפט
+              היחידות זה הפוטנציאל שם.
+          - text: '$q$ בלבד: המישור מוארק, ולכן לא תורם כלום.'
+            feedback: 'הארקה קובעת פוטנציאל אפס, לא מטען אפס. על המישור מושרה מטען $(-q)$, והוא משנה את השדה מעליו.'
+            misconception: MC-5-grounded-means-neutral
+          - text: '$q$ בגובה $d$, ו-$(-q)$ בעומק $d$, והפוטנציאל הזה נכון גם מתחת למישור.'
+            feedback: 'מתחת למישור יש מתכת מוארקת, והפוטנציאל שם אפס. התמונה נותנת את הפוטנציאל הנכון רק מעל המישור.'
+            misconception: MC-5-image-is-real
+          - text: '$q$ בגובה $d$, ו-$+q$ בעומק $d$.'
+            feedback: 'עם $+q$ הפוטנציאל על המישור $2kq/r$, לא אפס, והשדה עליו משיק ולא ניצב.'
+        hints:
+          - 'מה תנאי השפה על מישור מוליך מוארק?'
+
+      - label: ב
+        type: numeric
+        points: 5
+        level: mid
+        objectives: [OBJ-5.3-2]
+        prompt: מה גודל הכוח שהמישור מפעיל על המטען?
+        answer: 1.40e-4
+        unit: N
+        correctFeedback: >-
+          נכון. $F = \dfrac{kq^2}{(2d)^2} = \dfrac{8.99\cdot10^9\cdot(5.0\cdot10^{-9})^2}{(0.040)^2} = 1.40\cdot10^{-4}\,\text{N}$, משיכה
+          אל המישור.
+        wrongFeedback: 'הכוח על $q$ שווה לכוח מהתמונה שלו. מה המרחק ביניהם?'
+        commonWrong:
+          - value: 5.62e-4
+            feedback: 'השתמשתם במרחק $d$. התמונה בעומק $d$ מתחת למישור, במרחק $2d$ מ-$q$.'
+            misconception: MC-5-image-force-uses-d
+          - value: 2.81e-4
+            feedback: 'חישבתם $kq^2/(2d^2)$. המרחק בריבוע הוא $(2d)^2 = 4d^2$.'
+        hints:
+          - 'התמונה $(-q)$ בעומק $d$.'
+
+      - label: ג
+        type: open
+        points: 8
+        level: bagrut
+        objectives: [OBJ-5.3-2, OBJ-5.2-1]
+        prompt: >-
+          (1) מצאו את צפיפות המטען המושרה $\sigma(\rho)$ על המישור, כפונקציה של המרחק $\rho$ מהנקודה שמתחת ל-$q$.
+
+          (2) הראו שהמטען המושרה הכולל הוא $(-q)$. בדקו את $\sigma(\rho)$ בגבול $\rho \gg d$ וביחידות.
+
+          (3) חשבו את $\sigma$ בנקודה שממש מתחת ל-$q$.
+        hints:
+          - 'ממש מעל המישור, $E_z = \sigma/\varepsilon_0$, עם $z$ כלפי מעלה, החוצה מהמוליך.'
+          - 'הרכיבים האנכיים של השדות של $q$ ושל התמונה, בנקודה על המישור, שווים ובאותו כיוון.'
+        solution:
+          - kind: law
+            text: >-
+              ממש מחוץ למוליך $E_z = \sigma/\varepsilon_0$, עם $z$ כלפי מעלה. מעל המישור השדה הוא השדה של $q$ ב-$(0,\,0,\,d)$ ושל
+              $(-q)$ ב-$(0,\,0,\,-d)$. בנקודה על המישור, במרחק $\rho$ מהציר, המרחק לשניהם $r = \sqrt{\rho^2 + d^2}$.
+          - kind: manipulation
+            text: >-
+              הרכיב האנכי של שדה $q$ שם הוא $E_z^{(q)} = -\dfrac{kq}{r^2}\cdot\dfrac dr$ (כלפי מטה), ושל התמונה אותו דבר; הרכיבים
+              האופקיים מתבטלים. לכן $E_z = -\dfrac{2kqd}{r^3}$ ו-
+              $$\sigma(\rho) = \varepsilon_0E_z = -\frac{qd}{2\pi\left(\rho^2 + d^2\right)^{3/2}}$$
+              המטען הכולל:
+              $$\int_0^\infty\sigma\,2\pi\rho\,d\rho = -qd\int_0^\infty\frac{\rho\,d\rho}{\left(\rho^2 + d^2\right)^{3/2}} = -qd\left[-\frac{1}{\sqrt{\rho^2 + d^2}}\right]_0^\infty = -qd\cdot\frac1d = -q$$
+          - kind: limit
+            text: >-
+              כש-$\rho \gg d$: $\sigma \approx -\dfrac{qd}{2\pi\rho^3}$, דעיכה כמו $1/\rho^3$, השדה של דיפול ($q$ ותמונתו) על
+              המישור שלו. וכש-$d \to 0$, $\sigma$ מתרכז בנקודה: $q$ צמוד למישור, והמטען המושרה צמוד אליו.
+          - kind: units
+            text: '$\dfrac{qd}{\rho^3}$ ביחידות $\text{C}\cdot\text{m}/\text{m}^3 = \text{C/m}^2$, צפיפות משטחית.'
+          - kind: substitution
+            text: >-
+              ב-$\rho = 0$: $\sigma(0) = -\dfrac{q}{2\pi d^2} = -\dfrac{5.0\cdot10^{-9}}{2\pi\cdot(0.020)^2} = -1.99\cdot10^{-6}\,\text{C/m}^2$.
+          - kind: result
+            text: >-
+              $\sigma(\rho) = -\dfrac{qd}{2\pi(\rho^2 + d^2)^{3/2}}$, שסכומו על כל המישור בדיוק $(-q)$. מתחת ל-$q$:
+              $\sigma = -1.99\cdot10^{-6}\,\text{C/m}^2$.
+        rubric:
+          - text: 'השתמשתי ב-$E_z = \sigma/\varepsilon_0$ ממש מעל המישור, עם כיוון $z$ מוצהר.'
+          - text: 'חיברתי את הרכיבים האנכיים של $q$ ושל התמונה וקיבלתי $\sigma = -qd/2\pi(\rho^2 + d^2)^{3/2}$.'
+          - text: 'ביצעתי את האינטגרל על המישור וקיבלתי $(-q)$.'
+          - text: 'בדקתי את הדעיכה $1/\rho^3$ ואת היחידות, וחישבתי $\sigma(0) \approx -1.99\cdot10^{-6}\,\text{C/m}^2$.'
+
+      - label: ד
+        type: open
+        points: 8
+        level: bagrut
+        objectives: [OBJ-5.4-1, OBJ-5.4-2]
+        prompt: >-
+          מחליפים את המישור בכדור מוליך מוארק ברדיוס $R$, והמטען $q$ במרחק $D \gt R$ ממרכזו.
+
+          (1) מצאו את מטען התמונה ואת מקומו, והראו שגודל הכוח על $q$ הוא $F = \dfrac{kq^2RD}{(D^2 - R^2)^2}$.
+
+          (2) בדקו את הביטוי בגבול $R \to \infty$ עם $D - R = d$ קבוע, ובגבול $D \gg R$. בדקו יחידות.
+
+          (3) חשבו את הכוח עבור $R = 10\,\text{cm}$ ו-$D = 12\,\text{cm}$, והשוו לחלק ב.
+        hints:
+          - 'דרשו פוטנציאל אפס בשתי הנקודות של הכדור שעל הקו המחבר את המרכז ל-$q$.'
+          - 'המרחק בין $q$ לתמונה: $D - R^2/D = (D^2 - R^2)/D$.'
+        solution:
+          - kind: law
+            text: >-
+              מטען תמונה $q'$ במרחק $b$ מהמרכז, על הקו אל $q$, בתוך הכדור. פוטנציאל אפס בנקודה הקרובה ובנקודה הרחוקה של
+              הכדור: $\dfrac{q}{D - R} + \dfrac{q'}{R - b} = 0$ ו-$\dfrac{q}{D + R} + \dfrac{q'}{R + b} = 0$. הפתרון
+              $q' = -\dfrac{qR}{D}$ ו-$b = \dfrac{R^2}{D}$, והוא מאפס את הפוטנציאל בכל נקודה של הכדור.
+          - kind: manipulation
+            text: >-
+              המרחק בין $q$ לתמונה $D - \dfrac{R^2}{D} = \dfrac{D^2 - R^2}{D}$, ולכן
+              $$F = \frac{kq\,|q'|}{\left(\frac{D^2 - R^2}{D}\right)^2} = \frac{kq^2\frac RD\,D^2}{(D^2 - R^2)^2} = \frac{kq^2RD}{(D^2 - R^2)^2}$$
+              משיכה אל הכדור.
+          - kind: limit
+            text: >-
+              $R \to \infty$ עם $D = R + d$: $D^2 - R^2 = d(2R + d) \approx 2Rd$ ו-$RD \approx R^2$, ולכן
+              $F \to \dfrac{kq^2R^2}{4R^2d^2} = \dfrac{kq^2}{4d^2}$, הכוח של חלק ב: כדור ענק נראה מקרוב כמו מישור. וכש-$D \gg R$:
+              $F \approx \dfrac{kq^2R}{D^3}$, דעיכה כמו $1/D^3$, כי מטען התמונה עצמו קטן כמו $1/D$.
+          - kind: units
+            text: '$\dfrac{kq^2\cdot\text{m}^2}{\text{m}^4} = \dfrac{kq^2}{\text{m}^2}$, ביחידות $\text{N}$.'
+          - kind: substitution
+            text: >-
+              $q' = -5.0\cdot\dfrac{10}{12} = -4.17\,\text{nC}$ ב-$b = 8.33\,\text{cm}$.
+              $F = \dfrac{8.99\cdot10^9\cdot(5.0\cdot10^{-9})^2\cdot0.10\cdot0.12}{(0.0144 - 0.0100)^2} = 1.39\cdot10^{-4}\,\text{N}$.
+          - kind: result
+            text: >-
+              $F = \dfrac{kq^2RD}{(D^2 - R^2)^2} = 1.39\cdot10^{-4}\,\text{N}$, כ-$0.8\%$ פחות מ-$1.40\cdot10^{-4}\,\text{N}$ של המישור:
+              כשהמטען קרוב לפני הכדור יחסית לרדיוס, הכדור "נראה" כמו מישור.
+        rubric:
+          - text: 'מצאתי $q'' = -qR/D$ ו-$b = R^2/D$ מתנאי פוטנציאל אפס על הכדור.'
+          - text: 'חישבתי את המרחק $(D^2 - R^2)/D$ וקיבלתי את הביטוי לכוח.'
+          - text: 'בדקתי שבגבול $R \to \infty$ חוזר $kq^2/4d^2$, ושב-$D \gg R$ הכוח דועך כמו $1/D^3$. בדקתי יחידות.'
+          - text: 'חישבתי $F \approx 1.39\cdot10^{-4}\,\text{N}$ והשוויתי לחלק ב.'
+
+  # ------------------------------------------------------------ 3: a charged capacitor connected to a series pair
+  - id: Q-5-bagrut-3
+    type: bagrut
+    title: קבל טעון מתחבר לזוג קבלים בטור
+    prompt: >-
+      קבל $C_1 = 6.0\,\mu\text{F}$ נטען לסוללה של $V_0 = 120\,\text{V}$ ונותק ממנה. שני קבלים ריקים, $C_2 = 3.0\,\mu\text{F}$
+      ו-$C_3 = 6.0\,\mu\text{F}$, מחוברים זה לזה בטור. מחברים את שני הקצוות החופשיים של הזוג לשני הלוחות של $C_1$,
+      ומחכים לשיווי משקל.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        level: basic
+        objectives: [OBJ-5.6-1]
+        prompt: מה הקיבול השקול של הזוג $C_2$ ו-$C_3$ בטור?
+        answer: 2.0
+        unit: μF
+        correctFeedback: 'נכון. $\dfrac{1}{C_s} = \dfrac13 + \dfrac16 = \dfrac12$, ולכן $C_s = 2.0\,\mu\text{F}$, פחות מהקטן שבהם.'
+        wrongFeedback: 'בטור המטען משותף והמתחים מתחברים, ולכן ההפכים של הקיבולים מתחברים.'
+        commonWrong:
+          - value: 9.0
+            feedback: 'זה הסכום, הכלל של חיבור **במקביל**. בטור ההפכים מתחברים.'
+            misconception: MC-5-series-adds-like-resistors
+          - value: 0.5
+            feedback: 'זה $1/C_s$, ביחידות $1/\mu\text{F}$. הפכו את התוצאה.'
+        hints:
+          - '$\dfrac{1}{C_s} = \dfrac{1}{C_2} + \dfrac{1}{C_3}$'
+
+      - label: ב
+        type: numeric
+        points: 5
+        level: mid
+        standalone: false
+        objectives: [OBJ-5.6-2]
+        prompt: מה המתח על $C_1$ אחרי החיבור?
+        answer: 90
+        unit: V
+        correctFeedback: >-
+          נכון. $C_1$ והזוג מחוברים במקביל, והמטען $Q_0 = C_1V_0 = 720\,\mu\text{C}$ נשמר על הלוחות המחוברים. לכן
+          $V = \dfrac{Q_0}{C_1 + C_s} = \dfrac{720}{8.0} = 90\,\text{V}$.
+        wrongFeedback: 'המטען על הלוחות שמחוברים זה לזה נשמר. $C_1$ והזוג במקביל: על אותו מתח, והקיבולים מתחברים.'
+        commonWrong:
+          - value: 48
+            feedback: 'חיברתם את $C_2$ ו-$C_3$ כאילו במקביל, $9.0\,\mu\text{F}$. הם בטור, ויחד $2.0\,\mu\text{F}$.'
+            misconception: MC-5-series-adds-like-resistors
+          - value: 60
+            feedback: 'זה הממוצע של $120\,\text{V}$ ו-$0$. מה שנשמר הוא המטען, והמתח נקבע מהקיבולים.'
+            misconception: MC-5-connected-voltage-average
+          - value: 80
+            feedback: 'חילקתם ב-$C_1 + C_2$, כאילו $C_3$ לא קיים. הזוג בטור, וקיבולו $2.0\,\mu\text{F}$.'
+        hints:
+          - '$V = Q_0/(C_1 + C_s)$.'
+
+      - label: ג
+        type: open
+        points: 7
+        level: bagrut
+        standalone: false
+        objectives: [OBJ-5.6-1]
+        prompt: >-
+          (1) בטאו את המטען על $C_2$ ועל $C_3$ ואת המתחים עליהם בעזרת $V$ (המתח מחלק ב), $C_2$ ו-$C_3$.
+
+          (2) בדקו שהמתחים מסתכמים ל-$V$, ובדקו את הגבול $C_3 \to \infty$.
+
+          (3) חשבו את המטענים ואת המתחים.
+        hints:
+          - 'בטור המטען על $C_2$ ועל $C_3$ שווה. למה?'
+        solution:
+          - kind: law
+            text: >-
+              הלוח הפנימי של $C_2$, הלוח הפנימי של $C_3$ והתיל ביניהם הם מוליך מבודד ונייטרלי, ולכן המטען על שני הקבלים
+              שווה, $Q_s$. הזוג נמצא במתח $V$, וקיבולו $C_s = \dfrac{C_2C_3}{C_2 + C_3}$.
+          - kind: manipulation
+            text: >-
+              $Q_s = C_sV = \dfrac{C_2C_3}{C_2 + C_3}V$, ולכן $V_2 = \dfrac{Q_s}{C_2} = \dfrac{C_3}{C_2 + C_3}V$ ו-
+              $V_3 = \dfrac{Q_s}{C_3} = \dfrac{C_2}{C_2 + C_3}V$. הקבל הקטן מקבל את המתח הגדול.
+          - kind: limit
+            text: >-
+              $V_2 + V_3 = V$, כמו שצריך. כש-$C_3 \to \infty$: $V_2 \to V$ ו-$V_3 \to 0$; קבל ענק מתנהג כמו תיל, ו-$Q_s \to C_2V$.
+          - kind: units
+            text: 'המנות של הקיבולים חסרות ממדים, ולכן $V_2$ ו-$V_3$ ב-$\text{V}$; $Q_s = C_sV$ ב-$\text{F}\cdot\text{V} = \text{C}$.'
+          - kind: substitution
+            text: >-
+              $Q_s = 2.0\cdot90 = 180\,\mu\text{C}$, $V_2 = \dfrac{6.0}{9.0}\cdot90 = 60\,\text{V}$, $V_3 = \dfrac{3.0}{9.0}\cdot90 = 30\,\text{V}$.
+              על $C_1$ נשארו $6.0\cdot90 = 540\,\mu\text{C}$, ו-$540 + 180 = 720\,\mu\text{C}$: המטען נשמר.
+          - kind: result
+            text: 'על $C_2$ ועל $C_3$ $180\,\mu\text{C}$ כל אחד; $V_2 = 60\,\text{V}$ ו-$V_3 = 30\,\text{V}$.'
+        rubric:
+          - text: 'נימקתי למה המטען על $C_2$ ועל $C_3$ שווה.'
+          - text: 'מצאתי $V_2 = C_3V/(C_2 + C_3)$ ו-$V_3 = C_2V/(C_2 + C_3)$, ובדקתי שסכומם $V$ ואת הגבול $C_3 \to \infty$.'
+          - text: 'חישבתי $180\,\mu\text{C}$, $60\,\text{V}$ ו-$30\,\text{V}$, ובדקתי שהמטען הכולל נשמר.'
+
+      - label: ד
+        type: open
+        points: 9
+        level: bagrut
+        standalone: false
+        objectives: [OBJ-5.6-2, OBJ-5.7-1]
+        prompt: >-
+          (1) בטאו את האנרגיה שאבדה בחיבור בעזרת $C_1$, $C_s$ ו-$V_0$, ואת החלק היחסי שלה מהאנרגיה ההתחלתית.
+
+          (2) בדקו את הביטוי בגבולות $C_s \to 0$ ו-$C_s \to \infty$, ובדקו יחידות.
+
+          (3) חשבו את האנרגיה לפני ואחרי ואת ההפסד, ובדקו שהאנרגיה הסופית שווה לסכום האנרגיות של שלושת הקבלים.
+        hints:
+          - 'המטען $Q_0 = C_1V_0$ נשמר; כתבו $U = Q^2/2C$ לפני ואחרי.'
+        solution:
+          - kind: law
+            text: >-
+              האנרגיה של קבל $U = \dfrac{Q^2}{2C}$. המטען $Q_0 = C_1V_0$ נשמר, והקיבול השקול עובר מ-$C_1$ ל-$C_1 + C_s$.
+          - kind: manipulation
+            text: >-
+              $$\Delta U = \frac{Q_0^2}{2C_1} - \frac{Q_0^2}{2(C_1 + C_s)} = \frac{Q_0^2}{2}\cdot\frac{C_s}{C_1(C_1 + C_s)} = \frac12\,\frac{C_1C_s}{C_1 + C_s}\,V_0^2$$
+              והחלק היחסי $\dfrac{\Delta U}{U_i} = \dfrac{C_s}{C_1 + C_s}$.
+          - kind: limit
+            text: >-
+              $C_s \to 0$: $\Delta U \to 0$, כמעט לא עובר מטען ולא אובדת אנרגיה. $C_s \to \infty$: $\Delta U \to \tfrac12C_1V_0^2$,
+              כל האנרגיה אובדת, כי כל המטען עובר לקבל ענק במתח אפסי. ההפסד לא תלוי בהתנגדות התילים.
+          - kind: units
+            text: '$\dfrac{C_1C_s}{C_1 + C_s}$ ביחידות $\text{F}$, ו-$\text{F}\cdot\text{V}^2 = \text{J}$.'
+          - kind: substitution
+            text: >-
+              $U_i = \tfrac12\cdot6.0\cdot10^{-6}\cdot120^2 = 43.2\,\text{mJ}$, $U_f = \tfrac12\cdot8.0\cdot10^{-6}\cdot90^2 = 32.4\,\text{mJ}$,
+              ו-$\Delta U = \tfrac12\cdot\dfrac{6.0\cdot2.0}{8.0}\cdot10^{-6}\cdot120^2 = 10.8\,\text{mJ}$, $25\%$. בדיקה: על $C_1$
+              $\tfrac12\cdot6.0\cdot90^2 = 24.3\,\text{mJ}$, על $C_2$ $\tfrac12\cdot3.0\cdot60^2 = 5.4\,\text{mJ}$, על $C_3$
+              $\tfrac12\cdot6.0\cdot30^2 = 2.7\,\text{mJ}$ (כל הקיבולים ב-$\mu\text{F}$), והסכום $32.4\,\text{mJ}$.
+          - kind: result
+            text: >-
+              $\Delta U = \tfrac12\dfrac{C_1C_s}{C_1 + C_s}V_0^2 = 10.8\,\text{mJ}$, רבע מהאנרגיה ההתחלתית, $C_s/(C_1 + C_s)$.
+              האנרגיה הזו הלכה לחום בתילים ולקרינה.
+        rubric:
+          - text: 'השתמשתי בשימור המטען (ולא באנרגיה) כדי לקבוע את המצב הסופי.'
+          - text: 'מצאתי $\Delta U = \tfrac12 C_1C_sV_0^2/(C_1 + C_s)$ ואת החלק היחסי $C_s/(C_1 + C_s)$.'
+          - text: 'בדקתי את הגבולות $C_s \to 0$ ו-$C_s \to \infty$ ואת היחידות.'
+          - text: 'חישבתי $43.2$, $32.4$ ו-$10.8\,\text{mJ}$, ובדקתי שסכום האנרגיות של שלושת הקבלים הוא $32.4\,\text{mJ}$.'
+
+  # ------------------------------------------------------------ 4: a parallel-plate capacitor: charge, pressure, force and work
+  - id: Q-5-bagrut-4
+    type: bagrut
+    title: כוח ועבודה בקבל לוחות
+    prompt: >-
+      קבל לוחות עם ריק בין הלוחות: שטח כל לוח $A = 0.050\,\text{m}^2$, והמרווח $d = 2.0\,\text{mm}$, קטן מאוד לעומת רוחב
+      הלוחות, כך שאפשר להזניח את תופעות השוליים. הקבל מחובר לסוללה של $V = 400\,\text{V}$.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        level: basic
+        objectives: [OBJ-5.5-1]
+        prompt: מה הקיבול של הקבל?
+        answer: 221
+        unit: pF
+        correctFeedback: >-
+          נכון. $C = \dfrac{\varepsilon_0A}{d} = \dfrac{8.85\cdot10^{-12}\cdot0.050}{2.0\cdot10^{-3}} = 2.21\cdot10^{-10}\,\text{F} = 221\,\text{pF}$.
+        wrongFeedback: '$C = \varepsilon_0A/d$, עם $d$ במטרים.'
+        commonWrong:
+          - value: 0.221
+            feedback: 'הצבתם $d = 2.0$, כאילו במטרים. $d = 2.0\cdot10^{-3}\,\text{m}$.'
+          - value: 443
+            feedback: >-
+              קיבלתם $2\varepsilon_0A/d$: השדה בין הלוחות לקחתם כ-$\sigma/2\varepsilon_0$. בין לוחות טעונים הפוכים שניהם תורמים,
+              $E = \sigma/\varepsilon_0$.
+            misconception: MC-5-field-sigma-over-2eps
+        hints:
+          - '$1\,\text{pF} = 10^{-12}\,\text{F}$.'
+
+      - label: ב
+        type: numeric
+        points: 4
+        level: mid
+        objectives: [OBJ-5.2-1]
+        prompt: מה צפיפות המטען המשטחית על הפאה הפנימית של הלוח החיובי?
+        answer: 1.77e-6
+        unit: C/m²
+        correctFeedback: >-
+          נכון. השדה בין הלוחות $E = V/d = 2.0\cdot10^5\,\text{V/m}$, וממש מחוץ למוליך $E = \sigma/\varepsilon_0$, ולכן
+          $\sigma = \varepsilon_0V/d = 1.77\cdot10^{-6}\,\text{C/m}^2$. זה גם $Q/A$, עם $Q = CV = 88.5\,\text{nC}$: כל המטען
+          יושב על הפאות הפנימיות, הפונות זו לזו.
+        wrongFeedback: 'מצאו את השדה בין הלוחות מהמתח, וקשרו אותו ל-$\sigma$ בעזרת השדה ממש מחוץ למוליך.'
+        commonWrong:
+          - value: 8.85e-7
+            feedback: >-
+              חילקתם את המטען בין שתי הפאות של הלוח, $Q/2A$. בקבל לוחות כל המטען יושב על הפאה הפנימית; על הפאה החיצונית
+              השדה, ולכן גם $\sigma$, אפס.
+          - value: 3.54e-6
+            feedback: 'השתמשתם ב-$E = \sigma/2\varepsilon_0$. ממש מחוץ למוליך $E = \sigma/\varepsilon_0$.'
+            misconception: MC-5-field-sigma-over-2eps
+        hints:
+          - '$E = V/d$ בין הלוחות.'
+
+      - label: ג
+        type: open
+        points: 8
+        level: bagrut
+        objectives: [OBJ-5.7-2, OBJ-5.2-2]
+        prompt: >-
+          מנתקים את הקבל מהסוללה.
+
+          (1) מצאו את הכוח בין הלוחות מהשינוי באנרגיה האגורה כשהמרווח משתנה ב-$dx$, בעזרת $Q$, $A$ ו-$\varepsilon_0$.
+
+          (2) הראו שזו אותה תוצאה כמו הלחץ האלקטרוסטטי $\sigma^2/2\varepsilon_0$ כפול השטח. בדקו את התלות במרווח ואת היחידות.
+
+          (3) חשבו את הכוח.
+        hints:
+          - 'במטען קבוע $U(x) = Q^2/2C(x)$, עם $C(x) = \varepsilon_0A/x$.'
+        solution:
+          - kind: law
+            text: >-
+              הקבל מנותק, ולכן $Q$ קבוע והמערכת מבודדת: $F_x = -\dfrac{dU}{dx}\Big|_Q$, כאשר $x$ המרווח ו-$F_x$ הכוח על הלוח
+              הנע, חיובי כשהוא מרחיק. $U(x) = \dfrac{Q^2}{2C(x)} = \dfrac{Q^2x}{2\varepsilon_0A}$.
+          - kind: manipulation
+            text: >-
+              $F_x = -\dfrac{Q^2}{2\varepsilon_0A}$: הכוח מושך, בגודל $F = \dfrac{Q^2}{2\varepsilon_0A}$. בעזרת $\sigma = Q/A$:
+              $F = \dfrac{\sigma^2}{2\varepsilon_0}A$, הלחץ האלקטרוסטטי כפול השטח. הלוח מרגיש רק את השדה של הלוח השני,
+              $\sigma/2\varepsilon_0$, ולא את השדה המלא $\sigma/\varepsilon_0$ שביניהם.
+          - kind: limit
+            text: >-
+              הכוח לא תלוי במרווח $x$, כל עוד $x$ קטן לעומת רוחב הלוחות: השדה של כל לוח אחיד. וכש-$A \to \infty$ באותו $Q$,
+              $\sigma \to 0$ והכוח מתאפס.
+          - kind: units
+            text: '$\dfrac{\text{C}^2}{\text{C}^2/(\text{N}\cdot\text{m}^2)\cdot\text{m}^2} = \text{N}$.'
+          - kind: substitution
+            text: >-
+              $Q = CV = 8.85\cdot10^{-8}\,\text{C}$: $F = \dfrac{(8.85\cdot10^{-8})^2}{2\cdot8.85\cdot10^{-12}\cdot0.050} = 8.85\cdot10^{-3}\,\text{N}$.
+              ובדרך השנייה: $\dfrac{(1.77\cdot10^{-6})^2}{2\cdot8.85\cdot10^{-12}}\cdot0.050 = 8.85\cdot10^{-3}\,\text{N}$.
+          - kind: result
+            text: '$F = \dfrac{Q^2}{2\varepsilon_0A} = \dfrac{\sigma^2A}{2\varepsilon_0} = 8.85\cdot10^{-3}\,\text{N}$, משיכה, בלי תלות במרווח.'
+        rubric:
+          - text: 'נימקתי שבקבל מנותק $Q$ קבוע, ולכן $F = -dU/dx$ במטען קבוע.'
+          - text: 'קיבלתי $F = Q^2/2\varepsilon_0A$ והראיתי שזה $\sigma^2A/2\varepsilon_0$, עם הלוח שמרגיש רק חצי מהשדה.'
+          - text: 'ציינתי שהכוח לא תלוי במרווח, ובדקתי יחידות.'
+          - text: 'חישבתי $F \approx 8.85\cdot10^{-3}\,\text{N}$.'
+
+      - label: ד
+        type: open
+        points: 9
+        level: bagrut
+        objectives: [OBJ-5.7-2, OBJ-5.7-1]
+        prompt: >-
+          הפעם הקבל **נשאר מחובר** לסוללה, ומרחיקים את הלוחות לאט מ-$d$ ל-$2d$.
+
+          (1) בטאו בעזרת $\varepsilon_0$, $A$, $V$ ו-$d$ את השינוי באנרגיה האגורה, את העבודה שהסוללה עושה, ואת העבודה
+          שעושה הכוח החיצוני שמרחיק את הלוחות.
+
+          (2) בדקו את העבודה החיצונית בדרך שנייה, כאינטגרל של הכוח, ובדקו את הגבול של הרחקה עד אינסוף. בדקו יחידות.
+
+          (3) חשבו את שלוש הכמויות, והשוו לעבודה הדרושה כשהקבל מנותק.
+        hints:
+          - 'במתח קבוע $U = \tfrac12CV^2$; הסוללה מעבירה מטען $\Delta Q = V\,\Delta C$ ועושה עליו עבודה $V\,\Delta Q$.'
+          - 'מאזן אנרגיה: $W_{\text{ext}} + W_{\text{batt}} = \Delta U$.'
+        solution:
+          - kind: law
+            text: >-
+              מאזן אנרגיה: $W_{\text{ext}} + W_{\text{batt}} = \Delta U$. במתח קבוע $U = \tfrac12C V^2$ ו-$W_{\text{batt}} = V\,\Delta Q = V^2\Delta C$,
+              עם $C(x) = \varepsilon_0A/x$.
+          - kind: manipulation
+            text: >-
+              $\Delta C = \dfrac{\varepsilon_0A}{2d} - \dfrac{\varepsilon_0A}{d} = -\dfrac{\varepsilon_0A}{2d}$, ולכן
+              $$\Delta U = -\frac{\varepsilon_0AV^2}{4d},\qquad W_{\text{batt}} = -\frac{\varepsilon_0AV^2}{2d},\qquad W_{\text{ext}} = \Delta U - W_{\text{batt}} = +\frac{\varepsilon_0AV^2}{4d}$$
+              הסוללה **נטענת**: מטען חוזר אליה נגד המתח שלה. הכוח החיצוני עושה עבודה חיובית, ולכן הכוח החשמלי מושך.
+          - kind: limit
+            text: >-
+              בדרך שנייה: במתח קבוע $F(x) = \dfrac{\varepsilon_0AV^2}{2x^2}$, ו-$\displaystyle\int_d^{2d}F\,dx = \frac{\varepsilon_0AV^2}{2}\left(\frac1d - \frac1{2d}\right) = \frac{\varepsilon_0AV^2}{4d}$.
+              בהרחקה עד אינסוף, $W_{\text{ext}} \to \dfrac{\varepsilon_0AV^2}{2d} = \tfrac12CV^2$, $\Delta U = -\tfrac12CV^2$, והסוללה מקבלת
+              $CV^2$: את האנרגיה האגורה ואת העבודה החיצונית, יחד.
+          - kind: units
+            text: '$\varepsilon_0AV^2/d$ ביחידות $\text{F}\cdot\text{V}^2 = \text{J}$.'
+          - kind: substitution
+            text: >-
+              $\dfrac{\varepsilon_0AV^2}{d} = \dfrac{8.85\cdot10^{-12}\cdot0.050\cdot400^2}{2.0\cdot10^{-3}} = 35.4\,\mu\text{J}$, ולכן
+              $W_{\text{ext}} = 8.85\,\mu\text{J}$, $\Delta U = -8.85\,\mu\text{J}$, $W_{\text{batt}} = -17.7\,\mu\text{J}$. בקבל מנותק
+              העבודה היא $F\cdot d = 8.85\cdot10^{-3}\cdot2.0\cdot10^{-3} = 17.7\,\mu\text{J}$: האנרגיה האגורה גדלה פי 2.
+          - kind: result
+            text: >-
+              $W_{\text{ext}} = \dfrac{\varepsilon_0AV^2}{4d} = 8.85\,\mu\text{J}$, $\Delta U = -8.85\,\mu\text{J}$, ו-$W_{\text{batt}} = -17.7\,\mu\text{J}$:
+              הסוללה מקבלת את מה שהאנרגיה האגורה איבדה ועוד את העבודה החיצונית. בקבל מנותק צריך פי 2, $17.7\,\mu\text{J}$, כי
+              שם הכוח לא נחלש כשהלוחות מתרחקים.
+        rubric:
+          - text: 'כתבתי מאזן אנרגיה שכולל את העבודה של הסוללה, $V\,\Delta Q$.'
+          - text: 'מצאתי $\Delta U = -\varepsilon_0AV^2/4d$, $W_{\text{batt}} = -\varepsilon_0AV^2/2d$ ו-$W_{\text{ext}} = +\varepsilon_0AV^2/4d$.'
+          - text: 'בדקתי את $W_{\text{ext}}$ כאינטגרל של $F(x) = \varepsilon_0AV^2/2x^2$, ואת הגבול של הרחקה עד אינסוף.'
+          - text: 'בדקתי יחידות וחישבתי $W_{\text{ext}} = 8.85\,\mu\text{J}$, $\Delta U = -8.85\,\mu\text{J}$ ו-$W_{\text{batt}} = -17.7\,\mu\text{J}$, והשוויתי ל-$17.7\,\mu\text{J}$ בקבל מנותק.'

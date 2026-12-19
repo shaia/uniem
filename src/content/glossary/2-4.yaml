@@ -1,0 +1,10 @@
+# Terms first defined in lesson 2.4. One spelling per concept, course-wide; `reject` lists spellings that must not
+# appear in course text (lint-content enforces it).
+
+- id: charged-sheet
+  term: משטח טעון
+  en: charged sheet
+  symbol: '\sigma'
+  unit: C/m²
+  definition: שכבה דקה מאוד של מטען, שמתוארת בצפיפות מטען משטחית σ. משטח טעון אינסופי ואחיד יוצר שדה σ/(2ε₀) בכל צד, ניצב למשטח, בלי תלות במרחק. כשחוצים משטח טעון, הרכיב הניצב של השדה קופץ ב-σ/ε₀, והרכיב המקביל רציף.
+  lesson: '2.4'
