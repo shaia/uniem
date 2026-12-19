@@ -14,9 +14,11 @@
 #   slab: ρ = 2.0e-6 C/m³, a = 1.0 cm: V(0) − V(a) = ρa²/(2ε₀) = 11.3 V (no ½: 22.6; sphere's /6: 3.77);
 #     E(a) = ρa/ε₀ = 2.26e3 V/m;
 #   coax: a = 1.0 mm, b = 5.0 mm, V0 = 100 V, s = 2.0 mm: V = V0 ln(b/s)/ln(b/a) = 56.9 V (linear 75.0;
-#     spherical 1/s form 37.5; ln(s/a)/ln(b/a), the profile upside down: 43.1);
+#     spherical 1/s form 37.5; ln(s/a)/ln(b/a), the profile upside down: 43.1); the drop from a to s = 2.0 mm is
+#     100 − 56.9 = 43.1 V, 43% of the drop over 25% of the gap (.scratch/ch4/ped.ts);
 #   ball: ρ = 1.0e-6 C/m³, R = 0.10 m: V(0) = ρR²/(2ε₀) = 565 V = (3/2)kQ/R, V(R) = ρR²/(3ε₀) = 377 V = kQ/R,
-#     V(0) − V(R) = 188 V, ρR²/ε₀ = 1130 V.
+#     V(0) − V(R) = 188 V, ρR²/ε₀ = 1130 V; matching V and dV/dr at R: outside V = B/r with B = ρR³/(3ε₀) = kQ
+#     = 37.7 V·m, dV/dr = −3770 V/m on both sides (.scratch/ch4/ped.ts).
 
 chapter: 4
 questions:
@@ -28,7 +30,8 @@ questions:
     level: basic
     prompt: >-
       חוק גאוס בצורה הדיפרנציאלית הוא $\nabla\cdot\vec E = \rho/\varepsilon_0$, והשדה האלקטרוסטטי נגזר מהפוטנציאל לפי
-      $\vec E = -\nabla V$. איזו משוואה מקיים הפוטנציאל $V$?
+      $\vec E = -\nabla V$. איזו משוואה מקיים הפוטנציאל $V$? (הסימון $\nabla^2 V$ פירושו $\nabla\cdot\nabla V$, הדיברגנץ של
+      הגרדיאנט, והוא נקרא הלפלסיאן של $V$.)
     choices:
       - text: '$\nabla^2 V = -\rho/\varepsilon_0$'
         correct: true
@@ -57,8 +60,8 @@ questions:
     qualitative: true
     level: basic
     prompt: >-
-      בין שני לוחות מקבילים גדולים, אחד בפוטנציאל $0$ והשני בפוטנציאל $200\,\text{V}$, אין מטען, ולכן הפוטנציאל שם
-      מקיים את משוואת לפלאס, $\nabla^2 V = 0$. מה נכון לגבי האזור שבין הלוחות?
+      שני לוחות מקבילים גדולים: הלוח ב-$x = 0$ בפוטנציאל $0$, והלוח ב-$x = d$ בפוטנציאל $V_0 = 200\,\text{V}$. ביניהם
+      אין מטען, ולכן הפוטנציאל שם מקיים את משוואת לפלאס, $\nabla^2 V = 0$. מה נכון לגבי האזור שבין הלוחות?
     choices:
       - text: הפוטנציאל משתנה בין 0 ל-$200\,\text{V}$, והשדה שם שונה מאפס.
         correct: true
@@ -76,7 +79,7 @@ questions:
           את זה קובעים הלוחות שעל השפה.
         misconception: MC-4-laplace-means-zero
     reasons:
-      - text: '$\nabla^2 V = 0$ מתאפס עבור $V = V_0x/d$, ואילו השדה הוא $-dV/dx = -V_0/d$.'
+      - text: 'הפונקציה $V = V_0x/d$ מקיימת $\nabla^2 V = 0$, ואילו רכיב השדה, $E_x = -dV/dx = -V_0/d$, שונה מאפס.'
         correct: true
         feedback: >-
           זה הנימוק. פונקציה ליניארית מקיימת את משוואת לפלאס בממד אחד, והשיפוע שלה הוא השדה.
@@ -214,7 +217,7 @@ questions:
     level: mid
     prompt: >-
       הפתרון הכללי של משוואת לפלאס לפוטנציאל שתלוי רק במרחק $r$ ממרכז הוא $V(r) = A + \dfrac{B}{r}$. קליפה כדורית דקה ברדיוס
-      $R$ טעונה באחידות, ובתוכה, כולל במרכז, אין מטען. מה הפוטנציאל בתוך הקליפה?
+      $R$ טעונה באחידות במטען כולל $Q$, ובתוכה, כולל במרכז, אין מטען. נקודת הייחוס באינסוף. מה הפוטנציאל בתוך הקליפה?
     choices:
       - text: 'קבוע: $B = 0$, כי הפוטנציאל צריך להיות סופי במרכז, שבו אין מטען.'
         correct: true
@@ -279,8 +282,8 @@ questions:
     correctFeedback: >-
       נכון. $s\,dV/ds$ קבוע, ולכן $V = A\ln s + B$. התנאים על שני הגלילים נותנים
       $$V(s) = V_0\,\frac{\ln(b/s)}{\ln(b/a)} = 100\cdot\frac{\ln 2.5}{\ln 5} = 56.9\,\text{V}$$
-      יותר ממחצית ה-$100\,\text{V}$ כבר ב-$2\,\text{mm}$: רוב הירידה של הפוטנציאל קורית ליד הגליל הפנימי, שם השדה
-      $E = V_0/(s\ln(b/a))$ חזק. **בדיקת גבולות:** כשהמרווח צר, $b = a + d$ עם $d \ll a$, $\ln(b/s) \approx (b - s)/a$,
+      ברבע הראשון של המרווח, מ-$1.0\,\text{mm}$ עד $2.0\,\text{mm}$, הפוטנציאל יורד ב-$43.1\,\text{V}$, כלומר 43% מכל
+      הירידה. הירידה מרוכזת ליד הגליל הפנימי, שם השדה $E = V_0/(s\ln(b/a))$ חזק. **בדיקת גבולות:** כשהמרווח צר, $b = a + d$ עם $d \ll a$, $\ln(b/s) \approx (b - s)/a$,
       והפתרון הופך לליניארי, כמו בין לוחות.
     wrongFeedback: 'מ-$\dfrac{d}{ds}\left(s\dfrac{dV}{ds}\right) = 0$ מקבלים $V = A\ln s + B$. קבעו את $A$ ואת $B$ משני הגלילים.'
     commonWrong:
@@ -310,14 +313,15 @@ questions:
     unit: V
     correctFeedback: >-
       נכון. בפנים $\dfrac{1}{r^2}\dfrac{d}{dr}\left(r^2V'\right) = -\dfrac{\rho}{\varepsilon_0}$ נותן $V = -\dfrac{\rho r^2}{6\varepsilon_0} + \dfrac{C}{r} + D$,
-      ו-$C = 0$ כי במרכז אין מטען נקודתי. בחוץ $V = kQ/r$ (כדי ש-$V(\infty) = 0$), עם $Q = \tfrac43\pi R^3\rho$. רציפות
-      של $V$ ב-$R$ נותנת $D = \dfrac{\rho R^2}{2\varepsilon_0}$, ולכן
+      ו-$C = 0$ כי במרכז אין מטען נקודתי. בחוץ $V = B/r$ (כדי ש-$V(\infty) = 0$). ב-$r = R$ גם $V$ וגם $dV/dr$ רציפים, כי
+      שם אין מטען משטחי: קפיצה ב-$dV/dr$, כלומר בשדה, דורשת מטען משטחי. רציפות $dV/dr$ נותנת
+      $B = \dfrac{\rho R^3}{3\varepsilon_0} = kQ$, עם $Q = \tfrac43\pi R^3\rho$, ורציפות $V$ נותנת $D = \dfrac{\rho R^2}{2\varepsilon_0}$. לכן
       $$V(0) = \frac{\rho R^2}{2\varepsilon_0} = \frac{1.0\cdot10^{-6}\cdot0.010}{2\cdot8.85\cdot10^{-12}} = 565\,\text{V}$$
       **בדיקת גבולות:** $V(0) = \tfrac32\,kQ/R$, ובשפה $V(R) = kQ/R = 377\,\text{V}$, הפוטנציאל של מטען נקודתי $Q$, כמו
       שצריך מחוץ לכל התפלגות כדורית.
     wrongFeedback: >-
       יש שני אזורים. פתרו בכל אחד, השתמשו בסופיות במרכז ובתנאי $V(\infty) = 0$, וחברו את הפתרונות ברציפות של $V$
-      ושל $dV/dr$ ב-$r = R$.
+      ושל $dV/dr$ ב-$r = R$. שתיהן רציפות שם, כי על פני הכדור אין מטען משטחי.
     commonWrong:
       - value: 377
         feedback: 'זה הפוטנציאל על פני הכדור, $kQ/R$. בתוך הכדור הפוטנציאל ממשיך לעלות עד המרכז.'
