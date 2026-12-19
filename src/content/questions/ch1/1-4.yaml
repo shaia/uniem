@@ -16,6 +16,9 @@
 #   disc-number: σ = 2.0 μC/m², R = 10 cm, z = 4.0 cm: E = σ/(2ε₀)(1 − z/√(z²+R²)) = 7.10e4 N/C (100 rings:
 #     same; plane σ/2ε₀: 1.13e5; σ/ε₀: 2.26e5; point kσπR²/z²: 3.53e5; without "1 −": 4.20e4);
 #   rod bisector: rodBisectorField / (2kλ/r) → 1 at r = L/1000, / (kλL/r²) → 1 at r = 1000L.
+# Pedagogy pass (.scratch/ch1/ped.ts): ring-axis is now integrated by the learner (r = 5.0 cm, cos α = 0.6, a sum
+#   over 3600 elements gives the same 1.08e4 N/C); disc-number now sums rings (a 1e5-ring sum gives 7.10e4 N/C) and
+#   comes before disc-limit, which prints the formula; both of its limits overestimate (plane 1.13e5, point 3.53e5).
 
 chapter: 1
 questions:
@@ -161,15 +164,20 @@ questions:
     objectives: [OBJ-1.4-2]
     level: mid
     prompt: >-
-      טבעת דקה ברדיוס $R = 4.0\,\text{cm}$ טעונה באופן אחיד במטען $Q = 5.0\,\text{nC}$. מה גודל השדה החשמלי על ציר
-      הטבעת, במרחק $z = 3.0\,\text{cm}$ ממרכזה? (השדה של טבעת על צירה הוא $E_z = \dfrac{kQz}{(z^2 + R^2)^{3/2}}$.)
+      טבעת דקה ברדיוס $R = 4.0\,\text{cm}$ טעונה באופן אחיד במטען $Q = 5.0\,\text{nC}$. חשבו באינטגרל את גודל השדה
+      החשמלי על ציר הטבעת, במרחק $z = 3.0\,\text{cm}$ ממרכזה.
     answer: 1.08e4
     unit: N/C
     correctFeedback: >-
-      נכון. כל קטע $dq$ נמצא במרחק $\sqrt{z^2 + R^2} = 5.0\,\text{cm}$, והרכיבים של השדות בניצב לציר מתבטלים בזוגות.
-      נשאר הרכיב לאורך הציר, $dE\cdot\dfrac{z}{\sqrt{z^2 + R^2}}$, וסכום על כל הטבעת נותן
-      $E_z = \dfrac{8.99\cdot10^9\cdot5.0\cdot10^{-9}\cdot0.030}{(0.050)^3} = 1.08\cdot10^4\,\text{N/C}$.
-    wrongFeedback: 'הציבו בנוסחה במטרים. המכנה הוא $(z^2 + R^2)^{3/2}$, כלומר המרחק בשלישית.'
+      נכון. קטע קטן $dq$ של הטבעת נמצא במרחק $r = \sqrt{z^2 + R^2} = 5.0\,\text{cm}$ מהנקודה, ויוצר בה שדה שגודלו
+      $dE = k\,dq/r^2$, מכוון מהקטע אל הנקודה. הקטע שמולו, בצד הנגדי של הטבעת, יוצר שדה באותו גודל, והרכיבים של שני
+      השדות בניצב לציר מנוגדים: הם מתבטלים בזוגות. הרכיב לאורך הציר הוא $dE\cos\alpha$ עם $\cos\alpha = z/r = 0.6$,
+      אותו גורם לכל הקטעים, ולכן הוא יוצא מהאינטגרל:
+      $$E_z = \frac{kz}{r^3}\int dq = \frac{kQz}{(z^2 + R^2)^{3/2}} = \frac{8.99\cdot10^9\cdot5.0\cdot10^{-9}\cdot0.030}{(0.050)^3} = 1.08\cdot10^4\,\text{N/C}$$
+      **בדיקת גבולות:** כש-$z \gg R$ מתקבל $kQ/z^2$, מטען נקודתי, וב-$z = 0$ השדה מתאפס, כמו במרכז הטבעת.
+    wrongFeedback: >-
+      קטע $dq$ תורם שדה שגודלו $k\,dq/r^2$ עם $r = \sqrt{z^2 + R^2}$. רק הרכיב לאורך הציר שורד בסכום. מה הגורם
+      שמעביר מ-$dE$ לרכיב הזה, והאם הוא שונה מקטע לקטע?
     commonWrong:
       - value: 1.80e4
         feedback: >-
@@ -184,7 +192,11 @@ questions:
       - value: 1.44e4
         feedback: 'לקחתם את הרכיב **בניצב** לציר, עם $R/\sqrt{z^2 + R^2}$. דווקא הרכיבים האלה מתבטלים בזוגות.'
     hints:
-      - '$z^2 + R^2 = (0.050\,\text{m})^2$.'
+      - >-
+        התאימו לכל קטע $dq$ את הקטע שמולו, בצד הנגדי של הטבעת. מה קורה לרכיבים של שני השדות שלהם בניצב לציר?
+      - >-
+        כל הקטעים נמצאים באותו מרחק $\sqrt{z^2 + R^2}$ מהנקודה ובאותה זווית $\alpha$ לציר, ולכן
+        $\cos\alpha = z/\sqrt{z^2 + R^2}$ זהה לכולם ויוצא מהאינטגרל.
 
   - id: Q-1.4-rod-axis
     type: numeric
@@ -243,6 +255,48 @@ questions:
     hints:
       - 'הציבו $r \gg L$ בכל ביטוי ובדקו אם יוצא $k\lambda L/r^2$. אחר כך $r \ll L$.'
 
+  - id: Q-1.4-disc-number
+    type: numeric
+    objectives: [OBJ-1.4-2]
+    level: bagrut
+    prompt: >-
+      דסקה ברדיוס $R = 10\,\text{cm}$ טעונה באופן אחיד בצפיפות $\sigma = 2.0\,\mu\text{C/m}^2$. חלקו אותה לטבעות דקות
+      ברדיוס $r$ וברוחב $dr$, וסכמו באינטגרל את השדות שלהן על ציר הדסקה. מצאו את גודל השדה במרחק $z = 4.0\,\text{cm}$
+      מהמרכז. מותר להשתמש בשדה של טבעת דקה במטען $q$ וברדיוס $r$ על צירה, שאותו מצאתם בשאלה על הטבעת:
+      $\dfrac{kqz}{(z^2 + r^2)^{3/2}}$. ($\varepsilon_0 = 8.85\cdot10^{-12}\,\text{C}^2/(\text{N}\cdot\text{m}^2)$.)
+    answer: 7.10e4
+    unit: N/C
+    correctFeedback: >-
+      נכון. טבעת ברדיוס $r$ וברוחב $dr$ נושאת $dq = \sigma\,2\pi r\,dr$ ותורמת $dE_z = \dfrac{k\,dq\,z}{(z^2 + r^2)^{3/2}}$.
+      כל הטבעות תורמות לאורך הציר ובאותו כיוון, ולכן מחברים את התרומות כמספרים. האינטגרל מ-0 עד $R$, עם
+      $2\pi k\sigma = \sigma/(2\varepsilon_0)$:
+      $$E_z = 2\pi k\sigma z\left(\frac1z - \frac1{\sqrt{z^2 + R^2}}\right) = \frac{\sigma}{2\varepsilon_0}\left(1 - \frac{z}{\sqrt{z^2 + R^2}}\right) = 1.13\cdot10^5\cdot\left(1 - \frac{0.040}{0.108}\right) = 7.10\cdot10^4\,\text{N/C}$$
+      **בדיקת גבולות:** כש-$R \to \infty$ מתקבל $\sigma/(2\varepsilon_0) = 1.13\cdot10^5\,\text{N/C}$, השדה של מישור
+      אינסופי, וכש-$z \gg R$ מתקבל $k\sigma\pi R^2/z^2$, השדה של מטען נקודתי, שכאן היה $3.53\cdot10^5\,\text{N/C}$.
+      שני הגבולות גדולים מהתשובה, וכל אחד מסיבה משלו. למישור האינסופי יש גם טבעות מחוץ ל-$R$, וכל טבעת מוסיפה שדה
+      באותו כיוון, ולכן הוא נותן יותר. המטען הנקודתי שם את כל המטען במרחק $z$ ובלי זווית, אבל בדסקה כל טבעת רחוקה
+      יותר, $\sqrt{z^2 + r^2}$, ותורמת רק את הרכיב לאורך הציר, ולכן גם הוא נותן יותר.
+    wrongFeedback: >-
+      התחילו מהשדה של טבעת על צירה, $kqz/(z^2 + r^2)^{3/2}$, עם $dq = \sigma\,2\pi r\,dr$, ובצעו אינטגרל על $r$ מ-0
+      עד $R$. ההצבה $u = z^2 + r^2$ פותרת אותו.
+    commonWrong:
+      - value: 1.13e5
+        feedback: >-
+          זה $\sigma/(2\varepsilon_0)$, השדה של מישור אינסופי. הוא נכון רק כש-$z \ll R$; כאן $z = 0.4R$, והשפה של הדסקה
+          כבר מורגשת.
+      - value: 3.53e5
+        feedback: >-
+          זה $kQ/z^2$ עם $Q = \sigma\pi R^2$, כאילו כל המטען במרכז. קרוב לדסקה רוב המטען רחוק מהנקודה יותר מ-$z$
+          ובזווית, ולכן השדה קטן בהרבה.
+        misconception: MC-1-distribution-as-point
+      - value: 2.26e5
+        feedback: 'זה $\sigma/\varepsilon_0$: חסר פקטור 2 במכנה. בדקו את המקדם: $2\pi k\sigma = \sigma/(2\varepsilon_0)$.'
+      - value: 4.20e4
+        feedback: 'זה רק האיבר השני בסוגריים, $\dfrac{\sigma}{2\varepsilon_0}\dfrac{z}{\sqrt{z^2 + R^2}}$. השדה הוא $\dfrac{\sigma}{2\varepsilon_0}$ **פחות** האיבר הזה.'
+    hints:
+      - 'טבעת ברדיוס $r$ וברוחב $dr$ נושאת מטען $dq = \sigma\,2\pi r\,dr$.'
+      - '$\displaystyle\int_0^R\frac{r\,dr}{(z^2 + r^2)^{3/2}} = \frac1z - \frac1{\sqrt{z^2 + R^2}}$.'
+
   - id: Q-1.4-disc-limit
     type: twotier
     objectives: [OBJ-1.4-2]
@@ -280,39 +334,3 @@ questions:
           זה מה שהנוסחה צריכה לקיים, ולכן זו בדיקה, לא הוכחה. נוסחה שגויה (למשל עם פקטור חסר) תיכשל בדיוק בבדיקה הזו.
     hints:
       - '$(1 + u)^{-1/2} \approx 1 - u/2$ כש-$u \ll 1$.'
-
-  - id: Q-1.4-disc-number
-    type: numeric
-    objectives: [OBJ-1.4-2]
-    level: bagrut
-    prompt: >-
-      דסקה ברדיוס $R = 10\,\text{cm}$ טעונה באופן אחיד בצפיפות $\sigma = 2.0\,\mu\text{C/m}^2$. בנו את השדה על ציר הדסקה
-      מטבעות דקות, ומצאו את גודלו במרחק $z = 4.0\,\text{cm}$ מהמרכז. ($\varepsilon_0 = 8.85\cdot10^{-12}\,\text{C}^2/(\text{N}\cdot\text{m}^2)$.)
-    answer: 7.10e4
-    unit: N/C
-    correctFeedback: >-
-      נכון. טבעת ברדיוס $r$ וברוחב $dr$ נושאת $dq = \sigma\,2\pi r\,dr$ ותורמת $dE_z = \dfrac{k\,dq\,z}{(z^2 + r^2)^{3/2}}$.
-      האינטגרל מ-0 עד $R$:
-      $$E_z = \frac{\sigma}{2\varepsilon_0}\left(1 - \frac{z}{\sqrt{z^2 + R^2}}\right) = 1.13\cdot10^5\cdot\left(1 - \frac{0.040}{0.108}\right) = 7.10\cdot10^4\,\text{N/C}$$
-      **בדיקת גבולות:** כש-$R \to \infty$ מתקבל $\sigma/(2\varepsilon_0)$ של מישור אינסופי, וכש-$z \gg R$ מתקבל
-      $k\sigma\pi R^2/z^2$ של מטען נקודתי. התוצאה כאן בין שני הגבולות, וקטנה משניהם.
-    wrongFeedback: >-
-      התחילו מהשדה של טבעת על צירה, $kqz/(z^2 + r^2)^{3/2}$, עם $dq = \sigma\,2\pi r\,dr$, ובצעו אינטגרל על $r$ מ-0
-      עד $R$. ההצבה $u = z^2 + r^2$ פותרת אותו.
-    commonWrong:
-      - value: 1.13e5
-        feedback: >-
-          זה $\sigma/(2\varepsilon_0)$, השדה של מישור אינסופי. הוא נכון רק כש-$z \ll R$; כאן $z = 0.4R$, והשפה של הדסקה
-          כבר מורגשת.
-      - value: 3.53e5
-        feedback: >-
-          זה $kQ/z^2$ עם $Q = \sigma\pi R^2$, כאילו כל המטען במרכז. קרוב לדסקה רוב המטען רחוק מ-P יותר מ-$z$ ובזווית,
-          ולכן השדה קטן בהרבה.
-        misconception: MC-1-distribution-as-point
-      - value: 2.26e5
-        feedback: 'זה $\sigma/\varepsilon_0$: חסר פקטור 2 במכנה. השדה של מישור טעון הוא $\sigma/(2\varepsilon_0)$, משני צדיו.'
-      - value: 4.20e4
-        feedback: 'זה רק האיבר השני בסוגריים, $\dfrac{\sigma}{2\varepsilon_0}\dfrac{z}{\sqrt{z^2 + R^2}}$. השדה הוא $\dfrac{\sigma}{2\varepsilon_0}$ **פחות** האיבר הזה.'
-    hints:
-      - 'השדה של טבעת על צירה: $\dfrac{kqz}{(z^2 + r^2)^{3/2}}$.'
-      - '$\displaystyle\int_0^R\frac{r\,dr}{(z^2 + r^2)^{3/2}} = \frac1z - \frac1{\sqrt{z^2 + R^2}}$.'

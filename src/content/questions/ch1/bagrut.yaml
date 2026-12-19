@@ -20,11 +20,12 @@
 #      at z₀ = 1 mm the exact E_z is 0.9994 of the linear one);
 #   3: E = 1.0e4 N/C, L = 3.0 cm, v₀ = 3.0e7 m/s, D = 15 cm: a = 1.76e15 m/s², t = 1.0e-9 s, y = 0.878 mm
 #      (no ½: 1.76; proton mass: 4.79e-4); tan θ = 0.0585, Y = (L/2 + D) tan θ = 9.66 mm; K = ½m_e v₀² =
-#      4.10e-16 J (2.56 keV); a proton with that K: v = 7.01e5 m/s and Y = 9.66 mm; an alpha: 19.3 mm;
+#      4.10e-16 J; a proton with that K: v = 7.01e5 m/s and Y = 9.66 mm; an alpha: 19.3 mm;
 #   4: q = 3.0 nC, d = 2.0 cm, E = 5.0e4 N/C, m = 2.0 g: τ_max = qdE = 3.00e-6 N·m (1.50e-6; 6.00e-6);
 #      qE = 1.5e-4 N, kq²/d² = 2.02e-4 N; ω = √(2qE/(md)) = 2.74 rad/s, T = 2.29 s; ד Q = 50 nC at r = 50 cm:
 #      F = kQq[1/(r − d/2)² − 1/(r + d/2)²] = 4.32e-7 N, 2kQqd/r³ = 4.3152e-7 → 4.32e-7 N (0.08% apart), one charge alone
 #      kQq/r² = 5.39e-6 N, ratio 2d/r = 0.08.
+# Pedagogy pass (.scratch/ch1/ped.ts): 3 ב y₁ = 0.878 mm < 5.0 mm (half the gap); 3 ד states K in joules only.
 
 chapter: 1
 questions:
@@ -290,7 +291,8 @@ questions:
         unit: mm
         correctFeedback: >-
           נכון. $t = L/v_0 = 1.0\cdot10^{-9}\,\text{s}$, $a = eE/m_e = 1.76\cdot10^{15}\,\text{m/s}^2$, ו-
-          $y_1 = \tfrac12at^2 = 8.78\cdot10^{-4}\,\text{m} = 0.878\,\text{mm}$, כלפי מטה.
+          $y_1 = \tfrac12at^2 = 8.78\cdot10^{-4}\,\text{m} = 0.878\,\text{mm}$, כלפי מטה. זה פחות מ-$5.0\,\text{mm}$, חצי
+          המרווח, ולכן האלקטרון יוצא מבין הלוחות בלי לפגוע בלוח התחתון.
         wrongFeedback: 'זמן המעבר מהתנועה בכיוון $x$, וההסטה מהתאוצה הקבועה בכיוון $y$, ממהירות אנכית אפס.'
         commonWrong:
           - value: 1.76
@@ -348,7 +350,7 @@ questions:
           - { kind: manipulation, text: 'עם $mv_0^2 = 2K$: $$Y = \frac{qEL}{2K}\left(\frac L2 + D\right)$$ המסה נעלמה. חלקיק כבד נע לאט יותר ונשאר בין הלוחות יותר זמן, וזה מפצה בדיוק על התאוצה הקטנה יותר שלו. לכן הפרוטון מוסט באותו גודל כמו האלקטרון, $9.66\,\text{mm}$, אבל כלפי **מעלה**, כי המטען שלו חיובי. לחלקיק אלפא מטען כפול, ולכן הסטה כפולה, $19.3\,\text{mm}$ כלפי מעלה.' }
           - { kind: limit, text: 'כש-$K \to \infty$: $Y \to 0$, חלקיק מהיר מאוד לא מוסט. כש-$q \to 0$: $Y \to 0$, חלקיק נייטרלי עובר בלי הסטה. וכש-$D \to 0$ מתקבלת ההסטה ביציאה מהלוחות, $qEL^2/(4K)$.' }
           - { kind: units, text: '$qEL$ ביחידות $\text{N}\cdot\text{m} = \text{J}$, כמו $K$, ולכן $\dfrac{qEL}{2K}$ חסר ממדים ו-$Y$ במטרים.' }
-          - { kind: substitution, text: '$K = \tfrac12\cdot9.11\cdot10^{-31}\cdot(3.0\cdot10^7)^2 = 4.10\cdot10^{-16}\,\text{J}$ (כ-$2.56\,\text{keV}$), והפרוטון נע ב-$\sqrt{2K/m_p} = 7.01\cdot10^5\,\text{m/s}$. $Y = \dfrac{1.6\cdot10^{-19}\cdot1.0\cdot10^4\cdot0.030}{2\cdot4.10\cdot10^{-16}}\cdot0.165 = 9.66\cdot10^{-3}\,\text{m}$.' }
+          - { kind: substitution, text: '$K = \tfrac12\cdot9.11\cdot10^{-31}\cdot(3.0\cdot10^7)^2 = 4.10\cdot10^{-16}\,\text{J}$, והפרוטון נע ב-$\sqrt{2K/m_p} = 7.01\cdot10^5\,\text{m/s}$. $Y = \dfrac{1.6\cdot10^{-19}\cdot1.0\cdot10^4\cdot0.030}{2\cdot4.10\cdot10^{-16}}\cdot0.165 = 9.66\cdot10^{-3}\,\text{m}$.' }
           - { kind: result, text: '$Y = \dfrac{qEL}{2K}\left(\dfrac L2 + D\right)$, בלי תלות במסה: הפרוטון מוסט $9.66\,\text{mm}$ כלפי מעלה, וחלקיק אלפא באותה אנרגיה $19.3\,\text{mm}$ כלפי מעלה.' }
         rubric:
           - text: 'ביטאתי את ההסטה באמצעות $K$ וקיבלתי $Y = qEL(L/2 + D)/(2K)$, בלי מסה.'
