@@ -21,6 +21,8 @@
 
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { compile as compileMdx } from '@mdx-js/mdx';
+import remarkMath from 'remark-math';
 import { parse } from 'yaml';
 import { chapters, chapterObjectives, lessonOrder, objectiveById } from '../src/course.ts';
 import { EXAMS, examById } from '../src/assessment/exams.ts';
@@ -641,6 +643,26 @@ for (const l of lessons) {
     else if (!notebookOf.has(m[1])) fail(l.file, `<Notebook id="${m[1]}">: no notebook public/notebooks/ch${l.id.split('.')[0]}/${l.id.replace('.', '-')}-*.ipynb`);
   }
   if (notebookOf.has(l.id) && !l.body.includes(`<Notebook id="${l.id}"`)) fail(l.file, `lesson ${l.id} has a notebook (${notebookOf.get(l.id)}) but no <Notebook id="${l.id}" />`);
+}
+
+/* ----------------------------------------------------- MDX syntax (what the build parses) */
+
+// A straight " inside a caption="…" prop, or a gershayim (ס"מ), ends the attribute: the build fails, KaTeX never
+// sees it. Parse every lesson and summary the way @astrojs/mdx does (with remark-math, so $…$ is not JSX).
+for (const { file, raw } of [
+  ...lessons.map((l) => ({ file: l.file, raw: l.raw })),
+  ...summaries.map((s) => ({ file: s.file, raw: s.body })),
+]) {
+  if (onlyFile && !file.startsWith(onlyFile)) continue;
+  // blank the front matter, keeping its lines, so reported line numbers are the file's
+  const body = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, (m) => m.replace(/[^\n]/g, ''));
+  try {
+    await compileMdx(body, { remarkPlugins: [remarkMath] });
+  } catch (e) {
+    const err = e as { line?: number; place?: { line?: number }; reason?: string; message?: string };
+    const line = err.line ?? err.place?.line;
+    fail(file, `MDX does not parse${line ? ` (line ${line})` : ''}: ${String(err.reason ?? err.message).split('\n')[0]}. A straight " or a gershayim inside a prop ends it: use „…“ or ״`);
+  }
 }
 
 /* --------------------------------------------------------------- report */
