@@ -1,0 +1,33 @@
+# Videos of lesson 2.5 (the divergence and the divergence theorem). Every id was checked on 2026-12-19 against
+# YouTube oEmbed (exists; title and channel exactly as returned) and its watch page was read for the player data
+# (lengthSeconds, playableInEmbed, captionTracks, shortDescription). `captions` lists only tracks the channel
+# uploaded, not auto-generated ones. `why` claims only what the title and the description support.
+#   AZcH_yjl2Yo: 492 s, embeddable, no captions; description: more videos with Emmanuel Mayer for "מתמטיקה
+#     לפיזיקאים 2" (a playlist link) and the Bar-Ilan physics department channel. The content beyond the title was
+#     not checked: a spot-check is due.
+#   rB83DpBJQsE: 942 s, embeddable; Hebrew (iw) and English captions uploaded. The title has two spaces after the
+#     colon, as oEmbed returns it. Description chapters: 0:00 Vector fields, 2:15 What is divergence, 4:31 What is
+#     curl, 5:47 Maxwell's equations, 10:37 Explaining the notation; it corrects the narration at 4:55
+#     (counterclockwise rotation gives positive curl).
+
+- id: v-2-5-barilan-theorem
+  youtubeId: AZcH_yjl2Yo
+  title: 'משפט הדיברגנץ'
+  channel: Physics Department Bar Ilan
+  lang: he
+  captions: []
+  start: 0
+  minutes: 8
+  why: 'סרטון בשם "משפט הדיברגנץ" מסדרת "מתמטיקה לפיזיקאים 2" של עמנואל מאייר, במחלקה לפיזיקה באוניברסיטת בר־אילן. השוו את הדרך שבה הוא מגיע למשפט לטיעון של הקוביות שהפאות הפנימיות שלהן מתבטלות.'
+  verified: '2026-12-19'
+
+- id: v-2-5-3b1b-divcurl
+  youtubeId: rB83DpBJQsE
+  title: "Divergence and curl:  The language of Maxwell's equations, fluid flow, and more"
+  channel: 3Blue1Brown
+  lang: en
+  captions: [he, en]
+  start: 0
+  minutes: 16
+  why: 'אנימציה של דיברגנץ ורוטור ושל מקומם במשוואות מקסוול ובזרימה. החלק על הדיברגנץ מתחיל ב־2:15; החלק על הרוטור, מ־4:31, שייך לפרק 3. שימו לב איך נראית נקודה שהיא מקור, לעומת נקודה שהשדה רק עובר דרכה.'
+  verified: '2026-12-19'

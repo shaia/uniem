@@ -1,0 +1,31 @@
+# Videos of lesson 2.6 (Gauss's law, differential form). Every id was checked on 2026-12-19 against YouTube oEmbed
+# (exists; title and channel exactly as returned) and its watch page was read for the player data (lengthSeconds,
+# playableInEmbed, captionTracks, shortDescription). `captions` lists only tracks the channel uploaded, not
+# auto-generated ones. `why` claims only what the title and the description support.
+#   4ItFmH0BEmg: 593 s, embeddable, no captions, empty description; the channel name ends in a space, as oEmbed
+#     returns it. Only the title supports the choice: a spot-check of the content is due.
+#   8LL46HOf-Bg: 338 s, embeddable; auto-generated tracks only (captions: []). Description: "I introduce the Dirac
+#     Delta Function by showing the necessity of it. This vector field seems to have a divergence of zero, but the
+#     flux is clearly 4 pi. What is going on?"
+
+- id: v-2-6-bessler-gauss
+  youtubeId: 4ItFmH0BEmg
+  title: 'חוק גאוס הדיפרנציאלי'
+  channel: '♥ ד"ר רון בסלר - מדע והנדסה '
+  lang: he
+  captions: []
+  start: 0
+  minutes: 10
+  why: 'סרטון בשם "חוק גאוס הדיפרנציאלי". השוו את הדרך שבה הוא עובר מהצורה האינטגרלית לצורה הדיפרנציאלית לגזירה בשיעור, ממשפט הדיברגנץ.'
+  verified: '2026-12-19'
+
+- id: v-2-6-realphysics-delta
+  youtubeId: 8LL46HOf-Bg
+  title: '1.5.1 The Divergence of r hat / r^2'
+  channel: Real Physics
+  lang: en
+  captions: []
+  start: 0
+  minutes: 6
+  why: 'לפי התיאור: פונקציית הדלתא של דיראק, דרך הצורך בה. השדה נראה חסר דיברגנץ, אבל השטף דרך כדור סביב הראשית הוא 4π. זו הבעיה שהשיעור פותר בסעיף "כל הדיברגנץ בנקודה אחת".'
+  verified: '2026-12-19'

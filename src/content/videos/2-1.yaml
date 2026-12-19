@@ -1,0 +1,19 @@
+# Videos of lesson 2.1 (electric flux). Every id was checked on 2026-12-19 against YouTube oEmbed (exists; title and
+# channel exactly as returned) and its watch page was read for the player data (lengthSeconds, playableInEmbed,
+# captionTracks, shortDescription). `captions` lists only tracks the channel uploaded, not auto-generated ones.
+#   qGZ4bntlbTI: 604 s, embeddable; uploaded captions in many languages, among them English and Hebrew ("iw");
+#     description: flux as the dot product of the field and the area vector, area vectors outward on a closed
+#     surface, and the net flux of a uniform horizontal field through a closed right triangular box, face by face.
+#     Chapters 0:00 definition, 2:03 example, 4:12 back side, 5:30 bottom, 6:29 the triangles, 7:45 top, 9:10 total.
+#     Found embedded on flippingphysics.com/electric-flux.html.
+
+- id: v-2-1-flipping-flux
+  youtubeId: qGZ4bntlbTI
+  title: Electric Flux
+  channel: Flipping Physics
+  lang: en
+  captions: [en, he]
+  start: 0
+  minutes: 10
+  why: 'לפי התיאור והפרקים שלו: הגדרת השטף כמכפלה סקלרית של השדה ווקטור השטח, וקטורי שטח שפונים החוצה ממשטח סגור, ותיבה סגורה בצורת טריז בשדה אחיד, פאה אחר פאה, עד השטף הכולל. בדקו בכל פאה שהזווית שהוא מציב היא בין השדה לנורמל, והשוו את הסכום לטיעון של השיעור. יש כתוביות בעברית.'
+  verified: '2026-12-19'

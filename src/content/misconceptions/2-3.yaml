@@ -1,26 +1,26 @@
 # Misconceptions first detected in lesson 2.3. Each is detected by at least one distractor (its `misconception:`
-# tag) and has a remedy: the lesson that refutes it. No anchors until the lesson is written.
+# tag) and has a remedy: the element of lesson 2.3 that refutes it (`anchor`).
 
 - id: MC-2-line-field-inverse-square
   title: השדה של קו טעון דועך כמו 1/r²
   belief: השדה של קו טעון ארוך דועך עם המרחק כמו השדה של מטען נקודתי, 1/r².
   truth: משטח גאוס גלילי סביב הקו נותן E·2πrℓ = λℓ/ε₀, ולכן E = λ/(2πε₀r). השדה של קו אינסופי דועך כמו 1/r בלבד.
-  remedy: { lesson: '2.3', label: 'שיעור 2.3: משטח גאוס גלילי סביב קו טעון' }
+  remedy: { lesson: '2.3', label: 'שיעור 2.3: משטח גאוס גלילי סביב קו טעון', anchor: cylinder }
 
 - id: MC-2-plane-field-decays
   title: השדה של משטח טעון אינסופי נחלש עם המרחק
   belief: ככל שמתרחקים ממשטח טעון אינסופי השדה שלו נחלש, כמו השדה של כל מטען.
   truth: השדה של משטח טעון אינסופי אחיד הוא σ/(2ε₀) בכל מרחק. ליד משטח סופי זה קירוב טוב כל עוד המרחק קטן בהרבה מגודל המשטח.
-  remedy: { lesson: '2.3', label: 'שיעור 2.3: קופסת גאוס סביב משטח טעון' }
+  remedy: { lesson: '2.3', label: 'שיעור 2.3: קופסת גאוס סביב מישור טעון', anchor: plane }
 
 - id: MC-2-inside-sphere-always-zero
   title: השדה בתוך כל כדור טעון הוא אפס
   belief: בתוך כדור טעון השדה אפס, כמו בתוך קליפה כדורית או מוליך.
   truth: השדה אפס בתוך קליפה טעונה, כי המטען הכלוא אפס. בתוך כדור טעון בנפח המטען הכלוא גדל עם r, ובכדור אחיד השדה גדל ליניארית מהמרכז, E = kQr/R³.
-  remedy: { lesson: '2.3', label: 'שיעור 2.3: השדה בתוך כדור טעון אחיד' }
+  remedy: { lesson: '2.3', label: 'שיעור 2.3: השדה בתוך כדור טעון אחיד', anchor: ball-inside }
 
 - id: MC-2-ball-field-max-at-centre
   title: השדה של כדור טעון מרבי במרכזו
   belief: השדה הכי חזק במרכז הכדור, שם "כל המטען מסביב".
   truth: במרכז הכדור השדה אפס, כי השדות של המטען מסביב מתבטלים מכל הכיוונים והמטען הכלוא אפס. השדה של כדור אחיד מרבי על פני הכדור.
-  remedy: { lesson: '2.3', label: 'שיעור 2.3: הגרף של השדה כפונקציה של המרחק' }
+  remedy: { lesson: '2.3', label: 'שיעור 2.3: הגרף של השדה כפונקציה של המרחק', anchor: sphere }

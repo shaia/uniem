@@ -1,0 +1,523 @@
+# Workbook, lesson 2.4 (a charged sheet and the jump of the field). Format: CLAUDE.md, "The solution format".
+# Every number was recomputed by .scratch/ch2/2-4/lesson.ts against src/physics (K = 8.99e9, EPS0 = 1/(4πK), planesFieldX
+# and diskAxisField from gauss.ts):
+#   W02 E⊥ out 4.0e4, E∥ 3.0e4, σ = 2.0e-7: σ/ε0 = 2.26e4, E⊥ in 1.74e4, |E in| = 3.47e4 at 59.9° to n (outside 5.0e4 at 36.9°);
+#   W03 σ = 1.5 μC/m²: σ/ε0 = 1.69e5 N/C, eE = 2.71e-14 N;
+#   W04 R = 2.0 cm, σ = 0.50 μC/m²: σ/ε0 = 5.65e4, λ = 2πRσ = 6.28e-8 C/m;
+#       line on the axis λ' = −6.28e-8 C/m: just inside λ'/(2πε0R) = −5.65e4;
+#   W06 σ1 = −2.0, σ2 = +5.0 μC/m² (planesFieldX): −1.69e5, −3.95e5, +1.69e5 N/C;
+#   W07 ±1.0 μC/m², E0 = 5.0e4: between 1.63e5 (normal E0); at 60°: E0⊥ = 2.50e4, E0∥ = 4.33e4, between E⊥ = 1.38e5,
+#       17.4° from the normal, |E| = 1.45e5;
+#   W08 discs R = 10 cm, d = 2 cm, σ = 1.0 μC/m² (diskAxisField): midpoint 1.02e5 = 0.900 σ/ε0 (σ/ε0 = 1.13e5);
+#       f(0.01) = 0.9005, f(0.03) = 0.7127; on the axis 1 cm outside the + disc: 5.09e4 − 4.03e4 = 1.06e4 N/C away from the
+#       plates (0.0939 σ/ε0);
+#   W09 E1 − E2 = (1.2, 0, 1.6)e4 = 2.0e4 n, σ = 1.77e-7 C/m²; E1·n = 6.6e4, E2·n = 4.6e4;
+#   c1 ρ = 4.0e-4 C/m³, d = 1.0 mm: ρd/ε0 = 4.52e4, at d/2 2.26e4, 2ρd = 8.0e-7 C/m², change 9.04e4;
+#   c2 α = 2.0e7 N/(C·m), l = 1.0 cm: ρ = −ε0α = −1.77e-4 C/m³, αl/2 = 1.0e5, αl = 2.0e5, σ = −ε0αl/2 = −8.85e-7 C/m²,
+#      total −2ε0αl = −3.54e-6 C/m².
+# In a >- block consecutive lines fold into one paragraph: every part (א, ב, …) starts after a blank line.
+
+lesson: '2.4'
+practice:
+  - id: W-2.4-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-2.4-1]
+    prompt: >-
+      יריעת פלסטיק דקה, מעוקמת, טעונה בצפיפות $\sigma$ שמשתנה ממקום למקום, ויש מטענים אחרים בסביבה. בכל נקודה של
+      היריעה בוחרים וקטור יחידה $\hat n$ ניצב לה, וקוראים "צד 1" לצד שאליו הוא פונה. קבעו ונמקו, נכון או לא נכון:
+
+      א. ממש בצד 1 של היריעה, גודל השדה הוא $\sigma/(2\varepsilon_0)$.
+
+      ב. ההפרש בין הרכיבים הניצבים משני הצדדים, $E_{\perp,1} - E_{\perp,2}$, הוא $\sigma/\varepsilon_0$, עם $\sigma$ באותה נקודה.
+
+      ג. הרכיב של השדה שמקביל ליריעה זהה בשני הצדדים.
+
+      ד. בנקודה שבה $\sigma = 0$, השדה זהה בשני הצדדים, גם אם בנקודות סמוכות $\sigma \ne 0$.
+
+      ה. אם בנקודה מסוימת השדה בצד 1 אפס, אז השדה בצד 2 הוא $(-\sigma/\varepsilon_0)\,\hat n$, לכל סימן של $\sigma$.
+    answer: >-
+      א. לא נכון. ב. נכון. ג. נכון. ד. נכון. ה. נכון.
+    solution:
+      - kind: law
+        text: >-
+          כלל הקפיצה: $\vec E_1 - \vec E_2 = \dfrac{\sigma}{\varepsilon_0}\hat n$, בכל נקודה, עם הצפיפות המקומית.
+      - kind: reasoning
+        text: >-
+          א: $\sigma/(2\varepsilon_0)$ הוא השדה של מישור אינסופי אחיד **לבדו**. כאן יש מטענים אחרים, והיריעה מעוקמת ולא
+          אחידה: הכלל קובע רק את ההפרש בין הצדדים, לא את השדה בכל צד. ב, ג: זה כלל הקפיצה עצמו, ממשטח שחותכים ממנו
+          דסקה קטנה. ד: כש־$\sigma = 0$ הקפיצה אפס בשני הרכיבים. ה: $\vec E_2 = \vec E_1 - \dfrac{\sigma}{\varepsilon_0}\hat n = -\dfrac{\sigma}{\varepsilon_0}\hat n$.
+      - kind: limit
+        text: >-
+          כשהמטענים האחרים מתרחקים לאינסוף, והיריעה שטוחה ואחידה על פני שטח גדול בהרבה מהמרחק ממנה, היא נראית כמו מישור
+          אינסופי לבדו, ורק אז א נכון: $\pm\sigma/(2\varepsilon_0)$, וההפרש $\sigma/\varepsilon_0$, כמו ב־ב. וכש־$\sigma \to 0$
+          ההפרש מתאפס, כמו ב־ד.
+      - kind: units
+        text: >-
+          $\sigma/\varepsilon_0$ ב־$\text{N/C}$, כמו שדה.
+      - kind: result
+        text: >-
+          רק א לא נכון: הכלל המקומי נותן את ההפרש בין הצדדים, ואת השדה בכל צד צריך לחשב מכל המטענים.
+
+  - id: W-2.4-02
+    level: basic
+    objectives: [OBJ-2.4-1]
+    prompt: >-
+      ממש מחוץ למשטח סגור וטעון, בנקודה P, הרכיב הניצב של השדה הוא $4.0\cdot10^{4}\,\text{N/C}$, החוצה, והרכיב המקביל
+      $3.0\cdot10^{4}\,\text{N/C}$. צפיפות המטען ב־P היא $\sigma = 2.0\cdot10^{-7}\,\text{C/m}^2$. מה השדה ממש מבפנים, ב־P:
+      שני הרכיבים, הגודל, והזווית מהנורמל?
+    answer: >-
+      רכיב ניצב $1.74\cdot10^{4}\,\text{N/C}$ החוצה, רכיב מקביל $3.0\cdot10^{4}\,\text{N/C}$; גודל $3.47\cdot10^{4}\,\text{N/C}$,
+      $59.9^\circ$ מהנורמל.
+    solution:
+      - kind: given
+        text: >-
+          $\hat n$ החוצה: צד 1 בחוץ, צד 2 בפנים. $E_{\perp,1} = 4.0\cdot10^{4}$, $E_{\parallel,1} = 3.0\cdot10^{4}\,\text{N/C}$,
+          $\sigma = 2.0\cdot10^{-7}\,\text{C/m}^2$.
+      - kind: law
+        text: >-
+          $E_{\perp,1} - E_{\perp,2} = \sigma/\varepsilon_0$, ו־$E_{\parallel,2} = E_{\parallel,1}$.
+      - kind: manipulation
+        text: >-
+          $E_{\perp,2} = E_{\perp,1} - \sigma/\varepsilon_0$; הגודל $\sqrt{E_{\perp,2}^2 + E_{\parallel}^2}$, והזווית מהנורמל
+          $\arctan\left(E_\parallel/E_{\perp,2}\right)$.
+      - kind: limit
+        text: >-
+          כש־$\sigma \to 0$ השדה בפנים זהה לשדה בחוץ, $5.0\cdot10^{4}\,\text{N/C}$ ב־$36.9^\circ$ מהנורמל. מטען חיובי מקטין
+          את הרכיב הניצב בפנים, ולכן השדה בפנים נטוי יותר מהנורמל.
+      - kind: units
+        text: >-
+          $\sigma/\varepsilon_0$: $(\text{C/m}^2)/\left(\text{C}^2/(\text{N}\cdot\text{m}^2)\right) = \text{N/C}$.
+      - kind: substitution
+        text: >-
+          $\sigma/\varepsilon_0 = 2.0\cdot10^{-7}/(8.85\cdot10^{-12}) = 2.26\cdot10^{4}\,\text{N/C}$, $E_{\perp,2} = 4.0\cdot10^{4} - 2.26\cdot10^{4} = 1.74\cdot10^{4}\,\text{N/C}$,
+          $\sqrt{1.74^2 + 3.0^2}\cdot10^{4} = 3.47\cdot10^{4}\,\text{N/C}$, $\arctan(3.0/1.74) = 59.9^\circ$.
+      - kind: result
+        text: >-
+          בפנים: $1.74\cdot10^{4}\,\text{N/C}$ ניצב החוצה ו־$3.0\cdot10^{4}\,\text{N/C}$ מקביל; $3.47\cdot10^{4}\,\text{N/C}$ ב־$59.9^\circ$ מהנורמל.
+
+  - id: W-2.4-03
+    level: basic
+    objectives: [OBJ-2.4-2]
+    prompt: >-
+      שני לוחות מבודדים, גדולים מאוד ומקבילים, קרובים זה לזה, טעונים בצפיפויות $+1.5\,\mu\text{C/m}^2$ ו־$(-1.5\,\mu\text{C/m}^2)$.
+
+      א. מה השדה בין הלוחות, ומה השדה מחוץ להם?
+
+      ב. אלקטרון נמצא בין הלוחות. מה הכוח עליו, ולאן?
+    answer: >-
+      א. $1.69\cdot10^{5}\,\text{N/C}$ מהלוח החיובי אל השלילי; בחוץ אפס. ב. $2.71\cdot10^{-14}\,\text{N}$, אל הלוח החיובי.
+    solution:
+      - kind: given
+        text: >-
+          $\sigma = 1.5\cdot10^{-6}\,\text{C/m}^2$; ציר $x$ מהלוח החיובי אל השלילי. מטען האלקטרון $(-1.6\cdot10^{-19}\,\text{C})$.
+      - kind: law
+        text: >-
+          סופרפוזיציה: כל לוח $\sigma/(2\varepsilon_0)$, הרחק מלוח חיובי ואל לוח שלילי. $\vec F = q\vec E$.
+      - kind: manipulation
+        text: >-
+          בין הלוחות שני השדות בכיוון $+x$: $E = \sigma/\varepsilon_0$. בחוץ הם מנוגדים ושווים: אפס. על האלקטרון
+          $F = e\sigma/\varepsilon_0$, נגד השדה.
+      - kind: limit
+        text: >-
+          אם הלוח השלילי היה ניטרלי ($\sigma_2 \to 0$) נשאר לוח אחד: $\sigma/(2\varepsilon_0)$ בכל מקום, גם בחוץ.
+      - kind: units
+        text: >-
+          $e\sigma/\varepsilon_0$: $\text{C}\cdot\text{N/C} = \text{N}$.
+      - kind: substitution
+        text: >-
+          $E = 1.5\cdot10^{-6}/(8.85\cdot10^{-12}) = 1.69\cdot10^{5}\,\text{N/C}$, $F = 1.6\cdot10^{-19}\cdot1.69\cdot10^{5} = 2.71\cdot10^{-14}\,\text{N}$.
+      - kind: result
+        text: >-
+          $1.69\cdot10^{5}\,\text{N/C}$ בין הלוחות ואפס בחוץ; על האלקטרון $2.71\cdot10^{-14}\,\text{N}$, אל הלוח החיובי.
+
+  - id: W-2.4-04
+    level: mid
+    objectives: [OBJ-2.4-1]
+    prompt: >-
+      גליל ארוך מאוד ודק דופן, מבודד, ברדיוס $R = 2.0\,\text{cm}$, טעון על פני הדופן בצפיפות אחידה $\sigma = 0.50\,\mu\text{C/m}^2$.
+
+      א. בעזרת חוק גאוס עם גליל קואקסיאלי (שיעור 2.3), מצאו את השדה בתוך הגליל ומחוצה לו, כפונקציה של המרחק $r$ מהציר,
+      ובדקו שהקפיצה בדופן היא $\sigma/\varepsilon_0$.
+
+      ב. מוסיפים על הציר קו טעון, בצפיפות קווית $\lambda'$, כך שמחוץ לגליל השדה מתאפס. מה $\lambda'$, ומה השדה ממש בתוך הדופן?
+      האם הקפיצה השתנתה?
+    answer: >-
+      א. בפנים 0, בחוץ $\sigma R/(\varepsilon_0r)$; ממש בחוץ $5.65\cdot10^{4}\,\text{N/C}$. ב. $\lambda' = -2\pi R\sigma = -6.28\cdot10^{-8}\,\text{C/m}$;
+      ממש בפנים $5.65\cdot10^{4}\,\text{N/C}$ פנימה; הקפיצה זהה.
+    solution:
+      - kind: given
+        text: >-
+          $R = 0.020\,\text{m}$, $\sigma = 5.0\cdot10^{-7}\,\text{C/m}^2$. $r$ המרחק מהציר, $\hat n = \hat r$ החוצה מהציר.
+      - kind: law
+        text: >-
+          חוק גאוס על גליל קואקסיאלי ברדיוס $r$ ובאורך $\ell$. הנורמל החיצוני של המעטפת הוא $\hat r$, רדיאלי והחוצה מהציר, ושל
+          שני הבסיסים לאורך הציר. מהסימטריה השדה רדיאלי, $\vec E = E_r\hat r$: דרך הבסיסים אין שטף, ודרך המעטפת השטף
+          $E_r\cdot2\pi r\ell$. לכן $E_r\cdot2\pi r\ell = Q_{\text{enc}}/\varepsilon_0$. וכלל הקפיצה,
+          $E_{\perp,\text{out}} - E_{\perp,\text{in}} = \sigma/\varepsilon_0$.
+      - kind: manipulation
+        text: >-
+          א: בפנים $Q_{\text{enc}} = 0$ ולכן $E = 0$. בחוץ $Q_{\text{enc}} = \sigma\cdot2\pi R\ell$, ולכן $E = \sigma R/(\varepsilon_0r)$,
+          וב־$r = R$: $\sigma/\varepsilon_0$. הקפיצה $\sigma/\varepsilon_0 - 0$.
+
+          ב: בחוץ $Q_{\text{enc}} = (\lambda' + 2\pi R\sigma)\ell = 0$, ולכן $\lambda' = -2\pi R\sigma$. בפנים השדה של הקו,
+          $\lambda'/(2\pi\varepsilon_0r)$, וממש בתוך הדופן $\lambda'/(2\pi\varepsilon_0R) = -\sigma/\varepsilon_0$, כלומר פנימה.
+          הקפיצה $0 - (-\sigma/\varepsilon_0) = \sigma/\varepsilon_0$.
+      - kind: limit
+        text: >-
+          מקרוב מאוד ($r - R \ll R$) הדופן נראית כמו מישור, אבל השדה בחוץ ב־א הוא $\sigma/\varepsilon_0$ ולא $\sigma/(2\varepsilon_0)$:
+          שאר הגליל תורם $\sigma/(2\varepsilon_0)$ החוצה, כמו בבלון של דוגמה 3. רחוק, $r \gg R$, השדה $\sigma R/(\varepsilon_0 r) = \lambda/(2\pi\varepsilon_0r)$,
+          של קו עם $\lambda = 2\pi R\sigma$.
+      - kind: units
+        text: >-
+          $\sigma R$ ב־$\text{C/m}$, צפיפות קווית: כמו $\lambda'$.
+      - kind: substitution
+        text: >-
+          $\sigma/\varepsilon_0 = 5.0\cdot10^{-7}/(8.85\cdot10^{-12}) = 5.65\cdot10^{4}\,\text{N/C}$; $\lambda' = -2\pi\cdot0.020\cdot5.0\cdot10^{-7} = -6.28\cdot10^{-8}\,\text{C/m}$.
+      - kind: result
+        text: >-
+          א. 0 בפנים, $\sigma R/(\varepsilon_0 r)$ בחוץ, $5.65\cdot10^{4}\,\text{N/C}$ ממש בחוץ. ב. $\lambda' = -6.28\cdot10^{-8}\,\text{C/m}$,
+          ממש בפנים $5.65\cdot10^{4}\,\text{N/C}$ פנימה, ובחוץ 0: השדה בשני הצדדים השתנה, והקפיצה $\sigma/\varepsilon_0$ לא.
+
+  - id: W-2.4-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.4-2]
+    prompt: >-
+      שלושה לוחות גדולים מאוד ומקבילים, ב־$x = 0$, $x = d$ ו־$x = 2d$, בצפיפויות $+\sigma$, $(-2\sigma)$ ו־$+\sigma$ ($\sigma \gt 0$).
+      מצאו את $E_x$ בארבעת האזורים ושרטטו את הגרף, בלי לחבר שלושה שדות באף אזור. האם חשוב ש־$d$ זהה בין הזוגות?
+    answer: >-
+      $E_x = 0,\ \sigma/\varepsilon_0,\ -\sigma/\varepsilon_0,\ 0$ משמאל לימין. המרווחים לא משנים דבר.
+    solution:
+      - kind: law
+        text: >-
+          כלל הקפיצה: בכל לוח $E_x$ עולה ב־$\sigma_i/\varepsilon_0$ כשעוברים בכיוון $+x$. מחוץ לכל הלוחות, השדה של משטח
+          אחד עם כל המטען.
+      - kind: reasoning
+        text: >-
+          המטען הכולל $\sigma - 2\sigma + \sigma = 0$, ולכן משמאל לכולם $E_x = 0$. בלוח הראשון $+\sigma/\varepsilon_0$, באמצעי
+          $(-2\sigma/\varepsilon_0)$, ובשלישי $+\sigma/\varepsilon_0$: $0 \to \sigma/\varepsilon_0 \to -\sigma/\varepsilon_0 \to 0$. אף צעד לא
+          השתמש במרחקים.
+      - kind: limit
+        text: >-
+          $d \to 0$: שלושת הלוחות מתמזגים למשטח ניטרלי, והשדה אפס בכל מקום. ואם מקרבים רק את שני הלוחות הראשונים,
+          נשאר זוג $(-\sigma)$ ו־$+\sigma$: שדה $\sigma/\varepsilon_0$ בכיוון $(-x)$ ביניהם ואפס בחוץ, כמו בקבל.
+      - kind: units
+        text: >-
+          כל ערך בגרף ב־$\text{N/C}$.
+      - kind: result
+        text: >-
+          $0,\ \sigma/\varepsilon_0,\ -\sigma/\varepsilon_0,\ 0$: השדה ימינה באזור השני ושמאלה בשלישי, ואפס בחוץ, לכל מרווחים.
+
+  - id: W-2.4-06
+    level: mid
+    objectives: [OBJ-2.4-2]
+    prompt: >-
+      שני לוחות מבודדים, גדולים מאוד ומקבילים: השמאלי בצפיפות $\sigma_1 = -2.0\,\mu\text{C/m}^2$, הימני בצפיפות $\sigma_2 = +5.0\,\mu\text{C/m}^2$.
+
+      א. מצאו את השדה, גודל וכיוון, בשלושת האזורים.
+
+      ב. אלקטרון משוחרר ממנוחה בין הלוחות. לאיזה לוח הוא ינוע?
+    answer: >-
+      א. משמאל $1.69\cdot10^{5}\,\text{N/C}$ שמאלה; בין הלוחות $3.95\cdot10^{5}\,\text{N/C}$ שמאלה; מימין $1.69\cdot10^{5}\,\text{N/C}$ ימינה.
+      ב. ימינה, אל הלוח החיובי.
+    solution:
+      - kind: given
+        text: >-
+          ציר $x$ ימינה. $\sigma_1 = -2.0\cdot10^{-6}$, $\sigma_2 = +5.0\cdot10^{-6}\,\text{C/m}^2$.
+      - kind: law
+        text: >-
+          משמאל $E_x = -(\sigma_1 + \sigma_2)/(2\varepsilon_0)$, בין הלוחות $(\sigma_1 - \sigma_2)/(2\varepsilon_0)$, מימין $(\sigma_1 + \sigma_2)/(2\varepsilon_0)$.
+      - kind: manipulation
+        text: >-
+          $\sigma_1 + \sigma_2 = 3.0\cdot10^{-6}$ ו־$\sigma_1 - \sigma_2 = -7.0\cdot10^{-6}\,\text{C/m}^2$. בין הלוחות $E_x \lt 0$:
+          השדה שמאלה, והכוח על אלקטרון, נגד השדה, ימינה.
+      - kind: limit
+        text: >-
+          בדיקת קפיצה: בלוח 1 $E_x$ עובר מ־$(-1.69\cdot10^{5})$ ל־$(-3.95\cdot10^{5})$, ירידה של $2.26\cdot10^{5} = |\sigma_1|/\varepsilon_0$, כמו
+          שצריך ללוח שלילי. ואם $\sigma_1 \to -\sigma_2$, השדות בחוץ מתאפסים.
+      - kind: units
+        text: >-
+          $\sigma/\varepsilon_0$ ב־$\text{N/C}$.
+      - kind: substitution
+        text: >-
+          $3.0\cdot10^{-6}/(2\cdot8.85\cdot10^{-12}) = 1.69\cdot10^{5}\,\text{N/C}$, $7.0\cdot10^{-6}/(2\cdot8.85\cdot10^{-12}) = 3.95\cdot10^{5}\,\text{N/C}$.
+      - kind: result
+        text: >-
+          $1.69\cdot10^{5}$ שמאלה, $3.95\cdot10^{5}$ שמאלה, $1.69\cdot10^{5}\,\text{N/C}$ ימינה; האלקטרון נע אל הלוח הימני, החיובי.
+
+  - id: W-2.4-07
+    level: mid
+    objectives: [OBJ-2.4-1, OBJ-2.4-2]
+    prompt: >-
+      שני לוחות מבודדים, גדולים ומקבילים, $+1.0\,\mu\text{C/m}^2$ משמאל ו־$(-1.0\,\mu\text{C/m}^2)$ מימין, נמצאים בשדה חיצוני אחיד
+      $E_0 = 5.0\cdot10^{4}\,\text{N/C}$. המטען על הלוחות קבוע ולא זז.
+
+      א. השדה החיצוני ניצב ללוחות וימינה. מה השדה בין הלוחות ומחוץ להם?
+
+      ב. עכשיו השדה החיצוני נטוי ב־$60^\circ$ לנורמל. מה השדה בין הלוחות, גודל וזווית מהנורמל? ומחוץ להם?
+    answer: >-
+      א. בין הלוחות $1.63\cdot10^{5}\,\text{N/C}$ ימינה, בחוץ $5.0\cdot10^{4}\,\text{N/C}$ ימינה. ב. בין הלוחות $1.45\cdot10^{5}\,\text{N/C}$,
+      $17.4^\circ$ מהנורמל; בחוץ השדה החיצוני, ללא שינוי.
+    solution:
+      - kind: given
+        text: >-
+          ציר $x$ ניצב ללוחות, ימינה; $\sigma = 1.0\cdot10^{-6}\,\text{C/m}^2$; $E_0 = 5.0\cdot10^{4}\,\text{N/C}$.
+      - kind: law
+        text: >-
+          סופרפוזיציה: השדה החיצוני ועוד השדה של הלוחות, שהוא $\sigma/\varepsilon_0$ ימינה בין הלוחות, אפס בחוץ, וניצב ללוחות.
+      - kind: manipulation
+        text: >-
+          א: בין הלוחות $E_0 + \sigma/\varepsilon_0$, בחוץ $E_0$.
+
+          ב: $E_{0\perp} = E_0\cos60^\circ$, $E_{0\parallel} = E_0\sin60^\circ$. הלוחות מוסיפים רק לרכיב הניצב: בין הלוחות
+          $E_\perp = E_0\cos60^\circ + \sigma/\varepsilon_0$, $E_\parallel = E_0\sin60^\circ$, והזווית מהנורמל $\arctan(E_\parallel/E_\perp)$.
+      - kind: limit
+        text: >-
+          כש־$\sigma \to 0$ השדה בכל מקום הוא $E_0$ ב־$60^\circ$. וכש־$\sigma/\varepsilon_0 \gg E_0$ השדה בין הלוחות כמעט ניצב
+          להם: הרכיב המקביל קבוע, והניצב גדל.
+      - kind: units
+        text: >-
+          כל הרכיבים ב־$\text{N/C}$.
+      - kind: substitution
+        text: >-
+          $\sigma/\varepsilon_0 = 1.13\cdot10^{5}$. א: $5.0\cdot10^{4} + 1.13\cdot10^{5} = 1.63\cdot10^{5}\,\text{N/C}$. ב: $E_{0\perp} = 2.50\cdot10^{4}$,
+          $E_{0\parallel} = 4.33\cdot10^{4}$, $E_\perp = 1.38\cdot10^{5}$, $|E| = 1.45\cdot10^{5}\,\text{N/C}$, $\arctan(4.33/13.8) = 17.4^\circ$.
+      - kind: result
+        text: >-
+          א. $1.63\cdot10^{5}\,\text{N/C}$ בין הלוחות, $5.0\cdot10^{4}\,\text{N/C}$ בחוץ. ב. $1.45\cdot10^{5}\,\text{N/C}$ ב־$17.4^\circ$
+          מהנורמל בין הלוחות; בחוץ $5.0\cdot10^{4}\,\text{N/C}$ ב־$60^\circ$. השדה נשבר בכל לוח.
+
+  - id: W-2.4-08
+    level: bagrut
+    objectives: [OBJ-2.4-2]
+    prompt: >-
+      שתי דסקות דקות, ברדיוס $R = 10\,\text{cm}$, על אותו ציר, במרחק $d = 2.0\,\text{cm}$ זו מזו, טעונות באופן אחיד ב־$+\sigma$
+      וב־$(-\sigma)$, עם $\sigma = 1.0\,\mu\text{C/m}^2$. השדה של דסקה על צירה (שיעור 1.4) הוא
+      $\dfrac{\sigma}{2\varepsilon_0}\left(1 - \dfrac{z}{\sqrt{z^2 + R^2}}\right)$ במרחק $z$ ממנה, הרחק ממנה כשהיא חיובית.
+
+      א. מה השדה על הציר, באמצע בין הדסקות? בכמה אחוזים הוא שונה מ־$\sigma/\varepsilon_0$ של לוחות אינסופיים?
+
+      ב. מה השדה על הציר, $1.0\,\text{cm}$ מחוץ לדסקה החיובית? הלוחות האינסופיים היו נותנים אפס.
+    answer: >-
+      א. $1.02\cdot10^{5}\,\text{N/C}$, $90.0\%$ מ־$\sigma/\varepsilon_0 = 1.13\cdot10^{5}$: נמוך ב־$10\%$. ב. $1.06\cdot10^{4}\,\text{N/C}$, הרחק
+      מהדסקות.
+    solution:
+      - kind: given
+        text: >-
+          ציר $z$ לאורך הציר המשותף, הדסקה החיובית ב־$z = 0$ והשלילית ב־$z = d$. $R = 0.10\,\text{m}$, $d = 0.020\,\text{m}$,
+          $\sigma = 1.0\cdot10^{-6}\,\text{C/m}^2$. נסמן $f(z) = 1 - z/\sqrt{z^2 + R^2}$.
+      - kind: law
+        text: >-
+          סופרפוזיציה של שתי הדסקות, עם הכיוונים: החיובית דוחפת הרחק ממנה, השלילית מושכת אליה.
+      - kind: manipulation
+        text: >-
+          א: באמצע שתיהן פונות בכיוון $+z$, כל אחת $\dfrac{\sigma}{2\varepsilon_0}f(d/2)$: $E = \dfrac{\sigma}{\varepsilon_0}f(d/2)$.
+
+          ב: ב־$z = -1\,\text{cm}$ החיובית דוחפת בכיוון $(-z)$ עם $f(0.01)$, והשלילית, במרחק $3\,\text{cm}$, מושכת בכיוון $+z$
+          עם $f(0.03)$: $E_z = -\dfrac{\sigma}{2\varepsilon_0}\left[f(0.01) - f(0.03)\right]$.
+      - kind: limit
+        text: >-
+          $R \to \infty$: $f \to 1$ בכל מרחק, ומתקבלים $\sigma/\varepsilon_0$ באמצע ואפס בחוץ, התוצאות של לוחות אינסופיים.
+          ההתאמה טובה רק כש־$d/R$ קטן: כאן $d/(2R) = 0.1$, והשגיאה $10\%$.
+      - kind: units
+        text: >-
+          $f$ חסרת ממדים, ו־$\sigma/\varepsilon_0$ ב־$\text{N/C}$.
+      - kind: substitution
+        text: >-
+          $f(0.01) = 1 - 0.01/\sqrt{0.0101} = 0.9005$, $f(0.03) = 1 - 0.03/\sqrt{0.0109} = 0.7127$, $\sigma/\varepsilon_0 = 1.13\cdot10^{5}\,\text{N/C}$.
+          א: $1.13\cdot10^{5}\cdot0.9005 = 1.02\cdot10^{5}\,\text{N/C}$. ב: $\tfrac12\cdot1.13\cdot10^{5}\cdot(0.9005 - 0.7127) = 1.06\cdot10^{4}\,\text{N/C}$, בכיוון $(-z)$.
+      - kind: result
+        text: >-
+          א. $1.02\cdot10^{5}\,\text{N/C}$, $10\%$ פחות מלוחות אינסופיים. ב. $1.06\cdot10^{4}\,\text{N/C}$, הרחק מהדסקות: כמעט $10\%$
+          מהשדה שבפנים, במקום שבו הלוחות האינסופיים נותנים אפס.
+
+  - id: W-2.4-09
+    level: bagrut
+    objectives: [OBJ-2.4-1]
+    prompt: >-
+      ליד משטח טעון, בנקודה שבה הנורמל למשטח הוא $\hat n = (0.6,\ 0,\ 0.8)$, מודדים את השדה ממש בשני הצדדים, ביחידות של
+      $10^{4}\,\text{N/C}$: בצד שאליו $\hat n$ פונה $\vec E_1 = (3.0,\ 1.0,\ 6.0)$, ובצד השני $\vec E_2 = (1.8,\ 1.0,\ 4.4)$.
+
+      א. האם שתי המדידות מתאימות לשדה של מטענים נייחים? מה $\sigma$ בנקודה?
+
+      ב. מדידה אחרת, בנקודה אחרת עם אותו $\hat n$, נתנה $\vec E_1 = (3.0,\ 1.0,\ 6.0)$ ו־$\vec E_2 = (1.8,\ 1.5,\ 4.4)$. הסבירו למה
+      לפחות אחת מהן שגויה.
+    answer: >-
+      א. כן: $\vec E_1 - \vec E_2 = 2.0\cdot10^{4}\,\hat n$, ו־$\sigma = 1.77\cdot10^{-7}\,\text{C/m}^2$. ב. ההפרש לא מקביל ל־$\hat n$: לרכיב המקביל
+      יש קפיצה.
+    solution:
+      - kind: given
+        text: >-
+          $\hat n = (0.6, 0, 0.8)$, באורך 1. השדות ביחידות $10^{4}\,\text{N/C}$.
+      - kind: law
+        text: >-
+          $\vec E_1 - \vec E_2 = \dfrac{\sigma}{\varepsilon_0}\hat n$: ההפרש חייב להיות **מקביל** ל־$\hat n$, וגודלו $\sigma/\varepsilon_0$.
+      - kind: manipulation
+        text: >-
+          א: $\vec E_1 - \vec E_2 = (1.2,\ 0,\ 1.6) = 2.0\cdot(0.6,\ 0,\ 0.8)$, מקביל ל־$\hat n$. לכן $\sigma/\varepsilon_0 = 2.0\cdot10^{4}\,\text{N/C}$.
+          בדרך אחרת: $\vec E_1\cdot\hat n = 6.6$ ו־$\vec E_2\cdot\hat n = 4.6$.
+
+          ב: $\vec E_1 - \vec E_2 = (1.2,\ -0.5,\ 1.6)$. הרכיב $(-0.5)$ בכיוון $y$ ניצב ל־$\hat n$, כלומר מקביל למשטח: קפיצה ברכיב המקביל,
+          שאסורה בשדה אלקטרוסטטי.
+      - kind: limit
+        text: >-
+          כש־$\sigma \to 0$ ההפרש $\vec E_1 - \vec E_2$ שואף לאפס: בנקודה בלי מטען משטחי השדה רציף, כמו בכל מקום אחר. והתנאי
+          של ב לא נחלש בגבול הזה: הפרש ברכיב המקביל אסור גם כש־$\sigma = 0$. וכל תוספת של אותו וקטור לשני השדות, למשל שדה
+          חיצוני, לא משנה את ההפרש ולא את $\sigma$.
+      - kind: units
+        text: >-
+          $\varepsilon_0E$: $\text{C}^2/(\text{N}\cdot\text{m}^2)\cdot\text{N/C} = \text{C/m}^2$.
+      - kind: substitution
+        text: >-
+          $\sigma = 8.85\cdot10^{-12}\cdot2.0\cdot10^{4} = 1.77\cdot10^{-7}\,\text{C/m}^2$.
+      - kind: result
+        text: >-
+          א. מתאימות, עם $\sigma = 1.77\cdot10^{-7}\,\text{C/m}^2$. ב. לפחות אחת שגויה: ההפרש בין הצדדים כולל רכיב מקביל למשטח.
+
+  - id: W-2.4-10
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-2.4-2, OBJ-2.4-1]
+    prompt: >-
+      קבל של לוחות מבודדים: לוח ב־$x = 0$ בצפיפות $+\sigma$ ולוח ב־$x = d$ בצפיפות $(-\sigma)$. מכניסים ביניהם, ב־$x = d/2$,
+      יריעה מבודדת, דקה ומקבילה, בצפיפות $\sigma_3$. המטענים על הלוחות קבועים ולא זזים.
+
+      א. מצאו את $E_x$ בארבעת האזורים.
+
+      ב. האם היריעה משנה את השדה מחוץ ללוחות? באיזה מהמרווחים השדה חזק יותר כש־$\sigma_3 \gt 0$?
+
+      ג. באיזה $\sigma_3$ השדה במרווח הראשון מתאפס?
+    answer: >-
+      א. $-\sigma_3/(2\varepsilon_0)$, $\sigma/\varepsilon_0 - \sigma_3/(2\varepsilon_0)$, $\sigma/\varepsilon_0 + \sigma_3/(2\varepsilon_0)$, $\sigma_3/(2\varepsilon_0)$.
+      ב. כן, השדה בחוץ $\pm\sigma_3/(2\varepsilon_0)$; במרווח השני. ג. $\sigma_3 = 2\sigma$.
+    solution:
+      - kind: law
+        text: >-
+          כלל הקפיצה לוח אחר לוח, ובחוץ השדה של המטען הכולל: $\pm(\sigma - \sigma + \sigma_3)/(2\varepsilon_0)$.
+      - kind: reasoning
+        text: >-
+          משמאל $E_x = -\sigma_3/(2\varepsilon_0)$. בלוח הראשון $+\sigma/\varepsilon_0$; ביריעה $+\sigma_3/\varepsilon_0$; בלוח האחרון
+          $(-\sigma/\varepsilon_0)$, ומימין $\sigma_3/(2\varepsilon_0)$, כמו שדורש המטען הכולל. היריעה מוסיפה $\sigma_3/(2\varepsilon_0)$ הרחק
+          ממנה: במרווח הראשון נגד שדה הקבל, ובשני איתו.
+      - kind: limit
+        text: >-
+          $\sigma_3 \to 0$: חוזר הקבל, $\sigma/\varepsilon_0$ בפנים ואפס בחוץ. $\sigma_3 = 2\sigma$: במרווח הראשון $0$, ובשני $2\sigma/\varepsilon_0$,
+          ובחוץ $\pm\sigma/\varepsilon_0$.
+      - kind: units
+        text: >-
+          כל הערכים ב־$\text{N/C}$.
+      - kind: result
+        text: >-
+          השדה במרווחים $\sigma/\varepsilon_0 \mp \sigma_3/(2\varepsilon_0)$, ובחוץ $\pm\sigma_3/(2\varepsilon_0)$; המרווח הראשון ריק משדה כש־$\sigma_3 = 2\sigma$.
+
+challenge:
+  - id: W-2.4-c1
+    stars: 1
+    objectives: [OBJ-2.4-1]
+    prompt: >-
+      שכבה אינסופית ושטוחה, בין $x = -d$ ל־$x = d$, טעונה בצפיפות נפחית אחידה $\rho \gt 0$, ואין מטענים אחרים.
+
+      א. בכמה אזורים צריך לחשב את השדה ב־$x \gt 0$? מצאו את $E_x(x)$ לכל $x$, ושרטטו.
+
+      ב. בכמה עולה $E_x$ מצד אחד של השכבה לצד השני? הראו שזו הקפיצה של משטח בצפיפות $\sigma = 2\rho d$, ומה קורה לגרף כש־$d \to 0$
+      ו־$2\rho d$ קבוע.
+
+      ג. חשבו את השדה מחוץ לשכבה ובאמצע הדרך בין מרכזה לפניה, עבור $\rho = 4.0\cdot10^{-4}\,\text{C/m}^3$ ו־$d = 1.0\,\text{mm}$.
+    answer: >-
+      א. שניים: $E_x = \rho x/\varepsilon_0$ בתוך השכבה, $\pm\rho d/\varepsilon_0$ בחוץ. ב. $2\rho d/\varepsilon_0 = \sigma/\varepsilon_0$; מדרגה.
+      ג. $4.52\cdot10^{4}$ ו־$2.26\cdot10^{4}\,\text{N/C}$.
+    solution:
+      - kind: given
+        text: >-
+          ציר $x$ ניצב לשכבה, הראשית באמצעה. מהסימטריה השדה ניצב לשכבה, תלוי רק ב־$x$, ו־$E_x(-x) = -E_x(x)$.
+      - kind: law
+        text: >-
+          חוק גאוס על קופסה שמכסיה ב־$x$ וב־$(-x)$, בשטח $A$. הנורמל החיצוני של המכסה ב־$x$ הוא $+\hat x$, ושל המכסה
+          ב־$(-x)$ הוא $(-\hat x)$; דרך הדופן אין שטף, כי השדה מקביל לה. השטף $E_x(x)A - E_x(-x)A = 2E_x(x)A$, ולכן
+          $2E_x(x)A = Q_{\text{enc}}/\varepsilon_0$.
+      - kind: manipulation
+        text: >-
+          בתוך השכבה ($x \lt d$) $Q_{\text{enc}} = \rho\cdot2xA$, ולכן $E_x = \rho x/\varepsilon_0$: עלייה ליניארית, כמו בסעיף "משטח הוא שכבה דקה".
+          בחוץ ($x \gt d$) $Q_{\text{enc}} = \rho\cdot2dA$, ו־$E_x = \rho d/\varepsilon_0$, קבוע. השינוי מ־$x = -d$ ל־$x = d$: $2\rho d/\varepsilon_0$.
+      - kind: limit
+        text: >-
+          $d \to 0$ עם $\sigma = 2\rho d$ קבוע: בחוץ $\pm\sigma/(2\varepsilon_0)$, השדה של משטח טעון, והעלייה הליניארית נדחסת לקפיצה
+          של $\sigma/\varepsilon_0$ ב־$x = 0$. ובשפה $x = d$ שני הביטויים נותנים $\rho d/\varepsilon_0$: אין קפיצה, כי על פני השכבה אין
+          מטען משטחי.
+      - kind: units
+        text: >-
+          $\rho d/\varepsilon_0$: $(\text{C/m}^3)\cdot\text{m}/\left(\text{C}^2/(\text{N}\cdot\text{m}^2)\right) = \text{N/C}$.
+      - kind: substitution
+        text: >-
+          $\rho d/\varepsilon_0 = 4.0\cdot10^{-4}\cdot1.0\cdot10^{-3}/(8.85\cdot10^{-12}) = 4.52\cdot10^{4}\,\text{N/C}$; ב־$x = d/2$ חצי מזה,
+          $2.26\cdot10^{4}\,\text{N/C}$. $\sigma = 2\rho d = 8.0\cdot10^{-7}\,\text{C/m}^2$, והשינוי הכולל $9.04\cdot10^{4} = \sigma/\varepsilon_0$.
+      - kind: result
+        text: >-
+          $E_x = \rho x/\varepsilon_0$ בפנים ו־$\pm\rho d/\varepsilon_0$ בחוץ; השינוי לאורך השכבה $\sigma/\varepsilon_0$ עם $\sigma = 2\rho d$, ו־$4.52\cdot10^{4}$,
+          $2.26\cdot10^{4}\,\text{N/C}$ במספרים.
+    source:
+      name: MIT OpenCourseWare, 8.02 Physics II (Spring 2007), in-class problem solving
+      year: 2007
+      problem: 'Group Problem: Charge Slab (IC-W03D2-1)'
+      url: https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/resources/ic_w03d2_1/
+      verified: '2026-12-19'
+      adapted: true
+
+  - id: W-2.4-c2
+    stars: 2
+    objectives: [OBJ-2.4-1]
+    prompt: >-
+      במרחב יש שדה שתלוי רק ב־$x$ ופונה לאורך $x$, עם קבועים $\alpha \gt 0$ ו־$l \gt 0$:
+      $E_x = -\alpha x$ עבור $|x| \lt l/2$, $E_x = +\alpha l/2$ עבור $x \lt -l/2$, ו־$E_x = -\alpha l/2$ עבור $x \gt l/2$.
+
+      א. איזו התפלגות מטען יוצרת את השדה? רמז: קופסת גאוס עם מכסים ב־$x$ וב־$x + \Delta x$.
+
+      ב. משנים רק את השדה בחוץ: עכשיו $E_x = +\alpha l$ עבור $x \lt -l/2$ ו־$E_x = -\alpha l$ עבור $x \gt l/2$. איזה מטען נוסף צריך,
+      ואיפה? בדקו שהמטען הכולל ליחידת שטח מתאים לשדה בחוץ.
+
+      ג. חשבו את הצפיפויות עבור $\alpha = 2.0\cdot10^{7}\,\text{N/(C}\cdot\text{m)}$ ו־$l = 1.0\,\text{cm}$.
+    answer: >-
+      א. שכבה בעובי $l$ בצפיפות אחידה $\rho = -\varepsilon_0\alpha$, בלי מטען משטחי. ב. משטח טעון על כל אחד מפני השכבה, $\sigma = -\varepsilon_0\alpha l/2$.
+      ג. $\rho = -1.77\cdot10^{-4}\,\text{C/m}^3$, $\sigma = -8.85\cdot10^{-7}\,\text{C/m}^2$.
+    solution:
+      - kind: given
+        text: >-
+          השדה תלוי רק ב־$x$ ופונה לאורכו, ולכן קופסה שמכסיה ניצבים ל־$x$, בשטח $A$, מקבלת שטף רק דרך המכסים.
+      - kind: law
+        text: >-
+          חוק גאוס על הקופסה בין $x$ ל־$x + \Delta x$. הנורמל החיצוני של המכסה הימני הוא $+\hat x$ ושל השמאלי $(-\hat x)$,
+          ודרך הדופן אין שטף: $\left[E_x(x + \Delta x) - E_x(x)\right]A = Q_{\text{enc}}/\varepsilon_0$. וכשהקופסה
+          דקה וחוצה משטח: $E_{x,\text{right}} - E_{x,\text{left}} = \sigma/\varepsilon_0$.
+      - kind: manipulation
+        text: >-
+          א: בתוך השכבה $E_x(x + \Delta x) - E_x(x) = -\alpha\Delta x$, ולכן $Q_{\text{enc}}/A = -\varepsilon_0\alpha\Delta x$: צפיפות אחידה
+          $\rho = -\varepsilon_0\alpha$. בחוץ $E_x$ קבוע: אין מטען. ב־$x = \pm l/2$ השדה רציף ($-\alpha l/2$ משני הצדדים של $x = l/2$), ולכן
+          אין מטען משטחי.
+
+          ב: בתוך השכבה שום דבר לא השתנה. ב־$x = l/2$ הקפיצה $(-\alpha l) - (-\alpha l/2) = -\alpha l/2$, וב־$x = -l/2$ הקפיצה
+          $\alpha l/2 - \alpha l = -\alpha l/2$: על כל פן משטח בצפיפות $\sigma = -\varepsilon_0\alpha l/2$. המטען הכולל ליחידת שטח
+          $\rho l + 2\sigma = -2\varepsilon_0\alpha l$, ומחוץ לכל ההתפלגות השדה צריך להיות $\pm(-2\varepsilon_0\alpha l)/(2\varepsilon_0) = \mp\alpha l$:
+          כלומר $+\alpha l$ משמאל ו־$(-\alpha l)$ מימין, אל השכבה, כמו בנתון.
+      - kind: limit
+        text: >-
+          $l \to 0$ כש־$\rho l + 2\sigma$ קבוע: כל המטען מתכנס למשטח אחד, והשדה קופץ פעם אחת, ב־$(\rho l + 2\sigma)/\varepsilon_0$. וכש־$\alpha \to 0$
+          אין מטען ואין שדה.
+      - kind: units
+        text: >-
+          $\varepsilon_0\alpha$: $\text{C}^2/(\text{N}\cdot\text{m}^2)\cdot\text{N}/(\text{C}\cdot\text{m}) = \text{C/m}^3$, צפיפות נפחית; $\varepsilon_0\alpha l$ ב־$\text{C/m}^2$.
+      - kind: substitution
+        text: >-
+          $\rho = -8.85\cdot10^{-12}\cdot2.0\cdot10^{7} = -1.77\cdot10^{-4}\,\text{C/m}^3$; $\sigma = -1.77\cdot10^{-4}\cdot0.010/2 = -8.85\cdot10^{-7}\,\text{C/m}^2$;
+          בחוץ, ב־ב, $\alpha l = 2.0\cdot10^{5}\,\text{N/C}$.
+      - kind: result
+        text: >-
+          א. שכבה בעובי $l$ ובצפיפות $\rho = -\varepsilon_0\alpha = -1.77\cdot10^{-4}\,\text{C/m}^3$. ב. בנוסף, על כל פן של השכבה
+          $\sigma = -\varepsilon_0\alpha l/2 = -8.85\cdot10^{-7}\,\text{C/m}^2$.
+    source:
+      name: MIT OpenCourseWare, 8.022 Physics II (Fall 2004), Assignment 2
+      year: 2004
+      problem: 'Problem 6 (electrostatic potentials), parts b–c: the original gives the potential, in Gaussian units; here the field is given, in SI, and part b is new'
+      url: https://ocw.mit.edu/courses/8-022-physics-ii-electricity-and-magnetism-fall-2004/resources/pset2/
+      verified: '2026-12-19'
+      adapted: true

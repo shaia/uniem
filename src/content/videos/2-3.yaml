@@ -1,0 +1,32 @@
+# Videos of lesson 2.3 (Gauss's law with symmetry). Every id was checked on 2026-12-19 against YouTube oEmbed
+# (HTTP 200; title and channel exactly as returned) and its watch page was read for the player data (lengthSeconds,
+# playableInEmbed, captionTracks, shortDescription). `captions` lists only tracks the channel uploaded, not
+# auto-generated ones. `why` claims only what the title and the description support.
+#   uu_vfA2ShqA: 1279 s, embeddable; auto-generated Hebrew only (captions: []). Description: a summary series of the
+#     course "חשמל ומגנטיות"; "בסרטון זה נלמד מתי נכון להשתמש בחוק גאוס וכיצר [sic] הוא עוזר לנו למצוא את השדה החשמלי
+#     במרחב. בנוסף, נדבר על עיקרון הסופרפוזיציה והחוזק שלו."
+#   dWV-eYrD_bY: 1517 s, embeddable; auto-generated tracks only (captions: []). Description: "A solid sphere is uniformly
+#     charged. What is the magnitude of the electric field both inside and outside of the sphere. For the first method,
+#     I use Gauss's law. For the second method I use 10,000 random points to calculate the electric field."
+
+- id: v-2-3-barilan-superposition
+  youtubeId: uu_vfA2ShqA
+  title: '3 - חוק גאוס ועקרון הסופרפוזיציה'
+  channel: Physics Department Bar Ilan
+  lang: he
+  captions: []
+  start: 0
+  minutes: 21
+  why: 'מסדרת הסיכומים של הקורס "חשמל ומגנטיות" בבר־אילן. לפי התיאור: מתי נכון להשתמש בחוק גאוס כדי למצוא את השדה, ועיקרון הסופרפוזיציה. השוו לחמשת הצעדים של השיעור, ולחיבור של שדות של התפלגויות סימטריות.'
+  verified: '2026-12-19'
+
+- id: v-2-3-dotphysics-sphere-python
+  youtubeId: dWV-eYrD_bY
+  title: "Electric Field due to Uniform Sphere: Gauss's Law and Python"
+  channel: Dot Physics
+  lang: en
+  captions: []
+  start: 0
+  minutes: 25
+  why: 'לפי התיאור: השדה של כדור טעון באופן אחיד, בפנים ובחוץ, פעם מחוק גאוס ופעם כסכום נומרי של השדות של 10,000 נקודות אקראיות בתוך הכדור. בדקו שהחישוב הנומרי נותן קו ישר בפנים ודעיכה כמו 1/r² בחוץ, כמו הגרף של איור 2.3ב.'
+  verified: '2026-12-19'

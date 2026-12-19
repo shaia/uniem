@@ -1,0 +1,515 @@
+# Workbook, lesson 2.5 (the divergence and the divergence theorem). Format: CLAUDE.md, "The solution format".
+# Every number was recomputed by .scratch/ch2/2-5/lesson.ts against src/physics (divergence3, cubeFlux from
+# vectorcalc.ts; K = 8.99e9, EPS0 = 1/(4πK)), with an independent check where one exists:
+#   W01 b = 1.0e6, (1, 2, −1) cm: 2b(x + y + z) = 4.00e4 N/(C·m) (divergence3: same);
+#   W03 (320 − 300)/0.002 = 1.00e4 N/(C·m); flux a²·20 = 8.00e-5 N·m²/C;
+#   W04 b = 4.0e6, a = 5 cm: 3ba⁴/2 = 37.5 (cubeFlux 37.5), each far face ba⁴/2 = 12.5;
+#   W05 c = 2.0e4, a = 10 cm: 3ca³ = 60.0 for the cube at the origin, off centre, and for the sphere of equal volume;
+#   W06 c = 3.0e4, r0 = 2 mm: 2c·(4/3)πr0³ = 2.01e-3 (direct sphere integral: same), flux/V = 6.00e4;
+#   W07 κ = 2.0e7, R = 3 cm, L = 10 cm: (3π/2)κR⁴L = 7.63 (direct side integral: same);
+#   W08 c = 1.0e4, E0 = 3.0e3, R = 5 cm, h = 10 cm: lid (E0 − 2ch)πR² = 7.85, so the open can −7.85; directly side
+#       2πcR²h = 15.7 and base −E0πR² = −23.6 (sum −7.85); divergence3 of the field: 0;
+#   W09 c = 5.0e5, a = 4 cm: 2cx0a³ = 0 at x0 = 0, 1.92 at x0 = 3 cm (cubeFlux: same);
+#   W10 κ = ρ0/(3ε0R) = 1.13e6 (GRADED_RHO0, ROD_R of divcurl.ts): ∇·E(3 cm) = 3κs = 1.02e5 (divergence3: same),
+#       s0 = 4 cm, L = 10 cm: 2πκLs0³ = 45.4;
+#   c1 (Cambridge IA 2024 P3 Q10B) F = (x², −y², z⁴) through z = 1 − x² − y² ≥ 0, upward: π/5 = 0.628 (direct
+#      quadrature of ∫(1 − s²)⁴ dA: 0.628; volume ∫4z³π(1 − z)dz: 0.628).
+#   c2 (8.022 F04 Assignment 2, Problem 8) symbolic; checks 2c and 3c for c(x, y, 0) and c(x, y, z).
+# In a >- block consecutive lines fold into one paragraph: every part (א, ב, …) starts after a blank line.
+
+lesson: '2.5'
+practice:
+  - id: W-2.5-01
+    level: basic
+    objectives: [OBJ-2.5-1]
+    prompt: >-
+      השדה החשמלי באזור מסוים הוא $\vec E = b\left(x^2,\; y^2,\; z^2\right)$, עם $b = 1.0\cdot10^{6}\,\text{N/(C}\cdot\text{m}^2)$
+      והקואורדינטות במטרים.
+
+      א. חשבו את $\nabla\cdot\vec E$ בנקודה $(1, 2, -1)\,\text{cm}$.
+
+      ב. באילו נקודות הדיברגנץ אפס?
+    answer: >-
+      א. $4.0\cdot10^{4}\,\text{N/(C}\cdot\text{m)}$. ב. בכל המישור $x + y + z = 0$.
+    solution:
+      - kind: given
+        text: >-
+          $b = 1.0\cdot10^{6}\,\text{N/(C}\cdot\text{m}^2)$; הנקודה $(0.01, 0.02, -0.01)\,\text{m}$, בצירים שבהם השדה נתון.
+      - kind: law
+        text: >-
+          $\nabla\cdot\vec E = \partial E_x/\partial x + \partial E_y/\partial y + \partial E_z/\partial z$: כל רכיב לפי הציר שלו.
+      - kind: manipulation
+        text: >-
+          $\partial(bx^2)/\partial x = 2bx$, ובאותו אופן $2by$ ו־$2bz$. לכן $\nabla\cdot\vec E = 2b\,(x + y + z)$, והוא מתאפס כש־$x + y + z = 0$.
+      - kind: limit
+        text: >-
+          כש־$b \to 0$ השדה נעלם, וגם הדיברגנץ $2b\,(x + y + z) \to 0$. וכשהנקודה שואפת לראשית, $(x, y, z) \to 0$, הדיברגנץ
+          שואף לאפס: שם כל רכיב של השדה שטוח, כמו $x^2$ ב־$x = 0$. בנקודה הנתונה $z = -1\,\text{cm}$ מקטין את התוצאה, כי
+          $E_z$ קטן לאורך $z$ כש־$z$ שלילי.
+      - kind: units
+        text: >-
+          $\text{N/(C}\cdot\text{m}^2)\cdot\text{m} = \text{N/(C}\cdot\text{m)}$, היחידות של דיברגנץ של שדה חשמלי.
+      - kind: substitution
+        text: >-
+          $2\cdot1.0\cdot10^{6}\cdot(0.01 + 0.02 - 0.01) = 4.0\cdot10^{4}\,\text{N/(C}\cdot\text{m)}$.
+      - kind: result
+        text: >-
+          א. $4.0\cdot10^{4}\,\text{N/(C}\cdot\text{m)}$. ב. במישור $x + y + z = 0$, שבו השדה עצמו אינו אפס (מלבד בראשית).
+
+  - id: W-2.5-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-2.5-1]
+    prompt: >-
+      שלוש טענות על דיברגנץ של שדה חשמלי. לכל אחת קבעו ונמקו אם היא נכונה.
+
+      א. בנקודה שבה השדה אפס, גם הדיברגנץ אפס.
+
+      ב. בנקודה $P$ מתקיים $\nabla\cdot\vec E = -3.0\cdot10^{3}\,\text{N/(C}\cdot\text{m)}$, ולכן השדה ב־$P$ מצביע בכיוון השלילי של אחד הצירים.
+
+      ג. לשדה $\vec E = (0,\; cx,\; 0)$, עם $c \ne 0$, יש דיברגנץ $c$, כי השדה משתנה ממקום למקום.
+    answer: >-
+      שלושתן שגויות.
+    solution:
+      - kind: law
+        text: >-
+          הדיברגנץ הוא השטף נטו החוצה ליחידת נפח, בגבול של נפח קטן, ובקואורדינטות קרטזיות
+          $\nabla\cdot\vec E = \partial E_x/\partial x + \partial E_y/\partial y + \partial E_z/\partial z$.
+      - kind: reasoning
+        text: >-
+          א. שגויה. הדיברגנץ תלוי בשינוי של השדה, לא בערך שלו. במרכז הלוח הטעון של איור 2.5א השדה אפס, והשדה יוצא
+          משתי הפאות של תיבה קטנה סביבו: הדיברגנץ שם $1.13\cdot10^{5}\,\text{N/(C}\cdot\text{m)}$.
+      - kind: reasoning
+        text: >-
+          ב. שגויה. הדיברגנץ הוא סקלר, בלי כיוון. הסימן השלילי אומר שלנפח קטן סביב $P$ נכנס יותר שטף ממה שיוצא ממנו: $P$
+          היא בור. השדה ב־$P$ יכול להצביע לכל כיוון, או להיות אפס.
+      - kind: reasoning
+        text: >-
+          ג. שגויה. $E_y = cx$ תלוי ב־$x$ ולא ב־$y$, ולכן $\partial E_y/\partial y = 0$, וגם שאר הנגזרות אפס. השדה חזק יותר
+          בצד אחד של תיבה קטנה, אבל שם הוא מקביל לפאות $x$, ובפאות $y$ מה שנכנס בתחתונה יוצא בעליונה.
+      - kind: limit
+        text: >-
+          בדיקה ל־ג, מההגדרה: קובייה שצלעה $a$ סביב נקודה כלשהי. רק פאות $y$ יכולות לשאת שטף, ועליהן $E_y = cx$ זהה בפאה
+          העליונה ובתחתונה, באותם $x$. השטף נטו אפס לכל $a$, ולכן גם $\lim_{a\to0}\Phi/a^3 = 0$.
+      - kind: result
+        text: >-
+          א, ב ו־ג שגויות: הדיברגנץ אינו גודל השדה, אין לו כיוון, וכל רכיב נגזר לפי הציר שלו.
+
+  - id: W-2.5-03
+    level: basic
+    objectives: [OBJ-2.5-1]
+    prompt: >-
+      באזור מסוים $E_y$ ו־$E_z$ קבועים. מודדים את $E_x$ על ציר $x$: $300\,\text{N/C}$ ב־$x = 0$ ו־$320\,\text{N/C}$
+      ב־$x = 2.0\,\text{mm}$, והוא אינו תלוי ב־$y$ וב־$z$.
+
+      א. העריכו את הדיברגנץ באזור.
+
+      ב. מה השטף נטו החוצה דרך קובייה שצלעה $2.0\,\text{mm}$, שפאה אחת שלה במישור $x = 0$ והפאה הנגדית במישור $x = 2.0\,\text{mm}$?
+    answer: >-
+      א. $1.0\cdot10^{4}\,\text{N/(C}\cdot\text{m)}$. ב. $8.0\cdot10^{-5}\,\text{N}\cdot\text{m}^2/\text{C}$.
+    solution:
+      - kind: given
+        text: >-
+          $E_x(0) = 300\,\text{N/C}$, $E_x(a) = 320\,\text{N/C}$, $a = 2.0\cdot10^{-3}\,\text{m}$. נורמל חיצוני: $+\hat x$ בפאה $x = a$
+          ו־$(-\hat x)$ בפאה $x = 0$.
+      - kind: law
+        text: >-
+          $\nabla\cdot\vec E = \partial E_x/\partial x + \partial E_y/\partial y + \partial E_z/\partial z$, והשטף הוא $\oint\vec E\cdot d\vec A$.
+      - kind: manipulation
+        text: >-
+          $E_y$ ו־$E_z$ קבועים, ולכן רק $\partial E_x/\partial x \approx \Delta E_x/\Delta x$ נשאר. בקובייה, מה שנכנס בפאות $y$ ו־$z$
+          יוצא בפאות הנגדיות; נשארות פאות $x$: $\Phi = a^2\left[E_x(a) - E_x(0)\right]$.
+      - kind: limit
+        text: >-
+          כשההפרש $E_x(a) - E_x(0)$ שואף לאפס השדה נעשה אחיד, והדיברגנץ והשטף שואפים לאפס. וכש־$a \to 0$ באותו שיפוע,
+          $\Phi/a^3 = \left[E_x(a) - E_x(0)\right]/a$ נשאר $1.0\cdot10^{4}\,\text{N/(C}\cdot\text{m)}$: היחס הוא הדיברגנץ, ושתי
+          התשובות מתאימות זו לזו.
+      - kind: units
+        text: >-
+          $(\text{N/C})/\text{m}$ לדיברגנץ, ו־$\text{m}^2\cdot\text{N/C}$ לשטף.
+      - kind: substitution
+        text: >-
+          $\nabla\cdot\vec E \approx 20/0.002 = 1.0\cdot10^{4}\,\text{N/(C}\cdot\text{m)}$; $\Phi = (2.0\cdot10^{-3})^2\cdot20 = 8.0\cdot10^{-5}\,\text{N}\cdot\text{m}^2/\text{C}$,
+          וגם $1.0\cdot10^{4}\cdot(2.0\cdot10^{-3})^3 = 8.0\cdot10^{-5}$.
+      - kind: result
+        text: >-
+          א. $1.0\cdot10^{4}\,\text{N/(C}\cdot\text{m)}$. ב. $8.0\cdot10^{-5}\,\text{N}\cdot\text{m}^2/\text{C}$, החוצה.
+
+  - id: W-2.5-04
+    level: mid
+    objectives: [OBJ-2.5-2]
+    prompt: >-
+      השדה החשמלי באזור מסוים הוא $\vec E = b\left(xy,\; yz,\; zx\right)$, עם $b = 4.0\cdot10^{6}\,\text{N/(C}\cdot\text{m}^2)$.
+      חשבו את השטף החוצה דרך הקובייה $0 \le x, y, z \le a$, עם $a = 5.0\,\text{cm}$, בשתי דרכים: בעזרת משפט הדיברגנץ, וישירות
+      דרך שש הפאות.
+    answer: >-
+      $\Phi = \tfrac32 ba^4 = 37.5\,\text{N}\cdot\text{m}^2/\text{C}$: $12.5$ דרך כל אחת משלוש הפאות הרחוקות מהראשית, ואפס דרך
+      שלוש הפאות שעל מישורי הצירים.
+    solution:
+      - kind: given
+        text: >-
+          $b$, $a = 0.050\,\text{m}$. נורמלים חיצוניים: $+\hat x$, $+\hat y$, $+\hat z$ בפאות $x = a$, $y = a$, $z = a$, והפוכים בפאות שעל
+          מישורי הצירים.
+      - kind: law
+        text: >-
+          $\oint_S\vec E\cdot d\vec A = \int_V\nabla\cdot\vec E\,dV$.
+      - kind: manipulation
+        text: >-
+          נפח: $\nabla\cdot\vec E = b\,(y + z + x)$. $\int_V x\,dV = a^2\int_0^a x\,dx = a^4/2$, ואותו דבר ל־$y$ ול־$z$, ולכן $\Phi = \tfrac32ba^4$.
+          משטח: בפאה $x = a$, $E_x = bay$, ו־$\int_0^a\!\int_0^a bay\,dy\,dz = ba^4/2$. בפאה $x = 0$, $E_x = 0$. כך בכל זוג פאות.
+      - kind: limit
+        text: >-
+          $\Phi/V = \tfrac32ba$, והוא שואף לאפס כש־$a \to 0$: הקובייה מתכווצת אל הראשית, ושם $\nabla\cdot\vec E = 0$.
+      - kind: units
+        text: >-
+          $\text{N/(C}\cdot\text{m}^2)\cdot\text{m}^4 = \text{N}\cdot\text{m}^2/\text{C}$.
+      - kind: substitution
+        text: >-
+          $ba^4/2 = 4.0\cdot10^{6}\cdot6.25\cdot10^{-6}/2 = 12.5$, ושלוש פאות: $37.5\,\text{N}\cdot\text{m}^2/\text{C}$.
+      - kind: result
+        text: >-
+          $37.5\,\text{N}\cdot\text{m}^2/\text{C}$ בשתי הדרכים.
+
+  - id: W-2.5-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.5-2]
+    prompt: >-
+      השדה באזור מסוים הוא $\vec E = c\,(x,\; y,\; z)$, עם $c = 2.0\cdot10^{4}\,\text{N/(C}\cdot\text{m)}$. שלושה משטחים סגורים:
+      קובייה שצלעה $10\,\text{cm}$ ומרכזה בראשית; אותה קובייה, כשמרכזה ב־$(30, 20, -10)\,\text{cm}$; וכדור שנפחו כנפח הקובייה,
+      שמרכזו בראשית.
+
+      א. בלי לחשב אינטגרל משטחי: דרגו את השטפים דרך שלושת המשטחים. על הקובייה הרחוקה השדה חזק פי כמה מעל הקובייה שבראשית;
+      האם זה משנה?
+
+      ב. מה השטף דרך כל אחד מהם?
+    answer: >-
+      א. שלושתם שווים. ב. $60\,\text{N}\cdot\text{m}^2/\text{C}$ כל אחד.
+    solution:
+      - kind: law
+        text: >-
+          משפט הדיברגנץ: $\oint_S\vec E\cdot d\vec A = \int_V\nabla\cdot\vec E\,dV$, נורמל חיצוני.
+      - kind: manipulation
+        text: >-
+          $\nabla\cdot\vec E = c + c + c = 3c$, קבוע בכל המרחב, ולכן $\Phi = 3cV$ לכל משטח סגור שנפחו $V$.
+      - kind: reasoning
+        text: >-
+          השדה על הקובייה הרחוקה אכן חזק יותר, אבל הוא חזק כמעט באותה מידה בפאה שבה הוא נכנס ובפאה שבה הוא יוצא. מה שקובע
+          את השטף נטו הוא ההפרש, $c$ כפול אורך הצלע בכל זוג פאות, והוא זהה בכל מקום. הצורה לא משנה, כי רק הנפח נכנס לאינטגרל.
+      - kind: limit
+        text: >-
+          כש־$c \to 0$ השדה נעלם, וגם השטף. וכש־$V \to 0$, $\Phi/V = 3c$: הדיברגנץ, כמו שההגדרה דורשת.
+      - kind: units
+        text: >-
+          $\text{N/(C}\cdot\text{m)}\cdot\text{m}^3 = \text{N}\cdot\text{m}^2/\text{C}$.
+      - kind: substitution
+        text: >-
+          $3\cdot2.0\cdot10^{4}\cdot(0.10)^3 = 60\,\text{N}\cdot\text{m}^2/\text{C}$.
+      - kind: result
+        text: >-
+          שלושת השטפים שווים, $60\,\text{N}\cdot\text{m}^2/\text{C}$: בדיברגנץ קבוע השטף תלוי רק בנפח.
+
+  - id: W-2.5-06
+    level: mid
+    objectives: [OBJ-2.5-1]
+    prompt: >-
+      השדה באזור מסוים הוא $\vec E = c\,(x,\; y,\; 0)$, עם $c = 3.0\cdot10^{4}\,\text{N/(C}\cdot\text{m)}$. חשבו ישירות, באינטגרל משטחי,
+      את השטף החוצה דרך כדור ברדיוס $r_0 = 2.0\,\text{mm}$ שמרכזו בראשית, וחלקו בנפח הכדור. השוו לדיברגנץ שמתקבל מהנוסחה
+      הקרטזית. (רמז: קואורדינטות כדוריות ואלמנט השטח על כדור הם בדוגמה 5 של השיעור. ו־$\int_0^\pi\sin^3\theta\,d\theta = \tfrac43$:
+      כתבו $\sin^3\theta = \left(1 - \cos^2\theta\right)\sin\theta$ והציבו $u = \cos\theta$.)
+    answer: >-
+      $\Phi = \tfrac{8\pi}{3}cr_0^3 = 2.0\cdot10^{-3}\,\text{N}\cdot\text{m}^2/\text{C}$, ו־$\Phi/V = 2c = 6.0\cdot10^{4}\,\text{N/(C}\cdot\text{m)}$,
+      כמו הנוסחה הקרטזית.
+    solution:
+      - kind: given
+        text: >-
+          קואורדינטות כדוריות סביב הראשית, $\theta$ מציר $+z$; הנורמל החיצוני $\hat r = (x, y, z)/r_0$, ו־$dA = r_0^2\sin\theta\,d\theta\,d\varphi$.
+      - kind: law
+        text: >-
+          $\Phi = \oint\vec E\cdot\hat r\,dA$, ו־$\nabla\cdot\vec E = \lim_{V\to0}\Phi/V$.
+      - kind: manipulation
+        text: >-
+          $\vec E\cdot\hat r = c\left(x^2 + y^2\right)/r_0 = cr_0\sin^2\theta$. לכן
+          $\Phi = cr_0^3\int_0^{2\pi}\!\!\int_0^\pi\sin^3\theta\,d\theta\,d\varphi = cr_0^3\cdot2\pi\cdot\tfrac43 = \tfrac{8\pi}{3}cr_0^3$,
+          ו־$\Phi/V = \tfrac{8\pi}{3}cr_0^3\big/\tfrac{4\pi}{3}r_0^3 = 2c$. בנוסחה הקרטזית: $c + c + 0 = 2c$.
+      - kind: limit
+        text: >-
+          היחס $2c$ אינו תלוי ב־$r_0$, ולכן גם הגבול $r_0 \to 0$ הוא $2c$: כדור נותן את אותו דיברגנץ כמו קובייה, כמו שמשפט
+          הדיברגנץ מבטיח.
+      - kind: units
+        text: >-
+          $\text{N/(C}\cdot\text{m)}\cdot\text{m}^3$ לשטף; $\text{N/(C}\cdot\text{m)}$ ליחס.
+      - kind: substitution
+        text: >-
+          $\tfrac{8\pi}{3}\cdot3.0\cdot10^{4}\cdot(2.0\cdot10^{-3})^3 = 2.0\cdot10^{-3}\,\text{N}\cdot\text{m}^2/\text{C}$, ו־$2c = 6.0\cdot10^{4}\,\text{N/(C}\cdot\text{m)}$.
+      - kind: result
+        text: >-
+          $\Phi = 2.0\cdot10^{-3}\,\text{N}\cdot\text{m}^2/\text{C}$, $\Phi/V = 6.0\cdot10^{4}\,\text{N/(C}\cdot\text{m)} = \nabla\cdot\vec E$.
+
+  - id: W-2.5-07
+    level: mid
+    objectives: [OBJ-2.5-2]
+    prompt: >-
+      השדה באזור מסוים הוא $\vec E = \kappa\left(x^3,\; y^3,\; 0\right)$, עם $\kappa = 2.0\cdot10^{7}\,\text{N/(C}\cdot\text{m}^3)$. גליל סגור
+      ברדיוס $R = 3.0\,\text{cm}$ ובאורך $L = 10\,\text{cm}$, שצירו על ציר $z$. חשבו את השטף החוצה בשתי דרכים. (שימו לב:
+      $\int_0^{2\pi}\left(\cos^4\varphi + \sin^4\varphi\right)d\varphi = 3\pi/2$. אלמנט הנפח בגליל, $dV = s\,ds\,d\varphi\,dz$, מוסבר בסעיף
+      "שני צדדים, ושתי דרכים לחשב" בשיעור.)
+    answer: >-
+      $\Phi = \tfrac{3\pi}{2}\kappa R^4L = 7.63\,\text{N}\cdot\text{m}^2/\text{C}$, כולו דרך הדופן.
+    solution:
+      - kind: given
+        text: >-
+          קואורדינטות גליליות $(s, \varphi, z)$ סביב ציר $z$. נורמלים חיצוניים: $\hat s$ בדופן, $\pm\hat z$ במכסים.
+      - kind: law
+        text: >-
+          $\oint_S\vec E\cdot d\vec A = \int_V\nabla\cdot\vec E\,dV$, עם $dV = s\,ds\,d\varphi\,dz$.
+      - kind: manipulation
+        text: >-
+          נפח: $\nabla\cdot\vec E = 3\kappa\left(x^2 + y^2\right) = 3\kappa s^2$, ו־$\int_0^R 3\kappa s^2\cdot2\pi s\,ds\cdot L = \tfrac{3\pi}{2}\kappa R^4L$.
+          משטח: במכסים $E_z = 0$. בדופן $x = R\cos\varphi$, $y = R\sin\varphi$, ו־$\vec E\cdot\hat s = \kappa\left(x^4 + y^4\right)/R = \kappa R^3\left(\cos^4\varphi + \sin^4\varphi\right)$;
+          עם $dA = R\,d\varphi\,dz$: $\kappa R^4L\cdot3\pi/2$.
+      - kind: limit
+        text: >-
+          $\Phi/V = \tfrac32\kappa R^2 \to 0$ כש־$R \to 0$: על ציר $z$ הדיברגנץ, $3\kappa s^2$, אפס.
+      - kind: units
+        text: >-
+          $\text{N/(C}\cdot\text{m}^3)\cdot\text{m}^5 = \text{N}\cdot\text{m}^2/\text{C}$.
+      - kind: substitution
+        text: >-
+          $1.5\pi\cdot2.0\cdot10^{7}\cdot(0.03)^4\cdot0.10 = 7.63\,\text{N}\cdot\text{m}^2/\text{C}$.
+      - kind: result
+        text: >-
+          $7.63\,\text{N}\cdot\text{m}^2/\text{C}$ בשתי הדרכים.
+
+  - id: W-2.5-08
+    level: bagrut
+    objectives: [OBJ-2.5-2]
+    prompt: >-
+      פחית פתוחה, בלי מכסה: דופן גלילית ובסיס, ברדיוס $R = 5.0\,\text{cm}$ ובגובה $h = 10\,\text{cm}$. ציר הפחית על ציר $z$,
+      הבסיס במישור $z = 0$ והפתח ב־$z = h$. השדה באזור הוא $\vec E = c\,(x,\; y,\; -2z) + E_0\,\hat z$, עם
+      $c = 1.0\cdot10^{4}\,\text{N/(C}\cdot\text{m)}$ ו־$E_0 = 3.0\cdot10^{3}\,\text{N/C}$.
+
+      א. מה השטף דרך הפחית (דופן ובסיס יחד), עם נורמל שפונה החוצה מהפחית? חשבו בלי אינטגרל על הדופן.
+
+      ב. בדקו בחישוב ישיר דרך הדופן והבסיס.
+    answer: >-
+      א. $\Phi = -\left(E_0 - 2ch\right)\pi R^2 = -7.85\,\text{N}\cdot\text{m}^2/\text{C}$. ב. $+15.7$ דרך הדופן ו־$(-23.6)$ דרך הבסיס.
+    solution:
+      - kind: given
+        text: >-
+          הראשית במרכז הבסיס, ציר $z$ כלפי מעלה. סוגרים את הפחית במכסה דמיוני, דסקה ב־$z = h$. במשטח הסגור הנורמל החיצוני
+          הוא $\hat s$ בדופן, $(-\hat z)$ בבסיס ו־$+\hat z$ במכסה.
+      - kind: law
+        text: >-
+          משפט הדיברגנץ על המשטח הסגור: $\Phi_{\text{can}} + \Phi_{\text{lid}} = \int_V\nabla\cdot\vec E\,dV$.
+      - kind: manipulation
+        text: >-
+          א. $\nabla\cdot\vec E = c + c - 2c = 0$, ולכן $\Phi_{\text{can}} = -\Phi_{\text{lid}}$. במכסה $E_z = E_0 - 2ch$ קבוע, והשטף
+          דרכו, עם נורמל $+\hat z$, הוא $\left(E_0 - 2ch\right)\pi R^2$.
+      - kind: manipulation
+        text: >-
+          ב. בדופן $\vec E\cdot\hat s = cR$, על שטח $2\pi Rh$: $+2\pi cR^2h$. בבסיס $z = 0$, ולכן $E_z = E_0$, והנורמל $(-\hat z)$:
+          $(-E_0\pi R^2)$. הסכום: $\left(2ch - E_0\right)\pi R^2$, כמו בא.
+      - kind: limit
+        text: >-
+          כש־$c \to 0$ נשאר שדה אחיד $E_0\hat z$: הוא נכנס בבסיס, $(-E_0\pi R^2)$, ויוצא בפתח, ודרך הפחית עצמה עובר רק השטף
+          שנכנס. כש־$h \to 0$ הפחית נעשית הבסיס לבדו, וגם אז $\Phi \to -E_0\pi R^2$.
+      - kind: units
+        text: >-
+          $ch$ ב־$\text{N/(C}\cdot\text{m)}\cdot\text{m} = \text{N/C}$, כמו $E_0$; כפול שטח: $\text{N}\cdot\text{m}^2/\text{C}$.
+      - kind: substitution
+        text: >-
+          $\left(3000 - 2\cdot10^{4}\cdot0.10\right)\cdot\pi\cdot0.0025 = 7.85$, ולכן $\Phi_{\text{can}} = -7.85\,\text{N}\cdot\text{m}^2/\text{C}$.
+          ישירות: $2\pi\cdot10^{4}\cdot0.0025\cdot0.10 = 15.7$ ו־$(-3000)\cdot\pi\cdot0.0025 = -23.6$, יחד $(-7.85)$.
+      - kind: result
+        text: >-
+          $\Phi = -7.85\,\text{N}\cdot\text{m}^2/\text{C}$: נטו, השדה נכנס לפחית דרך הבסיס יותר ממה שהוא יוצא דרך הדופן. המשפט
+          חל על המשטח הסגור, ולכן סוגרים את הפחית במכסה שהשטף דרכו קל.
+
+  - id: W-2.5-09
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-2.5-1, OBJ-2.5-2]
+    prompt: >-
+      השדה באזור מסוים הוא $\vec E = \left(cx^2,\; 0,\; 0\right)$, עם $c = 5.0\cdot10^{5}\,\text{N/(C}\cdot\text{m}^2)$. קובייה שצלעה
+      $a = 4.0\,\text{cm}$, עם פאות ניצבות לצירים, ומרכזה ב־$(x_0, 0, 0)$.
+
+      א. כש־$x_0 = 0$, השטף נטו דרך הקובייה אפס. האם פירוש הדבר שהדיברגנץ אפס בתוכה? היכן בקובייה יש מקורות, והיכן בורות?
+
+      ב. מצאו את השטף כפונקציה של $x_0$ בשתי דרכים, וחשבו אותו עבור $x_0 = 3.0\,\text{cm}$.
+    answer: >-
+      א. לא: $\nabla\cdot\vec E = 2cx$, חיובי בחצי $x \gt 0$ ושלילי בחצי $x \lt 0$, והם מתבטלים. ב. $\Phi = 2cx_0a^3$, ו־$1.92\,\text{N}\cdot\text{m}^2/\text{C}$.
+    solution:
+      - kind: given
+        text: >-
+          הקובייה בין $x_0 - a/2$ ל־$x_0 + a/2$; הנורמל החיצוני $+\hat x$ בפאה הימנית ו־$(-\hat x)$ בשמאלית. לשדה אין רכיבי $y$ ו־$z$.
+      - kind: law
+        text: >-
+          $\nabla\cdot\vec E = \partial E_x/\partial x$ ומשפט הדיברגנץ.
+      - kind: reasoning
+        text: >-
+          א. $\nabla\cdot\vec E = 2cx$. בחצי הימני של הקובייה הדיברגנץ חיובי: מקורות. בחצי השמאלי הוא שלילי: בורות, באותה מידה.
+          גם בפאות: $E_x = cx^2$ חיובי בשתיהן, נכנס בשמאלית ויוצא בימנית באותו גודל. שטף אפס אומר שהמקורות והבורות שבתוך
+          המשטח מתקזזים, לא שאין כאלה.
+      - kind: manipulation
+        text: >-
+          ב. ישירות: $\Phi = a^2c\left[(x_0 + a/2)^2 - (x_0 - a/2)^2\right] = 2cx_0a^3$. מהנפח: $a^2\int_{x_0-a/2}^{x_0+a/2}2cx\,dx = 2cx_0a^3$.
+      - kind: limit
+        text: >-
+          $\Phi/V = 2cx_0$, הדיברגנץ במרכז הקובייה, לכל $a$; כש־$x_0 \to 0$ חוזרים לשטף אפס של א.
+      - kind: units
+        text: >-
+          $\text{N/(C}\cdot\text{m}^2)\cdot\text{m}\cdot\text{m}^3 = \text{N}\cdot\text{m}^2/\text{C}$.
+      - kind: substitution
+        text: >-
+          $2\cdot5.0\cdot10^{5}\cdot0.03\cdot(0.04)^3 = 1.92\,\text{N}\cdot\text{m}^2/\text{C}$.
+      - kind: result
+        text: >-
+          א. הדיברגנץ לא אפס; מקורות ובורות מתקזזים. ב. $\Phi = 2cx_0a^3$, ו־$1.92\,\text{N}\cdot\text{m}^2/\text{C}$ ב־$x_0 = 3\,\text{cm}$.
+
+  - id: W-2.5-10
+    level: bagrut
+    objectives: [OBJ-2.5-1, OBJ-2.5-2]
+    prompt: >-
+      בתוך המוט של איור 2.5א, שצפיפות המטען שלו גדלה עם המרחק מהציר, השדה הוא $\vec E = \kappa s\,(x,\; y,\; 0)$, כאשר
+      $s = \sqrt{x^2 + y^2}$ הוא המרחק מציר המוט (ציר $z$) ו־$\kappa = 1.13\cdot10^{6}\,\text{N/(C}\cdot\text{m}^3)$. רדיוס המוט $5.0\,\text{cm}$.
+
+      א. חשבו את $\nabla\cdot\vec E$ בתוך המוט בקואורדינטות קרטזיות, וכתבו אותו כפונקציה של $s$. השוו לגבול שהאיור מראה
+      ב־$s = 3.0\,\text{cm}$.
+
+      ב. חשבו את השטף דרך גליל סגור שצירו ציר המוט, ברדיוס $s_0 = 4.0\,\text{cm}$ ובאורך $L = 10\,\text{cm}$, בשתי דרכים. (אלמנט הנפח בגליל, $dV = s\,ds\,d\varphi\,dz$, מוסבר בסעיף "שני צדדים, ושתי דרכים לחשב" בשיעור.)
+    answer: >-
+      א. $\nabla\cdot\vec E = 3\kappa s$; ב־$3\,\text{cm}$: $1.02\cdot10^{5}\,\text{N/(C}\cdot\text{m)}$, כמו באיור. ב. $\Phi = 2\pi\kappa Ls_0^3 = 45.4\,\text{N}\cdot\text{m}^2/\text{C}$.
+    solution:
+      - kind: given
+        text: >-
+          $\kappa$, $s_0 = 0.040\,\text{m}$, $L = 0.10\,\text{m}$. קואורדינטות גליליות סביב ציר $z$; נורמלים חיצוניים: $\hat s$ בדופן,
+          $\pm\hat z$ במכסים.
+      - kind: law
+        text: >-
+          $\nabla\cdot\vec E = \partial E_x/\partial x + \partial E_y/\partial y$, ומשפט הדיברגנץ עם $dV = s\,ds\,d\varphi\,dz$.
+      - kind: manipulation
+        text: >-
+          א. $\partial s/\partial x = x/s$, ולכן $\partial(\kappa sx)/\partial x = \kappa\left(s + x^2/s\right)$, ובאותו אופן
+          $\partial(\kappa sy)/\partial y = \kappa\left(s + y^2/s\right)$. הסכום: $\kappa\left(2s + s^2/s\right) = 3\kappa s$.
+      - kind: manipulation
+        text: >-
+          ב. נפח: $\int_0^{s_0}3\kappa s\cdot2\pi s\,ds\cdot L = 2\pi\kappa Ls_0^3$. משטח: במכסים $E_z = 0$. בדופן $\vec E = \kappa s_0^2\,\hat s$,
+          על שטח $2\pi s_0L$: $2\pi\kappa Ls_0^3$.
+      - kind: limit
+        text: >-
+          $\Phi/V = 2\pi\kappa Ls_0^3/(\pi s_0^2L) = 2\kappa s_0 \to 0$ כש־$s_0 \to 0$, כמו הדיברגנץ על הציר, $3\kappa\cdot0$. (היחס
+          $2\kappa s_0$ הוא הממוצע של $3\kappa s$ על חתך הגליל, לא ערכו בשפה.)
+      - kind: units
+        text: >-
+          $\kappa s$ ב־$\text{N/(C}\cdot\text{m}^2)$, כפול אורך: שדה. $3\kappa s$ ב־$\text{N/(C}\cdot\text{m)}$, ו־$\kappa Ls_0^3$ ב־$\text{N}\cdot\text{m}^2/\text{C}$.
+      - kind: substitution
+        text: >-
+          א. $3\cdot1.13\cdot10^{6}\cdot0.03 = 1.02\cdot10^{5}\,\text{N/(C}\cdot\text{m)}$. ב. $2\pi\cdot1.13\cdot10^{6}\cdot0.10\cdot(0.04)^3 = 45.4\,\text{N}\cdot\text{m}^2/\text{C}$.
+      - kind: result
+        text: >-
+          א. $3\kappa s$, ו־$1.02\cdot10^{5}\,\text{N/(C}\cdot\text{m)}$ ב־$3\,\text{cm}$. ב. $45.4\,\text{N}\cdot\text{m}^2/\text{C}$ בשתי הדרכים.
+
+challenge:
+  - id: W-2.5-c1
+    stars: 1
+    objectives: [OBJ-2.5-2]
+    prompt: >-
+      (בשאלה הזו אין יחידות.) $S$ הוא החלק של הפרבולואיד $z = 1 - x^2 - y^2$ שמעל המישור $xy$, ו־$\vec F = \left(x^2,\; -y^2,\; z^4\right)$.
+      חשבו את השטף של $\vec F$ דרך $S$, עם נורמל כלפי מעלה, בשתי דרכים:
+
+      א. ישירות, באינטגרל משטחי. רמז: היטל של $S$ על המישור $xy$ הוא דסקת היחידה, ובקואורדינטות גליליות האינטגרל פשוט.
+
+      ב. בעזרת משפט הדיברגנץ ומשטח פשוט יותר.
+    answer: >-
+      $\Phi_S = \pi/5 \approx 0.628$ בשתי הדרכים.
+    solution:
+      - kind: given
+        text: >-
+          $S$: $z = f(x, y) = 1 - s^2$ מעל הדסקה $s \le 1$, כאשר $s^2 = x^2 + y^2$. הנורמל כלפי מעלה. למשטח שנתון כ־$z = f(x, y)$,
+          וקטור השטח כלפי מעלה הוא $d\vec A = \left(-\partial f/\partial x,\; -\partial f/\partial y,\; 1\right)dx\,dy = (2x,\; 2y,\; 1)\,dx\,dy$.
+      - kind: manipulation
+        text: >-
+          א. $\vec F\cdot d\vec A = \left(2x^3 - 2y^3 + z^4\right)dx\,dy$. על הדסקה $x^3$ ו־$y^3$ אי־זוגיים, והאינטגרל שלהם אפס. נשאר
+          $\int\left(1 - s^2\right)^4dA = 2\pi\int_0^1\left(1 - s^2\right)^4s\,ds = \pi\int_0^1u^4\,du = \pi/5$, עם $u = 1 - s^2$.
+      - kind: law
+        text: >-
+          ב. סוגרים את $S$ בדסקה $D$ במישור $z = 0$. במשטח הסגור הנורמל החיצוני ב־$S$ כלפי מעלה, וב־$D$ הוא $(-\hat z)$:
+          $\Phi_S + \Phi_D = \int_V\nabla\cdot\vec F\,dV$.
+      - kind: manipulation
+        text: >-
+          $\nabla\cdot\vec F = 2x - 2y + 4z^3$. האיברים $2x$ ו־$(-2y)$ מתאפסים באינטגרל, מסימטריה. בגובה $z$ החתך הוא דסקה
+          בשטח $\pi(1 - z)$, ולכן $\int_V4z^3\,dV = 4\pi\int_0^1z^3(1 - z)\,dz = 4\pi\left(\tfrac14 - \tfrac15\right) = \pi/5$. בדסקה
+          $F_z = z^4 = 0$, ולכן $\Phi_D = 0$.
+      - kind: limit
+        text: >-
+          בדיקה: אם מחליפים את $z^4$ ב־$z^n$, שני החישובים נותנים $\pi/(n + 1)$: $\pi\int_0^1u^n\,du$ ישירות, ו־$n\pi\left(\tfrac1n - \tfrac1{n+1}\right)$
+          מהנפח. כש־$n \to 0$ השדה הוא $\hat z$ ועוד רכיבים בלי שטף נטו, והשטף שואף ל־$\pi$, שטח ההיטל של $S$: כמו שדה אחיד
+          דרך כל משטח עם אותה שפה.
+      - kind: units
+        text: >-
+          בבעיה אין יחידות: הקואורדינטות הן מספרים, והפרבולואיד ברדיוס 1. גם השטף וגם האינטגרל הנפחי הם מספרים טהורים.
+      - kind: result
+        text: >-
+          $\Phi_S = \pi/5 \approx 0.628$, בשתי הדרכים.
+    source:
+      name: University of Cambridge, Mathematical Tripos Part IA (2024), Paper 3
+      year: 2024
+      problem: 'Question 10B (Vector Calculus)'
+      url: https://www.maths.cam.ac.uk/undergrad/pastpapers/files/2024/paperia_3_2024.pdf
+      verified: '2026-12-19'
+      adapted: true
+
+  - id: W-2.5-c2
+    stars: 2
+    objectives: [OBJ-2.5-1]
+    prompt: >-
+      הדיברגנץ הוגדר כגבול $\nabla\cdot\vec F = \lim_{V\to0}\frac1V\oint\vec F\cdot d\vec A$, ובשיעור חישבנו אותו בעזרת קובייה. כאן
+      תחשבו אותו בעזרת קליפות, לשדות עם סימטריה.
+
+      א. **גלילי:** $\vec F = F(s)\,\hat s$, כאשר $s$ המרחק מציר $z$. קחו קליפה גלילית, בין $s$ ל־$s + \Delta s$, בגובה $h$, עם
+      נורמל חיצוני (פנימה על הדופן הפנימית, החוצה על החיצונית). מה השטף נטו דרכה? חלקו בנפח הקליפה ומצאו את הגבול כש־$\Delta s \to 0$.
+
+      ב. **כדורי:** $\vec F = F(r)\,\hat r$. עשו אותו דבר עם קליפה כדורית בין $r$ ל־$r + \Delta r$.
+
+      ג. בדקו את שתי התוצאות על השדות $\vec F = c\,(x,\; y,\; 0)$ ו־$\vec F = c\,(x,\; y,\; z)$, שהדיברגנץ שלהם ידוע מהנוסחה הקרטזית.
+    answer: >-
+      א. $\nabla\cdot\vec F = \dfrac1s\dfrac{d}{ds}\left(sF\right)$. ב. $\nabla\cdot\vec F = \dfrac1{r^2}\dfrac{d}{dr}\left(r^2F\right)$. ג. $2c$ ו־$3c$.
+    solution:
+      - kind: given
+        text: >-
+          הקליפה הגלילית: דופן חיצונית בשטח $2\pi(s + \Delta s)h$, דופן פנימית בשטח $2\pi sh$, ושני מכסים בצורת טבעת. הקליפה
+          הכדורית: שני כדורים, בשטחים $4\pi(r + \Delta r)^2$ ו־$4\pi r^2$.
+      - kind: law
+        text: >-
+          $\nabla\cdot\vec F = \lim_{V\to0}\frac1V\oint\vec F\cdot d\vec A$, עם נורמל חיצוני.
+      - kind: manipulation
+        text: >-
+          א. במכסים $\vec F$ משיק ($\hat s\perp\hat z$): אפס. בדופן החיצונית $+F(s + \Delta s)\cdot2\pi(s + \Delta s)h$, ובפנימית, שבה
+          הנורמל $(-\hat s)$, $\left(-F(s)\cdot2\pi sh\right)$. השטף: $2\pi h\left[(sF)(s + \Delta s) - (sF)(s)\right]$. הנפח $\approx 2\pi sh\,\Delta s$, והיחס
+          שואף ל־$\frac1s\frac{d(sF)}{ds}$.
+      - kind: manipulation
+        text: >-
+          ב. השטף: $4\pi\left[(r^2F)(r + \Delta r) - (r^2F)(r)\right]$, הנפח $\approx 4\pi r^2\,\Delta r$, והיחס שואף ל־$\frac1{r^2}\frac{d(r^2F)}{dr}$.
+      - kind: reasoning
+        text: >-
+          האינטואיציה: השטף דרך דופן הוא שדה כפול שטח, והשטח גדל עם הרדיוס. לכן הדיברגנץ אינו $dF/ds$ לבדו: גם שדה קבוע
+          בגודלו, $F = F_0$, נותן דיברגנץ $F_0/s$ בגליל ו־$2F_0/r$ בכדור, כי הדופן החיצונית גדולה מהפנימית.
+      - kind: limit
+        text: >-
+          ג. $c\,(x, y, 0) = cs\,\hat s$: $\frac1s\frac{d(cs^2)}{ds} = 2c$, כמו $c + c + 0$. ו־$c\,(x, y, z) = cr\,\hat r$:
+          $\frac1{r^2}\frac{d(cr^3)}{dr} = 3c$, כמו $c + c + c$. ובגבול $s \to \infty$ או $r \to \infty$ עם $F$ קבוע, הקליפה נעשית
+          כמעט שטוחה, והדיברגנץ $F_0/s$ או $2F_0/r$ שואף לאפס, כמו בשדה אחיד.
+      - kind: units
+        text: >-
+          $\frac1s\frac{d(sF)}{ds}$: יחידות של $F$ חלקי אורך, כמו כל דיברגנץ.
+      - kind: result
+        text: >-
+          $\nabla\cdot\left(F\hat s\right) = \frac1s\frac{d(sF)}{ds}$ ו־$\nabla\cdot\left(F\hat r\right) = \frac1{r^2}\frac{d(r^2F)}{dr}$.
+    source:
+      name: MIT OpenCourseWare, 8.022 Physics II (Fall 2004), Assignment 2
+      year: 2004
+      problem: 'Problem 8 (divergence in different coordinate systems)'
+      url: https://ocw.mit.edu/courses/8-022-physics-ii-electricity-and-magnetism-fall-2004/86c67a2a80e1881fcbf5e110d75c48c8_pset2.pdf
+      verified: '2026-12-19'
+      adapted: true

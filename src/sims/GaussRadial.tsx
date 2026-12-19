@@ -1,20 +1,24 @@
 /**
- * Gauss radial: a charged ball or an infinite charged cylinder whose density depends only on the
- * distance r from the centre (or axis), ρ ∝ (r/R)ⁿ, a coaxial Gaussian surface the learner resizes,
- * and the graph of E against r. Built for emlab 6.5; in uniem, lesson 2.3.
+ * Gauss radial: a charged ball, an infinite charged cylinder or an infinite charged slab whose density
+ * depends only on the distance r from the centre (from the axis, from the mid-plane), ρ ∝ (r/R)ⁿ, a
+ * Gaussian surface of the same symmetry the learner resizes, and the graph of E against r. Built for
+ * emlab 6.5; in uniem, lesson 2.3, which added the slab.
  *
- * Every profile carries the same total charge (Q for the ball, λ per metre for the cylinder), so
- * outside the body the three curves coincide and inside they differ. Left: a cross-section of the ball,
- * or a side view of the cylinder with its Gaussian cylinder, where the area vectors on the caps lie
- * across the field (E·dA = 0) and on the side along it. Right: E(r) for the chosen profile (thick) and
- * the other two (thin, dashed).
+ * Every profile carries the same total charge (Q for the ball, λ per metre for the cylinder, σ per square
+ * metre for the slab), so outside the body the curves coincide and inside they differ. Left: a
+ * cross-section of the ball, or a side view of the cylinder or the slab with its Gaussian cylinder or
+ * Gaussian box, where the area vectors on two of the faces lie across the field (E·dA = 0) and on the
+ * other faces along it. Right: E(r) for the chosen profile (thick) and the others (thin, dashed).
  *
- * Every number comes from src/physics/surfaceflux.ts (powerBallField, powerBallEnclosed,
- * powerCylinderField, powerCylinderEnclosed, gaussCylinderPieces): Gauss's law with the symmetry.
+ * Every number comes from src/physics: surfaceflux.ts (powerBallField, powerBallEnclosed,
+ * powerCylinderField, powerCylinderEnclosed, gaussCylinderPieces) and, for the slab, gauss.ts
+ * (planeFieldFromGauss, pillboxEnclosed) applied to the charge per unit area between −z and z, which
+ * `slabEnclosed` below integrates in closed form: Gauss's law with the symmetry.
  */
 
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { EPS0 } from '~/physics/constants';
+import { pillboxEnclosed, planeFieldFromGauss } from '~/physics/gauss';
 import {
   gaussCylinderPieces,
   powerBallDensity,
@@ -36,21 +40,33 @@ import SimShell, { Slider, type TaskDef } from './core/SimShell';
 const R = 0.2;
 const R_MAX = 0.5;
 const R_MIN = 0.02;
-/** ball: total charge [C]; cylinder: charge per metre [C/m]; Gaussian cylinder length [m] */
+/** ball: total charge [C]; cylinder: charge per metre [C/m]; slab: charge per square metre [C/m²] */
 const Q_BALL = 2e-7;
 const LAMBDA = 4e-7;
+const SIGMA = 5e-7;
+/** Gaussian cylinder length, and the side of the square caps of the Gaussian box [m] */
 const L_GAUSS = 0.3;
+const A_BOX = L_GAUSS * L_GAUSS;
 
-export type Scene = 'ball' | 'cylinder';
+export type Scene = 'ball' | 'cylinder' | 'slab';
 export type Profile = 0 | 1 | -1;
-const PROFILES: Profile[] = [0, 1, -1];
-const PROFILE_LABEL: Record<string, string> = { '0': 'אחידה', '1': 'ρ ∝ r', '-1': 'ρ ∝ 1/r' };
-const SCENE_LABEL: Record<Scene, string> = { ball: 'כדור', cylinder: 'גליל אינסופי' };
+/** ρ ∝ 1/|z| in a slab holds an infinite charge (∫dz/z diverges), so the slab has two profiles */
+const profilesOf = (scene: Scene): Profile[] => (scene === 'slab' ? [0, 1] : [0, 1, -1]);
+const profileLabel = (scene: Scene, n: Profile) => (n === 0 ? 'אחידה' : scene === 'slab' ? 'ρ ∝ |z|' : n === 1 ? 'ρ ∝ r' : 'ρ ∝ 1/r');
+const SCENE_LABEL: Record<Scene, string> = { ball: 'כדור', cylinder: 'גליל אינסופי', slab: 'לוח עבה' };
+
+/**
+ * Slab of half-thickness R, charge σ per unit area, ρ = ρ₀(|z|/R)ⁿ with ρ₀ = (n+1)σ/(2R): the charge per unit
+ * area between −z and z is σ(z/R)^{n+1} inside, σ outside [C/m²].
+ */
+const slabEnclosed = (sigma: number, R: number, n: number, z: number) => (z >= R ? sigma : sigma * (z / R) ** (n + 1));
+const slabDensity = (sigma: number, R: number, n: number, z: number) => (z > R ? 0 : (((n + 1) * sigma) / (2 * R)) * (z / R) ** n);
 
 const TASK_LABEL: Record<string, string> = {
   'cyl-inside': 'בגליל: הקטינו את גליל גאוס עד שהוא בתוך הגליל הטעון. איך השדה תלוי ב-r שם?',
   'ball-peak': 'בכדור עם ρ ∝ r: מצאו את המרחק מהמרכז שבו השדה הכי חזק.',
   'same-outside': 'הגדילו את משטח גאוס אל מחוץ לגוף, והחליפו את פרופיל הצפיפות. מה קורה לשדה שם?',
+  'slab-outside': 'בלוח: הרחיקו את שני המכסים של קופסת גאוס הרבה מחוץ ללוח. איך השדה תלוי במרחק שם?',
 };
 
 export interface GaussRadialProps {
@@ -68,13 +84,18 @@ interface State {
   r: number;
 }
 
-const fieldOf = (scene: Scene, n: number, r: number) => (scene === 'ball' ? powerBallField(Q_BALL, R, n, r) : powerCylinderField(LAMBDA, R, n, r));
-const densityOf = (scene: Scene, n: number, r: number) => (scene === 'ball' ? powerBallDensity(Q_BALL, R, n, r) : powerCylinderDensity(LAMBDA, R, n, r));
+const fieldOf = (scene: Scene, n: number, r: number) =>
+  scene === 'ball' ? powerBallField(Q_BALL, R, n, r) : scene === 'cylinder' ? powerCylinderField(LAMBDA, R, n, r) : planeFieldFromGauss(slabEnclosed(SIGMA, R, n, r));
+const densityOf = (scene: Scene, n: number, r: number) =>
+  scene === 'ball' ? powerBallDensity(Q_BALL, R, n, r) : scene === 'cylinder' ? powerCylinderDensity(LAMBDA, R, n, r) : slabDensity(SIGMA, R, n, r);
 const clampR = (r: number) => Math.round(Math.max(R_MIN, Math.min(R_MAX, r)) * 100) / 100;
 const isProfile = (v: unknown): v is Profile => v === 0 || v === 1 || v === -1;
+const isScene = (v: unknown): v is Scene => v === 'ball' || v === 'cylinder' || v === 'slab';
+/** a slab has no ρ ∝ 1/|z| profile: fall back to the uniform one */
+const fit = (st: State): State => (st.scene === 'slab' && st.profile === -1 ? { ...st, profile: 0 } : st);
 
 export default function GaussRadial(props: GaussRadialProps) {
-  const init = (): State => ({ scene: props.scene ?? 'ball', profile: props.profile ?? 0, r: clampR(props.r ?? 0.3) });
+  const init = (): State => fit({ scene: props.scene ?? 'ball', profile: props.profile ?? 0, r: clampR(props.r ?? 0.3) });
   const [s, setS] = useState<State>(init);
   const [live, setLive] = useState('');
   const dragging = useRef(false);
@@ -90,11 +111,11 @@ export default function GaussRadial(props: GaussRadialProps) {
     () =>
       subscribeSteps(props.id, (st) => {
         setS((p) => {
-          const next: State = {
-            scene: st.scene === 'ball' || st.scene === 'cylinder' ? st.scene : p.scene,
+          const next: State = fit({
+            scene: isScene(st.scene) ? st.scene : p.scene,
             profile: isProfile(st.profile) ? st.profile : p.profile,
             r: typeof st.r === 'number' ? clampR(st.r) : p.r,
-          };
+          });
           stepStates.current.add(next);
           return next;
         });
@@ -103,7 +124,12 @@ export default function GaussRadial(props: GaussRadialProps) {
   );
 
   const E = fieldOf(s.scene, s.profile, s.r);
-  const qIn = s.scene === 'ball' ? powerBallEnclosed(Q_BALL, R, s.profile, s.r) : powerCylinderEnclosed(LAMBDA, R, s.profile, s.r) * L_GAUSS;
+  const qIn =
+    s.scene === 'ball'
+      ? powerBallEnclosed(Q_BALL, R, s.profile, s.r)
+      : s.scene === 'cylinder'
+        ? powerCylinderEnclosed(LAMBDA, R, s.profile, s.r) * L_GAUSS
+        : pillboxEnclosed(slabEnclosed(SIGMA, R, s.profile, s.r), A_BOX);
   const pieces = gaussCylinderPieces(LAMBDA, R, s.profile, s.r, L_GAUSS);
 
   useEffect(() => {
@@ -116,6 +142,7 @@ export default function GaussRadial(props: GaussRadialProps) {
     if (has('cyl-inside') && s.scene === 'cylinder' && s.r <= R - 0.03) done('cyl-inside');
     if (has('ball-peak') && s.scene === 'ball' && s.profile === 1 && Math.abs(s.r - R) <= 0.011) done('ball-peak');
     if (has('same-outside') && before && before.scene === s.scene && before.profile !== s.profile && s.r >= R + 0.03) done('same-outside');
+    if (has('slab-outside') && s.scene === 'slab' && s.r >= R + 0.15) done('slab-outside');
   }, [s, props.id, props.tasks]);
 
   const layout = (w: number, h: number) => {
@@ -220,18 +247,50 @@ export default function GaussRadial(props: GaussRadialProps) {
           ctx.fillText('+', x, cy + y);
         }
       }
-      // the coaxial Gaussian cylinder, seen from the side: a dashed rectangle
+      // the Gaussian surface seen from the side: a dashed rectangle. The cylinder and the slab look alike from the
+      // side (the field points away from the axis or from the mid-plane, up and down the panel), so a depth cue
+      // tells them apart: the round caps of the Gaussian cylinder at its ends, the square caps of the Gaussian box
+      // on top and bottom, drawn in perspective.
       const hx = (L_GAUSS / 2) * k;
       const hy = s.r * k;
       ctx.setLineDash([7, 6]);
       ctx.lineWidth = 2.6;
       ctx.strokeStyle = p.accent;
       ctx.strokeRect(cx - hx, cy - hy, 2 * hx, 2 * hy);
+      ctx.lineWidth = 1.4;
+      if (s.scene === 'cylinder') {
+        for (const sx of [-1, 1]) {
+          ctx.beginPath();
+          ctx.ellipse(cx + sx * hx, cy, Math.max(4, hy * 0.22), hy, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      } else {
+        const dx = hx * 0.35;
+        const dy = -Math.min(hx * 0.25, 18);
+        ctx.beginPath();
+        for (const sy of [-1, 1]) {
+          ctx.moveTo(cx - hx, cy + sy * hy);
+          ctx.lineTo(cx - hx + dx, cy + sy * hy + dy);
+          ctx.lineTo(cx + hx + dx, cy + sy * hy + dy);
+          ctx.lineTo(cx + hx, cy + sy * hy);
+        }
+        ctx.moveTo(cx + hx + dx, cy - hy + dy);
+        ctx.lineTo(cx + hx + dx, cy + hy + dy);
+        ctx.stroke();
+      }
       ctx.setLineDash([]);
+      ctx.save();
+      ctx.direction = 'rtl';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'top';
+      ctx.font = `600 12px ${p.fontUi}`;
+      ctx.fillStyle = p.ink2;
+      ctx.fillText(s.scene === 'cylinder' ? 'מבט מהצד: הציר אופקי' : 'מבט מהצד: הלוח נמשך גם לתוך הדף', w * 0.5 - 10, 6);
+      ctx.restore();
       const eRef = fieldOf(s.scene, 1, R);
       const lenOf = (e: number) => Math.max(7, Math.min(rmax * 0.3, (e / eRef) * rmax * 0.26));
       const la = 16;
-      // side: E and dA both point away from the axis
+      // cylinder side / box caps: E and dA both point away from the axis or the mid-plane
       for (const sx of [-0.6, 0, 0.6]) {
         for (const sy of [-1, 1]) {
           const bx = cx + sx * hx;
@@ -240,7 +299,7 @@ export default function GaussRadial(props: GaussRadialProps) {
           arrow(ctx, bx - 4, by, bx - 4, by + sy * lenOf(E), { color: p.efield, width: 2.2, head: 8 });
         }
       }
-      // caps: dA along the axis, E across it
+      // cylinder caps / box walls: dA along the axis, E across it
       const eHalf = fieldOf(s.scene, s.profile, s.r / 2);
       for (const sx of [-1, 1]) {
         const bx = cx + sx * hx;
@@ -262,8 +321,8 @@ export default function GaussRadial(props: GaussRadialProps) {
 
     // graph of E against r
     let emax = 0;
-    for (const n of PROFILES) for (let i = 1; i <= 100; i++) emax = Math.max(emax, fieldOf(s.scene, n, (R_MAX * i) / 100));
-    const plot = makePlot(graph, { min: 0, max: R_MAX, label: 'r (m)', ticks: [0, 0.1, 0.2, 0.3, 0.4, 0.5], format: (v) => String(v) }, { min: 0, max: emax * 1.12, label: 'E (N/C)' });
+    for (const n of profilesOf(s.scene)) for (let i = 1; i <= 100; i++) emax = Math.max(emax, fieldOf(s.scene, n, (R_MAX * i) / 100));
+    const plot = makePlot(graph, { min: 0, max: R_MAX, label: s.scene === 'slab' ? 'z (m)' : 'r (m)', ticks: [0, 0.1, 0.2, 0.3, 0.4, 0.5], format: (v) => String(v) }, { min: 0, max: emax * 1.12, label: 'E (N/C)' });
     drawAxes(ctx, plot, p);
     ctx.save();
     ctx.setLineDash([3, 4]);
@@ -274,7 +333,7 @@ export default function GaussRadial(props: GaussRadialProps) {
     ctx.lineTo(plot.px(R), plot.box.y + plot.box.h);
     ctx.stroke();
     ctx.restore();
-    for (const n of PROFILES) {
+    for (const n of profilesOf(s.scene)) {
       if (n === s.profile) continue;
       drawCurve(ctx, plot, (r) => fieldOf(s.scene, n, r), { color: p.ink3, width: 1.4, dash: [5, 4], samples: 120 });
     }
@@ -287,10 +346,11 @@ export default function GaussRadial(props: GaussRadialProps) {
 
   const describe = (st: State) => {
     const e = fieldOf(st.scene, st.profile, st.r);
-    return `${SCENE_LABEL[st.scene]}, צפיפות ${PROFILE_LABEL[String(st.profile)]}. משטח גאוס ברדיוס ${sci(st.r)} מטר, ${st.r < R ? 'בתוך הגוף' : 'מחוץ לגוף'}. השדה עליו ${sci(e)} ניוטון לקולון.`;
+    const where = st.scene === 'slab' ? `קופסת גאוס שמכסיה במרחק ${sci(st.r)} מטר ממישור האמצע` : `משטח גאוס ברדיוס ${sci(st.r)} מטר`;
+    return `${SCENE_LABEL[st.scene]}, צפיפות ${profileLabel(st.scene, st.profile)}. ${where}, ${st.r < R ? 'בתוך הגוף' : 'מחוץ לגוף'}. השדה עליו ${sci(e)} ניוטון לקולון.`;
   };
 
-  /** the pointer's distance from the centre (ball) or from the axis (cylinder), in metres */
+  /** the pointer's distance from the centre (ball), the axis (cylinder) or the mid-plane (slab), in metres */
   const rFromPointer = (e: PointerEvent) => {
     const v = viewRef.current;
     if (!v) return null;
@@ -329,6 +389,8 @@ export default function GaussRadial(props: GaussRadialProps) {
   };
 
   const fluxNow = s.scene === 'ball' ? E * 4 * Math.PI * s.r * s.r : pieces.side + 2 * pieces.caps;
+  const enclosedLabel =
+    s.scene === 'ball' ? 'מטען בתוך משטח גאוס' : s.scene === 'cylinder' ? `מטען בתוך גליל גאוס (באורך ${L_GAUSS * 100} ס״מ)` : `מטען בתוך קופסת גאוס (מכסים של ${sci(A_BOX)} m²)`;
 
   return (
     <SimShell
@@ -349,12 +411,16 @@ export default function GaussRadial(props: GaussRadialProps) {
       readout={
         <>
           <span>
-            {s.scene === 'ball' ? 'מטען בתוך משטח גאוס' : `מטען בתוך גליל גאוס (באורך ${L_GAUSS * 100} ס״מ)`}:{' '}
+            {enclosedLabel}:{' '}
             <b class="q">Q<sub>in</sub> = {sci(qIn)} C</b>
           </span>
           {s.scene === 'cylinder' ? (
             <span>
               שטף דרך הדופן: <b class="q">E·2πrL = {sci(pieces.side)}</b> · דרך הבסיסים: <b class="q">0</b> · <b class="q">Q<sub>in</sub>/ε₀ = {sci(qIn / EPS0)} N·m²/C</b>
+            </span>
+          ) : s.scene === 'slab' ? (
+            <span>
+              שטף דרך המכסים: <b class="q">2EA = {sci(2 * E * A_BOX)}</b> · דרך הדופן: <b class="q">0</b> · <b class="q">Q<sub>in</sub>/ε₀ = {sci(qIn / EPS0)} N·m²/C</b>
             </span>
           ) : (
             <span>
@@ -368,18 +434,18 @@ export default function GaussRadial(props: GaussRadialProps) {
       }
       controls={
         <>
-          <Slider label="רדיוס משטח גאוס, r" value={s.r} min={R_MIN} max={R_MAX} step={0.01} format={(v) => `${sci(v)} m`} onChange={(v) => setS({ ...s, r: clampR(v) })} />
+          <Slider label={s.scene === 'slab' ? 'המרחק של מכסי הקופסה ממישור האמצע, z' : 'רדיוס משטח גאוס, r'} value={s.r} min={R_MIN} max={R_MAX} step={0.01} format={(v) => `${sci(v)} m`} onChange={(v) => setS({ ...s, r: clampR(v) })} />
           <div class="group" role="group" aria-label="הגוף הטעון">
             {(Object.keys(SCENE_LABEL) as Scene[]).map((k) => (
-              <button type="button" key={k} class={`toggle ${s.scene === k ? 'on' : ''}`} aria-pressed={s.scene === k} onClick={() => setS({ ...s, scene: k })}>
+              <button type="button" key={k} class={`toggle ${s.scene === k ? 'on' : ''}`} aria-pressed={s.scene === k} onClick={() => setS(fit({ ...s, scene: k }))}>
                 {SCENE_LABEL[k]}
               </button>
             ))}
           </div>
           <div class="group" role="group" aria-label="פרופיל הצפיפות">
-            {PROFILES.map((n) => (
+            {profilesOf(s.scene).map((n) => (
               <button type="button" key={n} class={`toggle ${s.profile === n ? 'on' : ''}`} aria-pressed={s.profile === n} onClick={() => setS({ ...s, profile: n })}>
-                {n === 0 ? PROFILE_LABEL['0'] : <bdi dir="ltr">{PROFILE_LABEL[String(n)]}</bdi>}
+                {n === 0 ? profileLabel(s.scene, 0) : <bdi dir="ltr">{profileLabel(s.scene, n)}</bdi>}
               </button>
             ))}
           </div>

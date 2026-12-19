@@ -1,0 +1,32 @@
+# Videos of lesson 2.4 (a charged sheet and the jump of the field). Every id was checked on 2026-12-19 against YouTube
+# oEmbed (exists; title and channel exactly as returned) and its watch page was read for the player data (lengthSeconds,
+# playableInEmbed, captionTracks, shortDescription). `captions` lists only tracks the channel uploaded, not
+# auto-generated ones. `why` claims only what the title and the description support.
+#   GI0002z1gCQ: 796 s, embeddable; no captions; Hebrew. Description: a lesson for physics teachers (Schwartz/Reisman
+#     centre, series on electrostatics, video 68, taught by Eli Shalev) that computes the field of a conducting plate
+#     with a thickness, links the surface density on a conductor to the field at its surface, and asks why a 2D plate
+#     (no thickness) and a plate with a thickness, with the same charge density, give different fields.
+#   jSSbZeQ5N48: 355 s, embeddable; auto-generated English only (so captions: []). Description: "A curious thing happens
+#     to the electric field and the potential as you cross a surface charge." Part of a playlist numbered by section.
+
+- id: v-2-4-thick-plate
+  youtubeId: GI0002z1gCQ
+  title: 'שדה חשמלי של פלטה בעלת עובי'
+  channel: 'מרכז שוורץ/רייסמן הדרכות למורי פיזיקה'
+  lang: he
+  captions: []
+  start: 0
+  minutes: 13
+  why: 'לפי התיאור: חישוב השדה של לוח מוליך עם עובי, והשוואה ללוח דק בלי עובי עם אותה צפיפות מטען, ולשאלה למה השדות שונים. זה בדיוק ההבדל בין σ/(2ε₀) ל-σ/ε₀ שבשיעור: שימו לב באיזה צד של הלוח יש שדה בכל מקרה. (מוליכים יגיעו בפרק 5; כאן מספיק לדעת שבתוך מוליך אין שדה.)'
+  verified: '2026-12-19'
+
+- id: v-2-4-boundary
+  youtubeId: jSSbZeQ5N48
+  title: '2.3.5b Electrostatic Boundary Conditions'
+  channel: Real Physics
+  lang: en
+  captions: []
+  start: 0
+  minutes: 6
+  why: 'לפי התיאור: מה קורה לשדה החשמלי כשחוצים מטען משטחי. השוו לשני הנימוקים של השיעור: קופסת גאוס לרכיב הניצב, והלולאה הדקה, שתגיע בפרק 3, לרכיב המקביל. הסרטון מדבר גם על הפוטנציאל, שנלמד בפרק 3.'
+  verified: '2026-12-19'

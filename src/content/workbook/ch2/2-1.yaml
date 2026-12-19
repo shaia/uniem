@@ -1,0 +1,546 @@
+# Workbook, lesson 2.1 (electric flux). Format: CLAUDE.md, "The solution format".
+# Every number was recomputed by .scratch/ch2/2-1/lesson.ts against src/physics (K = 8.99e9, EPS0 = 1/(4πK)), with an
+# independent numerical integral where one exists:
+#   W02 r = 15 cm, E = 4.0e3 N/C, plane at 25° to E: A = 0.0707 m², EA sin25° = 119.5 (EA cos25° = 256, EA = 283);
+#   W03 box 0.10 × 0.20 × 0.30 m, E = (300, 400, 0) N/C: x faces ±18.0, y faces ±12.0, z faces 0; out 30, in 30, net 0;
+#   W04 E = E0(1 − s²/R²) ẑ, E0 = 5.0e3 N/C, R = 0.10 m: E0πR²/2 = 78.5 (ring sum 78.5; uniform E0πR² = 157);
+#   W05 cubeFaceFluxes, −1 nC at (0.30, 0.25, 0) m, cube 0.40 m centred at O: +x 11.7, −x −3.85, +y 4.60, −y −3.93,
+#       ±z −4.26 each; out 16.3, in 16.3, net 7e-15;
+#       limit: same charge at D = 100 m along its own direction (0.768, 0.640, 0), faces / (E a²) with E = k|q|/D²:
+#       +x 0.770, −x −0.767, +y 0.641, −y −0.640, ±z −0.002 (D = 10 m: 0.784, −0.753, 0.645, −0.635, −0.02);
+#   W06 E0 = 1.2e3 N/C, a = 0.30 m: E0a²/2 = 54.0 (E0/√3 × (√3/2)a² = 54.0; E0 × area = 93.5);
+#   W07 −1 nC at the centre of that cube: −113 net; E·n̂ at the middle of a face kq/(0.2 m)² = 225 N/C (its largest
+#       value on the face), below the 300 N/C uniform field added in the counterexample;
+#   W08 q = 4.0 nC, R = 0.05 m, L = 0.10 m: 4πkqL/√(R² + L²) = 404 (∫ over z: 404), 4πkq = 452, fraction 0.894;
+#       L = 0.5 cm: 45.0 vs E(R)·2πR·2L = 45.2;
+#   W09 b = 3.0e4 N/(C·m), R = 0.10 m, h = 0.15 m: base bhπR² = 141, side −2πbhR²/3 = −94.2 (ring integral: same),
+#       net 47.1 = bV, V = 1.57e-3 m³;
+#   W10 a = 0.10 m, b = 4.0e4 N/(C·m): b y x̂ faces ±20.0, net 0; b x x̂ net ba³ = 40.0; b(x x̂ + y ŷ) net 80.0;
+#   c1 E0 = 1.0e3 N/C, R = 0.05 m, h = 0.20 m: 2E0Rh = 20.0 (∫ over φ: 20.0);
+#   c2 Q = 1.0 nC, l = 0.20 m (the face of figure 2.1ב): Q/(6ε0) = 18.8 = kQ·rectSolidAngle (2D midpoint sum: 18.8);
+#      general (Q/(πε0)) arctan(L²/(l√(2L² + l²))): L = 100 l gives 0.4955 Q/ε0, L = 0.01 l gives E(l)(2L)².
+# In a >- block consecutive lines fold into one paragraph: every part (א, ב, …) starts after a blank line.
+
+lesson: '2.1'
+practice:
+  - id: W-2.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-2.1-1]
+    prompt: >-
+      דף נייר שטוח בשטח $A$ נמצא בשדה חשמלי אחיד $\vec E$ שפונה אופקית.
+
+      א. איך מחזיקים את הדף כדי שהשטף דרכו יהיה הגדול ביותר? כדי שיהיה אפס? ואיזה נורמל, ובאיזו זווית, נותן שטף
+      $(-EA/2)$?
+
+      ב. סטודנט טוען: השטף דרך הדף נקבע רק על ידי הדף והשדה, ולכן יש לו ערך אחד. קבעו ונמקו.
+    answer: >-
+      א. מרבי כשהדף ניצב לשדה והנורמל בכיוון השדה, $EA$; אפס כשהדף מקביל לשדה; $(-EA/2)$ כשהנורמל יוצר זווית
+      $120^\circ$ עם השדה. ב. רק הגודל: הסימן תלוי בנורמל שבוחרים.
+    solution:
+      - kind: law
+        text: >-
+          $\Phi = EA\cos\theta$, כאשר $\theta$ הזווית בין השדה לנורמל שבחרנו.
+      - kind: reasoning
+        text: >-
+          א: $\cos\theta$ מרבי, 1, ב־$\theta = 0$: הנורמל בכיוון השדה, כלומר הדף עצמו ניצב לשדה. השטף אפס כש־$\theta = 90^\circ$:
+          הנורמל ניצב לשדה, והדף מקביל לו, למשל שוכב אופקית. $\cos\theta = -\tfrac12$ ב־$\theta = 120^\circ$: הנורמל
+          פונה בערך נגד השדה, נטוי $60^\circ$ מהכיוון ההפוך לשדה.
+      - kind: reasoning
+        text: >-
+          ב: לדף יש שני נורמלים מנוגדים, ושניהם לגיטימיים. הפיכת הנורמל הופכת את $\cos\theta$, ולכן את סימן השטף.
+          הדף והשדה קובעים את $|\Phi|$; הסימן נקבע רק אחרי שאומרים איזה נורמל בחרנו.
+      - kind: limit
+        text: >-
+          בין שני המקרים הקיצוניים, $\theta = 0$ ו־$\theta = 90^\circ$, השטף יורד ברציפות מ־$EA$ לאפס, כמו שטח הצל של
+          הדף על מישור שניצב לשדה.
+      - kind: units
+        text: >-
+          $EA$: $\text{N/C}\cdot\text{m}^2 = \text{N}\cdot\text{m}^2/\text{C}$.
+      - kind: result
+        text: >-
+          מרבי, $EA$, כשהדף ניצב לשדה; אפס כשהוא מקביל לשדה; $(-EA/2)$ עם נורמל ב־$120^\circ$ מהשדה. הטענה נכונה רק
+          לגודל.
+
+  - id: W-2.1-02
+    level: basic
+    objectives: [OBJ-2.1-1]
+    prompt: >-
+      חישוק דק ברדיוס $15\,\text{cm}$ נמצא בשדה חשמלי אחיד $E = 4.0\cdot10^{3}\,\text{N/C}$. **המישור של החישוק** יוצר
+      זווית של $25^\circ$ עם כיוון השדה. בוחרים למשטח שהחישוק תוחם נורמל שיוצר זווית חדה עם השדה. מה השטף דרכו?
+    answer: >-
+      $\Phi = EA\sin25^\circ = 120\,\text{N}\cdot\text{m}^2/\text{C}$ (ליתר דיוק $119.5$).
+    solution:
+      - kind: given
+        text: >-
+          $E = 4.0\cdot10^{3}\,\text{N/C}$; $A = \pi\cdot0.15^2 = 7.07\cdot10^{-2}\,\text{m}^2$; הזווית בין **המישור** לשדה
+          $\alpha = 25^\circ$.
+      - kind: law
+        text: >-
+          $\Phi = EA\cos\theta$, עם $\theta$ הזווית בין השדה לנורמל.
+      - kind: manipulation
+        text: >-
+          הנורמל ניצב למישור, ולכן $\theta = 90^\circ - \alpha = 65^\circ$, ו־$\cos\theta = \sin\alpha$: $\Phi = EA\sin\alpha$.
+      - kind: limit
+        text: >-
+          חישוק שמישורו מקביל לשדה, $\alpha = 0$: $\sin0 = 0$, ואף קו לא עובר, כמו שצריך. חישוק שניצב לשדה, $\alpha = 90^\circ$:
+          $EA$, המרבי. הנוסחה $EA\cos\alpha$ הייתה נותנת את ההפך בשני המקרים.
+      - kind: units
+        text: >-
+          $\text{N/C}\cdot\text{m}^2 = \text{N}\cdot\text{m}^2/\text{C}$.
+      - kind: substitution
+        text: >-
+          $\Phi = 4.0\cdot10^{3}\cdot7.07\cdot10^{-2}\cdot\sin25^\circ = 4.0\cdot10^{3}\cdot7.07\cdot10^{-2}\cdot0.423 = 119.5\,\text{N}\cdot\text{m}^2/\text{C}$.
+      - kind: result
+        text: >-
+          $\Phi = 120\,\text{N}\cdot\text{m}^2/\text{C}$. ($256$ הוא התוצאה עם $\cos25^\circ$, מהזווית למישור.)
+
+  - id: W-2.1-03
+    level: basic
+    objectives: [OBJ-2.1-2]
+    prompt: >-
+      תיבה סגורה שצלעותיה $a = 10\,\text{cm}$ לאורך ציר $x$, $b = 20\,\text{cm}$ לאורך $y$ ו־$c = 30\,\text{cm}$ לאורך $z$
+      נמצאת בשדה אחיד $\vec E = \left(300\,\hat x + 400\,\hat y\right)\,\text{N/C}$. מצאו את השטף דרך כל אחת משש הפאות,
+      עם נורמל חיצוני, את היוצא, את הנכנס ואת השטף הכולל.
+    answer: >-
+      הפאות שניצבות ל־$x$: $\pm18.0$; הפאות שניצבות ל־$y$: $\pm12.0$; הפאות שניצבות ל־$z$: אפס (ב־$\text{N}\cdot\text{m}^2/\text{C}$).
+      יוצא $30$, נכנס $30$, הכולל $0$.
+    solution:
+      - kind: given
+        text: >-
+          $E_x = 300\,\text{N/C}$, $E_y = 400\,\text{N/C}$, $E_z = 0$. הפאות שניצבות ל־$x$ הן $b\times c = 0.060\,\text{m}^2$,
+          לנורמל $\pm\hat x$; שניצבות ל־$y$, $a\times c = 0.030\,\text{m}^2$, לנורמל $\pm\hat y$; שניצבות ל־$z$, $a\times b$, לנורמל $\pm\hat z$.
+      - kind: law
+        text: >-
+          לכל פאה $\Phi = \vec E\cdot\hat n\,A$, ולמשטח סגור $\Phi = \oint\vec E\cdot d\vec A$ עם נורמל חיצוני.
+      - kind: manipulation
+        text: >-
+          פאה עם נורמל $+\hat x$: $+E_xbc$; עם $\hat n = -\hat x$: $(-E_xbc)$. כך גם ב־$y$: $\pm E_yac$. בפאות של $z$,
+          $\vec E\cdot\hat z = 0$. כל פאה עם $+$ מתבטלת עם הפאה שמולה.
+      - kind: limit
+        text: >-
+          אם $E_y \to 0$ נשאר שדה לאורך $x$ בלבד, ורק שתי פאות תורמות, כמו קובייה בשדה שניצב לשתיים מהפאות שלה. בכל
+          כיוון של השדה הכולל אפס.
+      - kind: units
+        text: >-
+          $\text{N/C}\cdot\text{m}^2$.
+      - kind: substitution
+        text: >-
+          $E_xbc = 300\cdot0.060 = 18.0$; $E_yac = 400\cdot0.030 = 12.0$. יוצא $18.0 + 12.0 = 30.0$ דרך הפאות עם הנורמלים
+          $+\hat x$ ו־$+\hat y$, ונכנס $30.0$ דרך שתי הפאות שמולן.
+      - kind: result
+        text: >-
+          $\pm18.0$, $\pm12.0$ ו־$0$ (ב־$\text{N}\cdot\text{m}^2/\text{C}$); יוצא $30$, נכנס $30$, והשטף הכולל אפס, כמו בכל
+          משטח סגור בשדה אחיד.
+
+  - id: W-2.1-04
+    level: mid
+    objectives: [OBJ-2.1-1]
+    prompt: >-
+      דסקה ברדיוס $R = 10\,\text{cm}$ מונחת במישור $z = 0$, ומרכזה בראשית. השדה החשמלי על הדסקה הוא
+      $\vec E = E_0\left(1 - s^2/R^2\right)\hat z$, כאשר $s$ המרחק ממרכז הדסקה ו־$E_0 = 5.0\cdot10^{3}\,\text{N/C}$: הוא
+      חזק במרכז ונעלם בשפה. הנורמל של הדסקה $+\hat z$. מה השטף דרכה? השוו לשדה אחיד $E_0$ על כל הדסקה.
+    answer: >-
+      $\Phi = E_0\pi R^2/2 = 78.5\,\text{N}\cdot\text{m}^2/\text{C}$, חצי מהשטף של שדה אחיד $E_0$ ($157$).
+    solution:
+      - kind: given
+        text: >-
+          $E_0 = 5.0\cdot10^{3}\,\text{N/C}$, $R = 0.10\,\text{m}$; $\hat n = +\hat z$, ו־$\vec E\cdot\hat n = E_0(1 - s^2/R^2)$.
+      - kind: law
+        text: >-
+          $\Phi = \int\vec E\cdot\hat n\,dA$.
+      - kind: manipulation
+        text: >-
+          הרכיב הניצב תלוי רק ב־$s$, ולכן מחלקים לטבעות ברדיוס $s$ וברוחב $ds$, ששטחן $2\pi s\,ds$:
+          $$\Phi = \int_0^R E_0\left(1 - \frac{s^2}{R^2}\right)2\pi s\,ds = 2\pi E_0\left[\frac{s^2}{2} - \frac{s^4}{4R^2}\right]_0^R = \frac{\pi E_0R^2}{2}$$
+      - kind: limit
+        text: >-
+          אותו חישוב עם $\vec E = E_0(1 - s^2/L^2)\hat z$, כשהשדה מתאפס במרחק $L \ge R$, נותן $\pi E_0R^2\left(1 - R^2/(2L^2)\right)$.
+          כש־$L \to \infty$ השדה אחיד, והשטף $\pi E_0R^2$; כש־$L = R$ חוזרים לחצי.
+      - kind: units
+        text: >-
+          $E_0R^2$: $\text{N/C}\cdot\text{m}^2$.
+      - kind: substitution
+        text: >-
+          $\Phi = \pi\cdot5.0\cdot10^{3}\cdot0.010/2 = 78.5\,\text{N}\cdot\text{m}^2/\text{C}$, ובשדה אחיד $157$.
+      - kind: result
+        text: >-
+          $78.5\,\text{N}\cdot\text{m}^2/\text{C}$: הממוצע של השדה על הדסקה הוא $E_0/2$, כי לטבעות החיצוניות, שבהן השדה
+          חלש, יש את רוב השטח.
+
+  - id: W-2.1-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.1-2]
+    prompt: >-
+      מטען $(-1\,\text{nC})$ נמצא מחוץ לקובייה שצלעה $40\,\text{cm}$ ומרכזה בראשית, בנקודה $(30, 25, 0)\,\text{cm}$: מעבר
+      לפאה $x = +20\,\text{cm}$ וגם מעבר לפאה $y = +20\,\text{cm}$.
+
+      א. בלי לחשב: מה הסימן של השטף דרך כל אחת משש הפאות, עם נורמל חיצוני?
+
+      ב. הציבו את המטען באיור 2.1ב באותה נקודה (גררו אותו, וכוונו בחיצים), והפכו את סימנו. אילו מספרים מופיעים, ומה
+      השטף הכולל?
+    answer: >-
+      א. חיובי דרך הפאות $x = +20$ ו־$y = +20$; שלילי דרך ארבע האחרות. ב. $+11.7$, $(-3.85)$, $+4.60$, $(-3.93)$,
+      $(-4.26)$, $(-4.26)$; יוצא $16.3$, נכנס $16.3$, והכולל אפס.
+    solution:
+      - kind: given
+        text: >-
+          מרכז הקובייה בראשית, הפאות במישורים $\pm20\,\text{cm}$ לאורך כל ציר, נורמלים חיצוניים. המטען שלילי, ולכן השדה
+          שלו פונה **אליו**.
+      - kind: law
+        text: >-
+          על פאה שטוחה, $\vec E\cdot\hat n = kq\,(\vec r - \vec r_q)\cdot\hat n/|\vec r - \vec r_q|^3$, ו־$(\vec r - \vec r_q)\cdot\hat n$
+          קבוע על הפאה: הסימן נקבע על ידי הצד של מישור הפאה שבו נמצא המטען, וסימן המטען.
+      - kind: reasoning
+        text: >-
+          פאה שהמטען מעבר למישור שלה, בצד החיצוני: $x = +20$ ו־$y = +20$. השדה פונה אל המטען, כלומר החוצה דרך הפאות האלה:
+          שטף חיובי. בשאר הפאות, $x = -20$, $y = -20$ ו־$z = \pm20$, המטען בצד הפנימי, והשדה, שפונה אליו, נכנס: שטף
+          שלילי.
+      - kind: limit
+        text: >-
+          מרחיקים את המטען מאוד מהמרכז, לאורך הכיוון שלו עצמו, הכיוון של $(30, 25, 0)$, שהוא
+          $\hat u = (0.768, 0.640, 0)$. השדה על הקובייה נעשה כמעט אחיד, בגודל $E \approx k|q|/D^2$ כאשר $D$ המרחק מהמרכז,
+          ופונה אל המטען, בכיוון $\hat u$. אז הפאה $x = +20$ נותנת כמעט $+0.768\,Ea^2$, הפאה $y = +20$ כמעט
+          $+0.640\,Ea^2$, שתי הפאות שמולן אותם מספרים בסימן שלילי, והפאות של $z$ כמעט אפס. החישוב המדויק, ב־$D = 100\,\text{m}$:
+          $0.770$, $0.641$, $(-0.767)$, $(-0.640)$ ו־$(-0.002)$, ביחידות של $Ea^2$. הסימנים של סעיף א נשמרים כל הדרך.
+      - kind: units
+        text: >-
+          $\text{N}\cdot\text{m}^2/\text{C}$ לכל פאה.
+      - kind: substitution
+        text: >-
+          מהאיור: $x = +20$: $11.7$; $x = -20$: $(-3.85)$; $y = +20$: $4.60$; $y = -20$: $(-3.93)$; $z = \pm20$: $(-4.26)$ כל
+          אחת. יוצא $11.7 + 4.60 = 16.3$; נכנס $3.85 + 3.93 + 2\cdot4.26 = 16.3$.
+      - kind: result
+        text: >-
+          שתי פאות חיוביות וארבע שליליות; השטף הכולל אפס. ארבע פאות "מכניסות" ושתיים "מוציאות", ובכל זאת היוצא והנכנס
+          שווים.
+
+  - id: W-2.1-06
+    level: mid
+    objectives: [OBJ-2.1-1]
+    prompt: >-
+      משולש שקודקודיו $(a, 0, 0)$, $(0, a, 0)$ ו־$(0, 0, a)$, עם $a = 30\,\text{cm}$, נמצא בשדה אחיד
+      $\vec E = E_0\,\hat z$, $E_0 = 1.2\cdot10^{3}\,\text{N/C}$. הנורמל שלו פונה הרחק מהראשית. חשבו את השטף בשתי דרכים:
+      מהנורמל ומהשטח, ומהצל של המשולש על מישור $xy$.
+    answer: >-
+      $\Phi = E_0a^2/2 = 54.0\,\text{N}\cdot\text{m}^2/\text{C}$.
+    solution:
+      - kind: given
+        text: >-
+          המשולש במישור $x + y + z = a$. הנורמל למישור הזה, הרחק מהראשית: $\hat n = \left(\hat x + \hat y + \hat z\right)/\sqrt3$.
+      - kind: law
+        text: >-
+          $\Phi = \vec E\cdot\hat n\,A$; ובשדה אחיד, השטף הוא $E$ כפול שטח הצל על מישור שניצב לשדה.
+      - kind: manipulation
+        text: >-
+          דרך ראשונה: צלעות המשולש הן כולן $a\sqrt2$, והוא שווה צלעות, ששטחו $\tfrac{\sqrt3}{4}\left(a\sqrt2\right)^2 = \tfrac{\sqrt3}{2}a^2$.
+          $\vec E\cdot\hat n = E_0/\sqrt3$, ולכן $\Phi = \tfrac{E_0}{\sqrt3}\cdot\tfrac{\sqrt3}{2}a^2 = E_0a^2/2$. דרך שנייה: השדה לאורך
+          $z$, והמישור שניצב לו הוא $xy$. הצל של המשולש שם הוא המשולש $(0,0)$, $(a,0)$, $(0,a)$, ששטחו $a^2/2$, וכל קו
+          שעובר דרכו עובר דרך המשולש, בכיוון הנורמל.
+      - kind: limit
+        text: >-
+          אם השדה היה בכיוון הנורמל, $E_0\hat n$, השטף היה מרבי, $E_0\cdot\tfrac{\sqrt3}{2}a^2$; כאן הוא קטן פי $\sqrt3$.
+          וכש־$a \to 0$ השטף מתאפס כמו $a^2$.
+      - kind: units
+        text: >-
+          $E_0a^2$: $\text{N/C}\cdot\text{m}^2$.
+      - kind: substitution
+        text: >-
+          $\Phi = 1.2\cdot10^{3}\cdot0.30^2/2 = 54.0\,\text{N}\cdot\text{m}^2/\text{C}$. (השדה כפול השטח, בלי הזווית, היה נותן $93.5$.)
+      - kind: result
+        text: >-
+          $54.0\,\text{N}\cdot\text{m}^2/\text{C}$ בשתי הדרכים.
+
+  - id: W-2.1-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.1-2]
+    prompt: >-
+      לכל טענה על משטח סגור, עם נורמל חיצוני, קבעו אם היא נכונה תמיד, ונמקו. בטענה שגויה תנו דוגמה נגדית.
+
+      א. אם השדה אפס בכל נקודה על המשטח, השטף דרכו אפס.
+
+      ב. אם השטף דרך המשטח אפס, השדה אפס בכל נקודה עליו.
+
+      ג. אם השטף חיובי, יש לפחות נקודה אחת על המשטח שבה השדה יוצא.
+
+      ד. משטח סגור בשדה אחיד נותן שטף אפס, בכל צורה שהיא.
+
+      ה. אם השטף שלילי, השדה פונה פנימה בכל נקודה על המשטח.
+    answer: >-
+      נכונות: א, ג, ד. שגויות: ב (מטען מחוץ לקובייה, איור 2.1ב) ו־ה (סכום שלילי יכול לכלול חלקים שהשדה יוצא דרכם).
+    solution:
+      - kind: law
+        text: >-
+          $\Phi = \oint\vec E\cdot\hat n\,dA$: סכום של תרומות, יוצא חיובי ונכנס שלילי.
+      - kind: reasoning
+        text: >-
+          א: כל איבר באינטגרל אפס, ולכן גם הסכום. ג: אם בכל נקודה $\vec E\cdot\hat n \le 0$, הסכום לא יכול להיות חיובי. ד:
+          כל קו שנכנס יוצא, והחלק שהשדה נכנס דרכו והחלק שהוא יוצא דרכו מטילים אותו צל.
+      - kind: reasoning
+        text: >-
+          ב: באיור 2.1ב, עם המטען מחוץ לקובייה, השדה חזק על כל הפאות, נכנס דרך אחת ויוצא דרך חמש, והסכום אפס. ה: קחו
+          את המטען של $(-1\,\text{nC})$ במרכז הקובייה של האיור, שנותן $(-113)$, והוסיפו לו שדה אחיד של $300\,\text{N/C}$
+          בכיוון $+\hat x$. השטף הוא אינטגרל, ולכן השטף של סכום שדות הוא סכום השטפים: השדה האחיד מוסיף אפס, והכולל נשאר
+          $(-113)$. אבל על הפאה הימנית הרכיב הניצב של השדה של המטען הוא לכל היותר $225\,\text{N/C}$ (במרכז הפאה), פנימה, והשדה האחיד
+          מוסיף $300$ החוצה: על כל הפאה הזו השדה יוצא.
+      - kind: limit
+        text: >-
+          הדוגמה הנגדית של ה, כשהשדה האחיד $E_u$ שואף לאפס: חוזרים למטען לבדו, השדה נכנס דרך כל נקודה, והשטף $(-113)$,
+          כמו באיור. השטף לא תלוי ב־$E_u$ בכלל; מה שתלוי בו הוא רק הכיוון בכל נקודה. ברגע ש־$E_u$ עובר את
+          $225\,\text{N/C}$, הפאה הימנית כולה מוציאה, והשטף עדיין $(-113)$.
+      - kind: result
+        text: >-
+          א, ג, ד נכונות; ב ו־ה שגויות, כי הסימן של סכום לא קובע את הסימן של כל מחובר.
+
+  - id: W-2.1-08
+    level: bagrut
+    objectives: [OBJ-2.1-1]
+    prompt: >-
+      מטען נקודתי $q = 4.0\,\text{nC}$ נמצא על הציר של צינור דק ופתוח, רק הדופן בלי מכסים, ברדיוס $R = 5.0\,\text{cm}$
+      ובאורך $2L = 20\,\text{cm}$, באמצע אורכו. הנורמל של הדופן פונה הרחק מהציר.
+
+      א. חשבו את השטף דרך הדופן. רמז: $\displaystyle\int\frac{dz}{\left(z^2 + R^2\right)^{3/2}} = \frac{z}{R^2\sqrt{z^2 + R^2}}$.
+
+      ב. השוו לשטף דרך כדור סביב המטען, $4\pi kq$, ובדקו את התשובה בגבול של צינור ארוך מאוד ובגבול של צינור קצר מאוד.
+    answer: >-
+      א. $\Phi = \dfrac{4\pi kqL}{\sqrt{R^2 + L^2}} = 404\,\text{N}\cdot\text{m}^2/\text{C}$. ב. $0.894$ מ־$4\pi kq = 452$.
+    solution:
+      - kind: given
+        text: >-
+          הראשית במטען, ציר $z$ לאורך הצינור, מ־$z = -L$ עד $L$. $q = 4.0\cdot10^{-9}\,\text{C}$, $R = 0.050\,\text{m}$,
+          $L = 0.10\,\text{m}$. הנורמל $\hat s$, רדיאלי מהציר.
+      - kind: law
+        text: >-
+          $\Phi = \int\vec E\cdot\hat s\,dA$, עם $\vec E = kq\,\vec r/r^3$.
+      - kind: manipulation
+        text: >-
+          בנקודה $(R, \varphi, z)$ על הדופן, $\vec r = R\,\hat s + z\,\hat z$, ולכן $\vec E\cdot\hat s = kqR/(R^2 + z^2)^{3/2}$,
+          שתלוי רק ב־$z$. מחלקים לטבעות ברוחב $dz$, ששטחן $2\pi R\,dz$:
+          $$\Phi = 2\pi kqR^2\int_{-L}^{L}\frac{dz}{\left(z^2 + R^2\right)^{3/2}} = \frac{4\pi kq\,L}{\sqrt{R^2 + L^2}}$$
+      - kind: limit
+        text: >-
+          צינור ארוך, $L \gg R$: $L/\sqrt{R^2 + L^2} \to 1$, והשטף $4\pi kq$, כמו כדור שלם: כמעט כל הקווים יוצאים דרך
+          הדופן, וכמעט אף קו לא בורח דרך הפתחים. צינור קצר, $L \ll R$: $\Phi \approx 4\pi kqL/R = (kq/R^2)\cdot2\pi R\cdot2L$, השדה
+          ב־$z = 0$ כפול שטח הרצועה. עם $L = 0.5\,\text{cm}$: $45.0$ מול $45.2$.
+      - kind: units
+        text: >-
+          $kq$: $\text{N}\cdot\text{m}^2/\text{C}$, ו־$L/\sqrt{R^2 + L^2}$ חסר ממדים.
+      - kind: substitution
+        text: >-
+          $4\pi kq = 4\pi\cdot8.99\cdot10^{9}\cdot4.0\cdot10^{-9} = 452$; $L/\sqrt{R^2 + L^2} = 0.10/\sqrt{0.0125} = 0.894$;
+          $\Phi = 452\cdot0.894 = 404\,\text{N}\cdot\text{m}^2/\text{C}$.
+      - kind: result
+        text: >-
+          $404\,\text{N}\cdot\text{m}^2/\text{C}$, $89\%$ מהשטף דרך כדור סביב המטען; השאר יוצא דרך שני הפתחים.
+
+  - id: W-2.1-09
+    level: bagrut
+    objectives: [OBJ-2.1-2]
+    prompt: >-
+      חרוט סגור, דופן ובסיס, עומד על קודקודו בראשית; הציר שלו לאורך $+z$, הגובה $h = 15\,\text{cm}$, והבסיס הוא דסקה
+      ברדיוס $R = 10\,\text{cm}$ במישור $z = h$. השדה באזור $\vec E = bz\,\hat z$, עם $b = 3.0\cdot10^{4}\,\text{N/(C}\cdot\text{m)}$.
+
+      א. מה השטף דרך הבסיס, עם נורמל חיצוני?
+
+      ב. מה השטף דרך הדופן, עם נורמל חיצוני? רמז: $\hat z\cdot\hat n\,dA$ על הדופן הוא, עד סימן, השטח של הצל של החתיכה
+      על מישור $xy$ (ראו בהסבר "שדה בכיוון קבוע שגודלו משתנה"). הצל של הדופן כולה הוא דסקה ברדיוס $R$; חלקו אותו
+      לטבעות ברדיוס $s$, והשתמשו בכך שהנקודה של הדופן שמעל הטבעת $s$ נמצאת בגובה $z = hs/R$.
+
+      ג. מה השטף הכולל? השוו לנפח החרוט, $\pi R^2h/3$.
+    answer: >-
+      א. $b\pi R^2h = 141$. ב. $(-\tfrac23 b\pi R^2h) = -94.2$. ג. $\tfrac13 b\pi R^2h = bV = 47.1\,\text{N}\cdot\text{m}^2/\text{C}$.
+    solution:
+      - kind: given
+        text: >-
+          $b = 3.0\cdot10^{4}\,\text{N/(C}\cdot\text{m)}$, $R = 0.10\,\text{m}$, $h = 0.15\,\text{m}$. נורמל הבסיס $+\hat z$.
+          הנורמל החיצוני של הדופן פונה החוצה ולמטה, ולכן $\hat z\cdot\hat n < 0$ בכל הדופן.
+      - kind: law
+        text: >-
+          $\Phi = \oint\vec E\cdot\hat n\,dA$, כסכום על הבסיס ועל הדופן.
+      - kind: manipulation
+        text: >-
+          א: על הבסיס $z = h$, ו־$\vec E\cdot\hat z = bh$ קבוע: $bh\cdot\pi R^2$. ב: על הדופן $\vec E\cdot\hat n\,dA = bz\,(\hat z\cdot\hat n\,dA)$,
+          ו־$\hat z\cdot\hat n\,dA$ הוא מינוס השטח של הצל של החתיכה על מישור $xy$. הצל של הדופן כולה הוא הדסקה $s \le R$,
+          ונקודה בדופן מעל הטבעת $s$ נמצאת בגובה $z = hs/R$. בטבעות ששטחן $2\pi s\,ds$:
+          $$\Phi_{\text{side}} = -\int_0^R b\,\frac{hs}{R}\,2\pi s\,ds = -\frac{2}{3}\,\pi bhR^2$$
+      - kind: limit
+        text: >-
+          כש־$h \to 0$ החרוט שטוח, שני השטפים מתאפסים, וגם הכולל. ובשדה אחיד, $E_0\hat z$ במקום $bz\hat z$, אותו חשבון נותן
+          $+E_0\pi R^2$ לבסיס ו־$(-E_0\pi R^2)$ לדופן, כלומר אפס, כמו בכל משטח סגור בשדה אחיד.
+      - kind: units
+        text: >-
+          $bhR^2$: $\text{N/(C}\cdot\text{m)}\cdot\text{m}^3 = \text{N}\cdot\text{m}^2/\text{C}$.
+      - kind: substitution
+        text: >-
+          $b\pi R^2h = 3.0\cdot10^{4}\cdot\pi\cdot0.010\cdot0.15 = 141$; הדופן $(-94.2)$; הכולל $47.1$. הנפח
+          $V = \pi\cdot0.010\cdot0.15/3 = 1.57\cdot10^{-3}\,\text{m}^3$, ו־$bV = 47.1$.
+      - kind: result
+        text: >-
+          $141$ דרך הבסיס, $(-94.2)$ דרך הדופן, ו־$47.1\,\text{N}\cdot\text{m}^2/\text{C}$ בסך הכול: $b$ כפול הנפח.
+
+  - id: W-2.1-10
+    level: bagrut
+    objectives: [OBJ-2.1-2]
+    prompt: >-
+      קובייה סגורה תופסת את התחום $0 \le x, y, z \le a$, עם $a = 10\,\text{cm}$. לכל אחד משלושת השדות הבאים, עם
+      $b = 4.0\cdot10^{4}\,\text{N/(C}\cdot\text{m)}$, מצאו את השטף דרך כל פאה, עם נורמל חיצוני, ואת השטף הכולל.
+
+      א. $\vec E = by\,\hat x$.
+
+      ב. $\vec E = bx\,\hat x$.
+
+      ג. $\vec E = b\left(x\,\hat x + y\,\hat y\right)$.
+
+      ד. בשלושתם השדה לא אחיד. מה מבדיל את השדה של א, שנותן שטף כולל אפס, מהשדות של ב ו־ג?
+    answer: >-
+      א. $\pm ba^3/2 = \pm20.0$ דרך שתי הפאות שניצבות ל־$x$; הכולל אפס. ב. $ba^3 = 40.0$ דרך הפאה $x = a$ בלבד. ג. $40.0$ דרך
+      $x = a$ ו־$40.0$ דרך $y = a$; הכולל $80.0\,\text{N}\cdot\text{m}^2/\text{C}$. ד. ב־א הרכיב $E_x$ לא משתנה לאורך $x$.
+    solution:
+      - kind: given
+        text: >-
+          $a = 0.10\,\text{m}$, $b = 4.0\cdot10^{4}\,\text{N/(C}\cdot\text{m)}$. נורמלים חיצוניים: $+\hat x$ ב־$x = a$, $(-\hat x)$
+          ב־$x = 0$, וכך לשאר הצירים.
+      - kind: law
+        text: >-
+          $\Phi = \oint\vec E\cdot\hat n\,dA$; שדה שמקביל לפאה לא תורם דרכה.
+      - kind: manipulation
+        text: >-
+          א: לשדה רק רכיב $x$, ולכן רק הפאות $x = 0$ ו־$x = a$ תורמות. בשתיהן $E_x = by$ תלוי ב־$y$: ברצועות $a\,dy$,
+          $\int_0^a by\,a\,dy = ba^3/2$. ב־$x = a$ הנורמל $+\hat x$, ובפאה $x = 0$ הוא $\hat n = -\hat x$: התרומות $+ba^3/2$ ו־$(-ba^3/2)$.
+          ב: ב־$x = a$, $E_x = ba$ קבוע: $ba\cdot a^2$; ב־$x = 0$ השדה אפס. ג: אותו דבר לאורך $x$ ולאורך $y$.
+      - kind: reasoning
+        text: >-
+          ד: השטף דרך הפאה שהשדה יוצא בה מתבטל עם הפאה שהוא נכנס בה רק אם הרכיב הניצב זהה בשתיהן. ב־א $E_x$ משתנה **לרוחב**
+          הפאות, אבל זהה בנקודות שמול זו בזו ב־$x = 0$ וב־$x = a$. ב־ב ו־ג הרכיב גדל **לאורך** הכיוון שלו, ובצד היציאה יוצא
+          יותר ממה שנכנס בצד הכניסה. בשיעור 2.5 נקרא לגודל הזה דיברגנץ.
+      - kind: limit
+        text: >-
+          כש־$a \to 0$ השטפים הכוללים ב־ב וב־ג מתאפסים כמו $a^3$, הנפח של הקובייה: $b$ ו־$2b$ לכל מטר מעוקב. ב־א כל אחת
+          משתי הפאות נושאת $ba^3/2$, שקטן גם הוא כמו $a^3$, אבל הן מבטלות זו את זו בכל גודל של הקובייה.
+      - kind: units
+        text: >-
+          $ba^3$: $\text{N/(C}\cdot\text{m)}\cdot\text{m}^3 = \text{N}\cdot\text{m}^2/\text{C}$.
+      - kind: substitution
+        text: >-
+          $ba^3 = 4.0\cdot10^{4}\cdot10^{-3} = 40.0$, ו־$ba^3/2 = 20.0$.
+      - kind: result
+        text: >-
+          א. $\pm20.0$, הכולל $0$; ב. $40.0$; ג. $80.0\,\text{N}\cdot\text{m}^2/\text{C}$. שטף כולל שונה מאפס דורש רכיב שמשתנה
+          לאורך הכיוון שלו.
+
+challenge:
+  - id: W-2.1-c1
+    stars: 1
+    objectives: [OBJ-2.1-1, OBJ-2.1-2]
+    prompt: >-
+      לגליל ברדיוס $R$ ובגובה $h$ ציר לאורך $z$. שדה חשמלי אחיד $\vec E = E_0\,\hat y$ עובר דרכו.
+
+      א. חשבו את השטף דרך החצי של דופן הגליל שבו $y > 0$, עם נורמל שפונה החוצה מהגליל. רמז: כתבו את הנקודה על הדופן
+      בעזרת הזווית $\varphi$ מציר $x$ לכיוון ציר $y$, ומצאו את $dA$ ואת $\hat n$ בעזרתה.
+
+      ב. מה השטף דרך החצי השני של הדופן, ודרך שני המכסים? מה השטף דרך הגליל הסגור כולו?
+
+      ג. הראו שהתשובה של א היא $E_0$ כפול שטח הצל של חצי הדופן על מישור שניצב לשדה, וחשבו אותה עבור
+      $E_0 = 1.0\cdot10^{3}\,\text{N/C}$, $R = 5.0\,\text{cm}$ ו־$h = 20\,\text{cm}$.
+    answer: >-
+      א. $2E_0Rh$. ב. $(-2E_0Rh)$ ואפס; הכולל אפס. ג. הצל מלבן $2R\times h$; $20.0\,\text{N}\cdot\text{m}^2/\text{C}$.
+    solution:
+      - kind: given
+        text: >-
+          נקודה על הדופן: $(R\cos\varphi, R\sin\varphi, z)$, עם $0 \le z \le h$. החצי $y > 0$ הוא $0 < \varphi < \pi$. הנורמל
+          החיצוני $\hat n = \cos\varphi\,\hat x + \sin\varphi\,\hat y$, ואלמנט השטח $dA = R\,d\varphi\,dz$.
+      - kind: law
+        text: >-
+          $\Phi = \int\vec E\cdot\hat n\,dA$.
+      - kind: manipulation
+        text: >-
+          $\vec E\cdot\hat n = E_0\sin\varphi$. לכן
+          $$\Phi_{y>0} = \int_0^h\!\!\int_0^{\pi}E_0\sin\varphi\,R\,d\varphi\,dz = E_0Rh\Big[-\cos\varphi\Big]_0^{\pi} = 2E_0Rh$$
+          בחצי השני, $\pi < \varphi < 2\pi$, $\sin\varphi < 0$, ואותו אינטגרל נותן $(-2E_0Rh)$: השדה נכנס שם. על המכסים
+          הנורמל $\pm\hat z$, ניצב לשדה, והשטף אפס.
+      - kind: reasoning
+        text: >-
+          ג: המישור שניצב לשדה הוא $xz$. הצל של חצי הדופן שם הוא המלבן $|x| \le R$, $0 \le z \le h$, ששטחו $2Rh$. כל
+          קו שדה שעובר דרכו חוצה את חצי הדופן פעם אחת, בכיוון הנורמל.
+      - kind: limit
+        text: >-
+          אם השדה מסתובב לכיוון $\hat x$, $\vec E\cdot\hat n = E_0\cos\varphi$, והשטף דרך החצי $y > 0$ מתאפס: חצי ממנו השדה
+          נכנס וחצי יוצא. וכש־$R \to 0$ הגליל נעשה קו, והשטף מתאפס.
+      - kind: units
+        text: >-
+          $E_0Rh$: $\text{N/C}\cdot\text{m}^2$.
+      - kind: substitution
+        text: >-
+          $2E_0Rh = 2\cdot1.0\cdot10^{3}\cdot0.050\cdot0.20 = 20.0\,\text{N}\cdot\text{m}^2/\text{C}$.
+      - kind: result
+        text: >-
+          $\Phi_{y>0} = 2E_0Rh = 20.0\,\text{N}\cdot\text{m}^2/\text{C}$, $\Phi_{y<0} = -2E_0Rh$, אפס דרך המכסים, ואפס דרך הגליל
+          הסגור.
+    source:
+      name: MIT OpenCourseWare, 8.02T Electricity and Magnetism (Spring 2005), Problem Solving 1
+      year: 2005
+      problem: 'Problem 4(b) (flux of a uniform field through half of a cylinder)'
+      url: https://ocw.mit.edu/courses/8-02t-electricity-and-magnetism-spring-2005/277e0b811f7c2d874a4218e4cc5fbf19_solving01.pdf
+      verified: '2026-12-19'
+      adapted: true
+
+  - id: W-2.1-c2
+    stars: 2
+    objectives: [OBJ-2.1-1]
+    prompt: >-
+      מטען נקודתי $Q$ נמצא במרחק $l$ מעל מרכזו של ריבוע שצלעו $2l$, על הניצב לריבוע.
+
+      א. כתבו את השטף של $Q$ דרך הריבוע, עם נורמל שפונה הרחק מהמטען, כאינטגרל כפול על $x$ ועל $z$, קואורדינטות במישור
+      הריבוע שמרכזן במרכזו.
+
+      ב. חשבו אותו. רמזים: $\displaystyle\int\frac{dz}{\left(z^2 + c^2\right)^{3/2}} = \frac{z}{c^2\sqrt{z^2 + c^2}}$, ו־
+      $\displaystyle\int\frac{dx}{\left(x^2 + \alpha^2\right)\sqrt{x^2 + \beta^2}} = \frac{1}{\alpha\sqrt{\beta^2 - \alpha^2}}\arctan\frac{x\sqrt{\beta^2 - \alpha^2}}{\alpha\sqrt{x^2 + \beta^2}}$
+      עבור $\beta > \alpha$.
+
+      ג. אותו חשבון לריבוע שצלעו $2L$ במרחק $l$ נותן $\Phi = \dfrac{Q}{\pi\varepsilon_0}\arctan\dfrac{L^2}{l\sqrt{2L^2 + l^2}}$.
+      בדקו אותו בגבול $L \gg l$ ובגבול $L \ll l$, והראו שהוא מתלכד עם התשובה של ב.
+
+      ד. חשבו את התשובה של ב עבור $Q = 1.0\,\text{nC}$, והשוו לשטף דרך פאה של הקובייה באיור 2.1ב כשהמטען במרכז.
+    answer: >-
+      ב. $\Phi = \dfrac{Q}{6\varepsilon_0}$. ד. $18.8\,\text{N}\cdot\text{m}^2/\text{C}$, בדיוק השטף דרך כל פאה באיור.
+    solution:
+      - kind: given
+        text: >-
+          הריבוע במישור $y = l$, כשהמטען בראשית; $|x| \le l$ ו־$|z| \le l$. הנורמל $+\hat y$, הרחק מהמטען.
+      - kind: law
+        text: >-
+          $\Phi = \int\vec E\cdot\hat n\,dA$, עם $\vec E = kQ\,\vec r/r^3$ ו־$k = 1/(4\pi\varepsilon_0)$.
+      - kind: manipulation
+        text: >-
+          א: בנקודה $(x, l, z)$, $\vec E\cdot\hat y = kQl/(x^2 + l^2 + z^2)^{3/2}$, ו־$dA = dx\,dz$:
+          $$\Phi = kQl\int_{-l}^{l}dx\int_{-l}^{l}\frac{dz}{\left(x^2 + l^2 + z^2\right)^{3/2}}$$
+          ב: האינטגרל הפנימי, עם $c^2 = x^2 + l^2$, נותן $\dfrac{2l}{(x^2 + l^2)\sqrt{x^2 + 2l^2}}$. החיצוני, עם $\alpha = l$
+          ו־$\beta = \sqrt2\,l$, נותן $\dfrac{1}{l^2}\Big[\arctan\dfrac{x}{\sqrt{x^2 + 2l^2}}\Big]_{-l}^{l} = \dfrac{2}{l^2}\arctan\dfrac{1}{\sqrt3}$.
+          יחד: $\Phi = kQl\cdot2l\cdot\dfrac{2}{l^2}\cdot\dfrac{\pi}{6} = \dfrac{2\pi kQ}{3} = \dfrac{Q}{6\varepsilon_0}$.
+      - kind: limit
+        text: >-
+          ג: $L \gg l$: הארגומנט $L^2/(l\sqrt{2L^2 + l^2}) \approx L/(\sqrt2\,l) \to \infty$, $\arctan \to \pi/2$, ו־$\Phi \to Q/(2\varepsilon_0)$:
+          ריבוע אינסופי הוא מישור שלם, שתופס את חצי הקווים של המטען, אלה שפונים אליו. $L \ll l$: $\arctan u \approx u$ עם
+          $u \approx L^2/l^2$, ו־$\Phi \approx Q L^2/(\pi\varepsilon_0l^2) = (kQ/l^2)(2L)^2$, השדה כפול השטח. וב־$L = l$:
+          $\arctan(1/\sqrt3) = \pi/6$, ו־$\Phi = Q/(6\varepsilon_0)$, כמו ב־ב.
+      - kind: units
+        text: >-
+          $Q/\varepsilon_0$: $\text{C}/\left(\text{C}^2/(\text{N}\cdot\text{m}^2)\right) = \text{N}\cdot\text{m}^2/\text{C}$.
+      - kind: substitution
+        text: >-
+          $\Phi = 1.0\cdot10^{-9}/(6\cdot8.85\cdot10^{-12}) = 18.8\,\text{N}\cdot\text{m}^2/\text{C}$. באיור 2.1ב הקובייה בצלע
+          $40\,\text{cm}$ והמטען במרכז, $20\,\text{cm}$ מכל פאה: אותה גאומטריה, $l = 0.20\,\text{m}$, והאיור מראה $18.8$ לכל
+          פאה. התשובה לא תלויה ב־$l$, רק ביחס בין הצלע למרחק.
+      - kind: result
+        text: >-
+          $\Phi = Q/(6\varepsilon_0) = 18.8\,\text{N}\cdot\text{m}^2/\text{C}$ ל־$1\,\text{nC}$: שישית בדיוק מהשטף של המטען דרך כדור
+          סביבו, $Q/\varepsilon_0$.
+    source:
+      name: MIT OpenCourseWare, 8.02T Electricity and Magnetism (Spring 2005), Course Notes Chapter 4 (Gauss's Law)
+      year: 2005
+      problem: 'Solved Problem 4.8.2 (electric flux through a square surface), part (a)'
+      url: https://www.ocw.mit.edu/courses/8-02t-electricity-and-magnetism-spring-2005/16ff64d64187374a61c28a1f9f16f348_chapte4gauss_law.pdf
+      verified: '2026-12-19'
+      adapted: true

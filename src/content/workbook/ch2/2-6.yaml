@@ -1,0 +1,531 @@
+# Workbook, lesson 2.6 (Gauss's law, differential form). Format: CLAUDE.md, "The solution format".
+# Every number was recomputed by .scratch/ch2/2-6/lesson.ts against src/physics (K = 8.99e9, EPS0 = 1/(4πK),
+# E_CHARGE), with an independent check where one exists (rhoRadial: ε0 (1/r²) d(r²E)/dr by central differences):
+#   W01 ε0·(4.0e3 − 1.5e3 + 2.5e3) = 4.43e-8 C/m³;
+#   W03 E0 = 500 N/C, L = 10 cm: ρ(0) = −ε0E0/L = −4.43e-8, ρ(10 cm) = −1.63e-8 C/m³; ∫ρ dx = −ε0E0 = −4.43e-9 C/m²;
+#   W04 A = 1.0e5, R = 2 cm: ρ = 2ε0A = 1.77e-6 C/m³, λ = 2πε0AR² = 2.22e-9 C/m (2.2247e-9; ρπR² from the rounded ρ gives 2.224e-9), E(R) = AR = 2.00e3 N/C (λ/(2πε0R): same);
+#   W05 c = 500 N/C: ρ(1 m) = 2ε0c = 8.85e-9 C/m³;
+#   W06 λ = 3.0 nC/m, L = 20 cm: λL/ε0 = 67.8 N·m²/C; E(5 cm) = 1.08e3 N/C;
+#   W07 ρ0 = 2.0 μC/m³, R = 10 cm: E(R/2) = 2.35e3, E(R) = 1.88e3 = kQ/R² with Q = πρ0R³/3 = 2.09e-9 C;
+#       rhoRadial at R/2: 1.00e-6 = ρ0(1 − 1/2);
+#   W08 q = 1.0 nC, b = 1.0 cm: ρ(b) = q e^{−1}/(4πb³) = 2.93e-5 C/m³ (rhoRadial: same), E(b) = 5.68e4 N/C; total q
+#       (quadrature 1.000 q); E·rb/(kq) → 1 as r → 0;
+#   W09 q = 1.0 nC, L = 1.0 mm: ρ(L) = −q e^{−1}/(4πL³) = −2.93e-2 C/m³ (rhoRadial: same); Q_enc(L) = 2q/e = 0.736 q,
+#       Q_enc(3L) = 4e^{−3} q = 0.199 q; cloud −1.000 q (quadrature); E(L) = 6.61e6 N/C;
+#   W10 α = 1.0e7, R = 3 cm, L = 10 cm: Q = ε0παR⁴L/2 = 1.13e-11 C (ε0 × side-flux quadrature 1.272: same);
+#       ρ(2 cm) = 3.54e-8 C/m³ (divergence3: same);
+#   c1 A = 1.0e6 N/(C·m²), R = 10 cm: ρ(R/2) = 18ε0AR = 1.59e-5 (rhoRadial: same), ρ(0+) = 1.06e-5, ρ(R−) = 2.12e-5 C/m³,
+#      Q = 28πε0AR⁴ = 7.79e-8 C, E(R) = 7AR² = 7.00e4 N/C;
+#   c2 E0 = 1.0e4 N/C, r0 = 10 cm: ρ(0) = 3ε0E0/r0 = 2.66e-6, ρ(r0) = ε0E0e^{−1}/r0 = 3.26e-7 C/m³ (rhoRadial: same);
+#      ρ = 0 at r0√1.5 = 12.2 cm; Q_enc there 4πε0r²E = 4.56e-9 C (the maximum).
+# In a >- block consecutive lines fold into one paragraph: every part (א, ב, …) starts after a blank line.
+
+lesson: '2.6'
+practice:
+  - id: W-2.6-01
+    level: basic
+    objectives: [OBJ-2.6-1]
+    prompt: >-
+      השדה החשמלי באזור מסוים הוא $\vec E = \left(\alpha x,\; \beta y,\; \gamma z\right)$, עם $\alpha = 4.0\cdot10^{3}$, $\beta = -1.5\cdot10^{3}$
+      ו־$\gamma = 2.5\cdot10^{3}$, כולם ב־$\text{N/(C}\cdot\text{m)}$.
+
+      א. מה צפיפות המטען באזור? איפה היא הגדולה ביותר?
+
+      ב. בראשית השדה אפס. האם יש שם מטען?
+    answer: >-
+      א. $\rho = \varepsilon_0(\alpha + \beta + \gamma) = 4.4\cdot10^{-8}\,\text{C/m}^3$, אחידה בכל האזור. ב. כן, אותה צפיפות.
+    solution:
+      - kind: given
+        text: >-
+          $\alpha$, $\beta$, $\gamma$ כנתון; $\varepsilon_0 = 8.85\cdot10^{-12}\,\text{C}^2/(\text{N}\cdot\text{m}^2)$.
+      - kind: law
+        text: >-
+          חוק גאוס הדיפרנציאלי: $\rho = \varepsilon_0\nabla\cdot\vec E$.
+      - kind: manipulation
+        text: >-
+          $\nabla\cdot\vec E = \alpha + \beta + \gamma$, קבוע. הצפיפות לא תלויה במקום; הרכיב השלילי $\beta$ מקטין אותה, אבל
+          הסכום חיובי.
+      - kind: limit
+        text: >-
+          אילו $\alpha + \beta + \gamma = 0$, לא היה מטען באזור, אף שהשדה לא אפס: למשל $\vec E \propto (x, -2y, z)$, השדה ליד
+          הנקודה שבאמצע בין שני מטענים שווים (דוגמה 2).
+      - kind: units
+        text: >-
+          $\text{C}^2/(\text{N}\cdot\text{m}^2)\cdot\text{N/(C}\cdot\text{m)} = \text{C/m}^3$.
+      - kind: substitution
+        text: >-
+          $8.85\cdot10^{-12}\cdot5.0\cdot10^{3} = 4.4\cdot10^{-8}\,\text{C/m}^3$.
+      - kind: result
+        text: >-
+          א. $4.4\cdot10^{-8}\,\text{C/m}^3$, בכל נקודה. ב. כן: הצפיפות לא תלויה בשדה בנקודה אלא בדיברגנץ שלו.
+
+  - id: W-2.6-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-2.6-2]
+    prompt: >-
+      מטען נקודתי $q \gt 0$ בראשית. שלוש טענות; לכל אחת קבעו ונמקו אם היא נכונה.
+
+      א. השטף דרך כל משטח סגור שאינו מקיף את המטען הוא אפס.
+
+      ב. הדיברגנץ של השדה אפס כמעט בכל מקום, ולכן השטף דרך כדור סביב המטען הוא אפס.
+
+      ג. במרחק $1\,\text{mm}$ מהמטען הקווים מתפזרים מהר מאוד, ולכן שם $\nabla\cdot\vec E \gt 0$.
+    answer: >-
+      א נכונה; ב ו־ג שגויות.
+    solution:
+      - kind: law
+        text: >-
+          $\nabla\cdot\vec E = (q/\varepsilon_0)\,\delta^3(\vec r)$: אפס בכל נקודה מלבד הראשית, ואינטגרל $q/\varepsilon_0$ על כל נפח שמכיל אותה.
+      - kind: reasoning
+        text: >-
+          א. נכונה. הנפח שהמשטח סוגר לא מכיל את הראשית; בכולו הדיברגנץ אפס והשדה גזיר, ומשפט הדיברגנץ נותן אפס.
+      - kind: reasoning
+        text: >-
+          ב. שגויה. "כמעט בכל מקום" אינו מספיק: בראשית השדה אינו גזיר, וכל הדיברגנץ מרוכז שם. האינטגרל על הכדור הוא
+          $q/\varepsilon_0$, כמו בחוק גאוס האינטגרלי.
+      - kind: reasoning
+        text: >-
+          ג. שגויה. בקליפה דקה סביב המטען, הכדור החיצוני גדול יותר בדיוק פי $(r + \Delta r)^2/r^2$, והשדה עליו חלש יותר
+          באותו יחס: מה שנכנס יוצא. $\frac{1}{r^2}\frac{d}{dr}\left(r^2\cdot kq/r^2\right) = 0$ בכל $r \gt 0$, גם ב־$1\,\text{mm}$.
+      - kind: limit
+        text: >-
+          החליפו את המטען בכדור אחיד ברדיוס $b$. בתוכו $\nabla\cdot\vec E = 3q/(4\pi\varepsilon_0b^3) \gt 0$, ובחוץ אפס. ב־$b \lt 1\,\text{mm}$
+          הנקודה של ג מחוץ לכדור, והדיברגנץ שם אפס; כש־$b \to 0$ חוזרים למטען הנקודתי.
+      - kind: result
+        text: >-
+          א נכונה; ב שגויה (כל המקור בנקודה אחת); ג שגויה (קווים שמתפזרים אינם מקור).
+
+  - id: W-2.6-03
+    level: basic
+    objectives: [OBJ-2.6-1]
+    prompt: >-
+      באזור $x \ge 0$ השדה החשמלי הוא $\vec E = E_0\,e^{-x/L}\,\hat x$, עם $E_0 = 500\,\text{N/C}$ ו־$L = 10\,\text{cm}$, והוא אינו
+      תלוי ב־$y$ וב־$z$.
+
+      א. מה צפיפות המטען ב־$x = 0$ וב־$x = 10\,\text{cm}$?
+
+      ב. מה המטען הכולל ליחידת שטח (של מישור $yz$) באזור $x \ge 0$? בדקו בעזרת קופסת גאוס.
+    answer: >-
+      א. $\rho(0) = -4.43\cdot10^{-8}$ ו־$\rho(L) = -1.63\cdot10^{-8}\,\text{C/m}^3$. ב. $(-\varepsilon_0E_0) = -4.43\cdot10^{-9}\,\text{C/m}^2$.
+    solution:
+      - kind: given
+        text: >-
+          ציר $x$ ניצב לשכבות; $E_0$, $L = 0.10\,\text{m}$. השדה בכיוון $+x$ ודועך עם $x$.
+      - kind: law
+        text: >-
+          $\rho = \varepsilon_0\nabla\cdot\vec E = \varepsilon_0\,dE_x/dx$, וחוק גאוס האינטגרלי לבדיקה.
+      - kind: manipulation
+        text: >-
+          $dE_x/dx = -(E_0/L)\,e^{-x/L}$, ולכן $\rho = -(\varepsilon_0E_0/L)\,e^{-x/L}$. המטען ליחידת שטח:
+          $\int_0^\infty\rho\,dx = -\varepsilon_0E_0$. קופסה בשטח $A$ מ־$x = 0$ עד $x \to \infty$: בפאה ב־$x = 0$ הנורמל החיצוני $(-\hat x)$
+          והשטף $(-E_0A)$, ובפאה הרחוקה השדה אפס. לכן $Q = -\varepsilon_0E_0A$.
+      - kind: limit
+        text: >-
+          כש־$L \to \infty$ השדה נעשה אחיד, ו־$\rho \to 0$ בכל מקום. המטען הכולל, $(-\varepsilon_0E_0)$, לא תלוי ב־$L$: הוא נקבע רק
+          מכך שהשדה יורד מ־$E_0$ לאפס.
+      - kind: units
+        text: >-
+          $\varepsilon_0E_0/L$ ב־$\text{C/m}^3$; $\varepsilon_0E_0$ ב־$\text{C/m}^2$.
+      - kind: substitution
+        text: >-
+          $\varepsilon_0E_0/L = 8.85\cdot10^{-12}\cdot500/0.10 = 4.43\cdot10^{-8}$; ב־$x = L$, כפול $e^{-1}$: $1.63\cdot10^{-8}\,\text{C/m}^3$.
+          $\varepsilon_0E_0 = 4.43\cdot10^{-9}\,\text{C/m}^2$.
+      - kind: result
+        text: >-
+          א. $\rho(0) = -4.43\cdot10^{-8}$, $\rho(L) = -1.63\cdot10^{-8}\,\text{C/m}^3$. ב. $(-4.43\cdot10^{-9}\,\text{C/m}^2)$, בשתי הדרכים.
+
+  - id: W-2.6-04
+    level: mid
+    objectives: [OBJ-2.6-1]
+    prompt: >-
+      בתוך מוט מבודד ארוך ברדיוס $R = 2.0\,\text{cm}$ השדה הוא $\vec E = As\,\hat s$, כאשר $s$ המרחק מציר המוט ו־$A = 1.0\cdot10^{5}\,\text{N/(C}\cdot\text{m)}$.
+
+      א. מה צפיפות המטען במוט? פתרו בנוסחה הגלילית, ובדקו בקואורדינטות קרטזיות.
+
+      ב. מה המטען ליחידת אורך של המוט, ומה השדה מחוצה לו?
+    answer: >-
+      א. $\rho = 2\varepsilon_0A = 1.77\cdot10^{-6}\,\text{C/m}^3$, אחידה. ב. $\lambda = 2\pi\varepsilon_0AR^2 = 2.22\cdot10^{-9}\,\text{C/m}$, ו־$E = AR^2/s$
+      מחוץ למוט ($2.00\cdot10^{3}\,\text{N/C}$ על פניו).
+    solution:
+      - kind: given
+        text: >-
+          ציר המוט ציר $z$; $\hat s$ החוצה מהציר. $A$, $R = 0.020\,\text{m}$.
+      - kind: law
+        text: >-
+          $\rho = \varepsilon_0\nabla\cdot\vec E$, עם $\nabla\cdot\left(E\hat s\right) = \frac1s\frac{d}{ds}(sE)$; חוק גאוס האינטגרלי לגליל.
+      - kind: manipulation
+        text: >-
+          א. $\frac1s\frac{d}{ds}\left(As^2\right) = 2A$. בקרטזיות $As\,\hat s = A\,(x, y, 0)$, והדיברגנץ $A + A = 2A$. ב. $\lambda = \rho\pi R^2$.
+          גליל גאוס קואקסיאלי ברדיוס $s \gt R$ ובאורך $\ell$, עם נורמל חיצוני: $\hat s$ בדופן, ו־$\pm\hat z$ במכסים, שדרכם אין שטף כי השדה ניצב ל־$\hat z$. $E\cdot2\pi s\ell = \lambda\ell/\varepsilon_0$, ולכן $E = \lambda/(2\pi\varepsilon_0s) = AR^2/s$.
+      - kind: limit
+        text: >-
+          ב־$s = R$ השדה מבפנים, $AR$, שווה לשדה מבחוץ, $AR^2/R$: אין מטען משטחי. וכש־$s \gg R$ המוט נראה כקו טעון.
+      - kind: units
+        text: >-
+          $\varepsilon_0A$ ב־$\text{C}^2/(\text{N}\cdot\text{m}^2)\cdot\text{N/(C}\cdot\text{m)} = \text{C/m}^3$; $\varepsilon_0AR^2$ ב־$\text{C/m}$.
+      - kind: substitution
+        text: >-
+          $\rho = 2\cdot8.85\cdot10^{-12}\cdot10^{5} = 1.77\cdot10^{-6}\,\text{C/m}^3$; $\lambda = 1.77\cdot10^{-6}\cdot\pi\cdot(0.02)^2 = 2.22\cdot10^{-9}\,\text{C/m}$;
+          $E(R) = 10^{5}\cdot0.02 = 2.00\cdot10^{3}\,\text{N/C}$.
+      - kind: result
+        text: >-
+          א. $1.77\cdot10^{-6}\,\text{C/m}^3$. ב. $2.22\cdot10^{-9}\,\text{C/m}$, ובחוץ $E = AR^2/s$.
+
+  - id: W-2.6-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.6-1]
+    prompt: >-
+      שדה רדיאלי שגודלו קבוע בכל המרחב, $\vec E = c\,\hat r$, עם $c = 500\,\text{N/C}$. סטודנט טוען: "השדה זהה בגודלו בכל מקום,
+      ולכן אין לו מקורות, ואין מטען".
+
+      א. קבעו ונמקו אם הטענה נכונה.
+
+      ב. מה צפיפות המטען במרחק $1.0\,\text{m}$ מהראשית? האם יש מטען נקודתי בראשית?
+    answer: >-
+      א. לא נכונה: $\rho = 2\varepsilon_0c/r$. ב. $8.85\cdot10^{-9}\,\text{C/m}^3$; אין מטען נקודתי בראשית.
+    solution:
+      - kind: law
+        text: >-
+          $\rho = \varepsilon_0\nabla\cdot\vec E$, עם $\nabla\cdot\left(E\hat r\right) = \frac{1}{r^2}\frac{d}{dr}\left(r^2E\right)$.
+      - kind: reasoning
+        text: >-
+          א. הטענה מבלבלת דיברגנץ עם $dE/dr$. בקליפה דקה השדה זהה על שני הכדורים, אבל הכדור החיצוני גדול יותר: יוצא יותר
+          ממה שנכנס. $\frac{1}{r^2}\frac{d}{dr}\left(cr^2\right) = 2c/r \ne 0$.
+      - kind: manipulation
+        text: >-
+          ב. המטען בתוך כדור ברדיוס $r$: $Q(r) = \int_0^r\frac{2\varepsilon_0c}{r'}4\pi r'^2\,dr' = 4\pi\varepsilon_0cr^2$, ובחוק גאוס האינטגרלי
+          אותו דבר: $c\cdot4\pi r^2 = Q/\varepsilon_0$. כש־$r \to 0$, $Q \to 0$: אין מטען נקודתי בראשית, אף ש־$\rho$ גדלה שם כמו $1/r$.
+      - kind: limit
+        text: >-
+          כש־$r \to \infty$, $\rho \to 0$: רחוק מהראשית שדה קבוע בגודלו נראה כמעט אחיד. ושדה של מטען נקודתי, שבו $r^2E$ קבוע,
+          היה נותן דיברגנץ אפס.
+      - kind: units
+        text: >-
+          $\varepsilon_0c/r$ ב־$\text{C}^2/(\text{N}\cdot\text{m}^2)\cdot(\text{N/C})/\text{m} = \text{C/m}^3$.
+      - kind: substitution
+        text: >-
+          $2\cdot8.85\cdot10^{-12}\cdot500/1.0 = 8.85\cdot10^{-9}\,\text{C/m}^3$.
+      - kind: result
+        text: >-
+          א. שגויה. ב. $8.85\cdot10^{-9}\,\text{C/m}^3$ ב־$1\,\text{m}$; המטען מפוזר, ואין מטען נקודתי.
+
+  - id: W-2.6-06
+    level: mid
+    objectives: [OBJ-2.6-2]
+    prompt: >-
+      קו טעון דק וארוך מאוד לאורך ציר $z$, בצפיפות $\lambda = 3.0\,\text{nC/m}$. השדה שלו הוא $\vec E = \dfrac{\lambda}{2\pi\varepsilon_0s}\,\hat s$.
+
+      א. מה $\nabla\cdot\vec E$ בנקודה שאינה על הקו?
+
+      ב. מה השטף דרך גליל סגור, באורך $20\,\text{cm}$ וברדיוס $5.0\,\text{cm}$, שצירו הקו? ודרך תיבה שלידו, שהקו לא עובר בה?
+
+      ג. איך מתיישבות התשובות?
+    answer: >-
+      א. אפס. ב. $\lambda L/\varepsilon_0 = 67.8\,\text{N}\cdot\text{m}^2/\text{C}$; דרך התיבה אפס. ג. כל המקור על הקו עצמו.
+    solution:
+      - kind: given
+        text: >-
+          $s$ המרחק מהקו, $\hat s$ החוצה ממנו; $\lambda = 3.0\cdot10^{-9}\,\text{C/m}$, $L = 0.20\,\text{m}$, $s_0 = 0.050\,\text{m}$; נורמלים חיצוניים.
+      - kind: law
+        text: >-
+          $\nabla\cdot\left(E\hat s\right) = \frac1s\frac{d}{ds}(sE)$; משפט הדיברגנץ וחוק גאוס האינטגרלי.
+      - kind: manipulation
+        text: >-
+          א. $sE = \lambda/(2\pi\varepsilon_0)$, קבוע, ולכן הדיברגנץ אפס. ב. בגליל: במכסים השדה משיק, ובדופן $E(s_0)\cdot2\pi s_0L = \lambda L/\varepsilon_0$.
+          בתיבה שהקו לא עובר בה הדיברגנץ אפס בכל הנפח: שטף אפס.
+      - kind: reasoning
+        text: >-
+          ג. הגליל מכיל קטע של הקו, ושם השדה אינו גזיר. כל הדיברגנץ מרוכז על הקו: האינטגרל של $\rho$ על נפח שמכיל קטע
+          באורך $\ell$ של הקו הוא $\lambda\ell$, ומחוץ לקו $\rho = 0$. זה המקביל לקו של $q\,\delta^3(\vec r)$ במטען נקודתי.
+      - kind: limit
+        text: >-
+          השטף דרך הגליל לא תלוי ב־$s_0$: כש־$s_0 \to 0$ הוא נשאר $\lambda L/\varepsilon_0$, בדיוק כמו שהיה קורה אילו כל המקור
+          היה בתוך כל גליל דק ככל שיהיה.
+      - kind: units
+        text: >-
+          $\lambda L/\varepsilon_0$ ב־$\text{C}\cdot\text{N}\cdot\text{m}^2/\text{C}^2 = \text{N}\cdot\text{m}^2/\text{C}$.
+      - kind: substitution
+        text: >-
+          $3.0\cdot10^{-9}\cdot0.20/8.85\cdot10^{-12} = 67.8\,\text{N}\cdot\text{m}^2/\text{C}$; על הדופן $E = 1.08\cdot10^{3}\,\text{N/C}$.
+      - kind: result
+        text: >-
+          א. אפס. ב. $67.8\,\text{N}\cdot\text{m}^2/\text{C}$ דרך הגליל, אפס דרך התיבה. ג. המקור כולו על הקו.
+
+  - id: W-2.6-07
+    level: mid
+    objectives: [OBJ-2.6-1]
+    prompt: >-
+      בתוך כדור מבודד ברדיוס $R = 10\,\text{cm}$ השדה החשמלי הוא
+      $\vec E = \dfrac{\rho_0}{\varepsilon_0}\left(\dfrac{r}{3} - \dfrac{r^2}{4R}\right)\hat r$, עם $\rho_0 = 2.0\,\mu\text{C/m}^3$. מחוץ לכדור אין מטען.
+
+      א. מצאו את צפיפות המטען בתוך הכדור.
+
+      ב. מה המטען הכולל של הכדור? בדקו שהשדה על פני הכדור, מהנוסחה הנתונה, הוא $kQ/R^2$.
+    answer: >-
+      א. $\rho = \rho_0\left(1 - r/R\right)$. ב. $Q = \pi\rho_0R^3/3 = 2.09\cdot10^{-9}\,\text{C}$, ו־$E(R) = 1.88\cdot10^{3}\,\text{N/C} = kQ/R^2$.
+    solution:
+      - kind: given
+        text: >-
+          הראשית במרכז הכדור, $\hat r$ החוצה. $\rho_0 = 2.0\cdot10^{-6}\,\text{C/m}^3$, $R = 0.10\,\text{m}$.
+      - kind: law
+        text: >-
+          $\rho = \varepsilon_0\frac{1}{r^2}\frac{d}{dr}\left(r^2E\right)$, וחוק גאוס האינטגרלי מחוץ לכדור.
+      - kind: manipulation
+        text: >-
+          א. $\varepsilon_0r^2E = \rho_0\left(r^3/3 - r^4/(4R)\right)$, והנגזרת חלקי $r^2$: $\rho_0\left(1 - r/R\right)$.
+          ב. $Q = \int_0^R\rho_0\left(1 - r/R\right)4\pi r^2\,dr = 4\pi\rho_0\left(R^3/3 - R^3/4\right) = \pi\rho_0R^3/3$. מהנוסחה:
+          $E(R) = \rho_0R/(12\varepsilon_0)$, ו־$kQ/R^2 = \pi\rho_0R/(3\cdot4\pi\varepsilon_0) = \rho_0R/(12\varepsilon_0)$.
+      - kind: limit
+        text: >-
+          ליד המרכז, $r \ll R$: $E \approx \rho_0r/(3\varepsilon_0)$, השדה בכדור אחיד בצפיפות $\rho_0$, כי שם $\rho \approx \rho_0$. ועל פני
+          הכדור $\rho \to 0$.
+      - kind: units
+        text: >-
+          $\rho_0r/\varepsilon_0$ ב־$\text{N/C}$; $\rho_0R^3$ ב־$\text{C}$.
+      - kind: substitution
+        text: >-
+          $Q = \pi\cdot2.0\cdot10^{-6}\cdot10^{-3}/3 = 2.09\cdot10^{-9}\,\text{C}$; $E(R) = 2.0\cdot10^{-6}\cdot0.10/(12\cdot8.85\cdot10^{-12}) = 1.88\cdot10^{3}\,\text{N/C}$;
+          $E(R/2) = 2.35\cdot10^{3}\,\text{N/C}$.
+      - kind: result
+        text: >-
+          א. $\rho_0(1 - r/R)$. ב. $2.09\cdot10^{-9}\,\text{C}$; שתי הדרכים נותנות $1.88\cdot10^{3}\,\text{N/C}$ על פני הכדור.
+
+  - id: W-2.6-08
+    level: bagrut
+    objectives: [OBJ-2.6-1, OBJ-2.6-2]
+    prompt: >-
+      השדה סביב הראשית הוא $\vec E = \dfrac{kq}{r^2}\left(1 - e^{-r/b}\right)\hat r$, עם $q = 1.0\,\text{nC}$ ו־$b = 1.0\,\text{cm}$.
+
+      א. מצאו את צפיפות המטען לכל $r \gt 0$, וחשבו אותה ב־$r = b$.
+
+      ב. האם יש בראשית מטען נקודתי? היעזרו בהתנהגות השדה כש־$r \to 0$.
+
+      ג. מה המטען הכולל?
+    answer: >-
+      א. $\rho = \dfrac{q\,e^{-r/b}}{4\pi br^2}$; $2.93\cdot10^{-5}\,\text{C/m}^3$ ב־$r = b$. ב. לא. ג. $q$.
+    solution:
+      - kind: given
+        text: >-
+          השדה רדיאלי מהראשית; $q = 1.0\cdot10^{-9}\,\text{C}$, $b = 0.010\,\text{m}$, $k = 1/(4\pi\varepsilon_0)$.
+      - kind: law
+        text: >-
+          $\rho = \varepsilon_0\frac{1}{r^2}\frac{d}{dr}\left(r^2E\right)$; המטען בתוך כדור ברדיוס $r$ הוא $Q(r) = 4\pi\varepsilon_0r^2E$ (חוק גאוס).
+      - kind: manipulation
+        text: >-
+          א. $\varepsilon_0r^2E = \frac{q}{4\pi}\left(1 - e^{-r/b}\right)$, והנגזרת $\frac{q}{4\pi b}e^{-r/b}$; חלקי $r^2$: $\rho = qe^{-r/b}/(4\pi br^2)$.
+          ב. $Q(r) = q\left(1 - e^{-r/b}\right)$. כש־$r \to 0$, $Q(r) \approx qr/b \to 0$: אין מטען סופי בנקודה. השדה מתנהג שם כמו
+          $kq/(br)$, חלש מ־$1/r^2$, ולכן אין פונקציית דלתא. ג. כש־$r \to \infty$, $Q \to q$.
+      - kind: limit
+        text: >-
+          כש־$b \to 0$ הגורם $1 - e^{-r/b} \to 1$ בכל $r \gt 0$, השדה הוא $kq/r^2$, וכל המטען נדחס לראשית: מטען נקודתי, עם
+          $\nabla\cdot\vec E = (q/\varepsilon_0)\delta^3$. כש־$r \gg b$ השדה כבר כמעט $kq/r^2$, והצפיפות דועכת.
+      - kind: units
+        text: >-
+          $q/(br^2)$ ב־$\text{C/m}^3$.
+      - kind: substitution
+        text: >-
+          $\rho(b) = 10^{-9}\cdot e^{-1}/(4\pi\cdot10^{-6}) = 2.93\cdot10^{-5}\,\text{C/m}^3$; $E(b) = 8.99\cdot10^{9}\cdot10^{-9}\cdot(1 - e^{-1})/10^{-4} = 5.68\cdot10^{4}\,\text{N/C}$.
+      - kind: result
+        text: >-
+          א. $qe^{-r/b}/(4\pi br^2)$, $2.93\cdot10^{-5}\,\text{C/m}^3$ ב־$r = b$. ב. אין מטען נקודתי: הצפיפות גדלה כמו $1/r^2$, אבל
+          המטען בכל כדור קטן שואף לאפס. ג. $q$.
+
+  - id: W-2.6-09
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-2.6-2]
+    prompt: >-
+      כדור זעיר, טעון במטען חיובי $q = 1.0\,\text{nC}$, נמצא בראשית, בתוך תמיסה של מלח. היונים השליליים של התמיסה מתקבצים סביבו, והשדה הממוצע הוא
+      $\vec E = \dfrac{kq}{r^2}\left(1 + \dfrac rL\right)e^{-r/L}\,\hat r$, עם $L = 1.0\,\text{mm}$.
+
+      א. בשדה של מטען נקודתי בודד הדיברגנץ אפס בכל מקום מלבד המטען. האם זה נכון גם כאן? מצאו את $\rho$ לכל $r \gt 0$, וחשבו אותה
+      ב־$r = L$.
+
+      ב. מה המטען בראשית? ומה המטען הכולל של הענן?
+
+      ג. המטען הכולל, נטו, בתוך כדור ברדיוס $L$ סביב הראשית הוא איזה חלק מ־$q$? ובתוך כדור ברדיוס $3L$? מה זה אומר על השדה הרחק מהכדור הזעיר?
+    answer: >-
+      א. לא: $\rho = -\dfrac{q\,e^{-r/L}}{4\pi L^2r}$, $\rho(L) = -2.93\cdot10^{-2}\,\text{C/m}^3$. ב. $q$ נקודתי בראשית; הענן $(-q)$.
+      ג. $Q(L) = 0.736\,q$, $Q(3L) = 0.199\,q$: השדה הרחוק מוסתר.
+    solution:
+      - kind: given
+        text: >-
+          הראשית במרכז הכדור הזעיר, $\hat r$ החוצה; $q$, $L = 1.0\cdot10^{-3}\,\text{m}$. $Q(r)$ הוא המטען הכולל בתוך כדור ברדיוס $r$ סביב הראשית.
+      - kind: law
+        text: >-
+          חוק גאוס על כדור ברדיוס $r$, עם נורמל חיצוני $\hat r$: $E\cdot4\pi r^2 = Q(r)/\varepsilon_0$, ולכן $Q(r) = 4\pi\varepsilon_0r^2E$ (כמו בדוגמה 6
+          של שיעור 2.3). בקליפה בין $r$ ל־$r + dr$, בנפח $4\pi r^2\,dr$, יש מטען $dQ = \rho\,4\pi r^2\,dr$, ולכן
+          $\rho = \frac{1}{4\pi r^2}\frac{dQ}{dr} = \varepsilon_0\frac{1}{r^2}\frac{d}{dr}\left(r^2E\right)$: אותו דבר כמו $\varepsilon_0\nabla\cdot\vec E$ בסימטריה כדורית.
+      - kind: manipulation
+        text: >-
+          $Q(r) = q\left(1 + r/L\right)e^{-r/L}$, ו־$dQ/dr = q\left[\tfrac1L - \tfrac1L\left(1 + \tfrac rL\right)\right]e^{-r/L} = -\dfrac{qr}{L^2}e^{-r/L}$,
+          ולכן $\rho = -qe^{-r/L}/(4\pi L^2r)$: שלילית בכל $r \gt 0$.
+      - kind: reasoning
+        text: >-
+          א. כאן הדיברגנץ אינו אפס מחוץ לכדור הזעיר, כי יש שם מטען: ענן היונים השליליים. ב. כש־$r \to 0$, $Q \to q$ ו־$E \to kq/r^2$: בראשית
+          מטען נקודתי $q$, כלומר $q\,\delta^3(\vec r)$. כש־$r \to \infty$, $Q \to 0$, ולכן הענן נושא $(-q)$. ג. ככל שמתרחקים, הענן
+          שבפנים מבטל חלק גדל מ־$q$.
+      - kind: limit
+        text: >-
+          כש־$L \to \infty$ אין ענן: $E \to kq/r^2$ ו־$\rho \to 0$ מחוץ לכדור הזעיר: מטען נקודתי בודד. כש־$L \to 0$ הענן נדחס עליו, והשדה
+          מתאפס בכל $r \gt 0$: מטען נטו אפס.
+      - kind: units
+        text: >-
+          $q/(L^2r)$ ב־$\text{C/m}^3$.
+      - kind: substitution
+        text: >-
+          $\rho(L) = -10^{-9}e^{-1}/(4\pi\cdot10^{-9}) = -2.93\cdot10^{-2}\,\text{C/m}^3$; $Q(L)/q = 2e^{-1} = 0.736$; $Q(3L)/q = 4e^{-3} = 0.199$.
+      - kind: result
+        text: >-
+          א. $\rho = -qe^{-r/L}/(4\pi L^2r)$, ו־$\rho(L) = -2.93\cdot10^{-2}\,\text{C/m}^3$. ב. $q$ בראשית, $(-q)$ בענן. ג. $0.736\,q$ ו־$0.199\,q$: הרחק
+          מ־$L$ השדה דועך מהר מ־$1/r^2$, כי המטען $q$ מוסתר על ידי הענן.
+
+  - id: W-2.6-10
+    level: bagrut
+    objectives: [OBJ-2.6-1]
+    prompt: >-
+      השדה החשמלי באזור מסוים הוא $\vec E = \alpha\left(xy^2,\; x^2y,\; 0\right)$, עם $\alpha = 1.0\cdot10^{7}\,\text{N/(C}\cdot\text{m}^3)$.
+
+      א. מצאו את צפיפות המטען, וכתבו אותה בעזרת $s$, המרחק מציר $z$.
+
+      ב. מה המטען בתוך גליל ברדיוס $R = 3.0\,\text{cm}$ ובאורך $L = 10\,\text{cm}$, שצירו ציר $z$? חשבו מהצפיפות, ובדקו בעזרת
+      השטף דרך הגליל. ($\int_0^{2\pi}\cos^2\varphi\sin^2\varphi\,d\varphi = \pi/4$.)
+    answer: >-
+      א. $\rho = \varepsilon_0\alpha s^2$. ב. $Q = \tfrac12\pi\varepsilon_0\alpha R^4L = 1.13\cdot10^{-11}\,\text{C}$.
+    solution:
+      - kind: given
+        text: >-
+          קואורדינטות גליליות סביב ציר $z$, $x = s\cos\varphi$, $y = s\sin\varphi$; נורמלים חיצוניים: $\hat s$ בדופן, $\pm\hat z$ במכסים.
+      - kind: law
+        text: >-
+          $\rho = \varepsilon_0\nabla\cdot\vec E$; חוק גאוס האינטגרלי, $Q = \varepsilon_0\oint\vec E\cdot d\vec A$.
+      - kind: manipulation
+        text: >-
+          א. $\partial(\alpha xy^2)/\partial x + \partial(\alpha x^2y)/\partial y = \alpha\left(y^2 + x^2\right) = \alpha s^2$. ב. מהצפיפות:
+          $\int_0^R\varepsilon_0\alpha s^2\cdot2\pi s\,ds\cdot L = \tfrac12\pi\varepsilon_0\alpha R^4L$. מהשטף: במכסים $E_z = 0$. בדופן
+          $\vec E\cdot\hat s = \alpha\left(x^2y^2 + x^2y^2\right)/R = 2\alpha R^3\cos^2\varphi\sin^2\varphi$, ועם $dA = R\,d\varphi\,dz$:
+          $2\alpha R^4L\cdot\pi/4 = \tfrac12\pi\alpha R^4L$. כפול $\varepsilon_0$: אותו מטען.
+      - kind: limit
+        text: >-
+          כש־$R \to 0$, $Q/V = \tfrac12\varepsilon_0\alpha R^2 \to 0$: על ציר $z$ אין מטען, כמו ש־$\rho = \varepsilon_0\alpha s^2$ אומרת.
+      - kind: units
+        text: >-
+          $\varepsilon_0\alpha s^2$ ב־$\text{C}^2/(\text{N}\cdot\text{m}^2)\cdot\text{N/(C}\cdot\text{m}^3)\cdot\text{m}^2 = \text{C/m}^3$.
+      - kind: substitution
+        text: >-
+          $Q = 0.5\pi\cdot8.85\cdot10^{-12}\cdot10^{7}\cdot(0.03)^4\cdot0.10 = 1.13\cdot10^{-11}\,\text{C}$; ב־$s = 2\,\text{cm}$, $\rho = 3.54\cdot10^{-8}\,\text{C/m}^3$.
+      - kind: result
+        text: >-
+          א. $\varepsilon_0\alpha s^2$. ב. $1.13\cdot10^{-11}\,\text{C}$, בשתי הדרכים.
+
+challenge:
+  - id: W-2.6-c1
+    stars: 1
+    objectives: [OBJ-2.6-1]
+    prompt: >-
+      מדידה של שדה אלקטרוסטטי נתנה
+      $\vec E = A\,(3r + 4R)\,\vec r$ עבור $r \le R$, ו־$\vec E = \dfrac{7AR^4}{r^3}\,\vec r$ עבור $r \ge R$, כאשר $\vec r = (x, y, z)$ הוא
+      וקטור המקום ו־$A$ קבוע.
+
+      א. מצאו את צפיפות המטען בכל המרחב.
+
+      ב. מצאו את המטען הכולל בתוך כדור ברדיוס $r_0$ שמרכזו בראשית, ל־$r_0 \le R$ ול־$r_0 \ge R$.
+
+      ג. חשבו עבור $A = 1.0\cdot10^{6}\,\text{N/(C}\cdot\text{m}^2)$ ו־$R = 10\,\text{cm}$: את הצפיפות ב־$r = R/2$ ואת המטען הכולל. האם
+      יש מטען משטחי ב־$r = R$?
+    answer: >-
+      א. $\rho = 12\varepsilon_0A(r + R)$ בפנים, $0$ בחוץ. ב. $Q = 4\pi\varepsilon_0A\left(3r_0^4 + 4Rr_0^3\right)$ בפנים, $28\pi\varepsilon_0AR^4$ בחוץ.
+      ג. $1.59\cdot10^{-5}\,\text{C/m}^3$, $7.79\cdot10^{-8}\,\text{C}$; אין מטען משטחי.
+    solution:
+      - kind: given
+        text: >-
+          הראשית במרכז, $\hat r$ החוצה. גודל השדה: $E = A(3r + 4R)r$ בפנים ו־$7AR^4/r^2$ בחוץ.
+      - kind: law
+        text: >-
+          $\rho = \varepsilon_0\frac{1}{r^2}\frac{d}{dr}\left(r^2E\right)$; $Q(r_0) = 4\pi\varepsilon_0r_0^2E(r_0)$ (חוק גאוס האינטגרלי).
+      - kind: manipulation
+        text: >-
+          א. בפנים $r^2E = A\left(3r^4 + 4Rr^3\right)$, הנגזרת $A\left(12r^3 + 12Rr^2\right)$, וחלקי $r^2$: $12A(r + R)$. בחוץ $r^2E = 7AR^4$
+          קבוע: $\rho = 0$. ב. $Q = 4\pi\varepsilon_0r_0^2E(r_0)$ בשני התחומים; בדיקה: $\int_0^{r_0}12\varepsilon_0A(r + R)4\pi r^2\,dr$ נותן אותו
+          ביטוי.
+      - kind: reasoning
+        text: >-
+          ג. ב־$r = R$ השדה מבפנים, $7AR^2$, שווה לשדה מבחוץ, $7AR^4/R^2$: אין קפיצה, ולכן אין מטען משטחי. הצפיפות עצמה
+          קופצת מ־$24\varepsilon_0AR$ לאפס; קפיצה בצפיפות לא דורשת קפיצה בשדה.
+      - kind: limit
+        text: >-
+          ב־$r_0 = R$ שתי הנוסחאות של ב נותנות $28\pi\varepsilon_0AR^4$. וכש־$r_0 \to 0$, $Q \approx 16\pi\varepsilon_0ARr_0^3$: כמו כדור אחיד
+          בצפיפות $\rho(0) = 12\varepsilon_0AR$, שנפחו $\tfrac43\pi r_0^3$.
+      - kind: units
+        text: >-
+          $A$ ב־$\text{N/(C}\cdot\text{m}^2)$, ולכן $\varepsilon_0Ar$ ב־$\text{C/m}^3$ ו־$\varepsilon_0AR^4$ ב־$\text{C}$.
+      - kind: substitution
+        text: >-
+          $\rho(R/2) = 12\cdot8.85\cdot10^{-12}\cdot10^{6}\cdot0.15 = 1.59\cdot10^{-5}\,\text{C/m}^3$; $Q = 28\pi\cdot8.85\cdot10^{-12}\cdot10^{6}\cdot10^{-4} = 7.79\cdot10^{-8}\,\text{C}$.
+      - kind: result
+        text: >-
+          א. $12\varepsilon_0A(r + R)$ בפנים, אפס בחוץ. ב. $4\pi\varepsilon_0A\left(3r_0^4 + 4Rr_0^3\right)$, ומ־$R$ והלאה $28\pi\varepsilon_0AR^4$.
+          ג. $1.59\cdot10^{-5}\,\text{C/m}^3$; $7.79\cdot10^{-8}\,\text{C}$; אין מטען משטחי.
+    source:
+      name: MIT OpenCourseWare, 8.022 Physics II (Fall 2004), Quiz 1 of Fall 2003
+      year: 2003
+      problem: 'Problem 2 (electrostatic field), parts a–b; in SI, and part c is new'
+      url: https://ocw.mit.edu/courses/8-022-physics-ii-electricity-and-magnetism-fall-2004/eff0c84b947a691af2f0fb25b18e39f1_q1_f03.pdf
+      verified: '2026-12-19'
+      adapted: true
+
+  - id: W-2.6-c2
+    stars: 2
+    objectives: [OBJ-2.6-1, OBJ-2.6-2]
+    prompt: >-
+      שדה חשמלי כדורי-סימטרי ממלא את כל המרחב:
+      $\vec E = E_0\,\dfrac{r}{r_0}\,e^{-r^2/r_0^2}\,\hat r$, כאשר ל־$E_0$ יחידות של שדה ול־$r_0$ יחידות של אורך.
+
+      א. מצאו את צפיפות המטען $\rho(r)$, בכל מקום.
+
+      ב. שרטטו את $\rho$ כפונקציה של $r$. הסבירו בעזרת השרטוט למה השדה דועך כל כך מהר עם המרחק.
+
+      ג. באיזה רדיוס (סופי) $\rho = 0$? חשבו עבור $E_0 = 1.0\cdot10^{4}\,\text{N/C}$ ו־$r_0 = 10\,\text{cm}$, וגם את $\rho(0)$ ואת המטען
+      הכלוא בכדור ברדיוס הזה.
+    answer: >-
+      א. $\rho = \dfrac{\varepsilon_0E_0}{r_0}\left(3 - \dfrac{2r^2}{r_0^2}\right)e^{-r^2/r_0^2}$. ג. $r = r_0\sqrt{3/2} = 12.2\,\text{cm}$;
+      $\rho(0) = 2.66\cdot10^{-6}\,\text{C/m}^3$; $Q = 4.56\cdot10^{-9}\,\text{C}$.
+    solution:
+      - kind: given
+        text: >-
+          הראשית במרכז, $\hat r$ החוצה; $E_0$, $r_0 = 0.10\,\text{m}$.
+      - kind: law
+        text: >-
+          $\rho = \varepsilon_0\frac{1}{r^2}\frac{d}{dr}\left(r^2E\right)$; $Q(r) = 4\pi\varepsilon_0r^2E(r)$.
+      - kind: manipulation
+        text: >-
+          א. $r^2E = \frac{E_0}{r_0}r^3e^{-r^2/r_0^2}$, והנגזרת $\frac{E_0}{r_0}\left(3r^2 - \frac{2r^4}{r_0^2}\right)e^{-r^2/r_0^2}$. חלקי $r^2$, כפול $\varepsilon_0$:
+          התשובה. ב־$r \to 0$, $E \to 0$ כמו $r$, ואין מטען נקודתי.
+      - kind: reasoning
+        text: >-
+          ב. $\rho$ חיובית מהמרכז עד $r_0\sqrt{3/2}$, ושלילית מעבר לו, ודועכת כמו גאוסיאן. $Q(r) = 4\pi\varepsilon_0E_0r^3e^{-r^2/r_0^2}/r_0$
+          גדל עד הרדיוס שבו $\rho = 0$ ואז קטן לאפס: הקליפה השלילית מבטלת את הליבה החיובית, והמטען הכולל אפס. לכן הרחק
+          מהמרכז השדה דועך מהר מ־$1/r^2$, כמו $e^{-r^2/r_0^2}$.
+      - kind: limit
+        text: >-
+          ליד המרכז $E \approx E_0r/r_0$, השדה בכדור אחיד בצפיפות $3\varepsilon_0E_0/r_0$, וזה בדיוק $\rho(0)$. ו־$Q(r) \to 0$ כש־$r \to \infty$:
+          מערכת ניטרלית, כמו שהשדה הדועך מחייב.
+      - kind: units
+        text: >-
+          $\varepsilon_0E_0/r_0$ ב־$\text{C}^2/(\text{N}\cdot\text{m}^2)\cdot(\text{N/C})/\text{m} = \text{C/m}^3$.
+      - kind: substitution
+        text: >-
+          $r_0\sqrt{1.5} = 0.122\,\text{m}$; $\rho(0) = 3\cdot8.85\cdot10^{-12}\cdot10^{4}/0.10 = 2.66\cdot10^{-6}\,\text{C/m}^3$;
+          $Q = 4\pi\cdot8.85\cdot10^{-12}\cdot10^{4}\cdot(0.122)^3e^{-1.5}/0.10 = 4.56\cdot10^{-9}\,\text{C}$, המטען הכלוא הגדול ביותר.
+      - kind: result
+        text: >-
+          א. $\rho = \frac{\varepsilon_0E_0}{r_0}\left(3 - 2r^2/r_0^2\right)e^{-r^2/r_0^2}$. ג. $12.2\,\text{cm}$; $2.66\cdot10^{-6}\,\text{C/m}^3$; $4.56\cdot10^{-9}\,\text{C}$.
+    source:
+      name: MIT OpenCourseWare, 8.022 Physics II (Fall 2004), practice Quiz 1 of Spring 2004
+      year: 2004
+      problem: 'Problem 2 (spherically symmetric field), parts a–c; in SI, with numbers added'
+      url: https://ocw.mit.edu/courses/8-022-physics-ii-electricity-and-magnetism-fall-2004/9510c6b60f7fbdc81775661d70b5d02f_q1_s04.pdf
+      verified: '2026-12-19'
+      adapted: true

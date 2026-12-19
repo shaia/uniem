@@ -1,26 +1,26 @@
 # Misconceptions first detected in lesson 2.4. Each is detected by at least one distractor (its `misconception:`
-# tag) and has a remedy: the lesson that refutes it. No anchors until the lesson is written.
+# tag) and has a remedy: the lesson that refutes it, with an anchor into the written lesson 2.4.
 
 - id: MC-2-sheet-field-vs-jump
   title: מבלבלים בין השדה של משטח טעון לקפיצה שלו
   belief: השדה של משטח טעון בודד הוא σ/ε₀ בכל צד שלו, או שהשדה קופץ ב-σ/(2ε₀) כשחוצים אותו.
   truth: משטח טעון אינסופי בודד יוצר σ/(2ε₀) בכל צד, בכיוונים מנוגדים, ולכן הרכיב הניצב קופץ ב-σ/ε₀ כשחוצים אותו. השדה σ/ε₀ בצד אחד מתקבל רק כשבצד השני השדה אפס, כמו בין שני לוחות טעונים במטענים מנוגדים.
-  remedy: { lesson: '2.4', label: 'שיעור 2.4: קופסת גאוס שחוצה משטח טעון' }
+  remedy: { lesson: '2.4', label: 'שיעור 2.4: קופסת גאוס שחוצה משטח טעון', anchor: 'pillbox' }
 
 - id: MC-2-jump-of-magnitude
   title: הקפיצה של השדה היא קפיצה בגודל שלו
   belief: כשחוצים משטח טעון משווים את גודל השדה משני הצדדים, ולכן משטח טעון בודד, שהשדה שלו שווה בגודלו בשני הצדדים, לא יוצר קפיצה.
   truth: הקפיצה היא ברכיב הניצב, שנמדד לאורך כיוון אחד קבוע משני הצדדים. במשטח בודד הרכיב הזה מחליף סימן, מ-(−σ/(2ε₀)) ל-(+σ/(2ε₀)), ולכן הוא קופץ ב-σ/ε₀ אף שהגודל לא משתנה.
-  remedy: { lesson: '2.4', label: 'שיעור 2.4: קופסת גאוס שחוצה משטח טעון' }
+  remedy: { lesson: '2.4', label: 'שיעור 2.4: הקפיצה היא ברכיב, לא בגודל', anchor: 'magnitude-not-component' }
 
 - id: MC-2-tangential-component-jumps
   title: כל רכיבי השדה קופצים במעבר דרך משטח טעון
   belief: כשחוצים משטח טעון, גם הרכיב של השדה שמקביל למשטח משתנה בקפיצה.
   truth: השדה של המשטח עצמו ניצב לו, ולכן הוא משנה רק את הרכיב הניצב. הרכיב המקביל למשטח רציף.
-  remedy: { lesson: '2.4', label: 'שיעור 2.4: הרכיב הניצב והרכיב המקביל' }
+  remedy: { lesson: '2.4', label: 'שיעור 2.4: הרכיב המקביל רציף', anchor: 'tangential' }
 
 - id: MC-2-plates-outside-always-zero
   title: מחוץ לשני לוחות טעונים השדה תמיד אפס
   belief: מחוץ לזוג לוחות מקבילים טעונים אין שדה, בכל מטענים שהם.
   truth: מחוץ ללוחות השדה הוא (σ₁ + σ₂)/(2ε₀). הוא אפס רק כשהמטענים על הלוחות שווים ומנוגדים, כמו בקבל.
-  remedy: { lesson: '2.4', label: 'שיעור 2.4: שני לוחות, שלושה אזורים' }
+  remedy: { lesson: '2.4', label: 'שיעור 2.4: שני לוחות, שלושה אזורים', anchor: 'plates' }

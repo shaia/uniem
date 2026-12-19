@@ -1,0 +1,523 @@
+# Workbook, lesson 2.3 (Gauss's law with symmetry). Format: CLAUDE.md, "The solution format".
+# Every number was recomputed by .scratch/ch2/2-3/lesson.ts against src/physics (K = 8.99e9, EPS0 = 1/(4πK)), with an
+# independent check where one exists:
+#   W01 1 m × 1 m square plate, on its axis E/(σ/2ε0) = Ω/2π (rectSolidAngle): 0.910 at 5 cm, 0.0172 at 3 m;
+#       point-charge estimate at 3 m 0.0177;
+#   W02 E(0.10 m) = 540 N/C: λ = Er/(2k) = 3.00e-9 C/m; E(0.30 m) = 180 N/C (powerCylinderField);
+#   W03 E(0.20 m) = 900 N/C: Q = Er²/k = 4.00e-9 C; E(R+) = 3600, E(5 cm) = 0 (shellField), E(40 cm) = 225;
+#   W05 ρ = 5 μC/m³, R = 4 cm: E(R/2) = E(2R) = 5.65e3, E(R) = 1.13e4 N/C, λ = 2.51e-8 C/m (powerCylinderField);
+#   W06 ρ = 2 μC/m³, a = 5, b = 10 cm: E(3) = 0, E(7.5) = 3.98e3, E(10) = 6.59e3, E(15) = 2.93e3 N/C, Q = 7.33e-9 C;
+#   W08 ρ0 = 6 μC/m³, R = 5 cm: max at 3R/4 (numeric search: 3.75 cm) 3ρ0R/(16ε0) = 6354.7 = 6.35e3; E(R) = 5.65e3; λ = 1.57e-8 C/m;
+#       E(10 cm) = 2.82e3 N/C (ring-sum integral: same);
+#   W09 E0 = 2000 N/C, R = 2 cm: ρ(R) = 3ε0E0/R = 2.66e-6 C/m³, λ = 2πε0RE0 = 2.22e-9 C/m (∫ρ dA: same), E(4 cm) = 1000;
+#   W10 λ = 3 nC/m, σ = 2 nC/m², d = 1 m: λ/(πσ) = 0.477 m, zero at z = 0.523 m; σ/(2ε0) = 113, 2kλ/d = 53.9, z = 0⁺: 59.0;
+#   c1 A = 1.0 nC/m, a = 5, b = 10 cm: Q = 4πA(b − a) = 6.28e-10 C (∫: same); Φ = 71.0 outside, 35.5 at 7.5 cm;
+#      E(7.5 cm) = 502, E(b) = 565 N/C (sphereFieldFromGauss of the integrated charge: same);
+#   c2 ρ = 1.0 μC/m³, R = 5 cm: cavity ρR/(3ε0) = 1.88e3; far point 3766 − 209 = 3.56e3 = 17ρR/(27ε0) (powerBallField ×2);
+#      the cavity's rim on the outer surface: 3766 − 1883 = 1.88e3, the cavity field.
+# In a >- block consecutive lines fold into one paragraph: every part (א, ב, …) starts after a blank line.
+
+lesson: '2.3'
+practice:
+  - id: W-2.3-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-2.3-1]
+    prompt: >-
+      לוח פלסטיק ריבועי ודק, שצלעו $1\,\text{m}$, טעון באופן אחיד בצפיפות מטען משטחית $\sigma$. תלמידה מחשבת את השדה
+      בנקודה שעל הציר של הלוח, מעל מרכזו, בעזרת קופסת גאוס, ומקבלת $\sigma/(2\varepsilon_0)$, בלי תלות בגובה הנקודה.
+
+      א. האם התוצאה טובה בגובה $5\,\text{cm}$ מעל מרכז הלוח? ובגובה $3\,\text{m}$?
+
+      ב. איזו הנחה בחישוב שלה נכונה רק בקירוב? איך אפשר לבדוק מתי הקירוב טוב?
+    answer: >-
+      א. ב־$5\,\text{cm}$ קירוב סביר; ב־$3\,\text{m}$ לא: שם הלוח נראה כמו מטען נקודתי, והשדה קטן פי כ־$58$. ב. ההנחה
+      שהשדה ניצב ללוח ושווה בגודלו בכל המכסה, כמו במישור אינסופי.
+    solution:
+      - kind: law
+        text: >-
+          חוק גאוס נכון תמיד; השדה יוצא ממנו רק אם הסימטריה מבטיחה שעל המכסים של קופסת גאוס השדה ניצב וקבוע, ושעל
+          הדפנות הוא מקביל להן.
+      - kind: reasoning
+        text: >-
+          למישור אינסופי יש את הסימטריה הזו. ללוח סופי אין: ליד השפות יש מטען רק מצד אחד, והשדה נוטה. קרוב למרכז
+          הלוח, במרחק קטן בהרבה מגודלו, הלוח נראה כמעט כמו מישור אינסופי, והקירוב טוב.
+      - kind: limit
+        text: >-
+          רחוק, בגובה $h \gg 1\,\text{m}$, הלוח נראה כמו מטען נקודתי $Q = \sigma\cdot1\,\text{m}^2$, והשדה $kQ/h^2$ דועך. ב־$h = 3\,\text{m}$
+          היחס בין $kQ/h^2$ לבין $\sigma/(2\varepsilon_0)$ הוא $2\varepsilon_0k\cdot1\,\text{m}^2/h^2 = 1\,\text{m}^2/(2\pi h^2)$, כלומר
+          $1/(18\pi) = 0.0177$. חישוב מדויק של השדה על הציר, בזווית המרחבית של שיעור 2.2, נותן ב־$5\,\text{cm}$ $91\%$
+          מ־$\sigma/(2\varepsilon_0)$, וב־$3\,\text{m}$ $1.72\%$, קרוב להערכה של מטען נקודתי.
+      - kind: units
+        text: >-
+          $\sigma/\varepsilon_0$: $(\text{C/m}^2)\big/\left(\text{C}^2/(\text{N}\cdot\text{m}^2)\right) = \text{N/C}$.
+      - kind: result
+        text: >-
+          הנוסחה של המישור טובה רק כשהמרחק קטן בהרבה מגודל הלוח, ורחוק מהשפות. ב־$3\,\text{m}$ היא טועה פי כ־$58$.
+
+  - id: W-2.3-02
+    level: basic
+    objectives: [OBJ-2.3-2]
+    prompt: >-
+      במרחק $10\,\text{cm}$ מתיל ישר וארוך מאוד, טעון באופן אחיד, גודל השדה החשמלי $540\,\text{N/C}$, והוא מצביע הרחק
+      מהתיל, בכיוון ניצב לו. מה הצפיפות הקווית של המטען בתיל? מה גודל השדה במרחק $30\,\text{cm}$ ממנו?
+    answer: >-
+      $\lambda = 3.00\,\text{nC/m}$; $E(30\,\text{cm}) = 180\,\text{N/C}$.
+    solution:
+      - kind: given
+        text: >-
+          $E(r_1) = 540\,\text{N/C}$ ב־$r_1 = 0.10\,\text{m}$, החוצה מהתיל; $r_2 = 0.30\,\text{m}$; $r$ המרחק מהתיל.
+      - kind: law
+        text: >-
+          גליל גאוס קואקסיאלי ברדיוס $r$ ובאורך $\ell$, עם נורמל החוצה: על הדופן הנורמל מצביע הרחק מהציר, ושם
+          $\vec E$ מקביל לו; על המכסים השדה מקביל למשטח, והשטף שם אפס. לכן
+          $E\cdot2\pi r\ell = \lambda\ell/\varepsilon_0$, ו־$E = 2k\lambda/r$.
+      - kind: manipulation
+        text: >-
+          $\lambda = E r/(2k)$. מכיוון ש־$E \propto 1/r$, $E(r_2) = E(r_1)\,r_1/r_2$. השדה מצביע החוצה, ולכן $\lambda > 0$.
+      - kind: limit
+        text: >-
+          כש־$r \to 0$ השדה גדל בלי גבול, כמו ליד כל מטען שמרוכז בקו דק. בכיוון השני, התיל האמיתי סופי: כשהמרחק גדל
+          הרבה מעבר לאורכו, הוא נראה כמו מטען נקודתי, והשדה דועך כמו $1/r^2$ ולא כמו $1/r$. הנוסחה $2k\lambda/r$
+          טובה רק כש־$r$ קטן בהרבה מאורך התיל.
+      - kind: units
+        text: >-
+          $Er/k$: $(\text{N/C})\cdot\text{m}\big/(\text{N}\cdot\text{m}^2/\text{C}^2) = \text{C/m}$.
+      - kind: substitution
+        text: >-
+          $\lambda = 540\cdot0.10/(2\cdot8.99\cdot10^{9}) = 3.00\cdot10^{-9}\,\text{C/m}$; $E(r_2) = 540\cdot0.10/0.30 = 180\,\text{N/C}$.
+      - kind: result
+        text: >-
+          $\lambda = 3.00\,\text{nC/m}$, ו־$E = 180\,\text{N/C}$ ב־$30\,\text{cm}$.
+
+  - id: W-2.3-03
+    level: basic
+    objectives: [OBJ-2.3-2]
+    prompt: >-
+      קליפה כדורית דקה ומבודדת ברדיוס $R = 10\,\text{cm}$, שהמטען עליה מפוזר באופן אחיד. במרחק $20\,\text{cm}$ מהמרכז
+      גודל השדה $900\,\text{N/C}$, והוא מצביע החוצה.
+
+      א. מה מטען הקליפה?
+
+      ב. מה גודל השדה בשלוש נקודות: במרחק $5.0\,\text{cm}$ מהמרכז; ממש מחוץ לקליפה; ובמרחק $40\,\text{cm}$ מהמרכז?
+    answer: >-
+      א. $Q = 4.00\,\text{nC}$. ב. ב־$5.0\,\text{cm}$: $0$; ממש מחוץ לקליפה: $3600\,\text{N/C}$; ב־$40\,\text{cm}$: $225\,\text{N/C}$.
+    solution:
+      - kind: given
+        text: >-
+          $R = 0.10\,\text{m}$; $E = 900\,\text{N/C}$ החוצה ב־$r = 0.20\,\text{m}$. משטחי גאוס: כדורים באותו מרכז, נורמל החוצה.
+      - kind: law
+        text: >-
+          סימטריה כדורית: $E(r) = kQ_{\text{enc}}(r)/r^2$.
+      - kind: manipulation
+        text: >-
+          מחוץ לקליפה $Q_{\text{enc}} = Q$, ולכן $Q = Er^2/k$. בתוכה $Q_{\text{enc}} = 0$ ו־$E = 0$. ממש מחוץ לה $E = kQ/R^2$, ומשם $E \propto 1/r^2$.
+      - kind: limit
+        text: >-
+          כש־$R \to 0$ עם $Q$ קבוע, האזור הפנימי נעלם, $E(R^+) = kQ/R^2$ גדל בלי גבול, ונשאר מטען נקודתי: $kQ/r^2$ בכל
+          מקום. מחוץ לקליפה השדה לא תלוי ב־$R$ בכלל; רק השדה בפנים ($0$) והקפיצה על הקליפה מעידים על גודלה.
+      - kind: units
+        text: >-
+          $Er^2/k$: $(\text{N/C})\cdot\text{m}^2\big/(\text{N}\cdot\text{m}^2/\text{C}^2) = \text{C}$.
+      - kind: substitution
+        text: >-
+          $Q = 900\cdot0.20^2/(8.99\cdot10^{9}) = 4.00\cdot10^{-9}\,\text{C}$. $E(R^+) = 900\cdot4 = 3600\,\text{N/C}$, $E(40\,\text{cm}) = 900/4 = 225\,\text{N/C}$.
+      - kind: result
+        text: >-
+          א. $Q = +4.00\,\text{nC}$. ב. ב־$5.0\,\text{cm}$, בתוך הקליפה: $E = 0$. ממש מחוץ לקליפה: $3600\,\text{N/C}$.
+          ב־$40\,\text{cm}$: $225\,\text{N/C}$.
+
+  - id: W-2.3-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.3-1, OBJ-2.3-2]
+    prompt: >-
+      כדור מבודד ברדיוס $a$ טעון באופן אחיד במטען $+Q$. סביבו, באותו מרכז, קליפה כדורית דקה ומבודדת ברדיוס $b > a$,
+      שעליה מטען $(-Q)$ מפוזר באופן אחיד.
+
+      א. שרטטו את $E(r)$ בשלושת האזורים, ונמקו את הצורה של כל קטע.
+
+      ב. תלמיד טוען: "מחוץ לקליפה השטף דרך כל כדור גאוס אפס, אבל זה לא אומר שהשדה אפס". קבעו ונמקו.
+
+      ג. מה משתנה מחוץ לקליפה אם מטען הקליפה הוא $(-2Q)$?
+    answer: >-
+      א. קו ישר מאפס עד $kQ/a^2$ ב־$a$, דעיכה כמו $1/r^2$ עד $b$, ואפס מחוץ לקליפה. ב. בדרך כלל הוא צודק, אבל כאן
+      הסימטריה הכדורית מבטיחה שהשדה אפס. ג. $E = kQ/r^2$, מצביע פנימה.
+    solution:
+      - kind: law
+        text: >-
+          לשתי ההתפלגויות יחד יש סימטריה כדורית סביב אותו מרכז. כדור גאוס ברדיוס $r$ באותו מרכז, נורמל החוצה:
+          $E(r) = kQ_{\text{enc}}(r)/r^2$, עם $E$ חיובי החוצה.
+      - kind: manipulation
+        text: >-
+          $r < a$: $Q_{\text{enc}} = Qr^3/a^3$, $E = kQr/a^3$, קו ישר. $a < r < b$: $Q_{\text{enc}} = Q$, $E = kQ/r^2$. $r > b$:
+          $Q_{\text{enc}} = Q - Q = 0$.
+      - kind: reasoning
+        text: >-
+          ב: שטף אפס לבדו באמת לא אומר שדה אפס (בשיעור 2.2: זוג מנוגד). אבל כאן השדה, מהסימטריה, רדיאלי ושווה בגודלו בכל
+          נקודה של כדור הגאוס; שדה כזה שאינו אפס נותן שטף שאינו אפס. לכן $E = 0$ מחוץ לקליפה.
+      - kind: reasoning
+        text: >-
+          ב־$r = a$ השדה רציף ($kQ/a^2$ משני הצדדים), כי המטען של הכדור בנפח. ב־$r = b$ הוא קופץ מ־$kQ/b^2$ לאפס, כי שם
+          שכבה דקה של מטען. ג: עם $(-2Q)$ על הקליפה, $Q_{\text{enc}} = -Q$ בחוץ, ו־$E = -kQ/r^2$: אותו גודל כמו של
+          מטען $Q$, אבל פנימה.
+      - kind: limit
+        text: >-
+          כש־$a \to 0$ עם $Q$ קבוע, הכדור הוא מטען נקודתי, והשדה בין המרכז לקליפה הוא $kQ/r^2$ בכל מקום. כש־$b \to \infty$
+          הקליפה מתרחקת, ובכל $r$ סופי נשאר השדה של הכדור לבדו.
+      - kind: units
+        text: >-
+          $kQ/r^2$ ו־$kQr/a^3$: $(\text{N}\cdot\text{m}^2/\text{C}^2)\cdot\text{C}/\text{m}^2 = \text{N/C}$.
+      - kind: result
+        text: >-
+          עלייה ליניארית, דעיכה כמו $1/r^2$, ואפס מחוץ לקליפה. הטענה של התלמיד נכונה באופן כללי אבל לא כאן. עם $(-2Q)$:
+          $kQ/r^2$ פנימה.
+
+  - id: W-2.3-05
+    level: mid
+    objectives: [OBJ-2.3-2]
+    prompt: >-
+      גליל מבודד וארוך מאוד ברדיוס $R = 4.0\,\text{cm}$ טעון באופן אחיד בצפיפות $\rho = 5.0\,\mu\text{C/m}^3$.
+
+      א. מה גודל השדה במרחק $R/2$ מהציר, ועל פני הגליל?
+
+      ב. באיזה מרחק מחוץ לגליל השדה שווה לשדה ב־$R/2$?
+    answer: >-
+      א. $5.65\cdot10^{3}\,\text{N/C}$ ו־$1.13\cdot10^{4}\,\text{N/C}$. ב. ב־$2R = 8.0\,\text{cm}$.
+    solution:
+      - kind: given
+        text: >-
+          $\rho = 5.0\cdot10^{-6}\,\text{C/m}^3$, $R = 0.040\,\text{m}$; $r$ המרחק מהציר.
+      - kind: law
+        text: >-
+          גליל גאוס קואקסיאלי ברדיוס $r$ ובאורך $\ell$, נורמל החוצה (על המכסים השטף אפס):
+          $E\cdot2\pi r\ell = \lambda_{\text{enc}}\ell/\varepsilon_0$.
+      - kind: manipulation
+        text: >-
+          בפנים $\lambda_{\text{enc}} = \rho\pi r^2$ ו־$E = \rho r/(2\varepsilon_0)$; בחוץ $\lambda_{\text{enc}} = \rho\pi R^2$ ו־$E = \rho R^2/(2\varepsilon_0 r)$.
+          השוויון $\rho r_1/(2\varepsilon_0) = \rho R^2/(2\varepsilon_0 r_2)$ נותן $r_1r_2 = R^2$: עם $r_1 = R/2$, $r_2 = 2R$.
+      - kind: limit
+        text: >-
+          כש־$r \to 0$, $E \to 0$: על הציר אין כיוון מועדף. כש־$r_1 \to R$ גם $r_2 = R^2/r_1 \to R$: שתי הנקודות נפגשות על
+          פני הגליל, שם שני הביטויים נותנים $\rho R/(2\varepsilon_0)$ והשדה מרבי.
+      - kind: units
+        text: >-
+          $\rho r/\varepsilon_0$: $(\text{C/m}^3)\cdot\text{m}\big/\left(\text{C}^2/(\text{N}\cdot\text{m}^2)\right) = \text{N/C}$.
+      - kind: substitution
+        text: >-
+          $E(R/2) = 5.0\cdot10^{-6}\cdot0.020/(2\cdot8.85\cdot10^{-12}) = 5.65\cdot10^{3}\,\text{N/C}$; $E(R) = 1.13\cdot10^{4}\,\text{N/C}$.
+      - kind: result
+        text: >-
+          א. $5.65\cdot10^{3}$ ו־$1.13\cdot10^{4}\,\text{N/C}$. ב. $8.0\,\text{cm}$ מהציר.
+
+  - id: W-2.3-06
+    level: mid
+    objectives: [OBJ-2.3-2]
+    prompt: >-
+      קליפה כדורית עבה ומבודדת, בין $a = 5.0\,\text{cm}$ ל־$b = 10\,\text{cm}$ מהמרכז, טעונה באופן אחיד בצפיפות
+      $\rho = 2.0\,\mu\text{C/m}^3$. אין מטען בחלל שבתוכה.
+
+      א. מצאו את השדה בשלושת האזורים.
+
+      ב. חשבו אותו ב־$3.0$, $7.5$ ו־$15\,\text{cm}$ מהמרכז.
+    answer: >-
+      א. $0$; $\dfrac{\rho\left(r^3 - a^3\right)}{3\varepsilon_0r^2}$; $\dfrac{\rho\left(b^3 - a^3\right)}{3\varepsilon_0r^2}$. ב. $0$, $3.98\cdot10^{3}$ ו־$2.93\cdot10^{3}\,\text{N/C}$.
+    solution:
+      - kind: given
+        text: >-
+          $a = 0.050\,\text{m}$, $b = 0.10\,\text{m}$, $\rho = 2.0\cdot10^{-6}\,\text{C/m}^3$. כדורי גאוס באותו מרכז, נורמל החוצה;
+          $E$ חיובי החוצה.
+      - kind: law
+        text: >-
+          סימטריה כדורית: $E(r)\cdot4\pi r^2 = Q_{\text{enc}}(r)/\varepsilon_0$.
+      - kind: manipulation
+        text: >-
+          $r < a$: $Q_{\text{enc}} = 0$. $a < r < b$: $Q_{\text{enc}} = \tfrac43\pi\rho\left(r^3 - a^3\right)$. $r > b$: $Q_{\text{enc}} = \tfrac43\pi\rho\left(b^3 - a^3\right)$.
+      - kind: limit
+        text: >-
+          כש־$a \to 0$ הביטוי האמצעי הוא $\rho r/(3\varepsilon_0)$, כדור מלא. כש־$b \to a$ עם המטען הכולל $Q$ קבוע (כלומר
+          $\rho \to \infty$), הקליפה דקה, ונשארים אפס בפנים ו־$kQ/r^2$ בחוץ. ב־$r = a$ וב־$r = b$ השדה רציף.
+      - kind: units
+        text: >-
+          $\rho r^3/(\varepsilon_0r^2)$: $\text{N/C}$, כמו בכדור המלא.
+      - kind: substitution
+        text: >-
+          $E(7.5\,\text{cm}) = 2.0\cdot10^{-6}\left(0.075^3 - 0.050^3\right)/\left(3\cdot8.85\cdot10^{-12}\cdot0.075^2\right) = 3.98\cdot10^{3}\,\text{N/C}$;
+          $E(15\,\text{cm}) = 2.0\cdot10^{-6}\left(0.10^3 - 0.050^3\right)/\left(3\cdot8.85\cdot10^{-12}\cdot0.15^2\right) = 2.93\cdot10^{3}\,\text{N/C}$.
+      - kind: result
+        text: >-
+          $0$, $3.98\cdot10^{3}$ ו־$2.93\cdot10^{3}\,\text{N/C}$. השדה מרבי על הדופן החיצונית: $6.59\cdot10^{3}\,\text{N/C}$.
+
+  - id: W-2.3-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.3-1]
+    prompt: >-
+      כדור מבודד ברדיוס $R$ טעון באופן אחיד במטען $Q$. בתוכו, במרחק $R/2$ מהמרכז, תקוע מטען נקודתי $q > 0$.
+
+      א. תלמידה אומרת: "אין כאן סימטריה כדורית, ולכן אין ברירה אלא אינטגרל של חוק קולון". קבעו ונמקו.
+
+      ב. תלמיד אומר: "על כדור גאוס ברדיוס $r > R$ סביב המרכז, $E\cdot4\pi r^2 = (Q + q)/\varepsilon_0$". מה נכון ומה לא?
+
+      ג. מה השדה במרכז הכדור?
+    answer: >-
+      א. לא: השדה הוא סכום של שדה הכדור (מחוק גאוס) ושל שדה המטען הנקודתי. ב. השטף נכון, אבל $E$ לא קבוע על כדור
+      הגאוס. ג. $4kq/R^2$, בכיוון מ־$q$ אל המרכז.
+    solution:
+      - kind: law
+        text: >-
+          עיקרון הסופרפוזיציה, וחוק גאוס לכל חלק סימטרי בנפרד.
+      - kind: reasoning
+        text: >-
+          א: לכדור לבדו יש סימטריה כדורית, והשדה שלו ידוע: $kQr/R^3$ בפנים, $kQ/r^2$ בחוץ, רדיאלי מהמרכז. למטען הנקודתי
+          לבדו השדה ידוע מחוק קולון. השדה הכולל הוא הסכום הווקטורי. לא צריך שום אינטגרל.
+      - kind: reasoning
+        text: >-
+          ב: השטף דרך כדור הגאוס אכן $(Q + q)/\varepsilon_0$, כי חוק גאוס תמיד נכון. אבל השדה של $q$ חזק יותר בצד של
+          כדור הגאוס הקרוב אליו, ולא ניצב לכדור הגאוס, ולכן אי אפשר לכתוב את השטף כ־$E\cdot4\pi r^2$ עם $E$ אחד.
+      - kind: reasoning
+        text: >-
+          ג: במרכז הכדור השדה של הכדור אפס, ונשאר רק השדה של $q$ במרחק $R/2$: $kq/(R/2)^2 = 4kq/R^2$, בכיוון מ־$q$
+          אל המרכז.
+      - kind: limit
+        text: >-
+          כש־$q$ מתקרב למרכז, הסימטריה הכדורית חוזרת, וב־$r > R$ התלמיד צודק: $E = k(Q + q)/r^2$. וכש־$q \to 0$ נשאר שדה
+          הכדור לבדו, ובמרכז אפס.
+      - kind: units
+        text: >-
+          $kq/R^2$: $\text{N/C}$.
+      - kind: result
+        text: >-
+          כשההתפלגות היא סכום של חלקים סימטריים, מחשבים כל חלק לבד ומחברים. השטף הכולל ידוע תמיד, אבל ממנו לבדו השדה לא
+          יוצא. במרכז: $4kq/R^2$, בכיוון מ־$q$ אל המרכז.
+
+  - id: W-2.3-08
+    level: bagrut
+    objectives: [OBJ-2.3-2]
+    prompt: >-
+      גליל מבודד וארוך מאוד ברדיוס $R = 5.0\,\text{cm}$ טעון בצפיפות שיורדת ליניארית מהציר לשפה,
+      $\rho(r) = \rho_0\left(1 - r/R\right)$, עם $\rho_0 = 6.0\,\mu\text{C/m}^3$; $r$ המרחק מהציר.
+
+      א. מצאו את השדה בתוך הגליל ומחוצה לו.
+
+      ב. באיזה מרחק מהציר השדה מרבי, ומה ערכו?
+    answer: >-
+      א. $E = \dfrac{\rho_0}{\varepsilon_0}\left(\dfrac r2 - \dfrac{r^2}{3R}\right)$ בפנים, $\dfrac{\rho_0R^2}{6\varepsilon_0r}$ בחוץ. ב. ב־$3R/4 = 3.75\,\text{cm}$: $6.35\cdot10^{3}\,\text{N/C}$.
+    solution:
+      - kind: given
+        text: >-
+          $\rho_0 = 6.0\cdot10^{-6}\,\text{C/m}^3$, $R = 0.050\,\text{m}$. גליל גאוס קואקסיאלי, נורמל החוצה (על המכסים
+          השטף אפס); $E$ חיובי כשהשדה מצביע הרחק מהציר.
+      - kind: law
+        text: >-
+          גליל גאוס קואקסיאלי: $E = \lambda_{\text{enc}}(r)/(2\pi\varepsilon_0r)$, עם $\lambda_{\text{enc}}(r) = \int_0^r\rho(s)\,2\pi s\,ds$: טבעות
+          דקות ברדיוס $s$ וברוחב $ds$, בשטח $2\pi s\,ds$ כל אחת.
+      - kind: manipulation
+        text: >-
+          $\lambda_{\text{enc}}(r) = 2\pi\rho_0\left(\dfrac{r^2}{2} - \dfrac{r^3}{3R}\right)$ בפנים, ובחוץ $\lambda = \pi\rho_0R^2/3$. לכן
+          $E = \dfrac{\rho_0}{\varepsilon_0}\left(\dfrac r2 - \dfrac{r^2}{3R}\right)$ בפנים ו־$E = \dfrac{\rho_0R^2}{6\varepsilon_0r}$ בחוץ.
+          הנגזרת בפנים, $\tfrac12 - \tfrac{2r}{3R}$, מתאפסת ב־$r = 3R/4$, ושם $E = \dfrac{3\rho_0R}{16\varepsilon_0}$.
+      - kind: limit
+        text: >-
+          ב־$r = R$ שני הביטויים נותנים $\rho_0R/(6\varepsilon_0)$, והשדה רציף. כש־$r \to 0$, $E \approx \rho_0r/(2\varepsilon_0)$:
+          ליד הציר הצפיפות כמעט $\rho_0$, כמו בגליל אחיד. מבחוץ $E = 2k\lambda/r$: קו טעון.
+      - kind: units
+        text: >-
+          $\rho_0r/\varepsilon_0$: $\text{N/C}$.
+      - kind: substitution
+        text: >-
+          $E_{\max} = 3\cdot6.0\cdot10^{-6}\cdot0.050/(16\cdot8.85\cdot10^{-12}) = 6.35\cdot10^{3}\,\text{N/C}$; $E(R) = 5.65\cdot10^{3}\,\text{N/C}$;
+          $\lambda = 1.57\cdot10^{-8}\,\text{C/m}$.
+      - kind: result
+        text: >-
+          השדה מרבי בתוך הגליל, ב־$3.75\,\text{cm}$ מהציר: $6.35\cdot10^{3}\,\text{N/C}$. על פני הגליל הוא כבר יורד, כי
+          הצפיפות שם אפס.
+
+  - id: W-2.3-09
+    level: bagrut
+    objectives: [OBJ-2.3-2]
+    prompt: >-
+      בתוך גליל מבודד וארוך מאוד ברדיוס $R = 2.0\,\text{cm}$ מודדים שדה רדיאלי, שמצביע הרחק מהציר וגודלו
+      $E(r) = E_0\left(r/R\right)^2$, עם $E_0 = 2000\,\text{N/C}$; $r$ המרחק מהציר. מחוץ לגליל אין מטען.
+
+      א. מצאו את צפיפות המטען $\rho(r)$ בתוך הגליל ואת המטען ליחידת אורך.
+
+      ב. מה השדה מחוץ לגליל? חשבו אותו ב־$4.0\,\text{cm}$ מהציר.
+    answer: >-
+      א. $\rho = 3\varepsilon_0E_0r/R^2$ ($2.66\cdot10^{-6}\,\text{C/m}^3$ על פני הגליל), $\lambda = 2\pi\varepsilon_0RE_0 = 2.22\cdot10^{-9}\,\text{C/m}$.
+      ב. $E = E_0R/r$; $1000\,\text{N/C}$.
+    solution:
+      - kind: given
+        text: >-
+          $E_0 = 2000\,\text{N/C}$, $R = 0.020\,\text{m}$. גליל גאוס קואקסיאלי, נורמל החוצה (על המכסים השטף אפס).
+      - kind: law
+        text: >-
+          גליל גאוס קואקסיאלי ברדיוס $r$: $\lambda_{\text{enc}}(r) = 2\pi\varepsilon_0rE(r)$. המטען ליחידת אורך בטבעת דקה ברדיוס $r$ ובעובי $dr$ הוא
+          $\rho\,2\pi r\,dr$, ולכן $\rho = \dfrac{1}{2\pi r}\dfrac{d\lambda_{\text{enc}}}{dr}$, כמו בדוגמה 6 בשיעור, עם טבעת במקום קליפה כדורית.
+      - kind: manipulation
+        text: >-
+          $\lambda_{\text{enc}} = 2\pi\varepsilon_0E_0r^3/R^2$, $d\lambda_{\text{enc}}/dr = 6\pi\varepsilon_0E_0r^2/R^2$, ולכן $\rho = 3\varepsilon_0E_0r/R^2$.
+          ב־$r = R$: $\lambda = 2\pi\varepsilon_0RE_0$. בחוץ $\lambda_{\text{enc}} = \lambda$, ו־$E = \lambda/(2\pi\varepsilon_0r) = E_0R/r$.
+      - kind: reasoning
+        text: >-
+          בדיקה: $\int_0^R\rho\,2\pi r\,dr = 6\pi\varepsilon_0E_0R^3/(3R^2) = 2\pi\varepsilon_0E_0R$: אותו $\lambda$. ב־$r = R$ השדה רציף,
+          $E_0$ משני הצדדים, ולכן אין על פני הגליל שכבה דקה של מטען. זה הפרופיל $\rho \propto r$ של איור 2.3ב, בגליל.
+      - kind: limit
+        text: >-
+          כש־$r \to 0$ גם $\rho$ וגם $E$ שואפים לאפס: ליד הציר כמעט אין מטען. כש־$r \gg R$, $E = E_0R/r = 2k\lambda/r$: מרחוק
+          רואים רק קו טעון, ולא את הפרופיל שבפנים.
+      - kind: units
+        text: >-
+          $\varepsilon_0E_0/R$: $\text{C}^2/(\text{N}\cdot\text{m}^2)\cdot(\text{N/C})/\text{m} = \text{C/m}^3$.
+      - kind: substitution
+        text: >-
+          $\rho(R) = 3\cdot8.85\cdot10^{-12}\cdot2000/0.020 = 2.66\cdot10^{-6}\,\text{C/m}^3$; $\lambda = 2\pi\cdot8.85\cdot10^{-12}\cdot0.020\cdot2000 = 2.22\cdot10^{-9}\,\text{C/m}$;
+          $E(0.040\,\text{m}) = 2000\cdot0.020/0.040 = 1000\,\text{N/C}$.
+      - kind: result
+        text: >-
+          $\rho = 3\varepsilon_0E_0r/R^2$, $\lambda = 2.22\,\text{nC/m}$; בחוץ $E = E_0R/r$, $1000\,\text{N/C}$ ב־$4.0\,\text{cm}$.
+
+  - id: W-2.3-10
+    level: bagrut
+    objectives: [OBJ-2.3-1, OBJ-2.3-2]
+    prompt: >-
+      מישור אינסופי, המישור $z = 0$, טעון באופן אחיד בצפיפות $\sigma = 2.0\,\text{nC/m}^2$. במקביל אליו, בגובה $d = 1.0\,\text{m}$
+      מעליו, עובר תיל ישר ואינסופי שטעון בצפיפות $\lambda = 3.0\,\text{nC/m}$. ציר $z$ פונה כלפי מעלה.
+
+      א. לאף אחד מהשניים יחד אין סימטריה של כדור, גליל או מישור. איך בכל זאת מוצאים את השדה?
+
+      ב. מצאו נקודה על הקו האנכי שעובר דרך התיל ודרך המישור שבה השדה אפס. האם יש עוד נקודה כזו על הקו הזה?
+
+      ג. מה השדה ממש מעל המישור, מתחת לתיל?
+    answer: >-
+      א. סופרפוזיציה של שני שדות מחוק גאוס. ב. $z = d - \lambda/(\pi\sigma) = 0.523\,\text{m}$; אין אחרת. ג. $59.0\,\text{N/C}$ כלפי מעלה.
+    solution:
+      - kind: given
+        text: >-
+          $\sigma = 2.0\cdot10^{-9}\,\text{C/m}^2$, $\lambda = 3.0\cdot10^{-9}\,\text{C/m}$, $d = 1.0\,\text{m}$; הראשית על המישור, מתחת לתיל; $z$ למעלה.
+      - kind: law
+        text: >-
+          לכל אחד לבדו יש סימטריה: המישור נותן $\sigma/(2\varepsilon_0)$ שמצביע הרחק ממנו, והתיל $2k\lambda/s$ שמצביע הרחק ממנו, כאשר $s$ המרחק מהתיל.
+          השדה הכולל הוא הסכום הווקטורי.
+      - kind: manipulation
+        text: >-
+          על הקו האנכי ($s = |d - z|$) שני השדות לאורך $z$. בין המישור לתיל ($0 < z < d$): המישור דוחף למעלה, $+\sigma/(2\varepsilon_0)$,
+          והתיל, שנמצא מעל, דוחף למטה, $-2k\lambda/(d - z)$. אפס כש־$d - z = 2k\lambda\cdot2\varepsilon_0/\sigma = \lambda/(\pi\sigma)$.
+          מעל התיל שני השדות למעלה, ומתחת למישור שניהם למטה: שם אין אפס.
+      - kind: limit
+        text: >-
+          כש־$\lambda \to 0$ נקודת האפס מתקרבת לתיל, $z \to d$, ובאמת שם השדה של תיל חלש מתחזק מאוד. כש־$\lambda/(\pi\sigma) > d$ הנקודה
+          יוצאת מתחת למישור, ושם אין אפס: התיל חזק מדי ליד המישור.
+      - kind: units
+        text: >-
+          $\lambda/\sigma$: $(\text{C/m})/(\text{C/m}^2) = \text{m}$.
+      - kind: substitution
+        text: >-
+          $\lambda/(\pi\sigma) = 3.0/(2.0\pi) = 0.477\,\text{m}$, ולכן $z = 0.523\,\text{m}$. ג: $\sigma/(2\varepsilon_0) = 113\,\text{N/C}$ ו־$2k\lambda/d = 53.9\,\text{N/C}$,
+          ולכן $E_z = 113 - 53.9 = 59.0\,\text{N/C}$.
+      - kind: result
+        text: >-
+          השדה אפס ב־$z = 0.523\,\text{m}$, $0.477\,\text{m}$ מתחת לתיל, ורק שם על הקו הזה. ממש מעל המישור: $59.0\,\text{N/C}$ כלפי מעלה.
+
+challenge:
+  - id: W-2.3-c1
+    stars: 1
+    objectives: [OBJ-2.3-2, OBJ-2.3-1]
+    prompt: >-
+      קליפה כדורית עבה ומבודדת, בין הרדיוסים $a$ ו־$b$, טעונה בצפיפות $\rho = A/r^2$, כאשר $A$ קבוע חיובי ו־$r$ המרחק מהמרכז.
+      אין מטען מחוץ לקליפה ובחלל שבתוכה.
+
+      א. מצאו את השדה בכל מקום.
+
+      ב. מצאו את השטף דרך ארבעה כדורים: כדור באותו מרכז ברדיוס $r_1 > b$; כדור באותו מרכז ברדיוס $a < r_2 < b$; כדור באותו
+      מרכז ברדיוס $r_3 < a$; וכדור ברדיוס $2b$ שמרכזו בנקודה כלשהי על פני השטח החיצוניים של הקליפה.
+
+      ג. היכן השדה מרבי? חשבו אותו ואת השטף החיצוני עבור $A = 1.0\,\text{nC/m}$, $a = 5.0\,\text{cm}$ ו־$b = 10\,\text{cm}$.
+    answer: >-
+      א. $0$; $\dfrac{A(r - a)}{\varepsilon_0r^2}$; $\dfrac{A(b - a)}{\varepsilon_0r^2}$. ב. $4\pi A(b - a)/\varepsilon_0$; $4\pi A(r_2 - a)/\varepsilon_0$; $0$; $4\pi A(b - a)/\varepsilon_0$.
+      ג. ב־$r = 2a$ (אם $2a < b$; כאן $2a = b$): $565\,\text{N/C}$; השטף $71.0\,\text{N}\cdot\text{m}^2/\text{C}$.
+    solution:
+      - kind: given
+        text: >-
+          $\rho = A/r^2$ ב־$a \le r \le b$; $E$ חיובי החוצה; משטחי גאוס עם נורמל חיצוני.
+      - kind: law
+        text: >-
+          סימטריה כדורית: $E = Q_{\text{enc}}(r)/(4\pi\varepsilon_0r^2)$, עם $Q_{\text{enc}}(r) = \int\rho\,4\pi s^2\,ds$. ולכל משטח סגור, $\Phi = Q_{\text{enc}}/\varepsilon_0$.
+      - kind: manipulation
+        text: >-
+          $\rho\,4\pi s^2 = 4\pi A$: כל קליפה דקה בעובי $ds$ נושאת אותו מטען, $4\pi A\,ds$. לכן $Q_{\text{enc}}(r) = 4\pi A(r - a)$ ב־$a \le r \le b$,
+          ו־$Q = 4\pi A(b - a)$ בחוץ. ב: הכדור הלא־קונצנטרי ברדיוס $2b$, שמרכזו במרחק $b$ ממרכז הקליפה, מכיל כל נקודה שמרחקה
+          מהמרכז קטן מ־$b$ (המרחק ממרכזו הוא לכל היותר $b + b$), ולכן את כל המטען. ג: $\dfrac{d}{dr}\dfrac{r - a}{r^2} = \dfrac{2a - r}{r^3}$
+          מתאפס ב־$r = 2a$.
+      - kind: limit
+        text: >-
+          ב־$r = a$ השדה מתאפס ברציפות, וב־$r = b$ הביטוי הפנימי והחיצוני שווים. כש־$b \to a$ עם $Q$ קבוע, נשארת קליפה דקה:
+          אפס בפנים, $kQ/r^2$ בחוץ. כש־$r$ גדל בתוך הקליפה, $E \to A/(\varepsilon_0r)$ אם $r \gg a$: המטען הכלוא גדל כמו $r$, והשטח כמו $r^2$.
+      - kind: units
+        text: >-
+          $A$ ביחידות $\text{C/m}$, ולכן $A/(\varepsilon_0r)$: $(\text{C/m})\big/\left(\text{C}^2/(\text{N}\cdot\text{m}^2)\cdot\text{m}\right) = \text{N/C}$.
+      - kind: substitution
+        text: >-
+          $Q = 4\pi\cdot1.0\cdot10^{-9}\cdot0.050 = 6.28\cdot10^{-10}\,\text{C}$, $\Phi = Q/\varepsilon_0 = 71.0\,\text{N}\cdot\text{m}^2/\text{C}$. כאן $2a = b$, והשדה עולה
+          לאורך כל הקליפה עד $E(b) = 1.0\cdot10^{-9}\cdot0.050/(8.85\cdot10^{-12}\cdot0.10^2) = 565\,\text{N/C}$.
+      - kind: result
+        text: >-
+          $E = A(r - a)/(\varepsilon_0r^2)$ בתוך הקליפה ו־$A(b - a)/(\varepsilon_0r^2)$ מחוצה לה; השטפים $71.0$, $4\pi A(r_2 - a)/\varepsilon_0$, $0$ ו־$71.0\,\text{N}\cdot\text{m}^2/\text{C}$;
+          המקסימום $565\,\text{N/C}$ על פני הקליפה.
+    source:
+      name: MIT OpenCourseWare, 8.022 Physics II (Fall 2004), Assignment 2
+      year: 2004
+      problem: 'Problem 7 (electric field, potential and flux), parts a and c'
+      url: https://ocw.mit.edu/courses/8-022-physics-ii-electricity-and-magnetism-fall-2004/86c67a2a80e1881fcbf5e110d75c48c8_pset2.pdf
+      verified: '2026-12-19'
+      adapted: true
+
+  - id: W-2.3-c2
+    stars: 2
+    objectives: [OBJ-2.3-2, OBJ-2.3-1]
+    prompt: >-
+      כדור מבודד ברדיוס $2R$ טעון באופן אחיד בצפיפות $\rho > 0$. מוציאים ממנו כדור ברדיוס $R$, שמרכזו $C$ במרחק $R$ ממרכז הכדור
+      הגדול $O$, כך שהחלל הכדורי נוגע מבפנים בפני הכדור הגדול. ההוצאה לא משנה את הצפיפות בשאר הכדור.
+
+      א. הראו שהשדה בתוך החלל אחיד, ומצאו את גודלו ואת כיוונו.
+
+      ב. מצאו את השדה בנקודה $P$ על פני הכדור הגדול, בצד הרחוק מהחלל, על הישר $OC$.
+
+      ג. חשבו את שתי התשובות עבור $\rho = 1.0\,\mu\text{C/m}^3$ ו־$R = 5.0\,\text{cm}$.
+    answer: >-
+      א. $\vec E = \rho\,\overrightarrow{OC}/(3\varepsilon_0)$, בגודל $\rho R/(3\varepsilon_0)$, מ־$O$ לכיוון $C$. ב. $17\rho R/(27\varepsilon_0)$, בכיוון מ־$O$ אל $P$.
+      ג. $1.88\cdot10^{3}$ ו־$3.56\cdot10^{3}\,\text{N/C}$.
+    solution:
+      - kind: given
+        text: >-
+          הראשית ב־$O$; $\vec c = \overrightarrow{OC}$, $|\vec c| = R$. הנקודה $P$ ב־$\vec r_P = -2R\,\hat c$.
+      - kind: law
+        text: >-
+          סופרפוזיציה: הכדור עם החלל הוא כדור מלא ברדיוס $2R$ בצפיפות $+\rho$, ועוד כדור ברדיוס $R$ סביב $C$ בצפיפות $(-\rho)$.
+          לכל אחד מהם יש סימטריה כדורית, ובתוך כדור אחיד $\vec E = \rho\,\vec r/(3\varepsilon_0)$ ממרכזו (סעיף "סימטריה כדורית").
+      - kind: manipulation
+        text: >-
+          א: בנקודה $\vec r$ בתוך החלל, הנקודה בתוך שני הכדורים: $\vec E = \dfrac{\rho\,\vec r}{3\varepsilon_0} - \dfrac{\rho\left(\vec r - \vec c\right)}{3\varepsilon_0} = \dfrac{\rho\,\vec c}{3\varepsilon_0}$,
+          בלי תלות ב־$\vec r$. ב: ב־$P$ הכדור הגדול נותן $\rho\cdot2R/(3\varepsilon_0)$ בכיוון מ־$O$ אל $P$. הכדור השלילי, שמרכזו במרחק $3R$ מ־$P$,
+          פועל כמו מטען נקודתי $-\tfrac43\pi\rho R^3$: שדה בגודל $\rho R^3/\left(3\varepsilon_0(3R)^2\right) = \rho R/(27\varepsilon_0)$, לכיוון $C$. ההפרש: $\left(\tfrac23 - \tfrac1{27}\right)\rho R/\varepsilon_0 = \tfrac{17}{27}\rho R/\varepsilon_0$.
+      - kind: limit
+        text: >-
+          כש־$C \to O$ (חלל במרכז), $\vec c \to 0$ והשדה בחלל אפס, כמו בתוך קליפה עבה. בנקודה שבה החלל נוגע בפני הכדור הגדול,
+          השדה מבחוץ, $\rho\cdot2R/(3\varepsilon_0) - \rho R/(3\varepsilon_0) = \rho R/(3\varepsilon_0)$, שווה לשדה בחלל, כמו שצריך בנקודה שנמצאת בשני
+          המקומות.
+      - kind: units
+        text: >-
+          $\rho R/\varepsilon_0$: $(\text{C/m}^3)\cdot\text{m}\big/\left(\text{C}^2/(\text{N}\cdot\text{m}^2)\right) = \text{N/C}$.
+      - kind: substitution
+        text: >-
+          $\rho R/(3\varepsilon_0) = 1.0\cdot10^{-6}\cdot0.050/(3\cdot8.85\cdot10^{-12}) = 1.88\cdot10^{3}\,\text{N/C}$; $17\rho R/(27\varepsilon_0) = 3.56\cdot10^{3}\,\text{N/C}$.
+      - kind: result
+        text: >-
+          בחלל שדה אחיד $1.88\cdot10^{3}\,\text{N/C}$ מ־$O$ לכיוון $C$; ב־$P$ $3.56\cdot10^{3}\,\text{N/C}$ בכיוון מ־$O$ אל $P$.
+    source:
+      name: MIT OpenCourseWare, 8.02T Electricity and Magnetism (Spring 2005), Course Notes, Chapter 4 (Gauss's Law)
+      year: 2005
+      problem: 'Section 4.10.1, Non-Conducting Solid Sphere with a Cavity'
+      url: https://ocw.mit.edu/courses/8-02t-electricity-and-magnetism-spring-2005/16ff64d64187374a61c28a1f9f16f348_chapte4gauss_law.pdf
+      verified: '2026-12-19'
+      adapted: true
