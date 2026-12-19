@@ -1,15 +1,23 @@
 # Terms first defined in lesson 8.2. One spelling per concept, course-wide; `reject` lists spellings that must not
 # appear in course text (lint-content enforces it).
+# זרם יציב (steady current, ∂ρ/∂t = 0 everywhere) is kept apart from "זרם שאינו משתנה בזמן" (a current constant in
+# time, e.g. a capacitor charging at a fixed rate), which is not steady: charge piles up on the plate.
 
 - id: continuity-equation
   term: משוואת הרציפות
   en: continuity equation
   symbol: '\nabla\cdot\vec J = -\partial\rho/\partial t'
-  definition: שימור מטען מקומי. בצורה האינטגרלית, הזרם שיוצא ממשטח סגור שווה לקצב שבו קטן המטען שבתוכו, ∮J·dA = −dQ/dt. בצורה הדיפרנציאלית, ∇·J = −∂ρ/∂t. בזרם קבוע ∇·J = 0.
+  definition: שימור מטען מקומי. בצורה האינטגרלית, הזרם שיוצא ממשטח סגור שווה לקצב שבו קטן המטען שבתוכו, ∮J·dA = −dQ/dt. בצורה הדיפרנציאלית, ∇·J = −∂ρ/∂t, כאשר ρ כאן היא צפיפות המטען. בזרם יציב ∇·J = 0.
+  lesson: '8.2'
+
+- id: c8-steady-current
+  term: זרם יציב
+  en: steady current
+  definition: מצב שבו צפיפות המטען לא משתנה בשום מקום, ∂ρ/∂t = 0, ולכן ∇·J = 0. מטען לא נאגר בשום מקום, והזרם שנכנס לכל נפח שווה לזרם שיוצא ממנו. כל זרם יציב אינו משתנה בזמן, אבל לא להפך. זרם שאינו משתנה בזמן שטוען לוח של קבל אינו יציב, כי מטען נאגר על הלוח.
   lesson: '8.2'
 
 - id: junction
   term: צומת
   en: junction (node)
-  definition: נקודה במעגל שבה נפגשים שלושה מוליכים או יותר. בזרם קבוע מטען לא נאגר בצומת, ולכן סכום הזרמים שנכנסים אליו שווה לסכום הזרמים שיוצאים ממנו. לא לבלבל עם צומת של גל עומד.
+  definition: נקודה במעגל שבה נפגשים שלושה מוליכים או יותר. בזרם יציב מטען לא נאגר בצומת, ולכן סכום הזרמים שנכנסים אליו שווה לסכום הזרמים שיוצאים ממנו. לא לבלבל עם צומת של גל עומד.
   lesson: '8.2'

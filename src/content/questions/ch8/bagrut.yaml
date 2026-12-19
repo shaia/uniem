@@ -4,7 +4,7 @@
 # 25 points, the first part is auto-graded, and the last part is a symbolic result with a limit check. Open parts
 # follow the course format: law → manipulation → limit → units → substitution → result.
 #   1: numeric 4, numeric 4, open 9, open 8: open 17
-#   2: mc 4, numeric 5, open 8, open 8: open 16
+#   2: mc 4, open 8 (derive R), numeric 5 (the number, standalone: false), open 8: open 16
 #   3: numeric 4, numeric 5, open 8, open 8: open 16
 #   4: mc 4, numeric 5, open 9, open 7: open 16
 # Every Kirchhoff solution states the assumed direction of each branch current before it writes an equation.
@@ -26,6 +26,9 @@
 #      I1 = 3.0 A, I2 = −1.5 A, I3 = 1.5 A (mesh currents 3.0 and 1.5); superposition 1.0 + 0.5 (difference 0.5);
 #      ℰ1/(R1 + R3) = 2.0; (ℰ1 + ℰ2)/(R1 + R2 + R3) = 2.18; powers: ℰ1I1 = 54 W = 27 + 4.5 + 13.5 + 9.0 (into ℰ2);
 #      I2 = 0 when ℰ2 = ℰ1R3/(R1 + R3) = 12 V (node analysis gives I2 = 0 there); R3 → ∞: V_a = 10.8 V.
+# Pedagogy pass (.scratch/ch8/ped.ts): 2: ln 5 = 1.61, 2πL = 628 m, R = 2.56e9 Ω, leak 1.95e-7 A, τ_d = κε0ρ =
+#   20.4 s (cable), 1.5e-19 s (metal, 6.6e4 times shorter than τ ≈ 1e-14 s); 4: superposition with the other source
+#   replaced by a wire, I3 = 1.0 + 0.5 = 1.5 A; N_j − 1 = 1, N_b − N_j + 1 = 2.
 
 chapter: 8
 questions:
@@ -34,7 +37,7 @@ questions:
     type: bagrut
     title: תיל נחושת מבפנים
     prompt: >-
-      תיל נחושת באורך $L = 10\,\text{m}$ ושטח חתך $A = 1.0\,\text{mm}^2$ נושא זרם קבוע $I = 2.0\,\text{A}$, המפולג באופן
+      תיל נחושת באורך $L = 10\,\text{m}$ ושטח חתך $A = 1.0\,\text{mm}^2$ נושא זרם יציב $I = 2.0\,\text{A}$, המפולג באופן
       אחיד על החתך. בנחושת צפיפות אלקטרוני ההולכה $n = 8.5\cdot10^{28}\,\text{m}^{-3}$ וההתנגדות הסגולית
       $\rho = 1.68\cdot10^{-8}\,\Omega\cdot\text{m}$. ($e = 1.6\cdot10^{-19}\,\text{C}$, $m_e = 9.11\cdot10^{-31}\,\text{kg}$)
     parts:
@@ -93,6 +96,7 @@ questions:
         hints:
           - 'מה המהירות הממוצעת שאלקטרון צבר מהשדה מאז ההתנגשות האחרונה שלו?'
           - '$\sigma = 1/\rho$.'
+          - 'ל-(3): $\tau$ חושב מאותם $\rho$ ו-$n$ שמהם חושבו השדה בחלק ב ומהירות הסחיפה בחלק א. האם ההתאמה יכולה לצאת אחרת?'
         solution:
           - { kind: law, text: 'מודל דרודה: בין התנגשויות האלקטרון מאיץ ב-$\vec a = -e\vec E/m_e$, ואחרי כל התנגשות כיוון מהירותו אקראי. בממוצע, הזמן מאז ההתנגשות האחרונה הוא $\tau$.' }
           - { kind: manipulation, text: 'מיצוע על האלקטרונים: התרומה האקראית מתאפסת, ונשאר $\vec v_d = -\dfrac{e\vec E\tau}{m_e}$. אז $\vec J = n(-e)\vec v_d = \dfrac{ne^2\tau}{m_e}\vec E$, כלומר $\sigma = \dfrac{ne^2\tau}{m_e}$, וחוק אוהם המקומי $\vec J = \sigma\vec E$.' }
@@ -116,7 +120,7 @@ questions:
           (1) בטאו את ההספק שמתפזר בתיל בעזרת $I$, $\rho$, $L$ ו-$A$, בשלוש דרכים: מ-$I^2R$; מצפיפות ההספק
           $\vec J\cdot\vec E$ כפול נפח התיל; ומההספק שהשדה מעביר לכל נשא, כפול מספר הנשאים בתיל. הראו שהשלוש שוות.
 
-          (2) בדקו את התוצאה בגבול $\rho \to 0$ בזרם קבוע, ובדקו יחידות.
+          (2) בדקו את התוצאה בגבול $\rho \to 0$, כשהזרם $I$ נשמר, ובדקו יחידות.
 
           (3) חשבו את ההספק.
         hints:
@@ -126,10 +130,10 @@ questions:
           - { kind: law, text: 'הספק בנגד: $P = I^2R$ עם $R = \rho L/A$. צפיפות הספק: $p = \vec J\cdot\vec E$. הספק של כוח על נשא: $\vec F\cdot\vec v_d$.' }
           - { kind: manipulation, text: 'דרך ראשונה: $P = I^2\rho L/A$. דרך שנייה: $J = I/A$ ו-$E = \rho J$ אחידים בתיל, ולכן $P = JE\cdot AL = \dfrac{I}{A}\cdot\dfrac{\rho I}{A}\cdot AL = \dfrac{I^2\rho L}{A}$.' }
           - { kind: manipulation, text: 'דרך שלישית: על כל נשא השדה עושה עבודה בהספק $eEv_d$ (הכוח והמהירות הממוצעת באותו כיוון). יש $nAL$ נשאים: $P = eEv_d\cdot nAL = (nev_dA)\cdot EL = I\cdot EL = IV$, ועם $V = EL = \rho IL/A$ זה שוב $I^2\rho L/A$. השדה נותן לנשאים אנרגיה, וההתנגשויות מעבירות אותה לסריג באותו קצב: מהירות הסחיפה לא גדלה, והתיל מתחמם.' }
-          - { kind: limit, text: 'כש-$\rho \to 0$ בזרם קבוע, $P \to 0$: במוליך מושלם הזרם זורם בלי שדה ובלי חימום. וגם $L \to 0$ נותן $P \to 0$, ו-$A \to \infty$ מקטין את $J$ ואת ההספק.' }
+          - { kind: limit, text: 'כש-$\rho \to 0$ והזרם $I$ נשמר, $P \to 0$: במוליך מושלם הזרם זורם בלי שדה ובלי חימום. וגם $L \to 0$ נותן $P \to 0$, ו-$A \to \infty$ מקטין את $J$ ואת ההספק.' }
           - { kind: units, text: '$\text{A}^2\cdot\Omega\cdot\text{m}\cdot\text{m}/\text{m}^2 = \text{A}^2\cdot\Omega = \text{A}\cdot\text{V} = \text{W}$.' }
           - { kind: substitution, text: '$P = \dfrac{2.0^2\cdot1.68\cdot10^{-8}\cdot10}{1.0\cdot10^{-6}} = 0.672\,\text{W}$; ובדרך השלישית $1.6\cdot10^{-19}\cdot0.0336\cdot1.47\cdot10^{-4}\cdot8.5\cdot10^{28}\cdot10^{-5} = 0.672\,\text{W}$.' }
-          - { kind: result, text: '$P = \dfrac{I^2\rho L}{A} = 0.672\,\text{W}$, באותה תוצאה בשלוש הדרכים. האנרגיה באה מהעבודה של השדה על הנשאים, לא מהאנרגיה הקינטית שלהם.' }
+          - { kind: result, text: '$P = \dfrac{I^2\rho L}{A} = 0.672\,\text{W}$, אותה תוצאה בשלוש הדרכים. האנרגיה באה מהעבודה של השדה על הנשאים, לא מהאנרגיה הקינטית שלהם.' }
         rubric:
           - text: 'קיבלתי $P = I^2\rho L/A$ מ-$I^2R$ ומ-$\vec J\cdot\vec E$ כפול הנפח.'
           - text: 'חישבתי את ההספק לנשא, $eEv_d$, כפלתי ב-$nAL$, והראיתי שזה $IV$.'
@@ -144,7 +148,8 @@ questions:
       כבל קואקסיאלי באורך $L = 100\,\text{m}$: מוליך פנימי ברדיוס $a = 0.50\,\text{mm}$ ומעטפת מוליכה ברדיוס
       $b = 2.5\,\text{mm}$. ביניהם מבודד לא מושלם, בעל התנגדות סגולית $\rho = 1.0\cdot10^{12}\,\Omega\cdot\text{m}$ וקבוע
       דיאלקטרי $\kappa = 2.3$. המוליכים עצמם מוליכים מצוינים, וכל אחד מהם שווה פוטנציאל. מחברים בין המוליכים מתח
-      $V_0 = 500\,\text{V}$, ודרך המבודד זורם זרם דליפה רדיאלי. הזניחו את השפעת הקצוות.
+      $V_0 = 500\,\text{V}$, ודרך המבודד זורם זרם דליפה רדיאלי. הזניחו את השפעת הקצוות. בבעיה הזו $\rho$ היא ההתנגדות
+      הסגולית; אם תצטרכו צפיפות מטען, כתבו אותה $\rho_q$.
     parts:
       - label: א
         type: mc
@@ -152,12 +157,12 @@ questions:
         level: basic
         qualitative: true
         objectives: [OBJ-8.2-2]
-        prompt: 'במצב קבוע, איך תלויה צפיפות זרם הדליפה במבודד במרחק $s$ מהציר?'
+        prompt: 'בזרם יציב, איך תלויה צפיפות זרם הדליפה במבודד במרחק $s$ מהציר?'
         choices:
           - text: '$J \propto 1/s$: הזרם דרך כל גליל ברדיוס $s$ זהה, והשטח שלו $2\pi sL$.'
             correct: true
             feedback: >-
-              נכון. במצב קבוע $\nabla\cdot\vec J = 0$, ולכן בין שני גלילים, ברדיוסים $s_1$ ו-$s_2$, לא מצטבר מטען: אותו זרם
+              נכון. בזרם יציב $\nabla\cdot\vec J = 0$, ולכן בין שני גלילים, ברדיוסים $s_1$ ו-$s_2$, לא מצטבר מטען: אותו זרם
               $I$ חוצה כל גליל. $J = \dfrac{I}{2\pi sL}$.
           - text: '$J$ אחיד, כי המבודד אחיד.'
             feedback: >-
@@ -166,38 +171,15 @@ questions:
           - text: '$J \propto 1/s^2$, כמו שדה של מטען נקודתי.'
             feedback: 'הדליפה יוצאת מקו, לא מנקודה. השטח של גליל גדל כמו $s$, לא כמו $s^2$.'
           - text: 'הזרם קטן ככל שמתרחקים מהציר, כי המבודד "בולע" חלק ממנו בדרך.'
-            feedback: 'המבודד לא צורך מטען. במצב קבוע כל מה שנכנס לשכבה גלילית יוצא ממנה, ולכן הזרם (לא צפיפות הזרם) קבוע.'
+            feedback: 'המבודד לא צורך מטען. בזרם יציב כל מה שנכנס לשכבה גלילית יוצא ממנה, ולכן הזרם (לא צפיפות הזרם) קבוע.'
             misconception: MC-8-current-used-up
         hints:
-          - 'במצב קבוע, האם יכול להצטבר מטען בין שני גלילים ברדיוסים שונים?'
+          - 'בזרם יציב, האם יכול להצטבר מטען בין שני גלילים ברדיוסים שונים?'
 
       - label: ב
-        type: numeric
-        points: 5
-        level: mid
-        objectives: [OBJ-8.4-1]
-        prompt: 'מה התנגדות הדליפה של הכבל, בין המוליך הפנימי למעטפת?'
-        answer: 2.56e9
-        unit: Ω
-        correctFeedback: >-
-          נכון. $R = \dfrac{\rho\ln(b/a)}{2\pi L} = \dfrac{1.0\cdot10^{12}\cdot\ln5}{2\pi\cdot100} = 2.56\cdot10^{9}\,\Omega$,
-          וזרם הדליפה $V_0/R = 1.95\cdot10^{-7}\,\text{A}$. ההתנגדות הפוכה לאורך הכבל: כבל ארוך יותר הוא יותר
-          נגדים במקביל.
-        wrongFeedback: 'חלקו את המבודד לקליפות גליליות דקות ברדיוס $s$ ובעובי $ds$. הן מחוברות בטור: $dR = \rho\,ds/(2\pi sL)$.'
-        commonWrong:
-          - value: 6.37e9
-            feedback: 'השתמשתם ב-$\rho(b - a)/(2\pi aL)$, כאילו כל השכבה בשטח של הגליל הפנימי. השטח גדל עם $s$, וצריך אינטגרל.'
-          - value: 5.12e9
-            feedback: 'חסר לכם 2: שטח המעטפת של גליל הוא $2\pi sL$, לא $\pi sL$.'
-          - value: 2.12e9
-            feedback: 'השתמשתם ברדיוס הממוצע. הקליפות הפנימיות צרות ותורמות יותר, ולכן הממוצע הנכון לוגריתמי: $(b - a)/\ln(b/a)$.'
-        hints:
-          - 'קליפות בטור: $R = \int_a^b\dfrac{\rho\,ds}{2\pi sL}$.'
-
-      - label: ג
         type: open
         points: 8
-        level: bagrut
+        level: mid
         objectives: [OBJ-8.4-1]
         prompt: >-
           (1) גזרו את התנגדות הדליפה: הניחו זרם $I$, מצאו את $J(s)$ ואת $E(s)$ במבודד, וחשבו את הפרש הפוטנציאל בין
@@ -208,17 +190,40 @@ questions:
           - 'הפרש הפוטנציאל הוא $\int_a^bE\,ds$.'
           - '$\ln(1 + x) \approx x$ כש-$x \ll 1$.'
         solution:
-          - { kind: law, text: 'במצב קבוע אותו זרם $I$ חוצה כל גליל ברדיוס $s$ (משוואת הרציפות), וחוק אוהם המקומי $\vec E = \rho\vec J$.' }
+          - { kind: law, text: 'בזרם יציב אותו זרם $I$ חוצה כל גליל ברדיוס $s$ (משוואת הרציפות), וחוק אוהם המקומי $\vec E = \rho\vec J$.' }
           - { kind: manipulation, text: '$J(s) = \dfrac{I}{2\pi sL}$, רדיאלי, ו-$E(s) = \dfrac{\rho I}{2\pi sL}$. הפרש הפוטנציאל, מהמוליך הפנימי למעטפת: $V = \int_a^bE\,ds = \dfrac{\rho I}{2\pi L}\ln\dfrac ba$.' }
           - { kind: manipulation, text: '$R = \dfrac VI = \dfrac{\rho\ln(b/a)}{2\pi L}$.' }
           - { kind: limit, text: 'כש-$b = a + d$ עם $d \ll a$: $\ln(1 + d/a) \approx d/a$, ו-$R \approx \dfrac{\rho d}{2\pi aL}$: התנגדות סגולית כפול עובי, חלקי שטח, כמו של לוח שטוח בעובי $d$ ובשטח $2\pi aL$. וכש-$b \to a$, $R \to 0$.' }
           - { kind: units, text: '$\Omega\cdot\text{m}/\text{m} = \Omega$; הלוגריתם חסר יחידות.' }
-          - { kind: substitution, text: '$R = \dfrac{10^{12}\cdot1.609}{628.3} = 2.56\cdot10^{9}\,\Omega$, וזרם הדליפה $I = 500/2.56\cdot10^{9} = 1.95\cdot10^{-7}\,\text{A}$.' }
-          - { kind: result, text: '$R = \dfrac{\rho\ln(b/a)}{2\pi L} = 2.56\cdot10^{9}\,\Omega$, וזרם הדליפה $1.95\cdot10^{-7}\,\text{A}$.' }
+          - { kind: result, text: '$R = \dfrac{\rho\ln(b/a)}{2\pi L}$: התנגדות שגדלה לאט, לוגריתמית, עם היחס $b/a$, וקטנה כמו $1/L$, כי כבל ארוך יותר הוא יותר קטעים קצרים של כבל, מחוברים במקביל.' }
         rubric:
           - text: 'נימקתי שהזרם דרך כל גליל זהה, וכתבתי $J = I/(2\pi sL)$ ו-$E = \rho J$.'
           - text: 'עשיתי אינטגרל על $E$ וקיבלתי $R = \rho\ln(b/a)/(2\pi L)$.'
           - text: 'בדקתי את גבול השכבה הדקה מול $\rho d/A$ ואת היחידות.'
+
+      - label: ג
+        type: numeric
+        points: 5
+        level: mid
+        standalone: false
+        objectives: [OBJ-8.4-1]
+        prompt: 'הציבו את הנתונים בביטוי שגזרתם בחלק ב: מה התנגדות הדליפה של הכבל, בין המוליך הפנימי למעטפת?'
+        answer: 2.56e9
+        unit: Ω
+        correctFeedback: >-
+          נכון. $R = \dfrac{\rho\ln(b/a)}{2\pi L} = \dfrac{1.0\cdot10^{12}\cdot\ln5}{2\pi\cdot100} = 2.56\cdot10^{9}\,\Omega$,
+          וזרם הדליפה $V_0/R = 1.95\cdot10^{-7}\,\text{A}$. ההתנגדות הפוכה לאורך הכבל: כבל ארוך יותר הוא יותר
+          נגדים במקביל.
+        wrongFeedback: 'הציבו ב-$R = \rho\ln(b/a)/(2\pi L)$ מחלק ב, עם $b/a = 5$ ו-$L$ במטרים.'
+        commonWrong:
+          - value: 6.37e9
+            feedback: 'השתמשתם ב-$\rho(b - a)/(2\pi aL)$, כאילו כל השכבה בשטח של הגליל הפנימי. השטח גדל עם $s$, וצריך אינטגרל.'
+          - value: 5.12e9
+            feedback: 'חסר לכם 2: שטח המעטפת של גליל הוא $2\pi sL$, לא $\pi sL$.'
+          - value: 2.12e9
+            feedback: 'השתמשתם ברדיוס הממוצע. הקליפות הפנימיות צרות ותורמות יותר, ולכן הממוצע הנכון לוגריתמי: $(b - a)/\ln(b/a)$.'
+        hints:
+          - '$\ln 5 = 1.61$, ו-$2\pi L = 628\,\text{m}$.'
 
       - label: ד
         type: open
@@ -230,27 +235,29 @@ questions:
 
           (1) עם חוק גאוס במבודד ומשוואת הרציפות בצורה האינטגרלית, על גליל שעוטף את המוליך הפנימי, מצאו את $Q(t)$.
 
-          (2) הראו שקבוע הזמן לא תלוי בגאומטריה, ושהוא שווה ל-$RC$ עם $C = \dfrac{2\pi\kappa\varepsilon_0L}{\ln(b/a)}$.
+          (2) הראו שזמן הדעיכה $\tau_d$ של המטען לא תלוי בגאומטריה, ושהוא שווה ל-$RC$, עם $R$ של חלק ב והקיבול
+          $C = \dfrac{2\pi\kappa\varepsilon_0L}{\ln(b/a)}$. ($RC$ הוא קבוע הזמן של קבל שנפרק דרך נגד; פרק 11 עוסק בו.)
 
           (3) בדקו את התוצאה בגבולות $\rho \to \infty$ ו-$\rho$ של מתכת, $1.7\cdot10^{-8}\,\Omega\cdot\text{m}$, וחשבו את
-          קבוע הזמן של הכבל. ($\varepsilon_0 = 8.85\cdot10^{-12}\,\text{C}^2/(\text{N}\cdot\text{m}^2)$)
+          $\tau_d$ של הכבל. ($\varepsilon_0 = 8.85\cdot10^{-12}\,\text{C}^2/(\text{N}\cdot\text{m}^2)$)
         hints:
           - 'במבודד, בין המוליכים, $E = \dfrac{Q}{2\pi\kappa\varepsilon_0Ls}$.'
           - 'הזרם שיוצא מהגליל הוא הקצב שבו $Q$ קטן.'
+          - 'ל-(3): במתכת, השוו את $\tau_d$ לזמן בין התנגשויות, $\tau \approx 10^{-14}\,\text{s}$ משיעור 8.3. חוק אוהם מניח שמהירות הסחיפה מתייצבת תוך כמה $\tau$: האם הוא עדיין חל בזמן קצר כל כך?'
         solution:
           - { kind: law, text: 'חוק גאוס עם מבודד ליניארי: $E(s) = \dfrac{Q}{2\pi\kappa\varepsilon_0Ls}$, כאשר $Q$ המטען החופשי על המוליך הפנימי. משוואת הרציפות, על גליל ברדיוס $s$ עם נורמל חיצוני: $\oint\vec J\cdot d\vec A = -\dfrac{dQ}{dt}$. חוק אוהם: $J = E/\rho$.' }
-          - { kind: manipulation, text: 'הזרם היוצא: $\oint\vec J\cdot d\vec A = \dfrac{E}{\rho}\cdot2\pi sL = \dfrac{Q}{\kappa\varepsilon_0\rho}$, בלי תלות ב-$s$. לכן $\dfrac{dQ}{dt} = -\dfrac{Q}{\kappa\varepsilon_0\rho}$, ו-$Q(t) = Q_0e^{-t/\tau}$ עם $\tau = \kappa\varepsilon_0\rho$.' }
-          - { kind: manipulation, text: '$RC = \dfrac{\rho\ln(b/a)}{2\pi L}\cdot\dfrac{2\pi\kappa\varepsilon_0L}{\ln(b/a)} = \kappa\varepsilon_0\rho$: הגאומטריה מתבטלת, כי שני הגדלים נבנים מאותו שדה באותו מרחב. $\tau$ הוא תכונה של החומר בלבד.' }
-          - { kind: limit, text: 'כש-$\rho \to \infty$, מבודד מושלם, $\tau \to \infty$: המטען נשאר לעד, כמו בקבל אידאלי. במתכת, $\rho = 1.7\cdot10^{-8}\,\Omega\cdot\text{m}$ ו-$\kappa \approx 1$, $\tau \approx 1.5\cdot10^{-19}\,\text{s}$, קצר בהרבה מזמן ההתנגשויות, כ-$10^{-14}\,\text{s}$: שם חוק אוהם הסטטי כבר לא תקף, והדעיכה האמיתית נמשכת כמה זמני התנגשות. בכל מקרה מטען בתוך מוליך נעלם כמעט מיד, ולכן בשיווי משקל אין מטען בתוך מוליך (פרק 5).' }
+          - { kind: manipulation, text: 'הזרם היוצא: $\oint\vec J\cdot d\vec A = \dfrac{E}{\rho}\cdot2\pi sL = \dfrac{Q}{\kappa\varepsilon_0\rho}$, בלי תלות ב-$s$. לכן $\dfrac{dQ}{dt} = -\dfrac{Q}{\kappa\varepsilon_0\rho}$, ו-$Q(t) = Q_0\exp(-t/\tau_d)$ עם $\tau_d = \kappa\varepsilon_0\rho$.' }
+          - { kind: manipulation, text: '$RC = \dfrac{\rho\ln(b/a)}{2\pi L}\cdot\dfrac{2\pi\kappa\varepsilon_0L}{\ln(b/a)} = \kappa\varepsilon_0\rho$: הגאומטריה מתבטלת, כי שני הגדלים נבנים מאותו שדה באותו מרחב. $\tau_d$ הוא תכונה של החומר בלבד.' }
+          - { kind: limit, text: 'כש-$\rho \to \infty$, מבודד מושלם, $\tau_d \to \infty$: המטען נשאר לעד, כמו בקבל אידאלי. במתכת, $\rho = 1.7\cdot10^{-8}\,\Omega\cdot\text{m}$ ו-$\kappa \approx 1$, $\tau_d \approx 1.5\cdot10^{-19}\,\text{s}$, קצר בהרבה מזמן ההתנגשויות $\tau$, כ-$10^{-14}\,\text{s}$: שם חוק אוהם הסטטי כבר לא תקף, והדעיכה האמיתית נמשכת כמה זמני התנגשות. בכל מקרה מטען בתוך מוליך נעלם כמעט מיד, ולכן בשיווי משקל אין מטען בתוך מוליך (פרק 5).' }
           - { kind: units, text: '$\dfrac{\text{C}^2}{\text{N}\cdot\text{m}^2}\cdot\Omega\cdot\text{m} = \dfrac{\text{C}^2\cdot\Omega}{\text{J}} = \dfrac{\text{C}^2\cdot\text{V}/\text{A}}{\text{C}\cdot\text{V}} = \text{s}$.' }
-          - { kind: substitution, text: '$\tau = 2.3\cdot8.85\cdot10^{-12}\cdot1.0\cdot10^{12} = 20.4\,\text{s}$. בדיקה: $C = 7.95\cdot10^{-9}\,\text{F}$ ו-$RC = 2.56\cdot10^{9}\cdot7.95\cdot10^{-9} = 20.4\,\text{s}$.' }
-          - { kind: result, text: '$Q(t) = Q_0e^{-t/\tau}$ עם $\tau = \kappa\varepsilon_0\rho = RC = 20.4\,\text{s}$, בלי תלות ב-$a$, $b$ ו-$L$.' }
+          - { kind: substitution, text: '$\tau_d = 2.3\cdot8.85\cdot10^{-12}\cdot1.0\cdot10^{12} = 20.4\,\text{s}$. בדיקה: $C = 7.95\cdot10^{-9}\,\text{F}$ ו-$RC = 2.56\cdot10^{9}\cdot7.95\cdot10^{-9} = 20.4\,\text{s}$.' }
+          - { kind: result, text: '$Q(t) = Q_0\exp(-t/\tau_d)$ עם $\tau_d = \kappa\varepsilon_0\rho = RC = 20.4\,\text{s}$, בלי תלות ב-$a$, $b$ ו-$L$.' }
         rubric:
           - text: 'כתבתי את משוואת הרציפות על גליל סביב המוליך הפנימי, עם הזרם היוצא שווה לקצב שבו $Q$ קטן.'
           - text: 'צירפתי את חוק גאוס וחוק אוהם, וקיבלתי $dQ/dt = -Q/(\kappa\varepsilon_0\rho)$.'
           - text: 'הראיתי ש-$RC = \kappa\varepsilon_0\rho$ ושהגאומטריה מתבטלת.'
           - text: 'בדקתי את הגבולות $\rho \to \infty$ ומתכת, ואת היחידות.'
-          - text: 'חישבתי $\tau = 20.4\,\text{s}$.'
+          - text: 'חישבתי $\tau_d = 20.4\,\text{s}$.'
 
   # ------------------------------------------------------------ 3: a battery, its load, and a second battery
   - id: Q-8-bagrut-3
@@ -317,7 +324,7 @@ questions:
         solution:
           - { kind: law, text: 'הזרם $I = \mathcal E/(R + r)$ עובר בטור ב-$R$ וב-$r$. ההספק בעומס $P = I^2R$.' }
           - { kind: manipulation, text: '$P(R) = \dfrac{\mathcal E^2R}{(R + r)^2}$. $\dfrac{dP}{dR} = \mathcal E^2\dfrac{(R + r) - 2R}{(R + r)^3} = \mathcal E^2\dfrac{r - R}{(R + r)^3}$, שמתאפסת ב-$R = r$, ומשנה בה סימן מחיובי לשלילי: מקסימום. $P_{\max} = \dfrac{\mathcal E^2}{4r}$.' }
-          - { kind: manipulation, text: 'הנצילות: $\eta = \dfrac{I^2R}{I^2(R + r)} = \dfrac{R}{R + r}$, ובהתאמה $\eta = \tfrac12$.' }
+          - { kind: manipulation, text: 'הנצילות: $\eta = \dfrac{I^2R}{I^2(R + r)} = \dfrac{R}{R + r}$, וכשהעומס מותאם, $R = r$, $\eta = \tfrac12$.' }
           - { kind: limit, text: 'כש-$R \to 0$ (קצר): $P \to 0$, כי אין מתח על העומס, ו-$\eta \to 0$. כש-$R \to \infty$: $P \to 0$, כי אין זרם, אבל $\eta \to 1$. ההספק המרבי והנצילות המרבית לא מתקבלים באותו עומס.' }
           - { kind: units, text: '$\text{V}^2/\Omega = \text{W}$; הנצילות חסרת יחידות.' }
           - { kind: substitution, text: '$R = r = 0.80\,\Omega$, $P_{\max} = \dfrac{12^2}{4\cdot0.80} = 45\,\text{W}$, $\eta = 50\%$. לעומת $R = 4.0\,\Omega$: $25\,\text{W}$ בנצילות $83\%$.' }
@@ -379,8 +386,9 @@ questions:
             correct: true
             feedback: >-
               נכון. יש שני צמתים, ומשוואת הצומת של $b$ היא זו של $a$ בסימן הפוך. יש שלוש לולאות (שמאל־אמצע, אמצע־ימין,
-              שמאל־ימין), אבל השלישית היא סכום שתי האחרות. בסך הכול $b - n + 1 = 3 - 2 + 1 = 2$ לולאות ועוד צומת: שלוש
-              משוואות לשלושה נעלמים.
+              שמאל־ימין), אבל השלישית היא סכום שתי האחרות. ברשת עם $N_b$ ענפים ו-$N_j$ צמתים יש $N_j - 1$ משוואות צמתים
+              בלתי תלויות ו-$N_b - N_j + 1$ משוואות לולאה; כאן $N_j - 1 = 1$ ו-$3 - 2 + 1 = 2$: שלוש משוואות לשלושה
+              נעלמים.
           - text: 'שתי משוואות צמתים ושלוש משוואות לולאה.'
             feedback: 'זה חמש משוואות לשלושה נעלמים: חלקן תלויות. המשוואה של $b$ חוזרת על זו של $a$, ולולאה אחת היא סכום שתיים.'
           - text: 'שתי משוואות צמתים ומשוואת לולאה אחת.'
@@ -401,7 +409,8 @@ questions:
         correctFeedback: >-
           נכון. עם $V_b = 0$, חוק הצמתים ב-$a$:
           $\dfrac{18 - V_a}{3.0} + \dfrac{6.0 - V_a}{2.0} = \dfrac{V_a}{6.0}$, ולכן $V_a = 9.0\,\text{V}$ ו-$I_3 = V_a/R_3 = 1.5\,\text{A}$,
-          מ-$a$ אל $b$. בדיקה בסופרפוזיציה: $\mathcal E_1$ לבדו נותן ב-$R_3$ זרם של $1.0\,\text{A}$ ו-$\mathcal E_2$ לבדו
+          מ-$a$ אל $b$. בדיקה בסופרפוזיציה של מקורות (כל מקור לבדו, כשהמקור האחר מוחלף בתיל והנגדים נשארים; ברשת של
+          נגדים הזרמים מתחברים): $\mathcal E_1$ לבדו נותן ב-$R_3$ זרם של $1.0\,\text{A}$ ו-$\mathcal E_2$ לבדו
           $0.5\,\text{A}$, באותו כיוון.
         wrongFeedback: 'קבעו $V_b = 0$, הביעו כל זרם ענף בעזרת $V_a$, וכתבו את חוק הצמתים ב-$a$.'
         commonWrong:
@@ -430,8 +439,8 @@ questions:
           - 'שתי לולאות: שמאל־אמצע ואמצע־ימין, שתיהן בכיוון השעון.'
           - 'מקור קולט הספק כשהזרם נכנס להדק החיובי שלו.'
         solution:
-          - { kind: law, text: 'כיוונים: $I_1$ מ-$b$ אל $a$ דרך $\mathcal E_1$, $I_2$ מ-$b$ אל $a$ דרך $\mathcal E_2$, $I_3$ מ-$a$ אל $b$ דרך $R_3$. צומת $a$: $I_1 + I_2 = I_3$. הלולאות בכיוון השעון; מקור שעוברים ממינוס לפלוס תורם $+\mathcal E$, ונגד שעוברים בכיוון הזרם המונח תורם ירידה של $IR$.' }
-          - { kind: manipulation, text: 'לולאה שמאלית (עולים דרך $\mathcal E_1$, יורדים דרך $R_3$): $18 - 3.0I_1 - 6.0I_3 = 0$. לולאה ימנית (עולים דרך $R_3$ נגד $I_3$, יורדים דרך $R_2$ ו-$\mathcal E_2$ נגד $I_2$): $6.0I_3 + 2.0I_2 - 6.0 = 0$.' }
+          - { kind: law, text: 'כיוונים: $I_1$ מ-$b$ אל $a$ דרך $\mathcal E_1$, $I_2$ מ-$b$ אל $a$ דרך $\mathcal E_2$, $I_3$ מ-$a$ אל $b$ דרך $R_3$. צומת $a$: $I_1 + I_2 = I_3$. הלולאות בכיוון השעון; מקור שעוברים ממינוס לפלוס תורם עלייה של $\mathcal E$ בפוטנציאל, ונגד שעוברים בכיוון הזרם המונח תורם ירידה של $IR$ (ונגד הכיוון, עלייה של $IR$).' }
+          - { kind: manipulation, text: 'לולאה שמאלית, מ-$b$ דרך הענף השמאלי אל $a$ וחזרה דרך $R_3$: ב-$\mathcal E_1$ ממינוס לפלוס, עלייה של $18\,\text{V}$; ב-$R_1$ בכיוון $I_1$, ירידה של $3.0I_1$; ב-$R_3$ בכיוון $I_3$, ירידה של $6.0I_3$. לכן $18 - 3.0I_1 - 6.0I_3 = 0$. לולאה ימנית, מ-$a$ דרך הענף הימני אל $b$ וחזרה דרך $R_3$: ב-$R_2$ נגד הכיוון של $I_2$, עלייה של $2.0I_2$; ב-$\mathcal E_2$ מפלוס למינוס, ירידה של $6.0\,\text{V}$; ב-$R_3$ נגד הכיוון של $I_3$, עלייה של $6.0I_3$. לכן $6.0I_3 + 2.0I_2 - 6.0 = 0$.' }
           - { kind: manipulation, text: 'הצבת $I_3 = I_1 + I_2$: $9.0I_1 + 6.0I_2 = 18$ ו-$6.0I_1 + 8.0I_2 = 6.0$. הפתרון: $I_1 = 3.0\,\text{A}$, $I_2 = -1.5\,\text{A}$, $I_3 = 1.5\,\text{A}$. בדיקה בפוטנציאל הצומת: $V_a = 18 - 3.0\cdot3.0 = 9.0\,\text{V}$, ו-$I_3 = 9.0/6.0 = 1.5\,\text{A}$.' }
           - { kind: limit, text: 'פרשנות: $I_1, I_3 > 0$, בכיוונים שהונחו. $I_2 < 0$: בענף הימני זורם $1.5\,\text{A}$ מ-$a$ אל $b$, נכנס להדק החיובי של $\mathcal E_2$, והמקור נטען. מקרה קצה לבדיקה: אילו $\mathcal E_2 = V_a$, הזרם בו היה אפס; כאן $\mathcal E_2 = 6.0\,\text{V} < 9.0\,\text{V}$, ולכן הזרם נכנס אליו.' }
           - { kind: units, text: 'בכל משוואת לולאה כל איבר בוולט ($\Omega\cdot\text{A} = \text{V}$); הזרמים יוצאים באמפר.' }
