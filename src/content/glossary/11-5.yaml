@@ -3,7 +3,7 @@
 - id: magnetic-energy
   term: אנרגיה מגנטית
   en: magnetic energy
-  symbol: 'U = \tfrac12 LI^2 = \int \dfrac{B^2}{2\mu_0}\,d\tau'
+  symbol: 'U = \tfrac12 LI^2 = \int \dfrac{B^2}{2\mu_0}\,dV'
   unit: J
   definition: >-
     העבודה שהמקור עושה נגד הכא״מ העצמי כדי להקים זרם, ½LI² במשרן. אפשר לראות אותה כאנרגיה של השדה, מפוזרת במרחב בצפיפות B²/2μ₀. צפיפויות האנרגיה לא מתחברות כמו שדות: מחברים קודם את השדות ואז מעלים בריבוע.

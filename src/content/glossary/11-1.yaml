@@ -4,7 +4,7 @@
 - id: magnetic-flux
   term: שטף מגנטי
   en: magnetic flux
-  symbol: '\Phi_B = \int \vec B\cdot d\vec a'
+  symbol: '\Phi_B = \int \vec B\cdot d\vec A'
   unit: Wb
   definition: האינטגרל של הרכיב הניצב של השדה המגנטי על משטח, עם נורמל שבוחרים. במשטח שלולאה תוחמת, הנורמל נקבע מכיוון ההקפה של הלולאה בכלל יד ימין. היחידה היא ובר, Wb = T·m². השטף המגנטי דרך משטח סגור הוא תמיד אפס, ולכן השטף דרך לולאה לא תלוי במשטח שבוחרים.
   lesson: '11.1'

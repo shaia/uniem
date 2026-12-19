@@ -230,7 +230,7 @@ questions:
         solution:
           - { kind: law, text: 'הכא״מ העצמי הוא $-L\,dI/dt$, וההספק שהמקור משקיע נגדו $P = IL\,dI/dt$. צפיפות האנרגיה המגנטית $u = B^2/(2\mu_0)$.' }
           - { kind: manipulation, text: 'העבודה: $W = \displaystyle\int_0^t IL\frac{dI}{dt}\,dt = \int_0^I LI''\,dI'' = \tfrac12LI^2$, ליחידת אורך $\tfrac12\mu_0n^2\pi R^2I^2$; קצב העלייה של הזרם לא משנה. דרך השדה: $u = \dfrac{(\mu_0nI)^2}{2\mu_0} = \tfrac12\mu_0n^2I^2$ בתוך הסליל ואפס בחוץ, וכפול שטח החתך $\pi R^2$: $\dfrac U\ell = \tfrac12\mu_0n^2\pi R^2I^2$. אותו ביטוי.' }
-          - { kind: limit, text: 'כש-$R \to 0$ אין נפח לשדה והאנרגיה אפס. כש-$I \to 0$ היא אפס, והיא ריבועית ב-$I$: זרם כפול, אנרגיה פי 4. הזהות $\tfrac12LI^2 = \int u\,d\tau$ היא גם דרך לחשב $L$ מהשדה.' }
+          - { kind: limit, text: 'כש-$R \to 0$ אין נפח לשדה והאנרגיה אפס. כש-$I \to 0$ היא אפס, והיא ריבועית ב-$I$: זרם כפול, אנרגיה פי 4. הזהות $\tfrac12LI^2 = \int u\,dV$ היא גם דרך לחשב $L$ מהשדה.' }
           - { kind: units, text: '$\mu_0n^2R^2I^2$: $\text{T}\cdot\text{m/A}\cdot\text{m}^{-2}\cdot\text{m}^2\cdot\text{A}^2 = \text{T}\cdot\text{A}\cdot\text{m} = \text{N}$, כלומר $\text{J/m}$.' }
           - { kind: substitution, text: '$B = \mu_0nI = 7.54\cdot10^{-3}\,\text{T}$, ו-$\dfrac U\ell = \tfrac12\cdot6.32\cdot10^{-3}\cdot9.0 = 0.0284\,\text{J/m}$.' }
           - { kind: result, text: '$\dfrac U\ell = \tfrac12\dfrac L\ell I^2 = \dfrac{B^2}{2\mu_0}\pi R^2 = \tfrac12\mu_0n^2\pi R^2I^2 = 0.0284\,\text{J/m}$ ב-$I = 3.0\,\text{A}$.' }
