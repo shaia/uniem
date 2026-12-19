@@ -1,5 +1,11 @@
 /**
- * ODELab (lesson 0.5): two views of an ordinary differential equation.
+ * ODELab (lesson 0.5): an ordinary differential equation, three ways.
+ *
+ * - mode 'charge': a proton's equation of motion stepped in time by forward Euler and by RK4, against the exact
+ *   motion (src/physics/stepping.ts). Scene 'plates': a uniform E across the path, the exact path a parabola;
+ *   Euler's position lags by the fraction 1/N, RK4 is exact. Scene 'cyclotron': a uniform B out of the page, the
+ *   exact path a circle at constant speed; Euler spirals outward (every step multiplies |v|² by 1 + (ωΔt)²), RK4
+ *   keeps the circle, and its error falls 16-fold when N doubles. N is a power of 2 so that the slider doubles it.
  *
  * - mode 'field': the direction field of a first-order equation ẏ = f(t, y), a short segment of slope f at each
  *   grid point, and solution curves the learner launches from an initial condition (a slider and a button for
@@ -13,7 +19,7 @@
  * the learner's own input (a launch, a slider, a tap), never from a text step.
  */
 
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import {
   charPoly,
   emptyTime,
@@ -28,10 +34,23 @@ import {
   type Complex,
   type Rhs,
 } from '~/physics/ode';
+import { E_CHARGE, M_PROTON } from '~/physics/constants';
+import {
+  circleAt,
+  cyclotronOmega,
+  cyclotronRadius,
+  kinetic,
+  lorentzForce,
+  run,
+  uniformEAt,
+  type Body,
+  type Method,
+  type Vec3,
+} from '~/physics/stepping';
 import { markTask } from '~/progress/store';
 import { subscribeSteps } from '~/ui/steps';
 import { useFigureCanvas, type FrameInfo, type Palette } from './core/canvas';
-import { arrow, withAlpha } from './core/ink';
+import { arrow, chargeDisc, depthGlyph, withAlpha } from './core/ink';
 import { sci } from './core/format';
 import { drawAxes, drawCurve, insetBox, makePlot, niceTicks, type Box, type Plot } from './core/plot';
 import SimShell, { Slider, Toggle, type TaskDef } from './core/SimShell';
@@ -161,7 +180,7 @@ interface State {
 
 export interface ODELabProps {
   id: string;
-  mode: 'field' | 'roots';
+  mode: 'field' | 'roots' | 'charge';
   /** field: the starting preset and the presets offered as buttons */
   preset?: FieldName;
   presets?: FieldName[];
@@ -172,6 +191,13 @@ export interface ODELabProps {
   omega0?: number;
   x0?: number;
   v0?: number;
+  /** charge: the starting scene, the scenes offered as buttons, the methods drawn at the start, the number of
+   *  steps (across the plates, or per turn in B; a power of 2) and the number of turns (B) */
+  scene?: Scene;
+  scenes?: Scene[];
+  methods?: Method[];
+  N?: number;
+  turns?: number;
   tasks?: string[];
 }
 
@@ -186,6 +212,8 @@ function initial(p: ODELabProps): State {
     v0: p.v0 ?? 0,
   };
 }
+
+export type Scene = 'plates' | 'cyclotron';
 
 /** A readout number: 3 significant figures, a true minus sign, and no "−0". */
 const num = (x: number, tiny = 1e-9) => (Math.abs(x) <= tiny ? '0' : sci(x, 3).replace('-', '−'));
@@ -202,7 +230,12 @@ const complexText = (z: Complex) => {
 
 /* ------------------------------------------------------------------ the component */
 
+/** The figure: a charge stepped in time (mode 'charge'), or the two views of an equation. */
 export default function ODELab(props: ODELabProps) {
+  return props.mode === 'charge' ? <ChargeStepper {...props} /> : <EquationLab {...props} />;
+}
+
+function EquationLab(props: ODELabProps) {
   const [s, setS] = useState<State>(() => initial(props));
   const [live, setLive] = useState('');
   const [narrow, setNarrow] = useState(false);
@@ -752,4 +785,386 @@ function vzero(ctx: CanvasRenderingContext2D, plot: Plot, p: Palette) {
   ctx.lineTo(X, b.y + b.h);
   ctx.stroke();
   ctx.restore();
+}
+
+/* ------------------------------------------------------------------ mode 'charge' */
+
+/** Plates: a proton enters along +x at V_IN; E = E_PLATES along −y over L_PLATES. */
+const V_IN = 1.0e5;
+const E_PLATES = 1.0e3;
+const L_PLATES = 0.05;
+/** Cyclotron: the same proton in B = B_OUT along +z (out of the page). */
+const B_OUT = 0.1;
+/** log₂ N ranges: 1…32 steps across the plates, 8…256 steps per turn. */
+const K_RANGE: Record<Scene, [number, number]> = { plates: [0, 5], cyclotron: [3, 8] };
+const MAX_TURNS = 10;
+const DEFAULT_N: Record<Scene, number> = { plates: 4, cyclotron: 64 };
+
+const SCENE_LABEL: Record<Scene, string> = { plates: 'בין לוחות: שדה חשמלי', cyclotron: 'שדה מגנטי' };
+const METHOD_LABEL: Record<Method, string> = { euler: 'אוילר', rk4: 'RK4' };
+
+const CHARGE_TASKS: Record<string, string> = {
+  'euler-halve': 'בין הלוחות, הכפילו את מספר הצעדים N, פעם או פעמיים. פי כמה קטנה השגיאה של אוילר בכל הכפלה?',
+  'rk4-one': 'בין הלוחות, הקטינו את N עד צעד אחד. כמה רחוק RK4 מהמסלול המדויק?',
+  spiral: 'בשדה המגנטי, הקטינו את N או הוסיפו סיבובים, עד שהאנרגיה הקינטית של אוילר גדלה פי 2 לפחות. איך נראה המסלול?',
+  'rk4-sixteen': 'בשדה המגנטי, מ-N = 16 ומעלה, הכפילו את N פעם אחת. פי כמה קטן המרחק של RK4 מהמקום המדויק?',
+};
+
+interface ChargeState {
+  scene: Scene;
+  /** log₂ N */
+  k: number;
+  turns: number;
+  euler: boolean;
+  rk4: boolean;
+}
+
+function chargeInitial(p: ODELabProps): ChargeState {
+  const scene = p.scene ?? 'plates';
+  const [lo, hi] = K_RANGE[scene];
+  const methods = p.methods ?? ['euler', 'rk4'];
+  return {
+    scene,
+    k: clamp(Math.round(Math.log2(p.N ?? DEFAULT_N[scene])), lo, hi),
+    turns: clamp(Math.round(p.turns ?? 1), 1, MAX_TURNS),
+    euler: methods.includes('euler'),
+    rk4: methods.includes('rk4'),
+  };
+}
+
+const PROTON_PLATES: Body = { pos: [0, 0, 0], vel: [V_IN, 0, 0], m: M_PROTON };
+const E_VEC: Vec3 = [0, -E_PLATES, 0];
+const T_PLATES = L_PLATES / V_IN;
+const R_CYC = cyclotronRadius(M_PROTON, V_IN, E_CHARGE, B_OUT);
+const W_CYC = cyclotronOmega(E_CHARGE, B_OUT, M_PROTON);
+const T_CYC = (2 * Math.PI) / W_CYC;
+/** the proton starts at the top of the circle, moving right: it turns clockwise about the origin */
+const PROTON_CYC: Body = { pos: [0, R_CYC, 0], vel: [V_IN, 0, 0], m: M_PROTON };
+
+/** Everything the figure shows for a state: the paths and the numbers the readouts print. */
+function chargeRun(s: ChargeState) {
+  const N = 2 ** s.k;
+  if (s.scene === 'plates') {
+    const F = lorentzForce(E_CHARGE, E_VEC, [0, 0, 0]);
+    const exact = uniformEAt(PROTON_PLATES, E_CHARGE, E_VEC, T_PLATES);
+    const eu = run('euler', PROTON_PLATES, F, T_PLATES, N);
+    const rk = run('rk4', PROTON_PLATES, F, T_PLATES, N);
+    const yE = eu.at(-1)!.pos[1];
+    const yR = rk.at(-1)!.pos[1];
+    return {
+      N,
+      steps: N,
+      dt: T_PLATES / N,
+      eu,
+      rk,
+      exactEnd: exact,
+      errE: Math.abs(yE - exact[1]) / Math.abs(exact[1]),
+      errR: Math.abs(yR - exact[1]) / Math.abs(exact[1]),
+      kE: kinetic(eu.at(-1)!) / kinetic(PROTON_PLATES),
+      kR: kinetic(rk.at(-1)!) / kinetic(PROTON_PLATES),
+    };
+  }
+  const F = lorentzForce(E_CHARGE, [0, 0, 0], [0, 0, B_OUT]);
+  const steps = N * s.turns;
+  const T = s.turns * T_CYC;
+  const eu = run('euler', PROTON_CYC, F, T, steps);
+  const rk = run('rk4', PROTON_CYC, F, T, steps);
+  const exact = circleAt(PROTON_CYC, E_CHARGE, B_OUT, T);
+  const miss = (b: Body) => Math.hypot(b.pos[0] - exact[0], b.pos[1] - exact[1]) / R_CYC;
+  return {
+    N,
+    steps,
+    dt: T / steps,
+    eu,
+    rk,
+    exactEnd: exact,
+    errE: miss(eu.at(-1)!),
+    errR: miss(rk.at(-1)!),
+    kE: kinetic(eu.at(-1)!) / kinetic(PROTON_CYC),
+    kR: kinetic(rk.at(-1)!) / kinetic(PROTON_CYC),
+  };
+}
+
+function ChargeStepper(props: ODELabProps) {
+  const [s, setS] = useState<ChargeState>(() => chargeInitial(props));
+  const [live, setLive] = useState('');
+  /** the state a text step produced: it never ticks a task */
+  const stepState = useRef<ChargeState | null>(null);
+  /** the N the reader chose with the slider, by scene, since the last step or reset */
+  const seen = useRef<Record<Scene, Set<number>>>({ plates: new Set(), cyclotron: new Set() });
+  /** the reader has used the figure's own controls since the last step or reset */
+  const touched = useRef(false);
+  const tasks: TaskDef[] = (props.tasks ?? []).map((id) => ({ id, label: CHARGE_TASKS[id] ?? id }));
+  const r = useMemo(() => chargeRun(s), [s]);
+  const plates = s.scene === 'plates';
+
+  useEffect(
+    () =>
+      subscribeSteps(props.id, (step) => {
+        setS((prev) => {
+          const next: ChargeState = { ...prev };
+          if (step.scene === 'plates' || step.scene === 'cyclotron') next.scene = step.scene;
+          const [lo, hi] = K_RANGE[next.scene];
+          if (typeof step.N === 'number') next.k = Math.round(Math.log2(step.N));
+          next.k = clamp(next.k, lo, hi);
+          if (typeof step.turns === 'number') next.turns = clamp(Math.round(step.turns), 1, MAX_TURNS);
+          if (typeof step.euler === 'boolean') next.euler = step.euler;
+          if (typeof step.rk4 === 'boolean') next.rk4 = step.rk4;
+          stepState.current = next;
+          seen.current = { plates: new Set(), cyclotron: new Set() };
+          touched.current = false;
+          return next;
+        });
+      }),
+    [props.id],
+  );
+
+  // tasks: checked against the reader's own state only
+  useEffect(() => {
+    if (s === stepState.current || !touched.current) return;
+    const has = (t: string) => props.tasks?.includes(t);
+    const done = (t: string) => markTask(`${props.id}:${t}`);
+    const N = 2 ** s.k;
+    const v = seen.current[s.scene];
+    const doubled = v.has(N) && (v.has(N / 2) || v.has(N * 2));
+    if (plates) {
+      if (has('euler-halve') && s.euler && doubled) done('euler-halve');
+      if (has('rk4-one') && s.rk4 && v.has(1) && N === 1) done('rk4-one');
+    } else {
+      if (has('spiral') && s.euler && r.kE >= 2) done('spiral');
+      // the smaller N of the doubled pair must be 16 or more
+      const low = v.has(N / 2) ? N / 2 : v.has(2 * N) ? N : 0;
+      if (has('rk4-sixteen') && s.rk4 && doubled && low >= 16) done('rk4-sixteen');
+    }
+  }, [s]);
+
+  /* ---------------------------------------------------------------- drawing */
+
+  const drawPlates = (ctx: CanvasRenderingContext2D, w: number, h: number, p: Palette) => {
+    const box = insetBox({ x: 0, y: 0, w, h }, { l: 58, r: 18, t: 22, b: 48 });
+    const yEnd = r.exactEnd[1] * 1e3; // mm
+    const plot = makePlot(
+      box,
+      { min: -0.25, max: L_PLATES * 100 + 0.25, label: 'x (cm)', ticks: [0, 1, 2, 3, 4, 5] },
+      { min: yEnd * 1.15, max: -yEnd * 0.12, label: 'y (mm)' },
+    );
+    drawAxes(ctx, plot, p);
+    // the field: arrows pointing down, faint, between the plates
+    ctx.save();
+    // in the lower left, which no path crosses (the paths start at the top left and fall to the right)
+    for (let i = 0; i < 3; i++) {
+      const X = plot.px(0.4 + i * 0.6);
+      arrow(ctx, X, plot.py(yEnd * 0.5), X, plot.py(yEnd * 0.9), { color: withAlpha(p.efield, 0.7), width: 1.8, head: 8 });
+    }
+    halo(ctx, p, 'E', plot.px(1.9), plot.py(yEnd * 0.7), p.efield, 'left');
+    ctx.restore();
+    // the exact parabola
+    drawCurve(ctx, plot, (xcm) => uniformEAt(PROTON_PLATES, E_CHARGE, E_VEC, xcm / 100 / V_IN)[1] * 1e3, {
+      color: p.ink3,
+      width: 1.6,
+      dash: [6, 4],
+    });
+    const path = (bodies: Body[], color: string, dots: boolean) => {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.2;
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      bodies.forEach((b, i) => {
+        const X = plot.px(b.pos[0] * 100);
+        const Y = plot.py(b.pos[1] * 1e3);
+        if (i === 0) ctx.moveTo(X, Y);
+        else ctx.lineTo(X, Y);
+      });
+      ctx.stroke();
+      ctx.restore();
+      if (dots) for (const b of bodies) dot(ctx, plot.px(b.pos[0] * 100), plot.py(b.pos[1] * 1e3), 3.2, color, p);
+    };
+    if (s.euler) path(r.eu, p.hand, true);
+    if (s.rk4) path(r.rk, p.accent, true);
+    chargeDisc(ctx, plot.px(0), plot.py(0), 7, 1, p);
+  };
+
+  const drawCyclotron = (ctx: CanvasRenderingContext2D, w: number, h: number, p: Palette) => {
+    const side = Math.min(w - 76, h - 70);
+    const outer = { x: (w - side) / 2 + 22, y: 16, w: side, h: side };
+    const lim = 2.6 * R_CYC * 100; // cm
+    const plot = makePlot(outer, { min: -lim, max: lim, label: 'x (cm)' }, { min: -lim, max: lim, label: 'y (cm)' });
+    drawAxes(ctx, plot, p);
+    // B out of the page: a sparse grid of ⊙
+    const step = (outer.w / 7) | 0;
+    for (let X = outer.x + step / 2; X < outer.x + outer.w; X += step)
+      for (let Y = outer.y + step / 2; Y < outer.y + outer.h; Y += step) depthGlyph(ctx, X, Y, 5, 'out', p.bfield, { alpha: 0.45 });
+    halo(ctx, p, 'B', outer.x + outer.w - 10, outer.y + 12, p.bfield, 'right');
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(outer.x, outer.y, outer.w, outer.h);
+    ctx.clip();
+    // the exact circle
+    ctx.strokeStyle = p.ink3;
+    ctx.lineWidth = 1.6;
+    ctx.setLineDash([6, 4]);
+    ctx.beginPath();
+    ctx.arc(plot.px(0), plot.py(0), plot.px(R_CYC * 100) - plot.px(0), 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    const path = (bodies: Body[], color: string) => {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      bodies.forEach((b, i) => {
+        const X = plot.px(b.pos[0] * 100);
+        const Y = plot.py(b.pos[1] * 100);
+        if (i === 0) ctx.moveTo(X, Y);
+        else ctx.lineTo(X, Y);
+      });
+      ctx.stroke();
+    };
+    if (s.euler) path(r.eu, p.hand);
+    if (s.rk4) path(r.rk, p.accent);
+    ctx.restore();
+    if (s.euler) {
+      const b = r.eu.at(-1)!;
+      if (Math.abs(b.pos[0] * 100) < lim && Math.abs(b.pos[1] * 100) < lim) dot(ctx, plot.px(b.pos[0] * 100), plot.py(b.pos[1] * 100), 4, p.hand, p);
+    }
+    if (s.rk4) {
+      const b = r.rk.at(-1)!;
+      dot(ctx, plot.px(b.pos[0] * 100), plot.py(b.pos[1] * 100), 4, p.accent, p);
+    }
+    chargeDisc(ctx, plot.px(0), plot.py(R_CYC * 100), 7, 1, p);
+  };
+
+  const draw = ({ ctx, view, palette: p }: FrameInfo) => {
+    if (plates) drawPlates(ctx, view.w, view.h, p);
+    else drawCyclotron(ctx, view.w, view.h, p);
+  };
+  const aspect = plates ? 1.5 : 1.15;
+  const { canvasRef, invalidate } = useFigureCanvas(draw, { worldWidth: 1, worldHeight: 1 / aspect, animate: false });
+  useEffect(invalidate, [s]);
+
+  /* ---------------------------------------------------------------- input */
+
+  const describe = () => {
+    const parts: string[] = [];
+    if (plates) {
+      parts.push(`פרוטון בין לוחות, ${r.N} צעדים. הסטייה המדויקת ${num(r.exactEnd[1] * 1e3)} מילימטר.`);
+      if (s.euler) parts.push(`אוילר: שגיאה ${sci(r.errE * 100, 2)} אחוז.`);
+      if (s.rk4) parts.push(`RK4: שגיאה ${sci(r.errR * 100, 2)} אחוז.`);
+    } else {
+      parts.push(`פרוטון בשדה מגנטי, ${r.N} צעדים בסיבוב, ${s.turns} סיבובים.`);
+      if (s.euler) parts.push(`אוילר: האנרגיה הקינטית פי ${num(r.kE)}.`);
+      if (s.rk4) parts.push(`RK4: האנרגיה הקינטית פי ${num(r.kR)}.`);
+    }
+    return parts.join(' ');
+  };
+
+  const setUser = (patch: Partial<ChargeState>) => {
+    setS((prev) => {
+      const next = { ...prev, ...patch };
+      touched.current = true;
+      seen.current[next.scene].add(2 ** next.k);
+      return next;
+    });
+  };
+  const chooseScene = (scene: Scene) => {
+    const [lo, hi] = K_RANGE[scene];
+    seen.current[scene] = new Set();
+    setS((prev) => ({ ...prev, scene, k: clamp(Math.log2(DEFAULT_N[scene]), lo, hi) }));
+    setLive(`נבחר: ${SCENE_LABEL[scene]}.`);
+  };
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      const [lo, hi] = K_RANGE[s.scene];
+      setUser({ k: clamp(s.k + (e.key === 'ArrowUp' ? 1 : -1), lo, hi) });
+      setLive(describe());
+    }
+  };
+  const reset = () => {
+    stepState.current = null;
+    seen.current = { plates: new Set(), cyclotron: new Set() };
+    touched.current = false;
+    setS(chargeInitial(props));
+    setLive('האיור אופס.');
+  };
+
+  const pct = (x: number) => (x < 1e-12 ? '0' : `${sci(x * 100, 2)}%`);
+  const [lo, hi] = K_RANGE[s.scene];
+  const scenes = props.scenes ?? [];
+  return (
+    <SimShell
+      fig={props.id}
+      label={`איור חי: פרוטון בשדה, מחושב בצעדי זמן בשיטת אוילר ובשיטת RK4, מול המסלול המדויק (מקווקו). ${describe()} חץ למעלה ולמטה מכפיל או מחלק את מספר הצעדים.`}
+      canvasRef={canvasRef}
+      aspect={aspect}
+      live={live}
+      tasks={tasks}
+      onReset={reset}
+      onKeyDown={onKeyDown}
+      readout={
+        <>
+          <span class="q" data-readout="steps">
+            N = {r.N}
+            {plates ? '' : ` בסיבוב, ${s.turns} ${s.turns === 1 ? 'סיבוב' : 'סיבובים'}`}, Δt = {num(r.dt * 1e9)} ns
+            {plates ? '' : `, ωΔt = ${num(W_CYC * r.dt)}`}
+          </span>
+          {plates ? (
+            <span class="q" data-readout="exact">
+              y מדויק = {num(r.exactEnd[1] * 1e3)} mm
+            </span>
+          ) : (
+            <span class="q" data-readout="exact">
+              R = {num(R_CYC * 100)} cm
+            </span>
+          )}
+          {s.euler && (
+            <b class="q" data-readout="euler">
+              אוילר: {plates ? `y = ${num(r.eu.at(-1)!.pos[1] * 1e3)} mm, שגיאה ${pct(r.errE)}` : `K/K₀ = ${num(r.kE)}, החטאה ${num(r.errE)}R`}
+            </b>
+          )}
+          {s.rk4 && (
+            <b class="q" data-readout="rk4">
+              RK4: {plates ? `y = ${num(r.rk.at(-1)!.pos[1] * 1e3)} mm, שגיאה ${pct(r.errR)}` : `K/K₀ = ${num(r.kR)}, החטאה ${sci(r.errR, 2)}R`}
+            </b>
+          )}
+        </>
+      }
+      controls={
+        <>
+          {scenes.length > 1 && (
+            <div class="group" role="group" aria-label="בחירת שדה">
+              {scenes.map((name) => (
+                <Toggle key={name} label={SCENE_LABEL[name]} on={s.scene === name} onChange={() => chooseScene(name)} />
+              ))}
+            </div>
+          )}
+          <Slider
+            label={plates ? 'מספר הצעדים N לאורך הלוחות' : 'מספר הצעדים N בכל סיבוב'}
+            min={lo}
+            max={hi}
+            step={1}
+            value={s.k}
+            format={(k) => String(2 ** k)}
+            onChange={(k) => setUser({ k: Math.round(k) })}
+          />
+          {!plates && (
+            <Slider
+              label="מספר הסיבובים"
+              min={1}
+              max={MAX_TURNS}
+              step={1}
+              value={s.turns}
+              format={(n) => String(n)}
+              onChange={(n) => setUser({ turns: Math.round(n) })}
+            />
+          )}
+          <div class="group" role="group" aria-label="שיטות">
+            <Toggle label={METHOD_LABEL.euler} on={s.euler} swatch="var(--hand)" onChange={(x) => setUser({ euler: x })} />
+            <Toggle label={METHOD_LABEL.rk4} on={s.rk4} swatch="var(--accent)" onChange={(x) => setUser({ rk4: x })} />
+          </div>
+        </>
+      }
+    />
+  );
 }

@@ -1,0 +1,7 @@
+---
+/** Area and volume elements for lesson MDX: <Spread figure={ElementBuilder} figureProps={{ scene: 'disc', … }}>. */
+import ElementBuilder, { type ElementBuilderProps } from './ElementBuilder';
+type Props = ElementBuilderProps;
+---
+
+<ElementBuilder client:visible {...Astro.props} />

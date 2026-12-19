@@ -1,0 +1,500 @@
+# Workbook, lesson 0.4 (the gradient). Format: CLAUDE.md, "The solution format".
+# Every number was recomputed by .scratch/ch0/0-4/workbook.ts against src/physics (vectorcalc gradient2/gradient3,
+# conservative lineIntegral/lineIntegral3), with an independent check where one exists:
+#   W01 f = x³ − 3xy² at (1, 2): ∇f = (−9, −12), |∇f| = 15, at −126.9° from +x (|f_x| + |f_y| = 21 is the slip);
+#   W03 f = x²y at (2, 1): ∇f = (4, 4), along (3, 4)/5: 5.60 (unnormalized 28), step 0.05 m: 0.280 vs exact 0.2857;
+#   W04 ln s at (3, 4, 7): ∇f = (0.12, 0.16, 0) 1/m, |∇f| = 0.200 = 1/s; toward the axis −0.200; along z 0;
+#   W05 1 cm = 100 m, 20 m contours: A 0.4 cm → |∇h| = 0.50 (26.6°), B 2 cm → 0.10 (5.7°), ratio 5;
+#   W06 f = xyz + y²: f(1,1,1) = 2, f(2,−1,3) = −5, Δ = −7 (a wiggly path, numerically: −7.000);
+#   W07 f = x² + y² − z at (1,1,2): ∇f = (2,2,−1), |∇f| = 3, fastest decrease −3, rate 0 along (1,−1,0) and (1,0,2), −1 along z;
+#   W08 f = sin xy + y²: f(π/2, 1) − f(0,0) = 2 (along a quarter ellipse numerically 2.000; around a circle 0); the field
+#       (y cos xy, 2y): 1.500 straight, 1.256 along the quarter ellipse;
+#   W09 f = r² cos θ: ∇f = 2r cos θ r̂ − r sin θ θ̂; at (2, 0, 0): (0, 0, 2); at r = 2, θ = 60°: (2, −1.73), |∇f| = 2.65 (√7);
+#   W10 H = (−yz, xz, 0), circle R = 0.5 about the z axis, counterclockwise seen from +z: 0 at z = 0, π/2 = 1.571 at z = 1, π at z = 2;
+#   c1 (Cambridge IA 2022 P3 Q9A): ∇(1/r) at (0, 3, 4) m = −r̂/r² = (0, −0.024, −0.032) 1/m², |·| = 0.040; ∇(r cos θ) at
+#      θ = 60°: (0.500, −0.866, 0) in (r, θ, φ), magnitude 1 = |ẑ|;
+#   c2 (Cambridge IA 2019 P3 Q4B): f = (x² + z²)e^{(x+y)z}, its numerical gradient matches (u, v, w) at (0.3, −0.7, 1.2);
+#      f(1,0,1) − f(−1,0,1) = 4 sinh 1 = 4.7008; Simpson along the straight segment 4.7008 and along a detour 4.7008
+#      (.scratch/ch0/0-4/challenges2.ts).
+# In a >- block consecutive lines fold into one paragraph: every part (א, ב, …) starts after a blank line.
+
+lesson: '0.4'
+practice:
+  - id: W-0.4-01
+    level: basic
+    objectives: [OBJ-0.4-1]
+    prompt: >-
+      הפונקציה $f(x, y) = x^3 - 3xy^2$ (עם $x, y$ במטרים).
+
+      א. חשבו את $\partial f/\partial x$ ואת $\partial f/\partial y$.
+
+      ב. מצאו את $\nabla f$ בנקודה $(1, 2)\,\text{m}$, את גודלו ואת כיוונו.
+    answer: >-
+      א. $3x^2 - 3y^2$ ו־$(-6xy)$. ב. $\nabla f = (-9, -12)$, בגודל $15$ ליחידת מרחק, בזווית $(-126.9^\circ)$ מציר $+x$ (שמאלה ולמטה).
+    solution:
+      - kind: law
+        text: >-
+          נגזרת חלקית לפי משתנה אחד, כשהשני קבוע; $\nabla f = (\partial f/\partial x, \partial f/\partial y)$, וגודלו $\sqrt{f_x^2 + f_y^2}$.
+      - kind: manipulation
+        text: >-
+          לפי $x$, כש־$y$ קבוע: $3x^2 - 3y^2$. לפי $y$, כש־$x$ קבוע: $x^3$ קבוע ונעלם, ו־$-3xy^2$ נותן $(-6xy)$.
+      - kind: substitution
+        text: >-
+          ב־$(1, 2)$: $f_x = 3 - 12 = -9$, $f_y = -12$. $|\nabla f| = \sqrt{81 + 144} = 15$; הזווית $\arctan2(-12, -9) = -126.9^\circ$.
+      - kind: limit
+        text: >-
+          בראשית שתי הנגזרות אפס: $\nabla f(0, 0) = 0$. ועל ציר $x$ ($y = 0$) $f = x^3$, ו־$\nabla f = (3x^2, 0)$: הנגזרת הרגילה של $x^3$, כמו שצריך.
+      - kind: units
+        text: >-
+          $\nabla f$ ביחידה של $f$ חלקי מטר.
+      - kind: result
+        text: >-
+          $\nabla f(1, 2) = (-9, -12)$, $|\nabla f| = 15$ (לא $9 + 12 = 21$: גודל של וקטור הוא שורש סכום הריבועים).
+
+  - id: W-0.4-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-0.4-1]
+    prompt: >-
+      שלוש טענות על מפת קווי גובה של פונקציה חלקה $f(x, y)$, שבה ההפרש בין כל שני קווים סמוכים זהה. קבעו לגבי כל אחת אם היא
+      נכונה, ונמקו.
+
+      א. שני קווי גובה של ערכים שונים יכולים לחתוך זה את זה.
+
+      ב. בפסגה של גבעה, $\nabla f = 0$.
+
+      ג. איפה ש־$f$ גדולה במיוחד, גם $|\nabla f|$ גדול במיוחד.
+    answer: >-
+      א. לא נכון. ב. נכון. ג. לא נכון.
+    solution:
+      - kind: reasoning
+        text: >-
+          א: בנקודת חיתוך הפונקציה הייתה מקבלת שני ערכים שונים בבת אחת. (קו גובה יכול לחתוך את **עצמו**, בנקודת אוכף, שם
+          $\nabla f = 0$.)
+      - kind: reasoning
+        text: >-
+          ב: בפסגה אין כיוון שבו $f$ עולה. אם $\nabla f \ne 0$ היה שם, צעד קטן בכיוונו היה מגדיל את $f$ בקצב $|\nabla f|$,
+          בסתירה לכך שזו פסגה. לכן $\nabla f\cdot\hat u = 0$ לכל $\hat u$, ו־$\nabla f = 0$.
+      - kind: reasoning
+        text: >-
+          ג: $|\nabla f| \approx \Delta f/\Delta n$ תלוי במרחק בין הקווים, לא בערך. דוגמה נגדית: בפסגה $f$ מרבית ו־$\nabla f = 0$.
+          הוספה של קבוע ל־$f$ מגדילה את כל הערכים ולא משנה את הגרדיאנט כלל.
+      - kind: limit
+        text: >-
+          במדרון אחיד, $f = ax + by$, הקווים ישרים ושווי רווח, $|\nabla f| = \sqrt{a^2 + b^2}$ בכל מקום, גם איפה ש־$f$ גדולה וגם
+          איפה שהיא שלילית.
+      - kind: result
+        text: >-
+          רק ב נכונה.
+
+  - id: W-0.4-03
+    level: basic
+    objectives: [OBJ-0.4-2]
+    prompt: >-
+      הפונקציה $f(x, y) = x^2y$ (עם $x, y$ במטרים).
+
+      א. מה הנגזרת הכיוונית של $f$ בנקודה $(2, 1)\,\text{m}$, בכיוון הווקטור $(3, 4)$?
+
+      ב. צועדים מהנקודה $0.05\,\text{m}$ בכיוון הזה. העריכו את השינוי ב־$f$, והשוו לחישוב מדויק.
+    answer: >-
+      א. $5.60$ ליחידת מרחק. ב. בקירוב $0.280$; המדויק $0.286$.
+    solution:
+      - kind: law
+        text: >-
+          $D_{\hat u}f = \nabla f\cdot\hat u$ עם $\hat u$ וקטור יחידה, ו־$\Delta f \approx D_{\hat u}f\,\Delta\ell$.
+      - kind: manipulation
+        text: >-
+          $\nabla f = (2xy, x^2) = (4, 4)$ בנקודה. וקטור הכיוון באורך 5, ולכן $\hat u = (0.6, 0.8)$.
+      - kind: substitution
+        text: >-
+          $D_{\hat u}f = 4\cdot0.6 + 4\cdot0.8 = 5.60$. הצעד: $0.05\cdot5.60 = 0.280$. הנקודה החדשה $(2.03, 1.04)$, ו־$f$ שם
+          $2.03^2\cdot1.04 = 4.2857$, כלומר שינוי מדויק $0.2857$.
+      - kind: limit
+        text: >-
+          כשהצעד שואף לאפס, היחס בין ההפרש המדויק לקירוב שואף ל־1: בצעד של $0.05\,\text{m}$ הוא $1.02$, ובצעד קטן פי 10
+          השגיאה היחסית קטנה בערך פי 10.
+      - kind: units
+        text: >-
+          $D_{\hat u}f$ ביחידה של $f$ למטר; כפול מטרים נותן יחידה של $f$.
+      - kind: result
+        text: >-
+          $5.60$ ליחידת מרחק (כפל ב־$(3, 4)$ בלי נרמול היה נותן $28$, פי 5 יותר מדי); $\Delta f \approx 0.280$ מול $0.286$.
+
+  - id: W-0.4-04
+    level: mid
+    objectives: [OBJ-0.4-1]
+    prompt: >-
+      הפונקציה $f = \ln(s/s_0)$, כאשר $s = \sqrt{x^2 + y^2}$ המרחק מציר $z$ ו־$s_0 = 1\,\text{m}$.
+
+      א. מה הצורה של משטחי הגובה של $f$?
+
+      ב. מצאו את $\nabla f$ בקואורדינטות גליליות, ובדקו בקואורדינטות קרטזיות בנקודה $(3, 4, 7)\,\text{m}$.
+
+      ג. מה קצב השינוי של $f$ בנקודה הזו כשנעים ישר אל ציר $z$? וכשנעים במקביל לציר?
+    answer: >-
+      א. גלילים סביב ציר $z$. ב. $\nabla f = \hat s/s$; בנקודה $(0.12, 0.16, 0)\,\text{m}^{-1}$, בגודל $0.200\,\text{m}^{-1}$. ג. $(-0.200)\,\text{m}^{-1}$ ו־$0$.
+    solution:
+      - kind: reasoning
+        text: >-
+          $f$ תלויה רק ב־$s$, ולכן היא קבועה על כל גליל $s = \text{const}$ סביב ציר $z$: אלה משטחי הגובה.
+      - kind: law
+        text: >-
+          $\nabla f = \dfrac{\partial f}{\partial s}\hat s + \dfrac1s\dfrac{\partial f}{\partial\varphi}\hat\varphi + \dfrac{\partial f}{\partial z}\hat z$.
+      - kind: manipulation
+        text: >-
+          רק האיבר הראשון שורד: $\nabla f = \dfrac1s\hat s$. בקרטזיות: $\dfrac{\partial f}{\partial x} = \dfrac{1}{s}\dfrac{x}{s} = \dfrac{x}{s^2}$,
+          וכך ל־$y$, ו־$\partial f/\partial z = 0$.
+      - kind: substitution
+        text: >-
+          ב־$(3, 4, 7)$: $s = 5$, $\nabla f = (3, 4, 0)/25 = (0.12, 0.16, 0)\,\text{m}^{-1}$, בגודל $1/s = 0.200\,\text{m}^{-1}$.
+          אל הציר: $\hat u = -\hat s = (-0.6, -0.8, 0)$, והקצב $(-0.200)\,\text{m}^{-1}$. במקביל לציר: $\hat u = \hat z$, הקצב 0.
+      - kind: limit
+        text: >-
+          כש־$s \to \infty$, $|\nabla f| = 1/s \to 0$: הגלילים מתרחקים זה מזה (בין $\ln$ של ערכים עוקבים המרחק גדל עם $s$).
+          כש־$s \to 0$ הגרדיאנט גדל בלי גבול, כמו $f$ עצמה, שאינה מוגדרת על הציר.
+      - kind: units
+        text: >-
+          $f$ חסרת יחידות, ו־$1/s$ ב־$\text{m}^{-1}$.
+      - kind: result
+        text: >-
+          $\nabla f = \hat s/s$, ניצב לגלילים; בנקודה $0.200\,\text{m}^{-1}$ בכיוון הרחק מהציר.
+
+  - id: W-0.4-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-0.4-1]
+    prompt: >-
+      במפה טופוגרפית בקנה מידה שבו $1\,\text{cm}$ על המפה הוא $100\,\text{m}$ בשטח, קווי הגובה מצוירים כל $20\,\text{m}$ של
+      גובה. בנקודה $A$ המרחק בין שני קווים סמוכים, בניצב להם, $0.4\,\text{cm}$ על המפה, ובנקודה $B$ הוא $2\,\text{cm}$.
+
+      א. העריכו את $|\nabla h|$ בכל נקודה, ואת זווית השיפוע של הקרקע.
+
+      ב. מטיילת שעומדת ב־$A$ רוצה ללכת בלי לעלות ובלי לרדת. לאן עליה ללכת?
+
+      ג. טיפוס שמתחיל ב־$B$ והולך תמיד בכיוון התלול ביותר: האם הוא בהכרח מגיע לפסגה בקו ישר?
+    answer: >-
+      א. ב־$A$ כ־$0.50$ (זווית $27^\circ$), ב־$B$ כ־$0.10$ ($5.7^\circ$). ב. לאורך קו הגובה שעובר ב־$A$. ג. לא.
+    solution:
+      - kind: law
+        text: >-
+          $|\nabla h| \approx \Delta h/\Delta n$, כאשר $\Delta n$ המרחק בשטח בין שני קווים סמוכים, בניצב להם; $\nabla h$ ניצב לקווים.
+      - kind: substitution
+        text: >-
+          ב־$A$: $\Delta n = 0.4\cdot100 = 40\,\text{m}$, ו־$|\nabla h| \approx 20/40 = 0.50$; זווית $\arctan0.50 = 26.6^\circ$.
+          ב־$B$: $\Delta n = 200\,\text{m}$, $|\nabla h| \approx 0.10$, זווית $5.7^\circ$. היחס 5, כמו היחס בין המרווחים.
+      - kind: reasoning
+        text: >-
+          ב: בכיוון $\hat u$ הקצב הוא $\nabla h\cdot\hat u$, אפס בכיוון הניצב לגרדיאנט: לאורך קו הגובה.
+          ג: בכל נקודה הכיוון התלול ביותר ניצב לקו הגובה המקומי. הוא מצביע אל הפסגה רק אם הקווים הם מעגלים סביבה; בגבעה
+          מוארכת המסלול התלול ביותר מתעקם (איור 0.4א, „מסלול הטיפוס התלול”).
+      - kind: limit
+        text: >-
+          כש־$\Delta n \to \infty$, $|\nabla h| \to 0$: מישור אופקי, שבו כל כיוון הוא כיוון בלי שינוי גובה.
+      - kind: units
+        text: >-
+          $\Delta h/\Delta n$ במטר למטר: חסר יחידות, טנגנס של זווית השיפוע.
+      - kind: result
+        text: >-
+          $0.50$ ב־$A$ ו־$0.10$ ב־$B$; לאורך קו הגובה; לא בהכרח בקו ישר.
+
+  - id: W-0.4-06
+    level: mid
+    objectives: [OBJ-0.4-2]
+    prompt: >-
+      הפונקציה $f(x, y, z) = xyz + y^2$. חשבו את $\displaystyle\int_C\nabla f\cdot d\vec l$ לאורך המסלול
+      $\vec r(t) = \left(1 + t + 0.5\sin\pi t,\ 1 - 2t,\ 1 + 2t^2\right)$, $0 \le t \le 1$. מה היה יוצא לאורך מסלול שחוזר מנקודת הסוף
+      לנקודת ההתחלה בדרך אחרת?
+    answer: >-
+      $(-7)$; בחזרה, בכל דרך, $+7$.
+    solution:
+      - kind: law
+        text: >-
+          המשפט היסודי: $\int_A^B\nabla f\cdot d\vec l = f(B) - f(A)$, לכל מסלול.
+      - kind: manipulation
+        text: >-
+          ב־$t = 0$: $A = (1, 1, 1)$. ב־$t = 1$: $\sin\pi = 0$, ולכן $B = (2, -1, 3)$.
+      - kind: substitution
+        text: >-
+          $f(A) = 1 + 1 = 2$, $f(B) = 2\cdot(-1)\cdot3 + 1 = -5$. האינטגרל $(-5) - 2 = -7$. (חישוב ישיר בפרמטריזציה, במחשב: $-7.000$.)
+      - kind: limit
+        text: >-
+          הלוך וחזור יחד הם מסלול סגור: $(-7) + 7 = 0$, כמו שצריך ל־$\oint\nabla f\cdot d\vec l$.
+      - kind: units
+        text: >-
+          האינטגרל באותה יחידה כמו $f$.
+      - kind: result
+        text: >-
+          $(-7)$ הלוך, $+7$ חזור, בכל דרך.
+
+  - id: W-0.4-07
+    level: mid
+    objectives: [OBJ-0.4-1, OBJ-0.4-2]
+    prompt: >-
+      הפונקציה $f(x, y, z) = x^2 + y^2 - z$ (משטחי הגובה שלה הם פרבולואידים). בנקודה $P = (1, 1, 2)$:
+
+      א. באיזה כיוון $f$ קטנה הכי מהר, ובאיזה קצב?
+
+      ב. מצאו שני כיוונים שונים שבהם הנגזרת הכיוונית אפס. מה משותף להם?
+
+      ג. מה הנגזרת הכיוונית בכיוון $+\hat z$? למה היא לא $(-|\nabla f|)$?
+    answer: >-
+      א. בכיוון $(-2, -2, 1)/3$, בקצב $(-3)$. ב. למשל $(1, -1, 0)/\sqrt2$ ו־$(1, 0, 2)/\sqrt5$: שניהם משיקים למשטח הגובה. ג. $(-1)$.
+    solution:
+      - kind: law
+        text: >-
+          $D_{\hat u}f = \nabla f\cdot\hat u = |\nabla f|\cos\alpha$; מזערית בכיוון $(-\nabla f)$.
+      - kind: manipulation
+        text: >-
+          $\nabla f = (2x, 2y, -1) = (2, 2, -1)$, $|\nabla f| = 3$. א: $\hat u = -\nabla f/3$, והקצב $(-3)$.
+          ב: כל וקטור $\vec v$ עם $2v_x + 2v_y - v_z = 0$; למשל $(1, -1, 0)$ ו־$(1, 0, 2)$, מנורמלים.
+      - kind: reasoning
+        text: >-
+          ב: שני הכיוונים ניצבים ל־$\nabla f$, ולכן הם במישור המשיק למשטח הגובה שעובר ב־$P$. ג: $\hat z$ יוצר עם $\nabla f$ זווית
+          שהקוסינוס שלה $(-1)/3$, לא $(-1)$.
+      - kind: limit
+        text: >-
+          נזיז את $P$ אל ציר $z$: $P = (a, a, 2)$ עם $a \to 0$. אז $\nabla f = (2a, 2a, -1)$, $|\nabla f| = \sqrt{8a^2 + 1} \to 1$, והקוסינוס
+          של הזווית בין $+\hat z$ ל־$\nabla f$ הוא $(-1)/\sqrt{8a^2 + 1} \to (-1)$: בגבול, $+\hat z$ הופך לכיוון הירידה המהירה ביותר,
+          והתשובה ל־ג שווה ל־$(-|\nabla f|)$. ב־$a = 1$ הפער בין השניים ($-1$ לעומת $-3$) בא כולו מהרכיבים האופקיים של הגרדיאנט.
+      - kind: units
+        text: >-
+          כל הקצבים ביחידה של $f$ ליחידת מרחק.
+      - kind: result
+        text: >-
+          א. $(-2, -2, 1)/3$, קצב $(-3)$. ב. כיוונים במישור המשיק. ג. $(-1)$.
+
+  - id: W-0.4-08
+    level: bagrut
+    objectives: [OBJ-0.4-2]
+    prompt: >-
+      במישור, השדה $\vec F(x, y) = \left(y\cos xy,\ x\cos xy + 2y\right)$.
+
+      א. מצאו פונקציה $f$ כך ש־$\vec F = \nabla f$.
+
+      ב. חשבו את $\int\vec F\cdot d\vec l$ מהראשית אל $(\pi/2, 1)$, לאורך כל מסלול.
+
+      ג. תלמיד שוכח את האיבר $x\cos xy$ ברכיב השני, ומחשב את $\vec F' = (y\cos xy,\ 2y)$ פעם לאורך הקו הישר מהראשית אל $(\pi/2, 1)$,
+      ופעם לאורך רבע האליפסה $\vec r(t) = \left(\tfrac\pi2\sin t,\ 1 - \cos t\right)$, $0 \le t \le \pi/2$, שמרכזה ב־$(0, 1)$. הוא מקבל
+      $1.500$ ו־$1.256$. מה זה אומר על $\vec F'$?
+    answer: >-
+      א. $f = \sin xy + y^2$ (ועוד קבוע). ב. $2$. ג. $\vec F'$ אינו גרדיאנט: האינטגרל שלו תלוי במסלול.
+    solution:
+      - kind: manipulation
+        text: >-
+          אינטגרציה של הרכיב הראשון לפי $x$, כש־$y$ קבוע: $f = \sin xy + g(y)$. גזירה לפי $y$: $x\cos xy + g'(y) = x\cos xy + 2y$,
+          ולכן $g' = 2y$, $g = y^2$.
+      - kind: law
+        text: >-
+          $\int_A^B\nabla f\cdot d\vec l = f(B) - f(A)$.
+      - kind: substitution
+        text: >-
+          $f(\pi/2, 1) = \sin(\pi/2) + 1 = 2$, $f(0, 0) = 0$: האינטגרל $2$. (במחשב, לאורך רבע אליפסה: $2.000$; סביב מעגל סגור: $0$.)
+      - kind: reasoning
+        text: >-
+          ג: לו $\vec F'$ היה גרדיאנט, שני המסלולים היו נותנים אותו מספר. הם לא, ולכן שום פונקציה אינה $f$ כזו. גם בחישוב:
+          מהרכיב הראשון $f = \sin xy + g(y)$, ואז $\partial f/\partial y = x\cos xy + g'$, שאינו יכול להיות $2y$ לכל $x$.
+      - kind: limit
+        text: >-
+          כשנקודת הסוף מתקרבת לראשית, האינטגרל של $\vec F$ שואף ל־$f(0, 0) - f(0, 0) = 0$; ובקרבת הראשית $\sin xy \approx xy$,
+          כלומר $f \approx xy + y^2$, פולינום שהגרדיאנט שלו מקרב את $\vec F$.
+      - kind: units
+        text: >-
+          כאן $x, y$ מספרים טהורים (הם בתוך $\cos$), וכך גם האינטגרל.
+      - kind: result
+        text: >-
+          $f = \sin xy + y^2$; האינטגרל $2$; $\vec F'$ אינו גרדיאנט.
+
+  - id: W-0.4-09
+    level: bagrut
+    objectives: [OBJ-0.4-1]
+    prompt: >-
+      הפונקציה $f = r^2\cos\theta$ בקואורדינטות כדוריות ($r$ במטרים, ולכן $f$ ב־$\text{m}^2$; $\theta$ נמדדת מציר $+z$).
+
+      א. מצאו את $\nabla f$ בקואורדינטות כדוריות.
+
+      ב. כתבו את $f$ בקואורדינטות קרטזיות, ובדקו את התשובה בנקודה $(2, 0, 0)\,\text{m}$.
+
+      ג. חשבו את $\nabla f$ ואת $|\nabla f|$ ב־$r = 2\,\text{m}$, $\theta = 60^\circ$.
+    answer: >-
+      א. $\nabla f = 2r\cos\theta\,\hat r - r\sin\theta\,\hat\theta$. ב. $f = z\sqrt{x^2 + y^2 + z^2}$; ב־$(2, 0, 0)$: $\nabla f = 2\hat z$. ג. $(2\,\hat r - 1.73\,\hat\theta)\,\text{m}$, בגודל $2.65\,\text{m}$.
+    solution:
+      - kind: law
+        text: >-
+          $\nabla f = \partial_r f\,\hat r + \tfrac1r\partial_\theta f\,\hat\theta + \tfrac{1}{r\sin\theta}\partial_\varphi f\,\hat\varphi$.
+      - kind: manipulation
+        text: >-
+          $\partial_r f = 2r\cos\theta$; $\tfrac1r\partial_\theta f = \tfrac1r(-r^2\sin\theta) = -r\sin\theta$; אין תלות ב־$\varphi$.
+          בקרטזיות $r\cos\theta = z$, ולכן $f = zr = z\sqrt{x^2 + y^2 + z^2}$.
+      - kind: substitution
+        text: >-
+          ב־$(2, 0, 0)$, $\theta = 90^\circ$ ו־$\hat\theta = -\hat z$: מהנוסחה $\nabla f = -2\,\hat\theta = 2\,\hat z$. בקרטזיות:
+          $\partial f/\partial z = r + z^2/r = 2$, ו־$\partial f/\partial x = zx/r = 0$. ג: $2\cdot2\cdot0.5 = 2$ ו־$-2\cdot0.866 = -1.73$,
+          $|\nabla f| = \sqrt{4 + 3} = \sqrt7 = 2.65\,\text{m}$.
+      - kind: limit
+        text: >-
+          על ציר $+z$ ($\theta = 0$): $f = r^2 = z^2$, ו־$\nabla f = 2r\,\hat r = 2z\,\hat z$, הנגזרת במשתנה אחד.
+      - kind: units
+        text: >-
+          $f$ ב־$\text{m}^2$, וכל רכיב של $\nabla f$ הוא יחידה של $f$ חלקי מטר: $\text{m}^2/\text{m} = \text{m}$. כך גם $2r\cos\theta$
+          ו־$r\sin\theta$, שניהם אורכים.
+      - kind: result
+        text: >-
+          $\nabla f = 2r\cos\theta\,\hat r - r\sin\theta\,\hat\theta$; ב־$r = 2\,\text{m}$, $\theta = 60^\circ$: גודל $2.65\,\text{m}$.
+
+  - id: W-0.4-10
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-0.4-2]
+    prompt: >-
+      השדה $\vec H = (-yz,\ xz,\ 0)$. תלמידה מחשבת את $\oint\vec H\cdot d\vec l$ סביב מעגל ברדיוס $0.5$ סביב ציר $z$ במישור $z = 0$,
+      נגד כיוון השעון כשמסתכלים מ־$+z$, ומקבלת $0$. היא מסיקה ש־$\vec H$ הוא גרדיאנט של פונקציה.
+
+      א. האם המסקנה נכונה? נמקו.
+
+      ב. חשבו את אותו אינטגרל סביב מעגל זהה במישור $z = 1$ ובמישור $z = 2$.
+    answer: >-
+      א. לא: גרדיאנט דורש אפס סביב **כל** מסלול סגור. ב. $\pi/2 = 1.57$ ו־$\pi = 3.14$.
+    solution:
+      - kind: reasoning
+        text: >-
+          המשפט היסודי נותן: אם $\vec H = \nabla f$ אז האינטגרל אפס סביב כל מסלול סגור. ההפך לא נובע ממסלול אחד: צריך את כולם.
+          מספיק למצוא מסלול סגור אחד עם אינטגרל שונה מאפס כדי לפסול.
+      - kind: manipulation
+        text: >-
+          על המעגל במישור $z$: $\vec r = (R\cos t, R\sin t, z)$, $d\vec l = (-R\sin t, R\cos t, 0)\,dt$, ו־$\vec H\cdot d\vec l = zR^2(\sin^2t + \cos^2t)\,dt$.
+          האינטגרל $2\pi zR^2$.
+      - kind: substitution
+        text: >-
+          $R = 0.5$: ב־$z = 0$, $0$; ב־$z = 1$, $2\pi\cdot0.25 = 1.57$; ב־$z = 2$, $3.14$ (גם בחישוב מספרי).
+      - kind: limit
+        text: >-
+          כש־$z \to 0$ השדה עצמו מתאפס במישור, ולכן האינטגרל שם אפס: המסלול שנבחר פשוט לא „ראה” את השדה.
+      - kind: result
+        text: >-
+          המסקנה שגויה: במישור $z = 1$ האינטגרל $1.57 \ne 0$, ו־$\vec H$ אינו גרדיאנט.
+
+challenge:
+  - id: W-0.4-c1
+    stars: 1
+    objectives: [OBJ-0.4-1]
+    prompt: >-
+      $r = \sqrt{x^2 + y^2 + z^2}$ הוא המרחק מהראשית, ו־$\hat r = \vec r/r$.
+
+      א. חשבו את $\partial r/\partial x$, $\partial r/\partial y$ ו־$\partial r/\partial z$. הסיקו שלכל פונקציה גזירה $g(r)$ מתקיים
+      $\nabla g = g'(r)\,\hat r$, וחשבו את $\nabla(1/r)$ בנקודה $(0, 3, 4)\,\text{m}$.
+
+      ב. בקואורדינטות כדוריות, הזזה קטנה היא $d\vec l = dr\,\hat r + r\,d\theta\,\hat\theta + r\sin\theta\,d\phi\,\hat\phi$. השתמשו בקשר
+      $df = \nabla f\cdot d\vec l$ כדי למצוא את שלושת הרכיבים של $\nabla f$ בקואורדינטות כדוריות.
+
+      ג. בדקו את התוצאה של ב על $f = z$: כתבו את $f$ בכדוריות, חשבו את $\nabla f$, והראו שיוצא $\hat z$. מה הרכיבים בנקודה
+      $r = 2.0\,\text{m}$, $\theta = 60^\circ$?
+    answer: >-
+      א. $\partial r/\partial x = x/r$ (וכך ל־$y$, $z$); $\nabla(1/r) = -\hat r/r^2 = (0, -0.024, -0.032)\,\text{m}^{-2}$.
+      ב. $\nabla f = \dfrac{\partial f}{\partial r}\hat r + \dfrac1r\dfrac{\partial f}{\partial\theta}\hat\theta + \dfrac1{r\sin\theta}\dfrac{\partial f}{\partial\phi}\hat\phi$.
+      ג. $\nabla(r\cos\theta) = \cos\theta\,\hat r - \sin\theta\,\hat\theta = \hat z$; רכיבים $(0.500, -0.866, 0)$.
+    solution:
+      - kind: manipulation
+        text: >-
+          גוזרים את $r = (x^2 + y^2 + z^2)^{1/2}$ לפי $x$ כש־$y$ ו־$z$ קבועים: $\dfrac{\partial r}{\partial x} = \dfrac{2x}{2r} = \dfrac xr$, וכך
+          $\dfrac{\partial r}{\partial y} = \dfrac yr$, $\dfrac{\partial r}{\partial z} = \dfrac zr$.
+      - kind: manipulation
+        text: >-
+          כלל השרשרת: $\dfrac{\partial g}{\partial x} = g'(r)\dfrac{\partial r}{\partial x} = g'(r)\dfrac xr$, וכך לשאר. לכן
+          $\nabla g = g'(r)\dfrac{(x, y, z)}{r} = g'(r)\,\hat r$. עם $g = 1/r$, $g' = -1/r^2$ ו־$\nabla(1/r) = -\hat r/r^2$.
+      - kind: substitution
+        text: >-
+          ב־$(0, 3, 4)\,\text{m}$: $r = 5\,\text{m}$, $\hat r = (0, 0.6, 0.8)$, ו־$\nabla(1/r) = -\tfrac1{25}(0, 0.6, 0.8) = (0, -0.024, -0.032)\,\text{m}^{-2}$,
+          בגודל $1/r^2 = 0.040\,\text{m}^{-2}$, אל הראשית.
+      - kind: law
+        text: >-
+          השינוי מסדר ראשון: $df = \nabla f\cdot d\vec l$ לכל הזזה קטנה. מצד שני, כש־$f$ כתובה בכדוריות,
+          $df = \dfrac{\partial f}{\partial r}dr + \dfrac{\partial f}{\partial\theta}d\theta + \dfrac{\partial f}{\partial\phi}d\phi$.
+      - kind: manipulation
+        text: >-
+          נכתוב $\nabla f = G_r\hat r + G_\theta\hat\theta + G_\phi\hat\phi$. הווקטורים $\hat r, \hat\theta, \hat\phi$ ניצבים זה לזה ויחידה, ולכן
+          $\nabla f\cdot d\vec l = G_r\,dr + G_\theta\,r\,d\theta + G_\phi\,r\sin\theta\,d\phi$. משווים מקדמים של $dr$, $d\theta$, $d\phi$:
+          $G_r = \dfrac{\partial f}{\partial r}$, $G_\theta = \dfrac1r\dfrac{\partial f}{\partial\theta}$, $G_\phi = \dfrac1{r\sin\theta}\dfrac{\partial f}{\partial\phi}$.
+      - kind: manipulation
+        text: >-
+          ג: $z = r\cos\theta$, ולכן $\nabla f = \cos\theta\,\hat r + \dfrac1r(-r\sin\theta)\,\hat\theta = \cos\theta\,\hat r - \sin\theta\,\hat\theta$.
+          ב־$\phi = 0$, $\hat r = (\sin\theta, 0, \cos\theta)$ ו־$\hat\theta = (\cos\theta, 0, -\sin\theta)$, והצירוף הוא
+          $(\sin\theta\cos\theta - \sin\theta\cos\theta,\ 0,\ \cos^2\theta + \sin^2\theta) = (0, 0, 1) = \hat z$, כמו שחייב לצאת מ־$\nabla z$ בקרטזיות.
+      - kind: substitution
+        text: >-
+          ב־$\theta = 60^\circ$: $(\cos60^\circ, -\sin60^\circ, 0) = (0.500, -0.866, 0)$ ברכיבים $(r, \theta, \phi)$, בגודל 1. הרכיבים תלויים
+          בזווית, אף שהווקטור עצמו קבוע: הבסיס הכדורי מסתובב מנקודה לנקודה.
+      - kind: limit
+        text: >-
+          כש־$\theta \to 0$ (על ציר $z$ החיובי) הרכיבים שואפים ל־$(1, 0, 0)$: $\hat r$ שם הוא $\hat z$. ובא: כש־$r \to \infty$,
+          $|\nabla(1/r)| = 1/r^2 \to 0$, ו־$1/r$ משתנה לאט יותר ככל שמתרחקים.
+      - kind: units
+        text: >-
+          $\partial r/\partial x$ חסר יחידות; $1/r$ ב־$\text{m}^{-1}$ וגרדיאנט שלו ב־$\text{m}^{-2}$; $z$ ב־$\text{m}$ והגרדיאנט שלו חסר יחידות.
+          ובב: $\tfrac1r\partial f/\partial\theta$ ו־$\partial f/\partial r$ באותן יחידות, כי $\theta$ חסרת יחידות.
+      - kind: result
+        text: >-
+          $\nabla g(r) = g'(r)\hat r$; $\nabla(1/r) = (0, -0.024, -0.032)\,\text{m}^{-2}$ ב־$(0, 3, 4)\,\text{m}$; בכדוריות $G_r = \partial_r f$,
+          $G_\theta = \tfrac1r\partial_\theta f$, $G_\phi = \tfrac1{r\sin\theta}\partial_\phi f$; ו־$\nabla z = \hat z$, ברכיבים $(0.500, -0.866, 0)$ ב־$60^\circ$.
+    source:
+      name: 'University of Cambridge, Mathematical Tripos Part IA, Paper 3 (2022)'
+      year: 2022
+      problem: 'Question 9A (Vector Calculus), parts (a)–(b): ∂r/∂xᵢ and the gradient in spherical polars from df = dx·∇f; the check on f = z and the numbers are new'
+      url: https://www.maths.cam.ac.uk/undergrad/pastpapers/files/2022/paperia_3_2022.pdf
+      verified: '2026-12-19'
+      adapted: true
+
+  - id: W-0.4-c2
+    stars: 2
+    objectives: [OBJ-0.4-1, OBJ-0.4-2]
+    prompt: >-
+      נתון השדה הווקטורי $\vec F = (u, v, w)$, עם
+
+      $$u = (2x + x^2z + z^3)\,e^{(x + y)z},\quad v = (x^2z + z^3)\,e^{(x + y)z},\quad w = (2z + x^3 + x^2y + xz^2 + yz^2)\,e^{(x + y)z}.$$
+
+      א. מצאו פונקציה $f(x, y, z)$ כך ש־$\nabla f = \vec F$. (רמז: התחילו מ־$v$, הפשוטה מהשלוש.)
+
+      ב. חשבו את $\int\vec F\cdot d\vec l$ מהנקודה $(-1, 0, 1)$ אל $(1, 0, 1)$, לכל מסלול ביניהן.
+
+      ג. בדקו את ב בחישוב ישיר לאורך הקטע הישר שמחבר את הנקודות. ומה האינטגרל סביב מסלול סגור כלשהו?
+    answer: >-
+      א. $f = (x^2 + z^2)\,e^{(x + y)z}$ (ועוד קבוע). ב. $2e - 2e^{-1} = 4\sinh1 = 4.70$. ג. לאורך הקטע $\int_{-1}^1(2x + x^2 + 1)e^x\,dx = 4.70$; סביב מסלול סגור $0$.
+    solution:
+      - kind: law
+        text: >-
+          אם $\vec F = \nabla f$, אז $\int_A^B\vec F\cdot d\vec l = f(B) - f(A)$ לכל מסלול, ולכן מספיק למצוא את $f$.
+      - kind: manipulation
+        text: >-
+          $\dfrac{\partial f}{\partial y} = v = z(x^2 + z^2)\,e^{(x + y)z}$. מעבירים אינטגרל לפי $y$, כש־$x$ ו־$z$ קבועים: הנגזרת של $e^{(x + y)z}$
+          לפי $y$ היא $z\,e^{(x + y)z}$, ולכן $f = (x^2 + z^2)\,e^{(x + y)z} + C(x, z)$, כש־$C$ "קבוע" שיכול להיות תלוי ב־$x$ וב־$z$.
+      - kind: manipulation
+        text: >-
+          בודקים מול $u$: $\dfrac{\partial f}{\partial x} = 2x\,e^{(x + y)z} + (x^2 + z^2)z\,e^{(x + y)z} + \dfrac{\partial C}{\partial x} = (2x + x^2z + z^3)e^{(x + y)z} + \dfrac{\partial C}{\partial x}$,
+          ולכן $\partial C/\partial x = 0$. מול $w$: $\dfrac{\partial f}{\partial z} = 2z\,e^{(x + y)z} + (x^2 + z^2)(x + y)\,e^{(x + y)z} + \dfrac{\partial C}{\partial z}$,
+          והסוגריים נפתחים בדיוק ל־$w$, ולכן $\partial C/\partial z = 0$. $C$ קבוע.
+      - kind: substitution
+        text: >-
+          $f(1, 0, 1) = 2e$ ו־$f(-1, 0, 1) = 2e^{-1}$, ולכן האינטגרל $2e - 2e^{-1} = 4\sinh1 = 4.70$.
+      - kind: reasoning
+        text: >-
+          ג: לאורך הקטע $y = 0$, $z = 1$ קבועים, ו־$d\vec l = (dx, 0, 0)$: רק $u$ תורם, $u = (2x + x^2 + 1)e^x$. ואכן $\dfrac{d}{dx}\big[(x^2 + 1)e^x\big] = (2x + x^2 + 1)e^x$,
+          ולכן האינטגרל $\big[(x^2 + 1)e^x\big]_{-1}^{1} = 2e - 2e^{-1}$. בחישוב מספרי גם לאורך עקום שעולה ל־$y = 1$, $z = 1.5$ וחוזר יוצא $4.70$.
+          סביב מסלול סגור $A = B$, והאינטגרל $f(A) - f(A) = 0$.
+      - kind: limit
+        text: >-
+          במישור $z = 0$, $f = x^2$, ושני הרכיבים של $\nabla f$ במישור הם אלה של פרבולה: $F_x = 2x$, $F_y = 0$. הרכיב $F_z = x^2(x + y)$ לא מתאפס
+          שם, כי $f$ משתנה כשיוצאים מהמישור; את הרכיב הזה הצמצום ל־$z = 0$ לא רואה. וכששתי הנקודות מתקרבות זו לזו, האינטגרל
+          שואף ל־$\nabla f\cdot\Delta\vec l$, השינוי מסדר ראשון.
+      - kind: units
+        text: >-
+          המשתנים כאן חסרי יחידות: הארגומנט $(x + y)z$ של המעריך חייב להיות חסר יחידות. אילו $x, y, z$ היו אורכים, היה צריך
+          לחלק אותם באורך קבוע. $f$ ו־$\int\vec F\cdot d\vec l$ חסרי יחידות שניהם, כמו שהמשפט היסודי דורש.
+      - kind: result
+        text: >-
+          $f = (x^2 + z^2)e^{(x + y)z}$; $\int\vec F\cdot d\vec l = 4\sinh1 = 4.70$ לכל מסלול מ־$(-1, 0, 1)$ אל $(1, 0, 1)$, ו־$0$ סביב מסלול סגור.
+    source:
+      name: 'University of Cambridge, Mathematical Tripos Part IA, Paper 3 (2019)'
+      year: 2019
+      problem: 'Question 4B (Vector Calculus): an exact differential and its path-independent integral; the curl criterion (lesson 3.2) is replaced by finding f, part (c) is new'
+      url: https://www.maths.cam.ac.uk/undergrad/pastpapers/files/2019/paperia_3_2019.pdf
+      verified: '2026-12-19'
+      adapted: true

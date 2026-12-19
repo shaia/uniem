@@ -1,0 +1,515 @@
+# Workbook, lesson 0.2 (scalar and vector fields, coordinates). Format: CLAUDE.md, "The solution format".
+# Every number was recomputed by .scratch/ch0/0-2/lesson.ts against src/physics (K = 8.99e9; fieldslice.ts basisAt /
+# componentsIn / coordinatesOf, with the closed-form expression printed beside each):
+#   W01 (2, −2, −1) m: s = 2.828, φ = 315°, r = 3, θ = 109.47°;
+#   W03 r = 5 m, θ = 30°, φ = 90°: (0, 2.50, 4.33) m;
+#   W04 θ = 45°, φ = 30°: r̂ = (0.6124, 0.3536, 0.7071), θ̂ = (0.6124, 0.3536, −0.7071), φ̂ = (−0.5, 0.866, 0); r̂·θ̂ = 0,
+#       r̂ × θ̂ = φ̂;
+#   W05 F = c(x x̂ + y ŷ), c = 2.0 N/(C·m): at (0.6, 0.8, 1.5) m s = 1, φ = 53.13°, r = 1.803, θ = 33.69°;
+#       (F_s, F_φ, F_z) = (2, 0, 0), (F_r, F_θ, F_φ) = (1.109, 1.664, 0) N/C, |F| = 2;
+#   W07 G = Γ(−y x̂ + x ŷ)/(x² + y²), Γ = 4.0 N·m/C: at (1, −2, 3) m s = 2.236, G = (1.6, 0.8, 0), |G| = Γ/s = 1.789 N/C,
+#       φ̂ = (0.8944, 0.4472, 0); the wrong Γ/r = 1.069;
+#   W08 limit θ → 0: E_r → 0, (E_θ, E_φ) → E0(cos φ, −sin φ);
+#   W08 E0 x̂, E0 = 3.0 N/C, θ = 60°, φ = 45°: (E_r, E_θ, E_φ) = (1.837, 1.061, −2.121) N/C, magnitude 3;
+#   W10 q = 3.0 nC at z = ±0.30 m, s = 0.40 m: 172.6 N/C along ŝ (direct sum: the same); far limit 2kq/s² = 337.1 at
+#       s = 0.40 m; at s = 3 m exact 5.905 vs 5.993; maximum at s = d/√2 = 0.2121 m, 230.7 N/C;
+#   c1 (−3, −4, −1): s = 5, φ = 233.13° (arctan(4/3) = 53.13° is the trap), r = √26 = 5.099, θ = 101.31°;
+#   c2 |F| = 2r e^{−r²}: maximum at r = 1/√2 = 0.7071, √2 e^{−1/2} = 0.8578; at r = 1: 2/e = 0.7358.
+# In a >- block consecutive lines fold into one paragraph: every part (א, ב, …) starts after a blank line.
+
+lesson: '0.2'
+practice:
+  - id: W-0.2-01
+    level: basic
+    objectives: [OBJ-0.2-1]
+    prompt: >-
+      מצאו את הקואורדינטות הגליליות ואת הקואורדינטות הכדוריות של הנקודה $(2, -2, -1)\,\text{m}$. שימו לב לרביע של
+      ההיטל על מישור $xy$.
+    answer: >-
+      $(s, \varphi, z) = (2.83\,\text{m}, 315^\circ, -1\,\text{m})$; $(r, \theta, \varphi) = (3.00\,\text{m}, 109.5^\circ, 315^\circ)$.
+    solution:
+      - kind: given
+        text: >-
+          $x = 2$, $y = -2$, $z = -1$ (במטרים). $\theta$ מציר $z$ החיובי, $\varphi$ מציר $x$ החיובי, נגד כיוון השעון במבט
+          מ־$z$ החיובי.
+      - kind: law
+        text: >-
+          $s = \sqrt{x^2 + y^2}$, $\cos\varphi = x/s$, $\sin\varphi = y/s$; $r = \sqrt{s^2 + z^2}$, $\cos\theta = z/r$.
+      - kind: manipulation
+        text: >-
+          $s = \sqrt{8} = 2\sqrt2\,\text{m}$. $\cos\varphi = +1/\sqrt2$ ו־$\sin\varphi = -1/\sqrt2$: ההיטל ברביע הרביעי, ולכן
+          $\varphi = 315^\circ$ (ולא $45^\circ$ או $135^\circ$, שנותנים אותו $|\tan\varphi|$). $r = \sqrt{8 + 1} = 3\,\text{m}$,
+          $\cos\theta = -1/3$.
+      - kind: reasoning
+        text: >-
+          $z < 0$ חייב לתת $\theta > 90^\circ$, וכך יצא. ו־$s^2 + z^2 = 8 + 1 = r^2$.
+      - kind: units
+        text: >-
+          $s$, $r$, $z$ במטרים; הזוויות בלי יחידה פיזיקלית.
+      - kind: substitution
+        text: >-
+          $s = 2.83\,\text{m}$, $\theta = \arccos(-0.333) = 109.5^\circ$.
+      - kind: result
+        text: >-
+          $(2.83\,\text{m}, 315^\circ, -1\,\text{m})$ בגליליות; $(3.00\,\text{m}, 109.5^\circ, 315^\circ)$ בכדוריות.
+
+  - id: W-0.2-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-0.2-1]
+    prompt: >-
+      לכל אחד מהבאים, קבעו אם הוא שדה סקלרי, שדה וקטורי, או לא שדה בכלל, ונמקו במשפט.
+
+      א. הטמפרטורה בכל נקודה בחדר.
+
+      ב. מהירות הזרימה של המים בכל נקודה בנהר.
+
+      ג. צפיפות המטען בכל נקודה בענן טעון.
+
+      ד. הרכיב $E_x$ של שדה חשמלי, בכל נקודה.
+
+      ה. הגודל $|\vec E|$ של שדה חשמלי, בכל נקודה.
+
+      ו. המטען הכולל של הענן.
+    answer: >-
+      סקלרי: א, ג, ד, ה. וקטורי: ב. לא שדה: ו (מספר אחד לכל הענן, לא מספר בכל נקודה).
+    solution:
+      - kind: law
+        text: >-
+          שדה מצמיד ערך לכל נקודה במרחב. שדה סקלרי: מספר אחד בכל נקודה. שדה וקטורי: וקטור, גודל וכיוון, בכל נקודה.
+      - kind: reasoning
+        text: >-
+          א ו־ג: מספר בכל נקודה, בלי כיוון. גם צפיפות מטען שלילית היא מספר עם סימן, לא כיוון. ב: למהירות של המים יש כיוון.
+      - kind: reasoning
+        text: >-
+          ד ו־ה: כל אחד מהם הוא מספר אחד בכל נקודה, ולכן שדה סקלרי, אף שנבנה משדה וקטורי. אבל אף אחד מהם לבדו לא מתאר את
+          $\vec E$: $E_x$ חסר את שני הרכיבים האחרים, ו־$|\vec E|$ חסר את הכיוון.
+      - kind: reasoning
+        text: >-
+          ו: מקרה קיצון של "ערך": מספר אחד שלא תלוי בנקודה, ולכן לא שדה. (שדה שערכו זהה בכל נקודה, כמו טמפרטורה אחידה,
+          הוא עדיין שדה: הוא מוגדר בכל נקודה.)
+      - kind: result
+        text: >-
+          סקלרי: א, ג, ד, ה. וקטורי: ב. לא שדה: ו.
+
+  - id: W-0.2-03
+    level: basic
+    objectives: [OBJ-0.2-1]
+    prompt: >-
+      לנקודה יש קואורדינטות כדוריות $r = 5.0\,\text{m}$, $\theta = 30^\circ$, $\varphi = 90^\circ$. מצאו את הקואורדינטות
+      הקרטזיות והגליליות שלה, ותארו במילים איפה היא נמצאת.
+    answer: >-
+      $(x, y, z) = (0, 2.50, 4.33)\,\text{m}$; $(s, \varphi, z) = (2.50\,\text{m}, 90^\circ, 4.33\,\text{m})$. במישור $yz$,
+      מעל מישור $xy$, בצד של $y$ החיובי.
+    solution:
+      - kind: law
+        text: >-
+          $s = r\sin\theta$, $z = r\cos\theta$, $x = s\cos\varphi$, $y = s\sin\varphi$.
+      - kind: manipulation
+        text: >-
+          $s = 5\sin30^\circ = 2.5\,\text{m}$, $z = 5\cos30^\circ = 2.5\sqrt3\,\text{m}$. $\varphi = 90^\circ$: $x = 0$, $y = s$.
+      - kind: limit
+        text: >-
+          $\theta = 30^\circ$ קטנה, ולכן הנקודה קרובה יותר לציר $z$ מאשר למישור $xy$: $s = 2.5 < z = 4.33$. בגבול $\theta \to 0$
+          היא הייתה עולה לציר.
+      - kind: units
+        text: >-
+          כל הקואורדינטות הקרטזיות במטרים, כמו $r$.
+      - kind: substitution
+        text: >-
+          $z = 4.33\,\text{m}$; בדיקה: $2.5^2 + 4.33^2 = 25.0 = r^2$.
+      - kind: result
+        text: >-
+          $(0, 2.50, 4.33)\,\text{m}$; בגליליות $(2.50\,\text{m}, 90^\circ, 4.33\,\text{m})$: במישור $yz$, ב־$y > 0$ ו־$z > 0$.
+
+  - id: W-0.2-04
+    level: mid
+    objectives: [OBJ-0.2-1]
+    prompt: >-
+      בנקודה שבה $\theta = 45^\circ$ ו־$\varphi = 30^\circ$:
+
+      א. כתבו את $\hat r$, $\hat\theta$ ו־$\hat\varphi$ ברכיבים קרטזיים.
+
+      ב. בדקו מהרכיבים ש־$\hat r\cdot\hat\theta = 0$ ושהמכפלה הווקטורית $\hat r\times\hat\theta$ שווה ל־$\hat\varphi$.
+
+      ג. האם התשובה ל־א תלויה ב־$r$?
+    answer: >-
+      א. $\hat r = (0.612, 0.354, 0.707)$, $\hat\theta = (0.612, 0.354, -0.707)$, $\hat\varphi = (-0.500, 0.866, 0)$. ב. כן.
+      ג. לא.
+    solution:
+      - kind: law
+        text: >-
+          $\hat r = (\sin\theta\cos\varphi, \sin\theta\sin\varphi, \cos\theta)$,
+          $\hat\theta = (\cos\theta\cos\varphi, \cos\theta\sin\varphi, -\sin\theta)$, $\hat\varphi = (-\sin\varphi, \cos\varphi, 0)$.
+      - kind: manipulation
+        text: >-
+          $\sin45^\circ = \cos45^\circ = 1/\sqrt2$, $\cos30^\circ = \sqrt3/2$, $\sin30^\circ = 1/2$:
+          $\hat r = \left(\tfrac{\sqrt3}{2\sqrt2}, \tfrac{1}{2\sqrt2}, \tfrac{1}{\sqrt2}\right)$,
+          $\hat\theta = \left(\tfrac{\sqrt3}{2\sqrt2}, \tfrac{1}{2\sqrt2}, -\tfrac{1}{\sqrt2}\right)$.
+      - kind: manipulation
+        text: >-
+          $\hat r\cdot\hat\theta = \tfrac38 + \tfrac18 - \tfrac12 = 0$. $\hat r\times\hat\theta$: רכיב $x$:
+          $\tfrac{1}{2\sqrt2}\cdot\left(-\tfrac{1}{\sqrt2}\right) - \tfrac{1}{\sqrt2}\cdot\tfrac{1}{2\sqrt2} = -\tfrac12$; רכיב $y$:
+          $\tfrac{1}{\sqrt2}\cdot\tfrac{\sqrt3}{2\sqrt2} - \tfrac{\sqrt3}{2\sqrt2}\cdot\left(-\tfrac{1}{\sqrt2}\right) = \tfrac{\sqrt3}{2}$;
+          רכיב $z$: $\tfrac{\sqrt3}{8} - \tfrac{\sqrt3}{8} = 0$. זה $\hat\varphi$.
+      - kind: reasoning
+        text: >-
+          ג: $r$ לא מופיע בנוסחאות: על קרן מהראשית, ב־$\theta$ וב־$\varphi$ קבועות, וקטורי היחידה זהים. הם משתנים רק כשהכיוון
+          מהראשית משתנה (ובראשית עצמה הם לא מוגדרים).
+      - kind: units
+        text: >-
+          וקטורי יחידה חסרי ממדים, ואורך כל אחד $1$: למשל $\tfrac38 + \tfrac18 + \tfrac12 = 1$.
+      - kind: result
+        text: >-
+          א. $\hat r = (0.612, 0.354, 0.707)$, $\hat\theta = (0.612, 0.354, -0.707)$, $\hat\varphi = (-0.500, 0.866, 0)$.
+          ב. $\hat r\cdot\hat\theta = 0$ ו־$\hat r\times\hat\theta = \hat\varphi$. ג. לא תלויה ב־$r$.
+
+  - id: W-0.2-05
+    level: mid
+    objectives: [OBJ-0.2-1, OBJ-0.2-2]
+    prompt: >-
+      נתון השדה $\vec F = c\,(x\,\hat x + y\,\hat y)$, עם $c = 2.0\,\text{N/(C}\cdot\text{m)}$.
+
+      א. כתבו אותו בקואורדינטות גליליות. באיזה משתנה הוא תלוי?
+
+      ב. מצאו את רכיביו $F_r$, $F_\theta$, $F_\varphi$ בנקודה $(0.6, 0.8, 1.5)\,\text{m}$.
+
+      ג. בדקו שהגודל יוצא זהה בשתי המערכות.
+    answer: >-
+      א. $\vec F = c\,s\,\hat s$, תלוי רק ב־$s$. ב. $(F_r, F_\theta, F_\varphi) = (1.11, 1.66, 0)\,\text{N/C}$. ג. $|\vec F| = 2.00\,\text{N/C}$.
+    solution:
+      - kind: law
+        text: >-
+          $x = s\cos\varphi$, $y = s\sin\varphi$, $\hat s = \cos\varphi\,\hat x + \sin\varphi\,\hat y$; $\hat s = \sin\theta\,\hat r + \cos\theta\,\hat\theta$.
+      - kind: manipulation
+        text: >-
+          א: $x\,\hat x + y\,\hat y = s(\cos\varphi\,\hat x + \sin\varphi\,\hat y) = s\,\hat s$, ולכן $\vec F = cs\,\hat s$: רכיב אחד,
+          $F_s = cs$, ומשתנה אחד. ב: $\vec F = cs\sin\theta\,\hat r + cs\cos\theta\,\hat\theta$.
+      - kind: substitution
+        text: >-
+          בנקודה: $s = \sqrt{0.36 + 0.64} = 1.0\,\text{m}$, $r = \sqrt{1 + 2.25} = 1.80\,\text{m}$, $\sin\theta = s/r = 0.555$,
+          $\cos\theta = z/r = 0.832$. $F_s = 2.0\,\text{N/C}$, $F_r = 2.0\cdot0.555 = 1.11\,\text{N/C}$,
+          $F_\theta = 2.0\cdot0.832 = 1.66\,\text{N/C}$.
+      - kind: limit
+        text: >-
+          במישור $xy$ ($\theta = 90^\circ$) $\hat s = \hat r$, ואז $F_r = cs$ ו־$F_\theta = 0$; על ציר $z$ השדה מתאפס. ג:
+          $1.11^2 + 1.66^2 = 4.00 = F_s^2$.
+      - kind: units
+        text: >-
+          $c\,s$: $\text{N/(C}\cdot\text{m)}\cdot\text{m} = \text{N/C}$.
+      - kind: result
+        text: >-
+          א. $\vec F = cs\,\hat s$. ב. $(1.11, 1.66, 0)\,\text{N/C}$. ג. $2.00\,\text{N/C}$ בשתי המערכות. השדה תלוי רק ב־$s$,
+          ולכן הגליליות הן המערכת שלו; בכדוריות יש לו שני רכיבים.
+
+  - id: W-0.2-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-0.2-2]
+    prompt: >-
+      לכל אחד מהמקורות הבאים קבעו באיזו מערכת קואורדינטות השדה החשמלי שלו תלוי במשתנה אחד, ובאיזה. אם אין מערכת כזו,
+      כתבו באילו משתנים הוא תלוי. נמקו בהזזות ובסיבובים שמשאירים את המקור כמו שהוא.
+
+      א. קליפה כדורית דקה, טעונה באופן אחיד.
+
+      ב. תיל ישר וארוך מאוד, טעון באופן אחיד.
+
+      ג. מוט ישר באורך $1\,\text{m}$, טעון באופן אחיד, ונקודות במרחק של כמה סנטימטרים ממנו, ליד אמצעו.
+
+      ד. אותו מוט, ונקודות במרחק של $100\,\text{m}$ ממנו.
+
+      ה. דסקה דקה ועגולה, טעונה באופן אחיד.
+    answer: >-
+      א. $r$. ב. $s$. ג. אין מערכת מדויקת: $(s, z)$; בקירוב, ליד האמצע, כמו תיל ארוך: $s$. ד. בקירוב $r$. ה. $(s, z)$, אין
+      מערכת עם משתנה אחד.
+    solution:
+      - kind: law
+        text: >-
+          שדה לא משתנה בהזזה או בסיבוב שמחזירים את המקור לעצמו; הקואורדינטות שהפעולות האלה משנות נעלמות מהשדה.
+      - kind: reasoning
+        text: >-
+          א: כל סיבוב סביב המרכז: נשאר $r$. ב: הזזה לאורך התיל וסיבוב סביבו: נשאר $s$. ה: רק סיבובים סביב הציר של הדסקה:
+          נשארים $s$ ו־$z$.
+      - kind: reasoning
+        text: >-
+          ג: למוט סופי יש רק סיבוב סביב הציר שלו (ושיקוף במישור האמצע), ולכן במדויק השדה תלוי ב־$s$ וב־$z$. אבל במרחק
+          של סנטימטרים ליד האמצע, הקצוות רחוקים פי עשרות, והמוט נראה כמו תיל אינסופי.
+      - kind: limit
+        text: >-
+          ד: במרחק פי $100$ מגודלו המוט, שהמטען הכולל שלו אינו אפס, נראה כמו מטען נקודתי, והשדה תלוי בקירוב רק ב־$r$. שני הקירובים, ג ו־ד, הם שני הגבולות
+          של אותו מוט: קרוב מאוד ורחוק מאוד.
+      - kind: result
+        text: >-
+          א. $r$. ב. $s$. ג. במדויק $(s, z)$, בקירוב $s$. ד. בקירוב $r$. ה. $(s, z)$.
+
+  - id: W-0.2-07
+    level: mid
+    objectives: [OBJ-0.2-1, OBJ-0.2-2]
+    prompt: >-
+      נתון השדה $\vec G = \dfrac{\Gamma\,(-y\,\hat x + x\,\hat y)}{x^2 + y^2}$, עם $\Gamma = 4.0\,\text{N}\cdot\text{m/C}$.
+
+      א. כתבו אותו בקואורדינטות גליליות, ותארו את קווי השדה.
+
+      ב. מצאו את $\vec G$ ואת $|\vec G|$ בנקודה $(1, -2, 3)\,\text{m}$, בקרטזיות ובגליליות.
+
+      ג. תלמיד חישב $|\vec G| = \Gamma/r$, עם $r$ המרחק מהראשית. מה הוא קיבל, ומה הטעות?
+    answer: >-
+      א. $\vec G = (\Gamma/s)\,\hat\varphi$: מעגלים סביב ציר $z$. ב. $(1.60, 0.80, 0)\,\text{N/C}$; $(G_s, G_\varphi, G_z) = (0, 1.79, 0)\,\text{N/C}$;
+      $|\vec G| = 1.79\,\text{N/C}$. ג. $1.07\,\text{N/C}$: הוא החליף את $s$ ב־$r$.
+    solution:
+      - kind: law
+        text: >-
+          $x^2 + y^2 = s^2$, $\hat\varphi = -\sin\varphi\,\hat x + \cos\varphi\,\hat y$.
+      - kind: manipulation
+        text: >-
+          $-y\,\hat x + x\,\hat y = s(-\sin\varphi\,\hat x + \cos\varphi\,\hat y) = s\,\hat\varphi$, ולכן $\vec G = (\Gamma/s)\,\hat\varphi$:
+          בכל נקודה משיק למעגל האופקי סביב ציר $z$, נגד כיוון השעון במבט מלמעלה, וחלש ביחס הפוך ל־$s$.
+      - kind: substitution
+        text: >-
+          $s^2 = 1 + 4 = 5\,\text{m}^2$. $\vec G = 4.0\,(2, 1, 0)/5 = (1.60, 0.80, 0)\,\text{N/C}$. $|\vec G| = \Gamma/s = 4.0/\sqrt5 = 1.79\,\text{N/C}$.
+          בדיקה: $\varphi = 296.6^\circ$, $\hat\varphi = (0.894, 0.447, 0)$, ו־$1.79\,\hat\varphi = (1.60, 0.80, 0)$.
+      - kind: reasoning
+        text: >-
+          ג: $r = \sqrt{14} = 3.74\,\text{m}$ ו־$\Gamma/r = 1.07\,\text{N/C}$. השדה לא תלוי ב־$z$ בכלל: $x^2 + y^2$ הוא ריבוע המרחק
+          מ**ציר** $z$, $s^2$, ולא $r^2$.
+      - kind: limit
+        text: >-
+          כש־$s \to \infty$ השדה דועך לאפס; כש־$s \to 0$, על ציר $z$, הוא מתבדר, והכיוון $\hat\varphi$ לא מוגדר שם. ובכל גובה
+          $z$ אותו שדה: שוב ההבדל בין $s$ ל־$r$.
+      - kind: units
+        text: >-
+          $\Gamma/s$: $(\text{N}\cdot\text{m/C})/\text{m} = \text{N/C}$.
+      - kind: result
+        text: >-
+          א. $\vec G = (\Gamma/s)\,\hat\varphi$, מעגלים סביב ציר $z$. ב. $(1.60, 0.80, 0)\,\text{N/C}$, $1.79\,\text{N/C}$ בכיוון $\hat\varphi$.
+          ג. $1.07\,\text{N/C}$, כי $r$ במקום $s$.
+
+  - id: W-0.2-08
+    level: bagrut
+    objectives: [OBJ-0.2-1]
+    prompt: >-
+      שדה אחיד $\vec E = E_0\,\hat x$, עם $E_0 = 3.0\,\text{N/C}$.
+
+      א. כתבו את רכיביו $E_r$, $E_\theta$, $E_\varphi$ כפונקציות של $\theta$ ו־$\varphi$.
+
+      ב. חשבו אותם בנקודה $\theta = 60^\circ$, $\varphi = 45^\circ$, ובדקו את הגודל.
+
+      ג. על כדור סביב הראשית, באילו נקודות $E_r = 0$? ובאילו $E_\varphi = 0$?
+
+      ד. חברה טוענת: "הרכיבים משתנים ממקום למקום, ולכן השדה לא אחיד". קבעו ונמקו.
+    answer: >-
+      א. $E_r = E_0\sin\theta\cos\varphi$, $E_\theta = E_0\cos\theta\cos\varphi$, $E_\varphi = -E_0\sin\varphi$. ב. $(1.84, 1.06, -2.12)\,\text{N/C}$,
+      גודל $3.00\,\text{N/C}$. ג. $E_r = 0$ על המעגל הגדול במישור $yz$ ($\varphi = 90^\circ$ או $270^\circ$); $E_\varphi = 0$ על
+      המעגל הגדול במישור $xz$. ד. לא נכון: השדה אחיד, וקטורי היחידה הם שמשתנים.
+    solution:
+      - kind: law
+        text: >-
+          $E_r = \vec E\cdot\hat r$, $E_\theta = \vec E\cdot\hat\theta$, $E_\varphi = \vec E\cdot\hat\varphi$, והרכיבים $x$ של וקטורי
+          היחידה הם $\sin\theta\cos\varphi$, $\cos\theta\cos\varphi$ ו־$(-\sin\varphi)$.
+      - kind: manipulation
+        text: >-
+          $\vec E = E_0\hat x$, ולכן כל רכיב הוא $E_0$ כפול הרכיב $x$ של וקטור היחידה המתאים.
+      - kind: substitution
+        text: >-
+          $E_r = 3.0\cdot0.866\cdot0.707 = 1.84\,\text{N/C}$, $E_\theta = 3.0\cdot0.5\cdot0.707 = 1.06\,\text{N/C}$,
+          $E_\varphi = -3.0\cdot0.707 = -2.12\,\text{N/C}$. סכום הריבועים: $3.375 + 1.125 + 4.5 = 9.00$, גודל $3.00\,\text{N/C}$.
+      - kind: reasoning
+        text: >-
+          ג: $E_r = 0$ כש־$\cos\varphi = 0$ (או בקטבים, $\sin\theta = 0$, שם $\varphi$ לא מוגדרת ו־$\hat r = \pm\hat z$ ניצב ל־$\hat x$):
+          כל המעגל במישור $x = 0$, שבו $\hat r$ ניצב ל־$\hat x$. $E_\varphi = 0$ כש־$\sin\varphi = 0$: חצי המישור $\varphi = 0$
+          וחצי המישור $\varphi = 180^\circ$, יחד המעגל במישור $y = 0$, שבו $\hat\varphi = \pm\hat y$ ניצב ל־$\hat x$.
+      - kind: limit
+        text: >-
+          כש־$\theta \to 0$, ליד הקוטב העליון: $E_r \to 0$ ו־$(E_\theta, E_\varphi) \to E_0(\cos\varphi, -\sin\varphi)$, וגודלם $E_0$.
+          שם $\hat r \to \hat z$, שניצב ל־$\hat x$, ולכן כל השדה משיק לכדור.
+      - kind: reasoning
+        text: >-
+          ד: הרכיבים בבסיס $\hat r, \hat\theta, \hat\varphi$ משתנים כי הבסיס עצמו מסתובב ממקום למקום. הגודל $3.00\,\text{N/C}$
+          והכיוון $\hat x$ זהים בכל נקודה: השדה אחיד.
+      - kind: units
+        text: >-
+          כל רכיב הוא $E_0$ כפול מספר חסר ממדים: $\text{N/C}$.
+      - kind: result
+        text: >-
+          א. $(E_0\sin\theta\cos\varphi, E_0\cos\theta\cos\varphi, -E_0\sin\varphi)$. ב. $(1.84, 1.06, -2.12)\,\text{N/C}$, גודל $3.00\,\text{N/C}$.
+          ג. $E_r = 0$ במישור $yz$; $E_\varphi = 0$ במישור $xz$. ד. השדה אחיד; הבסיס משתנה.
+
+  - id: W-0.2-09
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-0.2-2]
+    prompt: >-
+      כדור מבודד ברדיוס $R$, טעון בצפיפות אחידה. בתוכו יש חלל כדורי ריק ברדיוס $R/3$, שמרכזו במרחק $R/2$ ממרכז הכדור.
+
+      א. אילו הזזות וסיבובים מחזירים את הגוף לעצמו?
+
+      ב. בחרו ראשית וציר, וקבעו באילו קואורדינטות השדה תלוי ואיזה רכיב שלו חייב להתאפס.
+
+      ג. מה קורה לתשובה כשהחלל מתכווץ לנקודה, וכשמסתכלים מרחוק מאוד?
+    answer: >-
+      א. רק סיבובים סביב הקו שעובר בשני המרכזים (ושיקופים במישורים שמכילים אותו). ב. ציר $z$ לאורך הקו הזה: השדה תלוי
+      ב־$s$ וב־$z$ (או ב־$r$ וב־$\theta$), ו־$E_\varphi = 0$. ג. בלי חלל: רק $r$; מרחוק: בקירוב רק $r$.
+    solution:
+      - kind: law
+        text: >-
+          השדה לא משתנה בפעולות שמחזירות את הגוף לעצמו; רכיב שהופך סימן בפעולה כזו, בנקודה שהיא משאירה במקומה, אפס.
+      - kind: reasoning
+        text: >-
+          א: סיבוב סביב המרכז של הכדור מזיז את החלל, אלא אם הוא סביב הקו שמחבר את שני המרכזים. הזזות אין: הגוף סופי.
+      - kind: reasoning
+        text: >-
+          ב: ציר $z$ לאורך הקו של שני המרכזים, הראשית במרכז הכדור. הסיבובים סביב $z$ משנים רק את $\varphi$, ולכן השדה תלוי
+          בשני משתנים, $s$ ו־$z$. שיקוף במישור שמכיל את ציר $z$ ואת $P$ מחזיר את הגוף לעצמו והופך את $\hat\varphi$:
+          $E_\varphi = 0$. אין מערכת עם משתנה אחד: הסימטריה סביב ציר אחד בלבד.
+      - kind: limit
+        text: >-
+          כשרדיוס החלל שואף לאפס, הגוף הוא כדור שלם, כל סיבוב סביב המרכז מותר, והשדה תלוי רק ב־$r$. ממרחק גדול בהרבה
+          מ־$R$ הגוף כולו, שהמטען הכולל שלו אינו אפס, נראה כמו מטען נקודתי, ושוב השדה תלוי בקירוב רק ב־$r$.
+      - kind: result
+        text: >-
+          סימטריה סביב ציר: השדה תלוי ב־$(s, z)$ ו־$E_\varphi = 0$. בלי חלל, או מרחוק: רק $r$.
+
+  - id: W-0.2-10
+    level: bagrut
+    objectives: [OBJ-0.2-1, OBJ-0.2-2]
+    prompt: >-
+      שני מטענים נקודתיים, $q = 3.0\,\text{nC}$ כל אחד, נמצאים על ציר $z$ ב־$z = d$ וב־$z = -d$, עם $d = 0.30\,\text{m}$.
+      השדה של מטען נקודתי במרחק $R$ ממנו הוא $kq/R^2$, בכיוון הרחק מהמטען.
+
+      א. מצאו את השדה בנקודה במישור $z = 0$, במרחק $s$ מציר $z$, כביטוי סימבולי, ברכיבים גליליים.
+
+      ב. חשבו אותו ב־$s = 0.40\,\text{m}$.
+
+      ג. מה הגבול של התשובה ל־א כש־$s \gg d$? השוו ב־$s = 3.0\,\text{m}$.
+
+      ד. באיזה $s$ השדה במישור $z = 0$ מרבי, ומה ערכו?
+    answer: >-
+      א. $\vec E = \dfrac{2kqs}{(s^2 + d^2)^{3/2}}\,\hat s$. ב. $173\,\text{N/C}$ בכיוון $\hat s$. ג. $2kq/s^2$: $5.99$ לעומת
+      $5.91\,\text{N/C}$ ב־$s = 3.0\,\text{m}$. ד. $s = d/\sqrt2 = 0.212\,\text{m}$, $231\,\text{N/C}$.
+    solution:
+      - kind: given
+        text: >-
+          ציר $z$ לאורך הקו של המטענים, הראשית באמצע. נקודה במישור $z = 0$, במרחק $s$ מהציר; בלי הגבלת הכלליות $\varphi = 0$.
+          $k = 8.99\cdot10^{9}\,\text{N}\cdot\text{m}^2/\text{C}^2$.
+      - kind: law
+        text: >-
+          השדה הכולל הוא הסכום הווקטורי של שני השדות, נסכם ברכיבים של בסיס אחד באותה נקודה. הסימטריה: סיבוב סביב $z$ ושיקוף
+          במישור $z = 0$ מחזירים את הזוג לעצמו; השיקוף משאיר את הנקודה והופך את $\hat z$, ולכן $E_z = 0$ שם.
+      - kind: manipulation
+        text: >-
+          כל מטען נמצא במרחק $R = \sqrt{s^2 + d^2}$, ורכיב $\hat s$ של השדה שלו הוא $\dfrac{kq}{R^2}\cdot\dfrac{s}{R}$. רכיבי $\hat z$,
+          $\mp\dfrac{kq}{R^2}\cdot\dfrac{d}{R}$, מבטלים זה את זה. לכן $E_s = \dfrac{2kqs}{(s^2 + d^2)^{3/2}}$.
+      - kind: limit
+        text: >-
+          ג: כש־$s \gg d$, $(s^2 + d^2)^{3/2} \to s^3$ ו־$E_s \to 2kq/s^2$: מטען $2q$ בנקודה אחת, כמו שצריך מרחוק. כש־$s \to 0$,
+          $E_s \to 0$: באמצע בין המטענים השדות מתבטלים.
+      - kind: manipulation
+        text: >-
+          ד: בין $0$ לאינסוף, שם $E_s$ מתאפס, יש מקסימום. $\dfrac{d}{ds}\left[s(s^2 + d^2)^{-3/2}\right] = (s^2 + d^2)^{-5/2}(d^2 - 2s^2) = 0$,
+          ולכן $s = d/\sqrt2$.
+      - kind: units
+        text: >-
+          $kqs/R^3$: $(\text{N}\cdot\text{m}^2/\text{C}^2)\cdot\text{C}\cdot\text{m}/\text{m}^3 = \text{N/C}$.
+      - kind: substitution
+        text: >-
+          $kq = 26.97\,\text{N}\cdot\text{m}^2/\text{C}$. ב: $R = 0.50\,\text{m}$, $E_s = 2\cdot26.97\cdot0.40/0.125 = 173\,\text{N/C}$.
+          ג: ב־$s = 3.0\,\text{m}$, $2kq/s^2 = 5.99$, והמדויק $5.91\,\text{N/C}$ (הפרש של $1.5\%$). ד: $s = 0.212\,\text{m}$,
+          $E_s = 231\,\text{N/C}$.
+      - kind: result
+        text: >-
+          א. $\dfrac{2kqs}{(s^2 + d^2)^{3/2}}\,\hat s$. ב. $173\,\text{N/C}$. ג. $2kq/s^2$; $5.99$ לעומת $5.91\,\text{N/C}$.
+          ד. $0.212\,\text{m}$, $231\,\text{N/C}$.
+
+challenge:
+  - id: W-0.2-c1
+    stars: 1
+    objectives: [OBJ-0.2-1]
+    prompt: >-
+      מצאו את הקואורדינטות הגליליות $(s, \varphi, z)$ ואת הקואורדינטות הכדוריות $(r, \theta, \varphi)$ של הנקודה שהקואורדינטות
+      הקרטזיות שלה $(-3, -4, -1)$. תנו את הזוויות במעלות, ובדקו את התשובה בהמרה בחזרה.
+    answer: >-
+      $(s, \varphi, z) = (5, 233.1^\circ, -1)$; $(r, \theta, \varphi) = (\sqrt{26}, 101.3^\circ, 233.1^\circ) = (5.10, 101.3^\circ, 233.1^\circ)$.
+    solution:
+      - kind: law
+        text: >-
+          $s = \sqrt{x^2 + y^2}$, $\cos\varphi = x/s$, $\sin\varphi = y/s$, $r = \sqrt{s^2 + z^2}$, $\cos\theta = z/r$.
+      - kind: manipulation
+        text: >-
+          $s = \sqrt{9 + 16} = 5$. $\cos\varphi = -0.6$ ו־$\sin\varphi = -0.8$: ההיטל ברביע השלישי. $\arctan(4/3) = 53.1^\circ$,
+          ולכן $\varphi = 180^\circ + 53.1^\circ = 233.1^\circ$. מחשבון שמחזיר $\arctan(y/x) = 53.1^\circ$ שם את הנקודה ברביע
+          הראשון, ב־$(3, 4)$.
+      - kind: manipulation
+        text: >-
+          $r = \sqrt{25 + 1} = \sqrt{26}$, $\cos\theta = -1/\sqrt{26} = -0.196$, ו־$\theta = 101.3^\circ$.
+      - kind: reasoning
+        text: >-
+          $z$ שלילי וקטן לעומת $s$: הנקודה קצת מתחת למישור $xy$, ולכן $\theta$ קצת יותר מ־$90^\circ$. ובחזרה:
+          $x = 5\cos233.1^\circ = -3.0$, $y = 5\sin233.1^\circ = -4.0$.
+      - kind: units
+        text: >-
+          $s$ ו־$r$ ביחידות האורך של $x$, $y$, $z$; הזוויות בלי יחידה.
+      - kind: result
+        text: >-
+          $(5, 233.1^\circ, -1)$ בגליליות; $(5.10, 101.3^\circ, 233.1^\circ)$ בכדוריות.
+    source:
+      name: 'University of Cambridge, Natural Sciences Tripos Part IA, Mathematics (2)'
+      year: 2023
+      problem: 'Section A, question 2'
+      url: 'https://www.maths.cam.ac.uk/undergradnst/files/2023/papernst_ia_2_2023.pdf'
+      verified: '2026-12-19'
+      adapted: true
+
+  - id: W-0.2-c2
+    stars: 2
+    objectives: [OBJ-0.2-1, OBJ-0.2-2]
+    prompt: >-
+      במרחב (בלי יחידות) נתונים שדה סקלרי $f = e^{-(x^2 + y^2 + z^2)}$ ושדה וקטורי
+      $\vec F = -2\,(x\,\hat x + y\,\hat y + z\,\hat z)\,e^{-(x^2 + y^2 + z^2)}$.
+
+      א. כתבו את $f$ ואת $\vec F$ בקואורדינטות כדוריות. באיזה משתנה כל אחד מהם תלוי?
+
+      ב. כתבו את $\vec F$ בקואורדינטות גליליות.
+
+      ג. תארו את משטחי שווה הערך של $f$, ואת הכיוון של $\vec F$ ביחס אליהם.
+
+      ד. באיזה מרחק מהראשית $|\vec F|$ מרבי, ומה ערכו?
+    answer: >-
+      א. $f = e^{-r^2}$, $\vec F = -2r\,e^{-r^2}\,\hat r$; שניהם תלויים רק ב־$r$. ב. $\vec F = -2e^{-(s^2 + z^2)}(s\,\hat s + z\,\hat z)$.
+      ג. כדורים סביב הראשית; $\vec F$ ניצב להם ופונה פנימה. ד. $r = 1/\sqrt2 = 0.707$, $|\vec F| = \sqrt2\,e^{-1/2} = 0.858$.
+    solution:
+      - kind: law
+        text: >-
+          $x^2 + y^2 + z^2 = r^2 = s^2 + z^2$; $x\,\hat x + y\,\hat y + z\,\hat z = \vec r = r\,\hat r = s\,\hat s + z\,\hat z$.
+      - kind: manipulation
+        text: >-
+          א: $f = e^{-r^2}$ ו־$\vec F = -2\vec r\,e^{-r^2} = -2r\,e^{-r^2}\,\hat r$: רכיב אחד, $F_r = -2re^{-r^2}$. ב: עם
+          $\vec r = s\,\hat s + z\,\hat z$, שני רכיבים, שכל אחד מהם תלוי ב־$s$ וב־$z$.
+      - kind: reasoning
+        text: >-
+          ג: $f$ קבוע כש־$r$ קבוע: כדורים סביב הראשית. $\vec F$ בכיוון $(-\hat r)$, ניצב לכל כדור ופונה פנימה, אל הערכים
+          הגבוהים של $f$, שגדל ככל שמתקרבים לראשית. ($\vec F$ הוא הגרדיאנט של $f$, שיופיע בשיעור 0.4.)
+      - kind: manipulation
+        text: >-
+          ד: $|\vec F| = 2re^{-r^2}$. $\dfrac{d}{dr}\left(2re^{-r^2}\right) = 2e^{-r^2}(1 - 2r^2) = 0$, ולכן $r = 1/\sqrt2$.
+      - kind: limit
+        text: >-
+          בראשית $|\vec F| = 0$ (שם $f$ מרבי ושטוח), וכש־$r \to \infty$ הוא דועך כמו $re^{-r^2}$; ביניהם חייב להיות מקסימום.
+          ובגליליות, על מישור $z = 0$, התשובה ל־ב נותנת $-2se^{-s^2}\,\hat s$, ושם $\hat s = \hat r$: אותה תשובה כמו ב־א.
+      - kind: units
+        text: >-
+          השאלה בלי יחידות: המעריך $x^2 + y^2 + z^2$ חייב להיות חסר ממדים, ולכן הקואורדינטות כאן הן אורכים מחולקים באורך
+          קבוע.
+      - kind: substitution
+        text: >-
+          $|\vec F|_{\max} = \sqrt2\,e^{-1/2} = 0.858$, לעומת $2/e = 0.736$ ב־$r = 1$.
+      - kind: result
+        text: >-
+          א. $f = e^{-r^2}$, $\vec F = -2re^{-r^2}\,\hat r$. ב. $-2e^{-(s^2 + z^2)}(s\,\hat s + z\,\hat z)$. ג. כדורים; $\vec F$ ניצב
+          להם, פנימה. ד. $r = 0.707$, $0.858$.
+    source:
+      name: 'MIT OpenCourseWare 8.022 Physics II: Electricity and Magnetism'
+      year: 2004
+      problem: 'Assignment 0 (problem set 0), problem 2'
+      url: 'https://ocw.mit.edu/courses/8-022-physics-ii-electricity-and-magnetism-fall-2004/6b4aa5630356e0e67fa1050a3e22463a_pset0.pdf'
+      verified: '2026-12-19'
+      adapted: true

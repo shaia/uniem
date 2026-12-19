@@ -3,7 +3,7 @@
  * constant (at the piece's left end or its middle), so the piece contributes a rectangle of rate × width;
  * the sum of the rectangles, with their signs, approaches the definite integral as N grows.
  *
- * Two kinds of profile, from src/physics/accumulate.ts:
+ * Three kinds of profile, from src/physics/accumulate.ts and src/physics/numerics.ts:
  * - motion (a velocity v(t) or an acceleration a(t)): rectangles above the axis count positive, below it
  *   negative. An upper limit (slider, or "play") sweeps the interval; an optional lower panel draws the
  *   accumulated integral against its upper limit, with the running sums as dots and a tangent whose slope
@@ -11,6 +11,12 @@
  * - rod (a linear density λ(x) along a thin rod): the same rectangles are the masses of the pieces; below
  *   the graph the rod itself, cut into the same pieces and shaded by density, with an optional centre of
  *   mass (the sum's, as a pivot; the exact one, as a dashed line).
+ * - field (lesson 0.5: a point charge's field E(x) = kq/x² along a line): the rectangles are E·Δx, and their sum
+ *   tends to the integral ∫E dx in volts. Treated like a motion profile, with x for t; the lesson compares the
+ *   rules' errors as N doubles.
+ *
+ * Rules: the left end and the middle always; the trapezoid rule (the average of the two ends) only when the
+ * `rules` prop lists it.
  */
 
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
@@ -18,7 +24,6 @@ import {
   PROFILES,
   exactAbsIntegral,
   exactIntegral,
-  partialSums,
   rodExact,
   rodSum,
   signedSum,
@@ -27,6 +32,7 @@ import {
   type ProfileKey,
 } from '~/physics/accumulate';
 import { riemannPieces } from '~/physics/calculus';
+import { FIELD_PROFILES, runningSums, type FieldKey } from '~/physics/numerics';
 import { markTask } from '~/progress/store';
 import { motionAllowed } from '~/progress/settings';
 import { subscribeSteps } from '~/ui/steps';
@@ -36,7 +42,13 @@ import { sci } from './core/format';
 import { drawAxes, insetBox, makePlot, type Plot } from './core/plot';
 import SimShell, { Slider, Toggle, type TaskDef } from './core/SimShell';
 
-type Rule = 'left' | 'mid';
+type Rule = 'left' | 'mid' | 'trapezoid';
+type Key = ProfileKey | FieldKey;
+/** A profile of either module; accumulate.ts' functions read only f, F, a, b, roots and G, so a field profile
+ *  passes through them as a Profile. */
+type AnyProfile = Omit<Profile, 'key' | 'kind'> & { key: Key; kind: Profile['kind'] | 'field' };
+const ALL: Record<Key, AnyProfile> = { ...PROFILES, ...FIELD_PROFILES };
+const asProfile = (p: AnyProfile) => p as Profile;
 const N_MAX = 64;
 /** a sweep of the upper limit from start to end takes this many seconds */
 const SWEEP_SECONDS = 6;
@@ -44,7 +56,8 @@ const SWEEP_SECONDS = 6;
 const BUTTONS_W = 96;
 const BUTTONS_H = 48;
 
-const PRESET_LABEL: Record<ProfileKey, string> = {
+const PRESET_LABEL: Record<Key, string> = {
+  'point-field': 'שדה של מטען נקודתי',
   reverse: 'קדימה ואחורה',
   swing: 'תנודה',
   accel: 'תאוצה שדועכת',
@@ -58,12 +71,14 @@ const TASK_LABEL: Record<string, string> = {
   'past-stop': 'בתנועה "קדימה ואחורה", הזיזו את הגבול העליון אל מעבר ל-t = 2 s. מה קורה לסכום כשהמלבנים יורדים מתחת לציר?',
   'mid-exact': 'בתנועה "קדימה ואחורה", בחרו "באמצע" ו-N = 1. למה המלבן היחיד נותן בדיוק את האינטגרל?',
   'swing-period': 'בחרו "תנודה" והזיזו את הגבול העליון עד הסוף, מחזור שלם. מה ההעתק, ומה הדרך?',
+  'field-left': 'בשדה של מטען נקודתי, בכלל "בקצה השמאלי", עברו מ-N = 8 ל-N = 16. פי כמה קטן ההפרש?',
+  'field-mid': 'עכשיו בחרו "באמצע", ושוב עברו מ-N = 8 ל-N = 16. פי כמה קטן ההפרש הפעם?',
   'rod-mass': 'בחרו "מוט מתעבה" והגדילו את N ל-32 לפחות. לאיזו מסה הסכום מתקרב?',
   'rod-cm': 'הדליקו את מרכז המסה, ועברו בין "מוט מתעבה" ל"מוט עבה באמצע". לשניהם אותה מסה; באיזה מהם מרכז המסה לא באמצע?',
 };
 
 interface State {
-  preset: ProfileKey;
+  preset: Key;
   n: number;
   rule: Rule;
   upper: number;
@@ -74,11 +89,13 @@ interface State {
 
 export interface RiemannSumProps {
   id: string;
-  preset?: ProfileKey;
+  preset?: Key;
   /** presets offered as buttons (default: only the starting one, no buttons) */
-  presets?: ProfileKey[];
+  presets?: Key[];
   n?: number;
   rule?: Rule;
+  /** the rules offered as buttons (default: the left end and the middle) */
+  rules?: Rule[];
   /** the upper limit of the interval; default its end */
   upper?: number;
   showAccum?: boolean;
@@ -92,7 +109,7 @@ function initial(p: RiemannSumProps): State {
     preset,
     n: p.n ?? 6,
     rule: p.rule ?? 'left',
-    upper: p.upper ?? PROFILES[preset].b,
+    upper: p.upper ?? ALL[preset].b,
     showAccum: p.showAccum ?? false,
     showCm: p.showCm ?? false,
     playing: false,
@@ -102,7 +119,8 @@ function initial(p: RiemannSumProps): State {
 const num = (x: number) => (Math.abs(x) < 5e-4 ? '0' : sci(x, 3).replace('-', '−'));
 
 /** Units and symbols of a profile: the rate, its variable, the accumulated quantity. */
-function unitsOf(p: Profile) {
+function unitsOf(p: AnyProfile) {
+  if (p.kind === 'field') return { rate: 'E', rateU: 'N/C', s: 'x', sU: 'm', acc: 'V', accName: '∫E dx', sumLabel: 'Σ EΔx' };
   if (p.kind === 'velocity') return { rate: 'v', rateU: 'm/s', s: 't', sU: 's', acc: 'm', accName: 'x − x₀', sumLabel: 'Σ vΔt' };
   if (p.kind === 'acceleration') return { rate: 'a', rateU: 'm/s²', s: 't', sU: 's', acc: 'm/s', accName: 'v − v₀', sumLabel: 'Σ aΔt' };
   return { rate: 'λ', rateU: 'kg/m', s: 'x', sU: 'm', acc: 'kg', accName: 'm', sumLabel: 'Σ λΔx' };
@@ -129,11 +147,14 @@ export default function RiemannSum(props: RiemannSumProps) {
   /** what the reader changed with the figure's own controls since the last step */
   const user = useRef({ n: false, upper: false, rule: false, cm: false });
   /** rods the reader looked at with the centre of mass shown, since the last step */
-  const cmSeen = useRef(new Set<ProfileKey>());
+  const cmSeen = useRef(new Set<Key>());
+  /** the N at which the reader last looked, by rule, in the field profile (for the doubling tasks) */
+  const fieldSeen = useRef<Record<string, Set<number>>>({});
   const visible = useRef(true);
   const tasks: TaskDef[] = (props.tasks ?? []).map((id) => ({ id, label: TASK_LABEL[id] ?? id }));
 
-  const prof = PROFILES[s.preset];
+  const prof = ALL[s.preset];
+  const P = asProfile(prof);
   const isRod = prof.kind === 'rod';
   const u = unitsOf(prof);
   const upper = isRod ? prof.b : Math.max(prof.a, Math.min(prof.b, s.upper));
@@ -142,12 +163,12 @@ export default function RiemannSum(props: RiemannSumProps) {
     [s.preset],
   );
 
-  const sum = signedSum(prof, prof.a, upper, s.n, s.rule);
-  const exact = exactIntegral(prof, prof.a, upper);
-  const absSum = unsignedSum(prof, prof.a, upper, s.n, s.rule);
-  const absExact = exactAbsIntegral(prof, prof.a, upper);
-  const rodS = isRod ? rodSum(prof, s.n, s.rule) : null;
-  const rodE = isRod ? rodExact(prof) : null;
+  const sum = signedSum(P, prof.a, upper, s.n, s.rule);
+  const exact = exactIntegral(P, prof.a, upper);
+  const absSum = unsignedSum(P, prof.a, upper, s.n, s.rule);
+  const absExact = exactAbsIntegral(P, prof.a, upper);
+  const rodS = isRod ? rodSum(P, s.n, s.rule) : null;
+  const rodE = isRod ? rodExact(P) : null;
 
   useEffect(
     () =>
@@ -155,17 +176,18 @@ export default function RiemannSum(props: RiemannSumProps) {
         setS((prev) => {
           const next: State = { ...prev, playing: false };
           if (typeof step.preset === 'string' && step.preset in PRESET_LABEL) {
-            next.preset = step.preset as ProfileKey;
-            if (step.preset !== prev.preset) next.upper = PROFILES[next.preset].b;
+            next.preset = step.preset as Key;
+            if (step.preset !== prev.preset) next.upper = ALL[next.preset].b;
           }
           if (typeof step.n === 'number') next.n = Math.max(1, Math.min(N_MAX, Math.round(step.n)));
-          if (step.rule === 'left' || step.rule === 'mid') next.rule = step.rule;
+          if (step.rule === 'left' || step.rule === 'mid' || step.rule === 'trapezoid') next.rule = step.rule;
           if (typeof step.upper === 'number') next.upper = step.upper;
           if (typeof step.showAccum === 'boolean') next.showAccum = step.showAccum;
           if (typeof step.showCm === 'boolean') next.showCm = step.showCm;
           stepState.current = next;
           user.current = { n: false, upper: false, rule: false, cm: false };
           cmSeen.current = new Set();
+          fieldSeen.current = {};
           return next;
         });
       }),
@@ -204,6 +226,12 @@ export default function RiemannSum(props: RiemannSumProps) {
     if (has('past-stop') && s.preset === 'reverse' && us.upper && upper > 2.2) done('past-stop');
     if (has('mid-exact') && s.preset === 'reverse' && (us.n || us.rule) && s.rule === 'mid' && s.n === 1) done('mid-exact');
     if (has('swing-period') && s.preset === 'swing' && us.upper && upper >= prof.b - 0.011) done('swing-period');
+    if (s.preset === 'point-field' && us.n && upper >= prof.b - 1e-9) {
+      const seen = (fieldSeen.current[s.rule] ??= new Set());
+      seen.add(s.n);
+      if (has('field-left') && s.rule === 'left' && seen.has(8) && seen.has(16)) done('field-left');
+      if (has('field-mid') && s.rule === 'mid' && seen.has(8) && seen.has(16)) done('field-mid');
+    }
     if (has('rod-mass') && s.preset === 'tapered' && us.n && s.n >= 32) done('rod-mass');
     if (has('rod-cm') && cmSeen.current.has('tapered') && cmSeen.current.has('bulge')) done('rod-cm');
   }, [s, props.id, props.tasks, isRod, upper, prof]);
@@ -218,7 +246,7 @@ export default function RiemannSum(props: RiemannSumProps) {
     const xAxis = {
       min: prof.a,
       max: prof.b,
-      label: isRod ? 'המקום x (m)' : 'הזמן t (s)',
+      label: u.s === 'x' ? 'המקום x (m)' : 'הזמן t (s)',
       format: (v: number) => sci(v, 2),
     };
     const top = makePlot(topBox, xAxis, { min: ranges.f[0], max: ranges.f[1], label: `${u.rate} (${u.rateU})`, format: (v: number) => sci(v, 2) });
@@ -238,23 +266,39 @@ export default function RiemannSum(props: RiemannSumProps) {
       ctx.fillStyle = withAlpha(color, 0.22);
       ctx.strokeStyle = withAlpha(color, 0.85);
       ctx.lineWidth = 1.2;
-      ctx.fillRect(xa, Math.min(y0, yh), xb - xa, Math.abs(yh - y0));
-      ctx.strokeRect(xa, Math.min(y0, yh), xb - xa, Math.abs(yh - y0));
+      if (s.rule === 'trapezoid') {
+        ctx.beginPath();
+        ctx.moveTo(xa, y0);
+        ctx.lineTo(xa, top.py(pc.y0));
+        ctx.lineTo(xb, top.py(pc.y1));
+        ctx.lineTo(xb, y0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      } else {
+        ctx.fillRect(xa, Math.min(y0, yh), xb - xa, Math.abs(yh - y0));
+        ctx.strokeRect(xa, Math.min(y0, yh), xb - xa, Math.abs(yh - y0));
+      }
       ctx.restore();
       // the sign is never colour-only: a + or − inside a rectangle wide and tall enough to hold it
       if (!isRod && xb - xa > 16 && Math.abs(yh - y0) > 18) {
         glyph(ctx, pc.height >= 0 ? '+' : '−', (xa + xb) / 2, (y0 + yh) / 2, color, p);
       }
-      const sx = prof.a + (i + (s.rule === 'left' ? 0 : 0.5)) * ds;
-      dot(ctx, top.px(sx), top.py(prof.f(sx)), p.ink, 3);
+      if (s.rule === 'trapezoid') {
+        dot(ctx, xa, top.py(pc.y0), p.ink, 3);
+        if (i === pieces.length - 1) dot(ctx, xb, top.py(pc.y1), p.ink, 3);
+      } else {
+        const sx = prof.a + (i + (s.rule === 'left' ? 0 : 0.5)) * ds;
+        dot(ctx, top.px(sx), top.py(prof.f(sx)), p.ink, 3);
+      }
     }
     // the rate itself, over the whole interval
-    const rateColor = prof.kind === 'velocity' ? p.velocity : prof.kind === 'acceleration' ? p.accel : p.ink;
+    const rateColor = prof.kind === 'velocity' ? p.velocity : prof.kind === 'acceleration' ? p.accel : prof.kind === 'field' ? p.efield : p.ink;
     curve(ctx, top, prof.f, prof.a, prof.b, rateColor, 2.4);
     if (!isRod) limitLine(ctx, top, upper, p);
 
     if (isRod && rodS && rodE) {
-      drawRod(ctx, p, top, H, split, pieces, s.n, s.rule, prof, s.showCm ? { sum: rodS.xcm, exact: rodE.xcm } : null);
+      drawRod(ctx, p, top, H, split, pieces, s.n, s.rule, P, s.showCm ? { sum: rodS.xcm, exact: rodE.xcm } : null);
     } else if (s.showAccum) {
       const lowBox = insetBox({ x: 0, y: H * split, w: W, h: H * (1 - split) }, { ...margins, t: 12 });
       const low = makePlot(lowBox, xAxis, { min: ranges.F[0], max: ranges.F[1], label: `${u.accName} (${u.acc})`, format: (v: number) => sci(v, 2) });
@@ -264,7 +308,7 @@ export default function RiemannSum(props: RiemannSumProps) {
       if (upper > prof.a) curve(ctx, low, prof.F, prof.a, upper, p.ink, 2.2);
       // the running sums, one dot per piece end, joined by thin steps
       if (pieces.length) {
-        const S = partialSums(prof, prof.a, upper, s.n, s.rule);
+        const S = runningSums(P.f, prof.a, upper, s.n, s.rule);
         ctx.save();
         ctx.strokeStyle = withAlpha(p.accent, 0.7);
         ctx.lineWidth = 1.2;
@@ -340,8 +384,8 @@ export default function RiemannSum(props: RiemannSumProps) {
     }
     setS((prev) => ({ ...prev, playing: !prev.playing, upper: !prev.playing && prev.upper >= prof.b - 1e-9 ? prof.a : prev.upper }));
   };
-  const choosePreset = (preset: ProfileKey) => {
-    setS((prev) => ({ ...prev, preset, upper: PROFILES[preset].b, playing: false }));
+  const choosePreset = (preset: Key) => {
+    setS((prev) => ({ ...prev, preset, upper: ALL[preset].b, playing: false }));
     setLive(`נבחר: ${PRESET_LABEL[preset]}.`);
   };
   const onKeyDown = (e: KeyboardEvent) => {
@@ -362,6 +406,7 @@ export default function RiemannSum(props: RiemannSumProps) {
     stepState.current = null;
     user.current = { n: false, upper: false, rule: false, cm: false };
     cmSeen.current = new Set();
+    fieldSeen.current = {};
     setS(initial(props));
     setLive('האיור אופס.');
   };
@@ -369,6 +414,7 @@ export default function RiemannSum(props: RiemannSumProps) {
   const diff = sum - exact;
   const pct = Math.abs(exact) > 1e-6 ? ` (${sci(Math.abs(diff / exact) * 100, 2)}%)` : '';
   const presets = props.presets ?? [];
+  const rules: Rule[] = props.rules ?? ['left', 'mid'];
   return (
     <SimShell
       fig={props.id}
@@ -383,7 +429,7 @@ export default function RiemannSum(props: RiemannSumProps) {
         isRod && rodS && rodE ? (
           <>
             <span class="q" data-readout="n">
-              N = {s.n}, Δx = {num(pieceWidth(prof, prof.b, s.n))} m
+              N = {s.n}, Δx = {num(pieceWidth(P, prof.b, s.n))} m
             </span>
             <b class="q" data-readout="sum">
               Σ λΔx = {num(rodS.mass)} kg
@@ -400,7 +446,7 @@ export default function RiemannSum(props: RiemannSumProps) {
         ) : (
           <>
             <span class="q" data-readout="n">
-              N = {s.n}, Δt = {num(pieceWidth(prof, upper, s.n))} s
+              N = {s.n}, Δ{u.s} = {num(pieceWidth(P, upper, s.n))} {u.sU}
             </span>
             <span class="q" data-readout="upper">
               {u.s} = {num(upper)} {u.sU}
@@ -409,7 +455,7 @@ export default function RiemannSum(props: RiemannSumProps) {
               {u.sumLabel} = {num(sum)} {u.acc}
             </b>
             <span class="q" data-readout="exact">
-              ∫{u.rate} dt = {num(exact)} {u.acc}
+              ∫{u.rate} d{u.s} = {num(exact)} {u.acc}
             </span>
             <span class="q" data-readout="diff">
               ההפרש:{' '}
@@ -437,18 +483,19 @@ export default function RiemannSum(props: RiemannSumProps) {
           )}
           <Slider label="מספר החתיכות N" min={1} max={N_MAX} step={1} value={s.n} format={(n) => String(n)} onChange={setN} />
           <div class="group" role="group" aria-label="גובה כל מלבן נלקח">
-            <Toggle label="בקצה השמאלי" on={s.rule === 'left'} onChange={() => setRule('left')} />
-            <Toggle label="באמצע" on={s.rule === 'mid'} onChange={() => setRule('mid')} />
+            {rules.includes('left') && <Toggle label="בקצה השמאלי" on={s.rule === 'left'} onChange={() => setRule('left')} />}
+            {rules.includes('mid') && <Toggle label="באמצע" on={s.rule === 'mid'} onChange={() => setRule('mid')} />}
+            {rules.includes('trapezoid') && <Toggle label="טרפז" on={s.rule === 'trapezoid'} onChange={() => setRule('trapezoid')} />}
           </div>
           {!isRod && (
             <>
               <Slider
-                label="הגבול העליון t"
+                label={`הגבול העליון ${u.s}`}
                 min={prof.a}
                 max={prof.b}
                 step={0.01}
                 value={upper}
-                format={(x) => `${num(x)} s`}
+                format={(x) => `${num(x)} ${u.sU}`}
                 onChange={setUpper}
               />
               <div class="group" role="group" aria-label="צבירה">

@@ -14,10 +14,15 @@
  *                  the field alone (RK4). Its path is coloured by the sign of the work as it goes; the graph shows the
  *                  work of the force so far, W, and the change of the kinetic energy, ΔK, against the time.
  *
+ * Flavour (path mode only): 'work' (default, lesson 3.1) names the integral the work W = ∫F·dr of a force in newtons,
+ * in joules. 'line' (lesson 0.3) offers three neutral fields instead, a uniform one F = (1.0, 0.5), a turning one
+ * F = (−y, x) and F = (y, 2x), with x and y in metres and F without units, and names the integral the line integral
+ * I = ∫F·dl, the element dl and the angle between F and dl α. The physics is the same.
+ *
  * Model: src/physics/work.ts (MODEL SPECIFICATION there). Physics space: LTR, x to the right, y up (metres).
  * Colours: force --force, velocity --velocity, kinetic energy --energy-k, positive / negative work --pos / --neg.
  *
- * Props: id (required), mode, field, path, A, B, M, n, s, proj, v0, angle, t, tasks.
+ * Props: id (required), mode, flavor, field, path, A, B, M, n, s, proj, v0, angle, t, tasks.
  * Step `set` keys: field, path, A, B, M, n, s, proj, v0, angle, t, playing.
  *
  * Tasks are checked against the figure's own state, never a state a text step produced:
@@ -28,6 +33,11 @@
  *   gravity-run    motion under gravity run (or scrubbed) to the end
  *   spring-period  motion under the spring run through a whole period
  *   shear-launch   motion under (c y, 0) after the learner changed the launch speed or angle, run to the end
+ *   perpendicular  (line) the uniform field, a straight segment at least 1 m long whose integral is within 2% of
+ *                  |F|·|AB| of zero
+ *   uniform-bend   (line) the uniform field, a curve whose handle is at least 0.4 m from the chord's middle, at B
+ *   swirl-arc      (line) F = (−y, x), the arc about O with A and B equally far from O (±0.03 m), at B
+ *   mixed-paths    (line) F = (y, 2x), a curve whose integral differs from the straight segment's by 0.5 or more, at B
  */
 
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
@@ -58,20 +68,37 @@ import { drawAxes, drawCurve, makePlot, niceTicks, type Plot } from './core/plot
 import SimShell, { Slider, Toggle, type TaskDef } from './core/SimShell';
 
 export type WPMode = 'path' | 'motion';
-export type FieldId = 'gravity' | 'spring' | 'shear';
+export type Flavor = 'work' | 'line';
+export type FieldId = 'gravity' | 'spring' | 'shear' | 'uniform' | 'swirl' | 'mixed';
 export type PathId = 'line' | 'arc' | 'curve';
 
 /** the body's mass [kg], the spring constant [N/m] and the shear coefficient c [N/m] */
 export const MASS = 0.4;
 export const K_SPRING = 3;
 export const C_SHEAR = 2.5;
+/** the uniform field of the 'line' flavour (no units) */
+export const F_UNIFORM: Vec2 = [1.0, 0.5];
 
-const FIELDS: FieldId[] = ['gravity', 'spring', 'shear'];
+/** the turning field F = (−y, x) and the field F = (y, 2x) of the 'line' flavour */
+const swirlField: Field = (r) => [-r[1], r[0]];
+const mixedField: Field = (r) => [r[1], 2 * r[0]];
+
+const ALL_FIELDS: FieldId[] = ['gravity', 'spring', 'shear', 'uniform', 'swirl', 'mixed'];
+const FIELDS_OF: Record<Flavor, FieldId[]> = { work: ['gravity', 'spring', 'shear'], line: ['uniform', 'swirl', 'mixed'] };
 const PATHS: PathId[] = ['line', 'arc', 'curve'];
 const FIELD: Record<FieldId, { F: Field; name: string; formula: string }> = {
   gravity: { F: gravityField(MASS), name: 'כובד', formula: `F = (0, −${(MASS * G).toFixed(2)}) N` },
   spring: { F: springField(K_SPRING), name: 'קפיץ', formula: `F = −(${K_SPRING.toFixed(1)} N/m)·r` },
   shear: { F: shearField(C_SHEAR), name: 'כוח שתלוי בגובה', formula: `F = ((${C_SHEAR.toFixed(1)} N/m)·y, 0)` },
+  uniform: { F: () => F_UNIFORM, name: 'שדה אחיד', formula: `F = (${F_UNIFORM[0].toFixed(1)}, ${F_UNIFORM[1].toFixed(1)})` },
+  swirl: { F: swirlField, name: 'שדה שמקיף את O', formula: 'F = (−y, x)' },
+  mixed: { F: mixedField, name: 'F = (y, 2x)', formula: 'F = (y, 2x)' },
+};
+
+/** The words and units of each flavour: the work of a force, or the line integral of a field without units. */
+const WORDS: Record<Flavor, { dl: string; unit: string; fUnit: string; I: string; sum: string; integral: string; angle: string; graph: string; proj: string }> = {
+  work: { dl: 'dr', unit: ' J', fUnit: ' N', I: 'W', sum: 'Σ F·Δr', integral: 'W = ∫F·dr', angle: 'θ', graph: 'W (J)', proj: 'היטל של F על dr' },
+  line: { dl: 'dl', unit: '', fUnit: '', I: 'I', sum: 'Σ F·Δl', integral: 'I = ∫F·dl', angle: 'α', graph: 'I = ∫F·dl', proj: 'היטל של F על dl' },
 };
 const PATH_NAME: Record<PathId, string> = { line: 'קטע ישר', arc: 'קשת סביב O', curve: 'עקומה' };
 
@@ -84,11 +111,14 @@ const Y_MAX = 1.8;
 const clampIn = (r: Vec2): Vec2 => [Math.max(X_MIN + 0.15, Math.min(X_MAX - 0.15, r[0])), Math.max(Y_MIN + 0.15, Math.min(Y_MAX - 0.2, r[1]))];
 
 /** where each field's motion starts, and for how long it runs (or until it leaves the window) */
-const LAUNCH: Record<FieldId, { A: Vec2; v0: number; angle: number; T: number }> = {
+type Launch = { A: Vec2; v0: number; angle: number; T: number };
+const LAUNCH: Partial<Record<FieldId, Launch>> = {
   gravity: { A: [-1.6, -0.6], v0: 4.5, angle: 60, T: 1.0 },
   spring: { A: [1.5, 0], v0: 2.2, angle: 90, T: 2 * Math.PI * Math.sqrt(MASS / K_SPRING) },
   shear: { A: [-1.6, -0.6], v0: 2.0, angle: 60, T: 1.2 },
 };
+/** the motion mode exists for the forces of the 'work' flavour only; the fields without units fall back to gravity's */
+const launchOf = (f: FieldId): Launch => LAUNCH[f] ?? (LAUNCH.gravity as Launch);
 const MOTION_STEPS = 1200;
 const RUN_SECONDS = 5;
 
@@ -107,11 +137,17 @@ const TASK_LABEL: Record<string, string> = {
   'gravity-run': 'בכובד, הריצו את הזריקה עד הסוף. מתי W שלילית, ומתי היא גדלה?',
   'spring-period': 'בקפיץ, הריצו מחזור שלם. כמה עבודה עשה הקפיץ בסך הכול?',
   'shear-launch': 'בכוח שתלוי בגובה, שנו את מהירות הזריקה או את הזווית והריצו עד הסוף. האם W עדיין שווה ל-ΔK?',
+  perpendicular: `בשדה האחיד, גררו את B כך שהקטע הישר, באורך ${ltr('1 m')} לפחות, ייתן אינטגרל אפס. מה הזווית בין הקטע לשדה?`,
+  'uniform-bend': 'בשדה האחיד, בחרו עקומה, כופפו אותה הרחק מהקטע הישר, והביאו את הסמן עד B. השוו לקטע הישר.',
+  'swirl-arc': 'בשדה שמקיף את O, בחרו בקשת סביב O, כש-A ו-B באותו מרחק מ-O, והביאו את הסמן עד B. מה הצבע של כל הקטעים?',
+  'mixed-paths': `בשדה ${ltr('F = (y, 2x)')}, כופפו עקומה עד שהאינטגרל לאורכה שונה מזה של הקטע הישר ב-${ltr('0.5')} לפחות, והביאו את הסמן עד B.`,
 };
 
 export interface WorkPathProps {
   id: string;
   mode?: WPMode;
+  /** path mode: 'work' (a force, joules) or 'line' (a field without units, the line integral) */
+  flavor?: Flavor;
   field?: FieldId;
   path?: PathId;
   A?: Vec2;
@@ -152,8 +188,8 @@ const fmt = (x: number, d = 2) => {
 
 function initial(p: WorkPathProps): State {
   const mode = p.mode ?? 'path';
-  const field = p.field ?? 'gravity';
-  const L = LAUNCH[field];
+  const field = p.field ?? (mode === 'path' && p.flavor === 'line' ? 'uniform' : 'gravity');
+  const L = launchOf(field);
   return {
     field,
     path: p.path ?? 'line',
@@ -231,7 +267,7 @@ function pathData(s: State): PathData {
 }
 
 function motionData(s: State): MotionData {
-  const L = LAUNCH[s.field];
+  const L = launchOf(s.field);
   const a = (s.angle * Math.PI) / 180;
   const v: Vec2 = [s.v0 * Math.cos(a), s.v0 * Math.sin(a)];
   const dt = L.T / MOTION_STEPS;
@@ -280,6 +316,8 @@ type Handle = 'A' | 'B' | 'M';
 
 export default function WorkPath(props: WorkPathProps) {
   const mode: WPMode = props.mode ?? 'path';
+  const flavor: Flavor = mode === 'path' ? (props.flavor ?? 'work') : 'work';
+  const w = WORDS[flavor];
   const [s, setS] = useState<State>(() => initial(props));
   const [live, setLive] = useState('');
   const [narrowStage, setNarrowStage] = useState(false);
@@ -304,10 +342,10 @@ export default function WorkPath(props: WorkPathProps) {
       subscribeSteps(props.id, (step) => {
         setS((prev) => {
           const next: State = { ...prev, playing: false };
-          if (typeof step.field === 'string' && (FIELDS as string[]).includes(step.field)) {
+          if (typeof step.field === 'string' && (ALL_FIELDS as string[]).includes(step.field)) {
             next.field = step.field as FieldId;
             if (mode === 'motion' && step.field !== prev.field) {
-              const L = LAUNCH[next.field];
+              const L = launchOf(next.field);
               next.A = L.A;
               next.v0 = L.v0;
               next.angle = L.angle;
@@ -369,6 +407,12 @@ export default function WorkPath(props: WorkPathProps) {
       if (has('spring-arc') && s.field === 'spring' && s.path === 'arc' && Math.abs(len(s.A) - len(s.B)) <= 0.03 && atB) done('spring-arc');
       if (has('shear-paths') && s.field === 'shear' && s.path === 'curve' && Math.abs(data.W - data.Wline) >= 2 && atB) done('shear-paths');
       if (has('segments') && s.n >= 32) done('segments');
+      const chord = len(sub(s.B, s.A));
+      if (has('perpendicular') && s.field === 'uniform' && s.path === 'line' && chord >= 1 && Math.abs(data.W) <= 0.02 * len(F_UNIFORM) * chord) done('perpendicular');
+      const mid: Vec2 = [(s.A[0] + s.B[0]) / 2, (s.A[1] + s.B[1]) / 2];
+      if (has('uniform-bend') && s.field === 'uniform' && s.path === 'curve' && len(sub(s.M, mid)) >= 0.4 && atB) done('uniform-bend');
+      if (has('swirl-arc') && s.field === 'swirl' && s.path === 'arc' && Math.abs(len(s.A) - len(s.B)) <= 0.03 && atB) done('swirl-arc');
+      if (has('mixed-paths') && s.field === 'mixed' && s.path === 'curve' && Math.abs(data.W - data.Wline) >= 0.5 && atB) done('mixed-paths');
     } else {
       const end = s.t >= 0.98 * data.T;
       if (has('gravity-run') && s.field === 'gravity' && end) done('gravity-run');
@@ -378,14 +422,14 @@ export default function WorkPath(props: WorkPathProps) {
   }, [s, data, props.id, props.tasks]);
 
   useEffect(() => {
-    const h = setTimeout(() => setLive(describe(s, data)), 700);
+    const h = setTimeout(() => setLive(describe(s, data, flavor)), 700);
     return () => clearTimeout(h);
   }, [s.field, s.path, s.n, s.v0, s.angle, Math.round(s.s * 20), Math.round((s.t / Tend) * 20)]);
 
   const draw = ({ ctx, view, palette: p }: FrameInfo) => {
     const L = layoutOf(view);
     layout.current = L;
-    if (data.kind === 'path') paintPath(ctx, L, p, s, data);
+    if (data.kind === 'path') paintPath(ctx, L, p, s, data, flavor);
     else paintMotion(ctx, L, p, s, data);
   };
   const aspect = narrowStage ? ASPECT_NARROW : ASPECT_WIDE;
@@ -473,7 +517,7 @@ export default function WorkPath(props: WorkPathProps) {
     act((prev) => {
       launchTouched.current = false;
       if (mode === 'motion') {
-        const L = LAUNCH[f];
+        const L = launchOf(f);
         return { field: f, A: L.A, v0: L.v0, angle: L.angle, t: 0, playing: false };
       }
       return { field: f, playing: false };
@@ -496,19 +540,19 @@ export default function WorkPath(props: WorkPathProps) {
       <>
         <span class="q" data-readout="formula">{FIELD[s.field].formula}</span>
         <span data-readout="sum">
-          {s.n} קטעים: <b class="q">Σ F·Δr = {fmt(data.sum)} J</b>
+          {s.n} קטעים: <b class="q">{w.sum} = {fmt(data.sum)}{w.unit}</b>
         </span>
         <span data-readout="W">
-          האינטגרל: <b class="q">W = ∫F·dr = {fmt(data.W)} J</b>
+          האינטגרל: <b class="q">{w.integral} = {fmt(data.W)}{w.unit}</b>
         </span>
         <span data-readout="Wline">
-          בקטע הישר מ-A ל-B: <b class="q">{fmt(data.Wline)} J</b>
+          בקטע הישר מ-A ל-B: <b class="q">{fmt(data.Wline)}{w.unit}</b>
         </span>
         <span data-readout="Wnow">
-          מ-A עד הסמן: <b class="q">W = {fmt(Wu)} J</b>
+          מ-A עד הסמן: <b class="q">{w.I} = {fmt(Wu)}{w.unit}</b>
         </span>
         <span data-readout="Fpar">
-          בסמן: <b class="q">|F| = {fmt(Fm)} N{theta === null ? '' : `, θ = ${theta.toFixed(0)}°`}, F∥ = {fmt(Fpar)} N</b>
+          בסמן: <b class="q">|F| = {fmt(Fm)}{w.fUnit}{theta === null ? '' : `, ${w.angle} = ${theta.toFixed(0)}°`}, F∥ = {fmt(Fpar)}{w.fUnit}</b>
         </span>
       </>
     );
@@ -533,12 +577,13 @@ export default function WorkPath(props: WorkPathProps) {
     );
   }
 
-  const fieldLabel = (f: FieldId) => FIELD[f].name;
+  // a name that is a formula stays an LTR island inside the RTL panel
+  const fieldLabel = (f: FieldId) => (f === 'mixed' ? <bdi dir="ltr">{FIELD[f].name}</bdi> : FIELD[f].name);
 
   return (
     <SimShell
       fig={props.id}
-      label={`איור חי: ${mode === 'path' ? 'שדה כוח ומסלול מ-A ל-B, מחולק לקטעים לפי הסימן של F·Δr, וגרף העבודה לאורך המסלול' : 'גוף שנע תחת שדה הכוח בלבד, והשוואה בין העבודה לשינוי באנרגיה הקינטית'}. ${describe(s, data)} גררו את הנקודות, או השתמשו בפס ובחצים במקלדת.`}
+      label={`איור חי: ${mode === 'path' ? (flavor === 'line' ? 'שדה וקטורי ומסלול מ-A ל-B, מחולק לקטעים לפי הסימן של F·Δl, וגרף האינטגרל הקווי לאורך המסלול' : 'שדה כוח ומסלול מ-A ל-B, מחולק לקטעים לפי הסימן של F·Δr, וגרף העבודה לאורך המסלול') : 'גוף שנע תחת שדה הכוח בלבד, והשוואה בין העבודה לשינוי באנרגיה הקינטית'}. ${describe(s, data, flavor)} גררו את הנקודות, או השתמשו בפס ובחצים במקלדת.`}
       canvasRef={canvasRef}
       aspect={aspect}
       live={live}
@@ -552,8 +597,8 @@ export default function WorkPath(props: WorkPathProps) {
       readout={readout}
       controls={
         <>
-          <div class="group" role="group" aria-label="שדה הכוח">
-            {FIELDS.map((f) => (
+          <div class="group" role="group" aria-label={flavor === 'line' ? 'השדה' : 'שדה הכוח'}>
+            {FIELDS_OF[flavor].map((f) => (
               <Toggle key={f} label={fieldLabel(f)} on={s.field === f} onChange={() => chooseField(f)} />
             ))}
           </div>
@@ -565,7 +610,7 @@ export default function WorkPath(props: WorkPathProps) {
                 ))}
               </div>
               <div class="group" role="group" aria-label="מה להציג">
-                <Toggle label="היטל של F על dr" on={s.proj} swatch="var(--force)" onChange={(on) => act({ proj: on })} />
+                <Toggle label={w.proj} on={s.proj} swatch="var(--force)" onChange={(on) => act({ proj: on })} />
                 <Toggle
                   label={s.playing ? 'עצירה' : 'הפעלה'}
                   on={s.playing}
@@ -582,7 +627,7 @@ export default function WorkPath(props: WorkPathProps) {
                 format={(v) => `${fmt(v * ('length' in data ? data.length : 0))} m`}
                 onChange={setProgress}
               />
-              <p class="hint">גררו את A, את B ואת הידית שבאמצע העקומה. כל קטע צבוע לפי הסימן של F·Δr: אדום מלא חיובי, כחול מקווקו שלילי, אפור אפס.</p>
+              <p class="hint">{`גררו את A, את B ואת הידית שבאמצע העקומה. כל קטע צבוע לפי הסימן של ${flavor === 'line' ? 'F·Δl' : 'F·Δr'}: אדום מלא חיובי, כחול מקווקו שלילי, אפור אפס.`}</p>
             </>
           ) : (
             <>
@@ -627,8 +672,11 @@ export default function WorkPath(props: WorkPathProps) {
   );
 }
 
-function describe(s: State, d: PathData | MotionData): string {
+function describe(s: State, d: PathData | MotionData, flavor: Flavor = 'work'): string {
   if (d.kind === 'path') {
+    if (flavor === 'line') {
+      return `${FIELD[s.field].name}, ${PATH_NAME[s.path]}. האינטגרל הקווי לאורך כל המסלול ${fmt(d.W)}, ולאורך הקטע הישר מ-A ל-B ${fmt(d.Wline)}.`;
+    }
     return `${FIELD[s.field].name}, ${PATH_NAME[s.path]}. העבודה לאורך כל המסלול ${fmt(d.W)} ג'ול, ולאורך הקטע הישר מ-A ל-B ${fmt(d.Wline)} ג'ול.`;
   }
   const q = sampleAt(d, s.t);
@@ -695,7 +743,7 @@ function paintOrigin(ctx: CanvasRenderingContext2D, L: Layout, p: Palette, s: St
     ctx.restore();
     label(ctx, p, 'y = 0', L.scene.x + 26, oy + 11, p.ink2, 11);
   }
-  if (s.field === 'spring' || s.path === 'arc') {
+  if (s.field === 'spring' || s.field === 'swirl' || s.path === 'arc') {
     ctx.save();
     ctx.fillStyle = p.ink;
     ctx.beginPath();
@@ -722,8 +770,9 @@ function paintEnd(ctx: CanvasRenderingContext2D, L: Layout, p: Palette, r: Vec2,
   label(ctx, p, name, x + (away[0] / l) * 17, y - (away[1] / l) * 17, p.ink, 14);
 }
 
-function paintPath(ctx: CanvasRenderingContext2D, L: Layout, p: Palette, s: State, d: PathData) {
+function paintPath(ctx: CanvasRenderingContext2D, L: Layout, p: Palette, s: State, d: PathData, flavor: Flavor = 'work') {
   const F = FIELD[s.field].F;
+  const w = WORDS[flavor];
   paintField(ctx, L, p, F);
   paintOrigin(ctx, L, p, s);
 
@@ -834,7 +883,7 @@ function paintPath(ctx: CanvasRenderingContext2D, L: Layout, p: Palette, s: Stat
     }
   }
   arrow(ctx, mx, my, dx, dy, { color: p.ink, width: 2, head: 9 });
-  label(ctx, p, 'dr', dx + u[0] * 12, dy - u[1] * 12, p.ink, 12);
+  label(ctx, p, w.dl, dx + u[0] * 12, dy - u[1] * 12, p.ink, 12);
   if (fm > 1e-12) {
     arrow(ctx, mx, my, fx, fy, { color: p.force, width: 3, head: 11 });
     label(ctx, p, 'F', fx + ((fx - mx) / fl) * 11, fy + ((fy - my) / fl) * 11, p.force, 13);
@@ -889,7 +938,7 @@ function paintPath(ctx: CanvasRenderingContext2D, L: Layout, p: Palette, s: Stat
   const lineY = plot.py(d.Wline);
   const noteY = lineY - 11 < plot.box.y + 9 ? lineY + 12 : lineY - 11;
   handNote(ctx, 'בקטע הישר', plot.box.x + Math.min(plot.box.w / 2, 46), noteY, p, L.narrow ? 12 : 13);
-  title(ctx, p, 'W (J)', plot.box.x, plot.box.y - 6, p.ink, 'left');
+  title(ctx, p, w.graph, plot.box.x, plot.box.y - 6, p.ink, 'left');
   title(ctx, p, 'ℓ (m)', plot.box.x + plot.box.w, plot.box.y + plot.box.h + 30, p.ink2, 'right');
 }
 

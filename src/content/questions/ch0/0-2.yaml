@@ -100,7 +100,7 @@ questions:
     objectives: [OBJ-0.2-1]
     level: mid
     prompt: >-
-      אותה נקודה, $(x, y, z) = (3, 4, 12)\,\text{cm}$. בקואורדינטות כדוריות $(r, \theta, \varphi)$, הזווית $\theta$ נמדדת
+      הנקודה $(x, y, z) = (3, 4, 12)\,\text{cm}$. בקואורדינטות כדוריות $(r, \theta, \varphi)$, הזווית $\theta$ נמדדת
       מציר $z$ החיובי. מה ערכה של $\theta$, במעלות?
     answer: 22.6
     unit: °

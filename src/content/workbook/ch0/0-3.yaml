@@ -1,0 +1,514 @@
+# Workbook, lesson 0.3 (line, surface and volume integrals). Format: CLAUDE.md, "The solution format".
+# Every number was recomputed by .scratch/ch0/0-3/lesson.ts against src/physics (work.ts lineIntegral, coords.ts simpson):
+#   W02 F = c y x̂, c = 3.0 N/m, (0,0) -> (2,1) m: straight line 3.00 J; via (2,0) 0; via (0,1) 6.00 J;
+#   W04 F = c(−y, 0), c = 3.0 N/m, R = 0.40 m: upper semicircle (R,0) -> (−R,0) counterclockwise cπR²/2 = 0.754 J;
+#       the diameter 0; the lower semicircle, clockwise, −0.754 J;
+#   W05 μ = μ0 sin φ on a semicircle R = 0.30 m, μ0 = 0.20 kg/m: 2μ0R = 0.120 kg (uniform μ0: πμ0R = 0.188 kg);
+#   W06 ρ = ρ0 s/b, L = 1.0 m, a = 0.05 m, b = 0.10 m, ρ0 = 2000 kg/m³: 2πρ0L(b³ − a³)/(3b) = 36.65 kg (uniform ρ0: 47.1 kg);
+#   W07 (4π/3)((R + t)³ − R³) vs 4πR²t: relative excess t/R + (t/R)²/3, 1% at t/R = 0.00997; Earth's crust t = 35 km,
+#       R = 6370 km: t/R = 0.0055, error 0.55%;
+#   W08 napkin ring: shells 4πs√(R² − s²) ds from a to R give πh³/6 for R = 0.5, 1, 3 (h = 1): 0.5236 each; h = 6 cm: 113 cm³;
+#   W09 F = C r̂/r², C = 2.0 N·m², (0.5, 0) -> (0.5, 1.2) m: C(1/d − 1/√(d² + L²)) = 2.46 J (numerical: 2.4615);
+#   W10 north of 60°N: (1 − sin 60°)/2 = 0.0670; between ±30°: sin 30° = 0.500;
+#   c1 along the line and the parabola: 3/2, 3/2; 2, 2; (e² − 1)/2 = 3.19 and (e² + 1)/2 = 4.19;
+#   c2 a = 1, h = 2, ρ0 = 1: V = 2.094 = πa²h/3 (slices); M = 1.978 (spherical, numerical) = (2π/3)ρ0h³(√(1 + a²/h²) − 1);
+#      thin cone M/(ρ0V) -> 1.
+# In a >- block consecutive lines fold into one paragraph: every part (א, ב, …) starts after a blank line.
+
+lesson: '0.3'
+practice:
+  - id: W-0.3-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-0.3-1]
+    prompt: >-
+      במישור יש שדה כוח אחיד $\vec F = F_0\,\hat x$, עם $F_0 > 0$. $x$, $y$ במטרים. ארבעה מסלולים:
+
+      א. קטע ישר מ־$(0,\ 0)$ ל־$(3,\ 0)$.
+
+      ב. קטע ישר מ־$(0,\ 0)$ ל־$(0,\ 3)$.
+
+      ג. הקטע של א בכיוון ההפוך, מ־$(3,\ 0)$ ל־$(0,\ 0)$.
+
+      ד. חצי מעגל מ־$(0,\ 0)$ ל־$(3,\ 0)$ שעולה מעל ציר $x$.
+
+      קבעו את הסימן של $\int\vec F\cdot d\vec l$ בכל מסלול, ונמקו מה הקשר בין א ל־ד, בלי לחשב את חצי המעגל.
+    answer: >-
+      א. חיובי, $3F_0$. ב. אפס. ג. שלילי, $(-3F_0)$. ד. שווה ל־א, $3F_0$.
+    solution:
+      - kind: law
+        text: >-
+          $\int\vec F\cdot d\vec l$ סוכם את הרכיב של השדה לאורך המסלול. כשהשדה אחיד אפשר להוציא אותו מהסכום:
+          $\int_C\vec F\cdot d\vec l = \vec F\cdot\sum d\vec l = \vec F\cdot\left(\vec r_B - \vec r_A\right)$.
+      - kind: reasoning
+        text: >-
+          א: המסלול בכיוון השדה, $\alpha = 0$, והאינטגרל $F_0\cdot3$. ב: המסלול ניצב לשדה בכל נקודה, ולכן אפס, אף שהשדה לא אפס.
+          ג: כל $d\vec l$ מתהפך, וגם הסימן. ד: ההעתק מ־A ל־B זהה לזה של א, ולכן גם האינטגרל. על חצי המעגל יש קטעים שמתקדמים
+          בכיוון השדה וקטעים שניצבים לו; הסכום שלהם, ראש לזנב, הוא ההעתק.
+      - kind: limit
+        text: >-
+          אם מקרבים את נקודת הסוף של א לנקודת ההתחלה, ההעתק מתאפס, וגם האינטגרל, בכל צורה של מסלול. מסלול סגור בשדה אחיד
+          נותן תמיד אפס.
+      - kind: units
+        text: >-
+          $F_0$ בניוטון כפול מטרים: ג׳אול, עבודה.
+      - kind: result
+        text: >-
+          א חיובי, ב אפס, ג שלילי, ד שווה ל־א: $3F_0$, $0$, $(-3F_0)$, $3F_0$ (עם $F_0$ בניוטון, בג׳אול).
+
+  - id: W-0.3-02
+    level: basic
+    objectives: [OBJ-0.3-1]
+    prompt: >-
+      שדה כוח $\vec F = c\,y\,\hat x$, עם $c = 3.0\,\text{N/m}$, במישור $xy$ ($x$, $y$ במטרים). השדה מצביע ימינה מעל ציר $x$,
+      וחזק יותר ככל שעולים.
+
+      א. חשבו את $\int\vec F\cdot d\vec l$ לאורך הקטע הישר מהראשית לנקודה $(2,\ 1)$, בפרמטריזציה.
+
+      ב. חשבו אותו לאורך מסלול שבור בין אותן נקודות: קודם לאורך ציר $x$ עד $(2,\ 0)$, ואחר כך ישר למעלה.
+
+      ג. ולאורך המסלול השבור השני: קודם לאורך ציר $y$ עד $(0,\ 1)$, ואחר כך ימינה.
+    answer: >-
+      א. $3.0\,\text{J}$. ב. $0$. ג. $6.0\,\text{J}$.
+    solution:
+      - kind: given
+        text: >-
+          $\vec F = (c\,y,\ 0)$, $c = 3.0\,\text{N/m}$; מ־$(0,\ 0)$ ל־$(2,\ 1)$, מטרים.
+      - kind: law
+        text: >-
+          $\int\vec F\cdot d\vec l = \int\vec F\big(\vec r(t)\big)\cdot\vec r\,'(t)\,dt$.
+      - kind: manipulation
+        text: >-
+          א: $\vec r(t) = (2t,\ t)$, $0 \le t \le 1$, $\vec r\,' = (2,\ 1)$. על המסלול $\vec F = (c\,t,\ 0)$, ו־$\vec F\cdot\vec r\,' = 2c\,t$.
+          $\int_0^1 2c\,t\,dt = c$. ב: על ציר $x$, $y = 0$ והשדה אפס; בקטע האנכי $d\vec l = \hat y\,dy$ ניצב לשדה. שני הקטעים אפס.
+          ג: בקטע האנכי $d\vec l$ ניצב לשדה; בקטע האופקי $y = 1$, $\vec F = c\,\hat x$ קבוע, ו־$\int_0^2 c\,dx = 2c$.
+      - kind: limit
+        text: >-
+          אם נקודת הסוף יורדת לציר $x$, $(2,\ h)$ עם $h \to 0$, הקטע הישר נותן $\int_0^1 c\,h\,t\cdot2\,dt = c\,h \to 0$, וכך גם
+          שני המסלולים השבורים: על ציר $x$ השדה אפס.
+      - kind: units
+        text: >-
+          $c\cdot y\cdot x$: $(\text{N/m})\cdot\text{m}\cdot\text{m} = \text{N}\cdot\text{m} = \text{J}$.
+      - kind: substitution
+        text: >-
+          א: האינטגרל $c\cdot(1\,\text{m})^2 = 3.0\,\text{N/m}\cdot1\,\text{m}^2 = 3.0\,\text{J}$. ג: $2c\cdot(1\,\text{m})^2 = 6.0\,\text{J}$.
+      - kind: result
+        text: >-
+          $3.0\,\text{J}$, $0$ ו־$6.0\,\text{J}$: שלושה ערכים שונים בין אותן נקודות. בשדה הזה האינטגרל תלוי במסלול.
+
+  - id: W-0.3-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-0.3-2]
+    prompt: >-
+      לכל גוף, בחרו קואורדינטות ואלמנט שעליו הצפיפות קבועה, כתבו את האינטגרל עם הגבולות, ואל תחשבו אותו:
+
+      א. מסת דסקה דקה ברדיוס $R$ שהמסה ליחידת שטח שלה, $\sigma(s)$, תלויה רק במרחק $s$ מהמרכז.
+
+      ב. שטח המעטפת של פחית גלילית ברדיוס $R$ ובגובה $h$, בלי המכסים.
+
+      ג. מסת כוכב לכת ברדיוס $R$ שהצפיפות שלו, $\rho(r)$, תלויה רק במרחק $r$ מהמרכז.
+
+      ד. מסת לוח מלבני בעובי $d$, בצלעות $a$ (לאורך $x$) ו־$b$, שהצפיפות שלו $\rho(x)$ תלויה רק ב־$x$.
+    answer: >-
+      א. $\int_0^R\sigma(s)\,2\pi s\,ds$. ב. $\int_0^h 2\pi R\,dz = 2\pi Rh$. ג. $\int_0^R\rho(r)\,4\pi r^2\,dr$. ד. $\int_0^a\rho(x)\,b\,d\,dx$.
+    solution:
+      - kind: law
+        text: >-
+          $M = \int\sigma\,dA$ או $\int\rho\,dV$. כשהצפיפות תלויה בקואורדינטה אחת, חותכים לפרוסות שעליהן הקואורדינטה הזו
+          קבועה, וכל פרוסה היא אלמנט אחד.
+      - kind: reasoning
+        text: >-
+          א: קואורדינטות גליליות במישור; טבעות, $dA = 2\pi s\,ds$. ב: על המעטפת $dA = R\,d\varphi\,dz$, וסביב הציר מקבלים
+          טבעת בגובה $dz$, $2\pi R\,dz$. ג: כדוריות; קליפות, $dV = 4\pi r^2\,dr$. ד: קרטזיות; פרוסות ניצבות ל־$x$, $dV = b\,d\,dx$.
+      - kind: limit
+        text: >-
+          כשהצפיפות אחידה, כל אחד מהאינטגרלים צריך לתת צפיפות כפול שטח או נפח: א $\sigma\pi R^2$, ג $\rho\,\tfrac43\pi R^3$, ד $\rho\,abd$.
+          הם נותנים.
+      - kind: units
+        text: >-
+          $\sigma\cdot s\,ds$: $(\text{kg/m}^2)\cdot\text{m}^2$; $\rho\,r^2\,dr$: $(\text{kg/m}^3)\cdot\text{m}^3$. בכל אלמנט שתי צלעות
+          (שטח) או שלוש (נפח), כולן אורכים.
+      - kind: result
+        text: >-
+          טבעות, טבעות על מעטפת, קליפות כדוריות ופרוסות מישוריות.
+
+  - id: W-0.3-04
+    level: mid
+    objectives: [OBJ-0.3-1]
+    prompt: >-
+      שדה כוח $\vec F = c\,(-y,\ 0)$, עם $c = 3.0\,\text{N/m}$: מעל ציר $x$ הוא מצביע שמאלה.
+
+      א. חשבו את $\int\vec F\cdot d\vec l$ לאורך חצי המעגל העליון ברדיוס $R = 0.40\,\text{m}$ סביב הראשית, מ־$(R,\ 0)$ ל־$(-R,\ 0)$,
+      נגד כיוון השעון.
+
+      ב. מה האינטגרל לאורך הקוטר, מ־$(R,\ 0)$ ל־$(-R,\ 0)$?
+
+      ג. הולכים בחצי המעגל העליון וחוזרים לאורך הקוטר. מה $\oint$ על המסלול הסגור?
+    answer: >-
+      א. $c\pi R^2/2 = 0.754\,\text{J}$. ב. $0$. ג. $0.754\,\text{J}$.
+    solution:
+      - kind: given
+        text: >-
+          $\vec F = (-c\,y,\ 0)$, $c = 3.0\,\text{N/m}$, $R = 0.40\,\text{m}$; חצי המעגל נגד כיוון השעון.
+      - kind: law
+        text: >-
+          פרמטריזציה: $\int\vec F\cdot d\vec l = \int\vec F\big(\vec r(t)\big)\cdot\vec r\,'(t)\,dt$.
+      - kind: manipulation
+        text: >-
+          א: $\vec r = (R\cos t,\ R\sin t)$, $0 \le t \le \pi$, $\vec r\,' = (-R\sin t,\ R\cos t)$. על המסלול $\vec F = (-cR\sin t,\ 0)$, ו־
+          $\vec F\cdot\vec r\,' = cR^2\sin^2 t$. $\int_0^\pi\sin^2 t\,dt = \pi/2$. ב: על הקוטר $y = 0$ והשדה אפס. ג: הקוטר בכיוון
+          ההפוך תורם גם הוא אפס, ולכן $\oint$ שווה לא.
+      - kind: limit
+        text: >-
+          $R \to 0$: האינטגרל מתאפס כמו $R^2$. וכדאי לשים לב: $\oint = c\cdot\tfrac12\pi R^2$, $c$ כפול השטח שהמסלול מקיף. בדוגמה 6
+          של השיעור, בשדה $c\,(-y,\ x)$, יצא $2c$ כפול השטח: השדה ההוא הוא סכום של השדה שלנו ושל $c\,(0,\ x)$, וכל אחד מהשניים
+          תורם $c$ כפול השטח. בשדה אחיד היה יוצא אפס.
+      - kind: units
+        text: >-
+          $cR^2$: $(\text{N/m})\cdot\text{m}^2 = \text{J}$.
+      - kind: substitution
+        text: >-
+          $3.0\cdot0.16\cdot\pi/2 = 0.754\,\text{J}$.
+      - kind: result
+        text: >-
+          א. $0.754\,\text{J}$; ב. אפס; ג. $0.754\,\text{J}$. בין אותן נקודות, חצי המעגל והקוטר נותנים ערכים שונים.
+
+  - id: W-0.3-05
+    level: mid
+    objectives: [OBJ-0.3-1]
+    prompt: >-
+      תיל דק כפוף לחצי מעגל ברדיוס $R = 0.30\,\text{m}$, מ־$\varphi = 0$ עד $\varphi = \pi$. המסה ליחידת אורך שלו תלויה בזווית,
+      $\mu(\varphi) = \mu_0\sin\varphi$, עם $\mu_0 = 0.20\,\text{kg/m}$: הוא כבד באמצע וקל בקצוות.
+
+      א. כתבו פרמטריזציה של התיל ואת $dl$, וחשבו את מסתו, $M = \int\mu\,dl$.
+
+      ב. בשונה מ־$\int\vec F\cdot d\vec l$, האינטגרל $\int\mu\,dl$ לא משנה סימן כשהופכים את כיוון המעבר. הסבירו למה.
+    answer: >-
+      א. $M = 2\mu_0R = 0.120\,\text{kg}$. ב. $dl = |\vec r\,'|\,dt$ הוא אורך, חיובי בכל כיוון.
+    solution:
+      - kind: given
+        text: >-
+          $R = 0.30\,\text{m}$, $\mu = \mu_0\sin\varphi$, $\mu_0 = 0.20\,\text{kg/m}$; הזווית נמדדת מציר $x$.
+      - kind: law
+        text: >-
+          $M = \int_C\mu\,dl$, עם $dl = |\vec r\,'(t)|\,dt$.
+      - kind: manipulation
+        text: >-
+          $\vec r(\varphi) = (R\cos\varphi,\ R\sin\varphi)$, $|\vec r\,'| = R$, ולכן $dl = R\,d\varphi$: הקשת היא הזווית כפול הרדיוס.
+          $M = \int_0^\pi\mu_0\sin\varphi\,R\,d\varphi = \mu_0R\big[-\cos\varphi\big]_0^\pi = 2\mu_0R$.
+      - kind: reasoning
+        text: >-
+          ב: $\vec F\cdot d\vec l$ תלוי בכיוון של $d\vec l$, שמתהפך עם כיוון המעבר. $dl$ הוא הגודל שלו, אורך הקטע, שאינו
+          תלוי בכיוון. מסה, כמו אורך, אינה מכירה כיוון.
+      - kind: limit
+        text: >-
+          תיל שמכסה רק קשת קצרה, מ־$\varphi = 0$ עד $\Phi$: אותו חישוב נותן $M = \mu_0R\left(1 - \cos\Phi\right)$. כש־$\Phi \to 0$,
+          $1 - \cos\Phi \approx \Phi^2/2$, ו־$M \approx \mu_0R\Phi^2/2$: על קשת קצרה $\sin\varphi \approx \varphi$, המסה ליחידת אורך גדלה
+          ליניארית מאפס, והמסה היא הממוצע שלה, $\mu_0\Phi/2$, כפול האורך $R\Phi$. וב־$\Phi = \pi$ חוזרים ל־$2\mu_0R$.
+      - kind: units
+        text: >-
+          $\mu_0R$: $(\text{kg/m})\cdot\text{m} = \text{kg}$.
+      - kind: substitution
+        text: >-
+          $2\cdot0.20\cdot0.30 = 0.120\,\text{kg}$. תיל אחיד, במסה $\mu_0$ ליחידת אורך, היה שוקל $\mu_0\pi R = 0.188\,\text{kg}$: פי $\pi/2$ יותר, כי $\sin\varphi \le 1$.
+      - kind: result
+        text: >-
+          $M = 2\mu_0R = 0.120\,\text{kg}$.
+
+  - id: W-0.3-06
+    level: mid
+    objectives: [OBJ-0.3-2]
+    prompt: >-
+      צינור עבה באורך $L = 1.0\,\text{m}$, ברדיוס פנימי $a = 0.05\,\text{m}$ ורדיוס חיצוני $b = 0.10\,\text{m}$, עשוי חומר שהצפיפות
+      שלו גדלה לכיוון הדופן החיצונית: $\rho(s) = \rho_0\,s/b$, עם $\rho_0 = 2000\,\text{kg/m}^3$, כאשר $s$ המרחק מציר הצינור.
+      מה מסת הצינור?
+    answer: >-
+      $M = \dfrac{2\pi\rho_0L\left(b^3 - a^3\right)}{3b} = 36.7\,\text{kg}$.
+    solution:
+      - kind: given
+        text: >-
+          $L = 1.0\,\text{m}$, $a = 0.05\,\text{m}$, $b = 0.10\,\text{m}$, $\rho = \rho_0 s/b$, $\rho_0 = 2000\,\text{kg/m}^3$.
+      - kind: law
+        text: >-
+          $M = \int\rho\,dV$; הצפיפות תלויה רק ב־$s$, ולכן קליפות גליליות: $dV = 2\pi sL\,ds$ (סכום של $s\,ds\,d\varphi\,dz$ על $\varphi$ ו־$z$).
+      - kind: manipulation
+        text: >-
+          $M = \int_a^b\rho_0\frac sb\,2\pi sL\,ds = \frac{2\pi\rho_0L}{b}\cdot\frac{b^3 - a^3}{3}$.
+      - kind: limit
+        text: >-
+          דופן דקה, $a \to b$: $b^3 - a^3 \approx 3b^2(b - a)$, ו־$M \to \rho_0\cdot2\pi bL(b - a)$, הצפיפות על הדופן כפול נפח הדופן.
+      - kind: units
+        text: >-
+          $\rho_0L\,b^2$: $(\text{kg/m}^3)\cdot\text{m}^3 = \text{kg}$.
+      - kind: substitution
+        text: >-
+          $2\pi\cdot2000\cdot1.0\cdot(0.001 - 0.000125)/0.30 = 36.7\,\text{kg}$. צינור אחיד בצפיפות $\rho_0$ היה שוקל $47.1\,\text{kg}$.
+      - kind: result
+        text: >-
+          $36.7\,\text{kg}$.
+
+  - id: W-0.3-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-0.3-2]
+    prompt: >-
+      את הנפח של קליפה כדורית דקה, בין $R$ ל־$R + t$, מעריכים לעתים קרובות כשטח הפנים כפול העובי, $4\pi R^2t$.
+
+      א. האם ההערכה גבוהה או נמוכה מהנפח המדויק? נמקו בלי לחשב.
+
+      ב. מצאו את השגיאה היחסית של ההערכה, בקירוב, כפונקציה של $t/R$.
+
+      ג. קרום כדור הארץ עבה בערך $35\,\text{km}$, ורדיוס כדור הארץ $6370\,\text{km}$. מה השגיאה של ההערכה לנפח הקרום?
+    answer: >-
+      א. נמוכה: הדופן החיצונית גדולה מהפנימית. ב. בערך $t/R$ (ושגיאה של אחוז כש־$t/R \approx 0.01$). ג. כ־$0.55\%$.
+    solution:
+      - kind: reasoning
+        text: >-
+          א: ההערכה לוקחת את השטח של הפנים, הקטן ביותר. כל קליפה דקה בתוך הדופן, ברדיוס $r > R$, גדולה מזה, ולכן הנפח המדויק
+          גדול יותר.
+      - kind: law
+        text: >-
+          $V = \int_R^{R + t}4\pi r^2\,dr = \frac{4\pi}{3}\left[(R + t)^3 - R^3\right]$.
+      - kind: manipulation
+        text: >-
+          $(R + t)^3 - R^3 = 3R^2t + 3Rt^2 + t^3$, ולכן $V = 4\pi R^2t\left(1 + \frac tR + \frac{t^2}{3R^2}\right)$. השגיאה היחסית
+          של ההערכה היא $\frac tR + \frac13\left(\frac tR\right)^2 \approx \frac tR$.
+      - kind: limit
+        text: >-
+          $t/R \to 0$: השגיאה מתאפסת, וההערכה נעשית מדויקת; זה בדיוק אלמנט הנפח $4\pi r^2\,dr$. בקצה השני, $R \to 0$, ההערכה
+          נותנת אפס, והנפח המדויק $\tfrac43\pi t^3$, כדור מלא.
+      - kind: units
+        text: >-
+          $R^2t$ ב־$\text{m}^3$, והשגיאה היחסית חסרת ממדים.
+      - kind: substitution
+        text: >-
+          שגיאה של אחוז מתקבלת ב־$t/R = 0.00997$. לקרום: $t/R = 35/6370 = 0.0055$, שגיאה $0.55\%$.
+      - kind: result
+        text: >-
+          ההערכה נמוכה בכ־$t/R$; לקרום כדור הארץ, כחצי אחוז.
+
+  - id: W-0.3-08
+    level: bagrut
+    objectives: [OBJ-0.3-2]
+    prompt: >-
+      קודחים חור גלילי לאורך קוטר של כדור ברדיוס $R$, כך שהטבעת שנשארת גבוהה $h$ (המרחק בין שני הפתחים, לאורך ציר החור).
+
+      א. בעזרת קליפות גליליות סביב ציר החור, הראו שנפח הטבעת הוא $\pi h^3/6$, בלי תלות ב־$R$.
+
+      ב. מה נפח הטבעת כש־$h = 6\,\text{cm}$, בכדור ברדיוס $5\,\text{cm}$? ובכדור בגודל כדור הארץ?
+    answer: >-
+      א. $V = \dfrac{\pi h^3}{6}$. ב. $113\,\text{cm}^3$ בשני המקרים.
+    solution:
+      - kind: given
+        text: >-
+          ציר $z$ לאורך ציר החור, הראשית במרכז הכדור. רדיוס החור $a$ נקבע מ־$a^2 + (h/2)^2 = R^2$, כי שפת החור נמצאת על פני
+          הכדור בגובה $\pm h/2$.
+      - kind: law
+        text: >-
+          $V = \int dV$, עם קליפות גליליות: לקליפה ברדיוס $s$ ובעובי $ds$, בגובה $H(s)$, $dV = 2\pi s\,H(s)\,ds$.
+      - kind: manipulation
+        text: >-
+          במרחק $s$ מהציר הכדור משתרע מ־$z = -\sqrt{R^2 - s^2}$ עד $+\sqrt{R^2 - s^2}$, ולכן $H = 2\sqrt{R^2 - s^2}$. הקליפות הן מ־$s = a$
+          עד $s = R$: $V = \int_a^R 4\pi s\sqrt{R^2 - s^2}\,ds = \left[-\frac{4\pi}{3}\left(R^2 - s^2\right)^{3/2}\right]_a^R = \frac{4\pi}{3}\left(R^2 - a^2\right)^{3/2}$.
+          עם $R^2 - a^2 = h^2/4$: $V = \frac{4\pi}{3}\cdot\frac{h^3}{8} = \frac{\pi h^3}{6}$.
+      - kind: limit
+        text: >-
+          בלי חור, $a \to 0$, הגובה הוא כל הקוטר, $h = 2R$, ו־$V = \pi(2R)^3/6 = \tfrac43\pi R^3$, נפח הכדור. חור רחב מאוד, $a \to R$,
+          משאיר $h \to 0$ ונפח אפס.
+      - kind: reasoning
+        text: >-
+          למה $R$ נעלם: בכדור גדול יותר, החור רחב יותר (כדי לשמור על אותו $h$), והדופן דקה יותר; שני השינויים מתקזזים בדיוק.
+      - kind: units
+        text: >-
+          $h^3$ ב־$\text{m}^3$.
+      - kind: substitution
+        text: >-
+          $\pi\cdot6^3/6 = 113\,\text{cm}^3$, בכל כדור שרדיוסו לפחות $3\,\text{cm}$.
+      - kind: result
+        text: >-
+          $V = \pi h^3/6 = 113\,\text{cm}^3$ לטבעת בגובה $6\,\text{cm}$, בכדור קטן ובכדור בגודל כדור הארץ.
+
+  - id: W-0.3-09
+    level: bagrut
+    objectives: [OBJ-0.3-1]
+    prompt: >-
+      שדה הכוח $\vec F = C\,\hat r/r^2$, עם $C = 2.0\,\text{N}\cdot\text{m}^2$, מצביע הרחק מהראשית ($r$ המרחק ממנה, $\hat r$ וקטור
+      היחידה הרחק ממנה, $\hat r = \vec r/r$, כמו בשיעור 0.2; לכן $\vec F = C\,\vec r/r^3$). $x$, $y$ במטרים.
+
+      א. חשבו בפרמטריזציה את $\int\vec F\cdot d\vec l$ לאורך הקטע הישר מ־$(d,\ 0)$ ל־$(d,\ L)$, עם $d = 0.50$ ו־$L = 1.2$.
+
+      ב. חשבו אותו לאורך מסלול אחר בין אותן נקודות: קטע רדיאלי על ציר $x$ עד המרחק $\sqrt{d^2 + L^2}$, ואחריו קשת סביב
+      הראשית. השוו.
+    answer: >-
+      א ו־ב: $C\left(\dfrac1d - \dfrac{1}{\sqrt{d^2 + L^2}}\right) = 2.46\,\text{J}$.
+    solution:
+      - kind: given
+        text: >-
+          $\vec F = C\,\vec r/r^3$, $C = 2.0\,\text{N}\cdot\text{m}^2$, $d = 0.50\,\text{m}$, $L = 1.2\,\text{m}$.
+      - kind: law
+        text: >-
+          פרמטריזציה: $\int\vec F\cdot\vec r\,'\,dt$.
+      - kind: manipulation
+        text: >-
+          א: $\vec r = (d,\ t)$, $0 \le t \le L$, $\vec r\,' = (0,\ 1)$. $\vec F\cdot\vec r\,' = F_y = \dfrac{C\,t}{\left(d^2 + t^2\right)^{3/2}}$, ו־
+          $\int_0^L\frac{C\,t\,dt}{(d^2 + t^2)^{3/2}} = \left[-\frac{C}{\sqrt{d^2 + t^2}}\right]_0^L$. ב: הקטע הרדיאלי, $d\vec l = \hat r\,dr$,
+          נותן $\int_d^{\sqrt{d^2 + L^2}}C\,dr/r^2$, אותו ביטוי; הקשת ניצבת ל־$\hat r$ ותורמת אפס.
+      - kind: limit
+        text: >-
+          $L \to 0$: האינטגרל מתאפס. $L \to \infty$: הוא שואף ל־$C/d$, סופי, אף שהמסלול אינסופי. ו־$L \ll d$: בערך $C L^2/(2d^3)$,
+          כי בתחילת הקטע השדה כמעט ניצב לו.
+      - kind: units
+        text: >-
+          $C/d$: $\text{N}\cdot\text{m}^2/\text{m} = \text{J}$.
+      - kind: substitution
+        text: >-
+          $\sqrt{0.25 + 1.44} = 1.30\,\text{m}$; $2.0\left(2.00 - 0.769\right) = 2.46\,\text{J}$.
+      - kind: result
+        text: >-
+          $2.46\,\text{J}$ בשני המסלולים. בשדה הזה האינטגרל נראה תלוי רק במרחקים של נקודות הקצה מהראשית (שיעור 0.4).
+
+  - id: W-0.3-10
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-0.3-2]
+    prompt: >-
+      ארכימדס גילה שהשטח של חגורה על כדור ברדיוס $R$, בין שני מישורים מקבילים $z = z_1$ ו־$z = z_2$, שווה לשטח של אותה חגורה על
+      הגליל שעוטף את הכדור: $2\pi R\,(z_2 - z_1)$.
+
+      א. הוכיחו זאת מהרצועה $dA = 2\pi R^2\sin\theta\,d\theta$, עם $z = R\cos\theta$.
+
+      ב. הסבירו במילים למה רצועה ליד הקוטב, שקצרה בהרבה מרצועה ליד קו המשווה, יכולה לקבל את אותו שטח ברוחב $dz$.
+
+      ג. איזה חלק משטח כדור הארץ נמצא צפונית לקו הרוחב $60^\circ$? ובין קווי הרוחב $30^\circ$ צפון ו־$30^\circ$ דרום?
+    answer: >-
+      א. $dA = 2\pi R\,|dz|$. ג. $(1 - \sin60^\circ)/2 = 6.7\%$; $\sin30^\circ = 50\%$.
+    solution:
+      - kind: law
+        text: >-
+          רצועה על כדור: $dA = 2\pi R^2\sin\theta\,d\theta$, $\theta$ מציר $z$.
+      - kind: manipulation
+        text: >-
+          א: $z = R\cos\theta$ ולכן $dz = -R\sin\theta\,d\theta$, ו־$dA = 2\pi R\,|dz|$. סכום מ־$z_1$ עד $z_2$: $2\pi R(z_2 - z_1)$.
+      - kind: reasoning
+        text: >-
+          ב: ליד הקוטב ההיקף של הרצועה, $2\pi R\sin\theta$, קטן. אבל שם פני הכדור נוטים, כמעט מקבילים למישורים, ושכבה בעובי $dz$
+          מכסה על הכדור רוחב גדול, $R\,d\theta = dz/\sin\theta$. שני הגורמים מתקזזים בדיוק.
+      - kind: limit
+        text: >-
+          כל הכדור, $z$ מ־$(-R)$ עד $R$: $2\pi R\cdot2R = 4\pi R^2$. חגורה צרה סביב קו המשווה, שם הכדור והגליל נוגעים: שני השטחים
+          כמעט זהים גם בלי המשפט.
+      - kind: units
+        text: >-
+          $R\,z$ ב־$\text{m}^2$.
+      - kind: substitution
+        text: >-
+          קו רוחב $\lambda$ נמצא בגובה $z = R\sin\lambda$. צפונית ל־$60^\circ$: $2\pi R(R - R\sin60^\circ)/(4\pi R^2) = (1 - 0.866)/2 = 0.067$.
+          בין $\pm30^\circ$: $2\pi R\cdot2R\sin30^\circ/(4\pi R^2) = \sin30^\circ = 0.500$.
+      - kind: result
+        text: >-
+          $dA = 2\pi R\,dz$; צפונית ל־$60^\circ$ כ־$6.7\%$ מהשטח, ובין $\pm30^\circ$ בדיוק חצי, התשובה לתחזית של השיעור.
+
+challenge:
+  - id: W-0.3-c1
+    stars: 1
+    objectives: [OBJ-0.3-1]
+    prompt: >-
+      חשבו את שלושת האינטגרלים הקוויים
+
+      $I_1 = \int(x\,dx + y\,dy + z\,dz)$, $I_2 = \int(y\,dx + x\,dy + dz)$, $I_3 = \int\left(y\,dx - x\,dy + e^{x + y}\,dz\right)$
+
+      לאורך שני מסלולים מהראשית לנקודה $(1,\ 1,\ 1)$: (i) הקטע הישר; (ii) העקומה $(x,\ y,\ z) = (t,\ t,\ t^2)$, $0 \le t \le 1$.
+      (כל אינטגרל הוא $\int\vec F\cdot d\vec l$ של שדה: למשל ב־$I_1$, $\vec F = (x,\ y,\ z)$.)
+
+      באילו מהאינטגרלים שני המסלולים נותנים אותה תוצאה? מצאו לכל אחד מהם פונקציה $f$ כך שהביטוי בסוגריים הוא $df$.
+    answer: >-
+      $I_1 = 3/2$ ו־$I_2 = 2$ בשני המסלולים ($f = \tfrac12(x^2 + y^2 + z^2)$ ו־$f = xy + z$); $I_3 = (e^2 - 1)/2 = 3.19$ בקטע ו־$(e^2 + 1)/2 = 4.19$ בעקומה.
+    solution:
+      - kind: given
+        text: >-
+          (i) $\vec r = (t,\ t,\ t)$, $d\vec l = (1,\ 1,\ 1)\,dt$; (ii) $\vec r = (t,\ t,\ t^2)$, $d\vec l = (1,\ 1,\ 2t)\,dt$; בשניהם $0 \le t \le 1$.
+      - kind: law
+        text: >-
+          מציבים את הפרמטריזציה גם בשדה וגם ב־$dx$, $dy$, $dz$, ומבצעים אינטגרציה על $t$.
+      - kind: manipulation
+        text: >-
+          $I_1$: (i) $3t\,dt \to 3/2$; (ii) $(2t + 2t^3)\,dt \to 1 + 1/2 = 3/2$. $I_2$: (i) $(2t + 1)\,dt \to 2$; (ii) $(2t + 2t)\,dt \to 2$.
+          $I_3$: (i) $(t - t + e^{2t})\,dt \to (e^2 - 1)/2$; (ii) $(t - t + 2t\,e^{2t})\,dt$, ובאינטגרציה בחלקים
+          $\left[t\,e^{2t} - \tfrac12e^{2t}\right]_0^1 = (e^2 + 1)/2$.
+      - kind: reasoning
+        text: >-
+          $x\,dx + y\,dy + z\,dz = d\left[\tfrac12(x^2 + y^2 + z^2)\right]$ ו־$y\,dx + x\,dy + dz = d(xy + z)$. סכום של שינויים קטנים
+          של פונקציה הוא השינוי הכולל שלה, $f(B) - f(A)$, בכל מסלול: $\tfrac32$ ו־$2$. ל־$I_3$ אין פונקציה כזו (שיעור 0.4).
+      - kind: limit
+        text: >-
+          משפחת המסלולים $(t,\ t,\ t^k)$ מחברת את השניים: $I_3(k) = \int_0^1 k\,t^{k - 1}e^{2t}\,dt$. ב־$k = 1$ זה הקטע, $(e^2 - 1)/2$, וב־$k = 2$
+          העקומה; ככל ש־$k$ גדל, המשקל עובר ל־$t$ קרוב ל־1, ו־$I_3 \to e^2$. התוצאה משתנה ברציפות עם צורת המסלול.
+      - kind: units
+        text: >-
+          שלושת האינטגרלים מוגדרים כאן בלי יחידות; ב־$I_3$ המעריך $x + y$ חייב להיות חסר ממדים, ולכן כך.
+      - kind: substitution
+        text: >-
+          $e^2 = 7.389$: $(e^2 - 1)/2 = 3.19$, $(e^2 + 1)/2 = 4.19$; ההפרש בין המסלולים $1$.
+      - kind: result
+        text: >-
+          $I_1 = 3/2$ ו־$I_2 = 2$ בשני המסלולים; $I_3$ תלוי במסלול, $3.19$ מול $4.19$.
+    source:
+      name: University of Cambridge, Mathematical Tripos Part IA, Vector Calculus Example Sheet 2 (Lent 2025, Dr R. E. Hunt)
+      year: 2025
+      problem: 'Question 1'
+      url: https://tartarus.org/gareth/maths/Vector_Calculus/VC_2024-25_q2.pdf
+      verified: '2026-12-19'
+      adapted: true
+
+  - id: W-0.3-c2
+    stars: 2
+    objectives: [OBJ-0.3-2]
+    prompt: >-
+      חרוט מלא, בגובה $h$ וברדיוס בסיס $a$.
+
+      א. חשבו את נפחו בקואורדינטות גליליות.
+
+      ב. שמים את קודקוד החרוט בראשית, את צירו לאורך ציר $z$ החיובי ואת בסיסו במישור $z = h$. הצפיפות שלו, בקואורדינטות
+      כדוריות, היא $\rho_0\cos\theta$. הראו שמסתו
+      $M = \dfrac{2\pi}{3}\rho_0h^3\left(\sqrt{1 + a^2/h^2} - 1\right)$.
+
+      ג. בדקו את התשובה בגבול של חרוט צר מאוד, $a \ll h$.
+    answer: >-
+      א. $V = \pi a^2h/3$. ב. כנתון. ג. $M \to \rho_0\pi a^2h/3 = \rho_0V$.
+    solution:
+      - kind: given
+        text: >-
+          קודקוד בראשית, ציר $z$ לאורך ציר החרוט. בגובה $z$ רדיוס החתך $a\,z/h$. זווית הפתיחה $\alpha$: $\tan\alpha = a/h$.
+      - kind: law
+        text: >-
+          $V = \int dV$ עם $dV = s\,ds\,d\varphi\,dz$; $M = \int\rho\,dV$ עם $dV = r^2\sin\theta\,dr\,d\theta\,d\varphi$.
+      - kind: manipulation
+        text: >-
+          א: $V = \int_0^h dz\int_0^{2\pi}d\varphi\int_0^{az/h}s\,ds = \int_0^h\pi\frac{a^2z^2}{h^2}\,dz = \frac{\pi a^2h}{3}$.
+          ב: בכדוריות, החרוט הוא $0 \le \theta \le \alpha$, ולכל $\theta$ הקרן מהראשית יוצאת מהחרוט דרך הבסיס, $r\cos\theta = h$:
+          $0 \le r \le h/\cos\theta$. לכן
+          $M = 2\pi\rho_0\int_0^\alpha\cos\theta\sin\theta\,\frac{h^3}{3\cos^3\theta}\,d\theta = \frac{2\pi\rho_0h^3}{3}\int_0^\alpha\frac{\sin\theta}{\cos^2\theta}\,d\theta = \frac{2\pi\rho_0h^3}{3}\left(\frac{1}{\cos\alpha} - 1\right)$,
+          ו־$1/\cos\alpha = \sqrt{1 + \tan^2\alpha} = \sqrt{1 + a^2/h^2}$.
+      - kind: limit
+        text: >-
+          ג: $a \ll h$: עם $x = a/h$, פיתוח טיילור של השורש נותן $\sqrt{1 + x^2} - 1 \approx x^2/2$,
+          ו־$M \approx \frac{2\pi}{3}\rho_0h^3\cdot\frac{a^2}{2h^2} = \rho_0\frac{\pi a^2h}{3}$. בחרוט צר $\theta$ קטנה בכל
+          מקום, $\cos\theta \approx 1$, והצפיפות כמעט $\rho_0$: המסה $\rho_0V$, כמו שצריך.
+      - kind: units
+        text: >-
+          $\rho_0h^3$: $(\text{kg/m}^3)\cdot\text{m}^3 = \text{kg}$; השורש חסר ממדים.
+      - kind: substitution
+        text: >-
+          לבדיקה, $a = 1$, $h = 2$, $\rho_0 = 1$ (ביחידות כלשהן): $V = 2.094$, $M = 1.978$, קצת פחות מ־$\rho_0V$, כי $\cos\theta < 1$
+          מחוץ לציר. אינטגרציה נומרית ישירה נותנת אותם ערכים.
+      - kind: result
+        text: >-
+          $V = \pi a^2h/3$, $M = \frac{2\pi}{3}\rho_0h^3\left(\sqrt{1 + a^2/h^2} - 1\right)$, ובחרוט צר $M \to \rho_0V$.
+    source:
+      name: University of Cambridge, Mathematical Tripos Part IA, Vector Calculus Example Sheet 2 (Lent 2025, Dr R. E. Hunt)
+      year: 2025
+      problem: 'Question 9'
+      url: https://tartarus.org/gareth/maths/Vector_Calculus/VC_2024-25_q2.pdf
+      verified: '2026-12-19'
+      adapted: true

@@ -1,32 +1,32 @@
 # Misconceptions first detected in lesson 0.1. Each is detected by at least one distractor (its
-# `misconception:` tag) and has a remedy: the lesson that refutes it. No anchors until the lesson is written.
+# `misconception:` tag) and has a remedy: the lesson that refutes it. Anchors point at element ids of the written lesson.
 
 - id: MC-0-contact-forces-separate
   title: כוחות מגע אינם כוח חשמלי
   belief: הכוח הנורמלי, החיכוך והמתיחות הם כוחות מסוג אחר, "כוחות מגע", או שהם נובעים מהכבידה.
   truth: כוחות המגע הם הכוח האלקטרומגנטי בין האטומים של שני הגופים, במרחקים של עשירית ננומטר. אין כוח יסוד של מגע, והכבידה בין גופים יומיומיים זניחה.
-  remedy: { lesson: '0.1', label: 'שיעור 0.1: ארבעת כוחות היסוד, ומאיפה באים כוחות המגע' }
+  remedy: { lesson: '0.1', label: 'שיעור 0.1: ארבעת כוחות היסוד, ומאיפה באים כוחות המגע', anchor: 'contact' }
 
 - id: MC-0-gravity-stronger-large-scale
   title: במרחקים גדולים הכבידה חזקה מהכוח החשמלי
   belief: הכוח החשמלי דועך מהר יותר מהכבידה, ולכן במרחקים אסטרונומיים הכבידה חזקה ממנו.
   truth: שני הכוחות דועכים כמו 1/r², והיחס ביניהם לא תלוי במרחק. הכבידה שולטת בגופים גדולים כי הם כמעט נייטרליים, ומטענים חיוביים ושליליים מבטלים זה את זה, ואילו מסה יש רק מסוג אחד.
-  remedy: { lesson: '0.1', label: 'שיעור 0.1: למה הכבידה שולטת בשמיים' }
+  remedy: { lesson: '0.1', label: 'שיעור 0.1: למה הכבידה שולטת בשמיים', anchor: 'gravity-rules' }
 
 - id: MC-0-charge-created
   title: מטען נוצר בחיכוך או בתהליך
   belief: שפשוף, או תהליך גרעיני, יוצרים מטען חשמלי על גוף, בלי שגוף אחר יקבל את המטען ההפוך.
   truth: המטען הכולל של מערכת סגורה נשמר בכל תהליך שנמדד. שפשוף מעביר אלקטרונים מגוף לגוף, ובתהליכים שבהם נוצרים חלקיקים הם נוצרים כך שסכום המטענים לא משתנה.
-  remedy: { lesson: '0.1', label: 'שיעור 0.1: שימור מטען' }
+  remedy: { lesson: '0.1', label: 'שיעור 0.1: שימור מטען', anchor: 'conservation' }
 
 - id: MC-0-charge-continuous
   title: מטען יכול לקבל כל ערך
   belief: לגוף אפשר להוסיף כל כמות של מטען, גם חלק ממטען של אלקטרון.
   truth: המטען של כל גוף חופשי הוא כפולה שלמה של המטען היסודי e = 1.6·10⁻¹⁹ C. בגופים מקרוסקופיים הכפולה עצומה, ולכן המטען נראה רציף.
-  remedy: { lesson: '0.1', label: 'שיעור 0.1: קוונטיזציה של מטען וניסוי מיליקן' }
+  remedy: { lesson: '0.1', label: 'שיעור 0.1: קוונטיזציה של מטען וניסוי מיליקן', anchor: 'quantization' }
 
 - id: MC-0-charge-magnitude-only
   title: מחברים מטענים בלי סימנים
   belief: כשמטענים מתחברים או מתחלקים, מחברים את הגדלים שלהם, כמו כמויות של חומר.
   truth: מטען הוא גודל עם סימן. מטען חיובי ומטען שלילי מבטלים זה את זה, והמטען הכולל הוא הסכום האלגברי.
-  remedy: { lesson: '0.1', label: 'שיעור 0.1: מטען חיובי ושלילי, וסכום אלגברי' }
+  remedy: { lesson: '0.1', label: 'שיעור 0.1: מטען חיובי ושלילי, וסכום אלגברי', anchor: 'algebraic' }

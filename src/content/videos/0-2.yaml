@@ -1,0 +1,29 @@
+# Videos of lesson 0.2 (scalar and vector fields, coordinates). Every id was checked on 2026-12-19 against YouTube
+# oEmbed (exists; title and channel exactly as returned) and its watch page was read for the player data
+# (lengthSeconds, playableInEmbed, captionTracks, shortDescription). Both are lessons by Emmanuel Mayer from the
+# Bar-Ilan physics department's series "מתמטיקה לפיזיקאים 2" (the description names the lecturer and the playlist,
+# nothing more), so `why` claims only what the title supports and points the learner at the conventions to compare.
+#   AShHbmxgtCE: 1031 s, embeddable; no caption track.
+#   HMHRrya86vM: 687 s, embeddable; Hebrew auto-generated captions only (so captions: []).
+
+- id: v-0-2-barilan-spherical
+  youtubeId: AShHbmxgtCE
+  title: קואורדינטות כדוריות
+  channel: Physics Department Bar Ilan
+  lang: he
+  captions: []
+  start: 0
+  minutes: 17
+  why: 'שיעור על קואורדינטות כדוריות מהסדרה „מתמטיקה לפיזיקאים 2” של המחלקה לפיזיקה בבר־אילן. בדקו מאיזה ציר נמדדת הזווית θ ואיזו אות מסמנת את הזווית סביב ציר z, והשוו לסימון של השיעור: θ מציר z החיובי, φ במישור xy.'
+  verified: '2026-12-19'
+
+- id: v-0-2-barilan-cylindrical
+  youtubeId: HMHRrya86vM
+  title: קואורדינטות גליליות
+  channel: Physics Department Bar Ilan
+  lang: he
+  captions: []
+  start: 0
+  minutes: 11
+  why: 'שיעור על קואורדינטות גליליות מאותה סדרה של בר־אילן. בספרים רבים המרחק מציר z נקרא ρ או r; בקורס הזה הוא s, כדי שלא יתבלבל עם המרחק r מהראשית ועם צפיפות המטען ρ. שימו לב איך מוגדרים וקטורי היחידה ואיך הם תלויים בזווית.'
+  verified: '2026-12-19'

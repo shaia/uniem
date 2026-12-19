@@ -1,0 +1,32 @@
+# Videos of lesson 0.1 (the forces of nature and electric charge). Every id was checked on 2026-12-19 against YouTube
+# oEmbed (HTTP 200; title and channel exactly as returned) and its watch page was read for the player data
+# (lengthSeconds, playableInEmbed, captionTracks, shortDescription). `captions` lists only tracks the channel uploaded,
+# not auto-generated ones. `why` claims only what the title and the description support.
+#   GuegqM9VpKI: 629 s, embeddable; uploaded Hebrew track (iw), auto-generated English; no description. The title is the
+#     Khan Academy "Four fundamental forces" lecture, on the Hebrew Khan Academy channel.
+#   2HhaQtvICe8: 773 s, embeddable; auto-generated English only (captions: []); description "How did scientists discover
+#     how much negative charge an electron had? Robert Millikan and Harvey Fletcher used the oil drop experiment. They
+#     looked an tiny droplets of oil, and balanced the downward gravitational (gravity) force with an upward electrical
+#     force."
+
+- id: v-0-1-khan-forces
+  youtubeId: GuegqM9VpKI
+  title: 'Four fundamental forces | Scale of the universe | Cosmology & Astronomy | Khan Academy Hebrew'
+  channel: KhanAcademyHebrew
+  lang: he
+  captions: [he]
+  start: 0
+  minutes: 10
+  why: 'לפי הכותרת, זו ההרצאה של אקדמיית חאן על ארבעת כוחות היסוד, בערוץ העברי שלה. השוו את סדר הכוחות לפי עוצמה ואת הטווח של כל אחד מהם לטבלה שבשיעור.'
+  verified: '2026-12-19'
+
+- id: v-0-1-dewitt-millikan
+  youtubeId: 2HhaQtvICe8
+  title: "Charge of an Electron: Millikan's Oil Drop Experiment"
+  channel: Tyler DeWitt
+  lang: en
+  captions: []
+  start: 0
+  minutes: 13
+  why: 'לפי התיאור: ניסוי טיפות השמן של מיליקן ופלטשר, שבו מאזנים את כוח הכובד על טיפה זעירה בכוח חשמלי כלפי מעלה, ומחשבים ממנו את המטען של הטיפה. שימו לב איך מהמטענים של טיפות רבות מסיקים את המטען של אלקטרון אחד, והשוו לסעיף על קוונטיזציה.'
+  verified: '2026-12-19'

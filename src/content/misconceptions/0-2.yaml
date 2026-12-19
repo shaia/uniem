@@ -1,26 +1,26 @@
 # Misconceptions first detected in lesson 0.2. Each is detected by at least one distractor (its
-# `misconception:` tag) and has a remedy: the lesson that refutes it. No anchors until the lesson is written.
+# `misconception:` tag) and has a remedy: the lesson that refutes it, with an anchor into the written lesson 0.2.
 
 - id: MC-0-cylindrical-s-is-r
   title: המרחק מהציר הוא המרחק מהראשית
   belief: הקואורדינטה הגלילית s והקואורדינטה הכדורית r הן אותו מרחק.
   truth: s הוא המרחק מציר z, √(x² + y²), ו-r הוא המרחק מהראשית, √(x² + y² + z²). בשדה של תיל אינסופי או גליל, הגודל שקובע הוא s, ו-z לא משתתף.
-  remedy: { lesson: '0.2', label: 'שיעור 0.2: קואורדינטות גליליות וכדוריות' }
+  remedy: { lesson: '0.2', label: 'שיעור 0.2: קואורדינטות גליליות וכדוריות', anchor: 'cylindrical' }
 
 - id: MC-0-theta-from-equator
   title: הזווית θ נמדדת ממישור xy
   belief: בקואורדינטות כדוריות θ היא הזווית מעל מישור xy, כמו קו רוחב.
   truth: בפיזיקה θ נמדדת מציר z החיובי, מ-0 בקוטב הצפוני עד 180° בדרומי, ו-θ = 90° במישור xy. קו הרוחב הוא 90° − θ.
-  remedy: { lesson: '0.2', label: 'שיעור 0.2: קואורדינטות כדוריות' }
+  remedy: { lesson: '0.2', label: 'שיעור 0.2: קואורדינטות כדוריות', anchor: 'theta-from-z' }
 
 - id: MC-0-curvilinear-basis-fixed
   title: וקטורי היחידה הגליליים והכדוריים קבועים
   belief: וקטורי היחידה r̂, θ̂, ŝ, φ̂ מצביעים לאותו כיוון בכל נקודה, כמו x̂, ŷ, ẑ, ולכן שדה שרכיביו משתנים הוא שדה שמשתנה.
   truth: וקטורי היחידה של קואורדינטות עקומות משתנים מנקודה לנקודה. שדה אחיד יכול להיות בעל רכיבים שתלויים במקום, ובאינטגרל אי אפשר להוציא את r̂ או φ̂ מחוץ לסימן האינטגרל.
-  remedy: { lesson: '0.2', label: 'שיעור 0.2: וקטורי יחידה שמשתנים ממקום למקום' }
+  remedy: { lesson: '0.2', label: 'שיעור 0.2: וקטורי יחידה שמשתנים ממקום למקום', anchor: 'basis-moves' }
 
 - id: MC-0-symmetry-always-one-variable
   title: לכל גוף יש מערכת קואורדינטות שבה השדה תלוי במשתנה אחד
   belief: אם בוחרים קואורדינטות שהשפה של הגוף נראית בהן פשוטה, השדה שלו תלוי במשתנה אחד.
   truth: השדה תלוי במשתנה אחד רק כשהגוף לא משתנה תחת כל ההזזות והסיבובים של שני המשתנים האחרים, כמו בכדור, בגליל אינסופי ובמישור אינסופי. לקובייה או למוט סופי אין סימטריה כזו.
-  remedy: { lesson: '0.2', label: 'שיעור 0.2: סימטריה ובחירת קואורדינטות' }
+  remedy: { lesson: '0.2', label: 'שיעור 0.2: סימטריה ובחירת קואורדינטות', anchor: 'symmetry-limits' }

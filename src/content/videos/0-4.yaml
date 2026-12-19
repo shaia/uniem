@@ -1,0 +1,31 @@
+# Videos of lesson 0.4 (the gradient). Every id was checked on 2026-12-19 against YouTube oEmbed (exists; title and
+# channel exactly as returned) and its watch page was read for the player data (lengthSeconds, playableInEmbed,
+# captionTracks, shortDescription). `captions` lists only tracks the channel uploaded, not auto-generated ones.
+# `why` claims only what the title and the description support.
+#   GkB4vW16QHI: 324 s, embeddable; uploaded English (and 15 other languages); description "3D visualization of
+#     partial derivatives and gradient vectors."
+#   TEB2z7ZlRAw: 632 s, embeddable; uploaded English; description "The way we compute the gradient seems unrelated to
+#     its interpretation as the direction of steepest ascent. Here you can see how the two relate."
+# No Hebrew video on the gradient was found (searched in Hebrew: גרדיאנט, נגזרת כיוונית, חדו"א).
+
+- id: v-0-4-khutoryansky-gradient
+  youtubeId: GkB4vW16QHI
+  title: 'Gradients and Partial Derivatives'
+  channel: 'Physics Videos by Eugene Khutoryansky'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 5
+  why: 'לפי התיאור: הדמיה תלת־ממדית של נגזרות חלקיות ושל וקטורי גרדיאנט. חפשו את השיפוע של המשטח בכיוון x ובכיוון y, והשוו למפה של איור 0.4א, שמראה את אותו רעיון מלמעלה.'
+  verified: '2026-12-19'
+
+- id: v-0-4-khan-steepest
+  youtubeId: TEB2z7ZlRAw
+  title: 'Why the gradient is the direction of steepest ascent'
+  channel: Khan Academy
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 11
+  why: 'לפי התיאור: הסרטון מחבר בין החישוב של הגרדיאנט מהנגזרות החלקיות לבין הפירוש שלו ככיוון העלייה המהירה ביותר. השוו לטיעון של השיעור, נגזרת כיוונית שווה לגודל הגרדיאנט כפול קוסינוס הזווית.'
+  verified: '2026-12-19'

@@ -12,9 +12,12 @@
 #   spherical cap R = 2.0 m, θ ≤ 60°: 2πR²(1 − cos60°) = 12.6 m² (no sinθ 26.3, hemisphere 25.1, flat disc 9.42);
 #   ρ = ρ₀r/R, ρ₀ = 3.0 μC/m³, R = 0.10 m: Q = πρ₀R³ = 9.42 nC (uniform 12.6, no r² 1885, no 4π 0.750, ρ₀/2
 #   times the volume 6.28);
-#   E₀ẑ over the hemisphere z ≥ 0, R = 0.30 m, E₀ = 200 N/C, outward normal: πR²E₀ = 56.5 N·m²/C (2πR²E₀ = 113).
-#   (.scratch/ch0/ped.ts) E = (300, 0, 400) N/C through a flat square L = 0.20 m in the xy plane, normal +ẑ:
-#   E_z L² = 16.0 N·m²/C (|E|L² 20.0, E_x L² 12.0, E_z L 80.0; cos α = 0.80).
+#   (.scratch/ch0/0-3/lesson.ts, when the lesson was written; the flux of a vector field through a surface moved to
+#   lesson 2.1, so the two flux questions became scalar surface integrals)
+#   square plate L = 0.50 m, σ = σ₀(1 + x/L), σ₀ = 2.0 kg/m²: M = 1.5σ₀L² = 0.750 kg (σ₀L² 0.500, 2σ₀L² 1.00,
+#   no integral over y 1.50 kg/m);
+#   spherical shell R = 0.20 m, σ = σ₀cos²θ, σ₀ = 0.30 kg/m²: M = (4π/3)σ₀R² = 50.3 g (uniform 151, no sinθ π²σ₀R² 118,
+#   upper half only 25.1, no 2π 8.00). Limit checks: ρ₀(r/R)^k gives 4πρ₀R³/(k + 3), σ₀cos^{2k}θ gives 4πσ₀R²/(2k + 1).
 
 chapter: 0
 questions:
@@ -51,7 +54,7 @@ questions:
     level: basic
     prompt: >-
       שדה אחיד $\vec E = (300\,\hat x + 400\,\hat y)\,\text{N/C}$. חשבו את $\displaystyle\int\vec E\cdot d\vec l$ לאורך קטע
-      ישר מהראשית לנקודה $(x, y) = (3, 1)\,\text{m}$.
+      ישר מהראשית לנקודה $(x, y) = (3, 1)\,\text{m}$. היחידות $\text{N/C}$ הן של שדה חשמלי (פרק 1); כאן הן רק יחידות, והאינטגרל יוצא ביחידות של שדה כפול אורך, $\text{N}\cdot\text{m/C}$.
     answer: 1300
     unit: N·m/C
     correctFeedback: >-
@@ -77,7 +80,7 @@ questions:
     prompt: >-
       שדה וקטורי במישור $xy$ הוא $\vec F = c\,(-y\,\hat x + x\,\hat y)$, עם $c = 2.0\,\text{N}/(\text{C}\cdot\text{m})$ ו-$x, y$
       במטרים. חשבו את $\displaystyle\int\vec F\cdot d\vec l$ לאורך רבע מעגל ברדיוס $R = 0.50\,\text{m}$ סביב הראשית, מהנקודה
-      $(R, 0)$ לנקודה $(0, R)$, נגד כיוון השעון.
+      $(R, 0)$ לנקודה $(0, R)$, נגד כיוון השעון. היחידות $\text{N/C}$ הן של שדה חשמלי (פרק 1); כאן הן רק יחידות, והאינטגרל יוצא ביחידות של שדה כפול אורך, $\text{N}\cdot\text{m/C}$.
     answer: 0.785
     unit: N·m/C
     correctFeedback: >-
@@ -115,7 +118,7 @@ questions:
       - text: $cR^2\pi/2$, אותו ערך, כי לשני המסלולים אותן נקודות קצה.
         feedback: >-
           אינטגרל קווי תלוי בדרך כלל במסלול. רק לשדות מסוג מיוחד, כמו גרדיאנט של פונקציה, הוא תלוי רק בנקודות הקצה. השדה
-          הזה, שמסתובב סביב הראשית, אינו כזה.
+          הזה, שמקיף את הראשית, אינו כזה.
         misconception: MC-0-line-integral-path-independent
       - text: אפס, כי על הקטע הישר השדה ניצב למסלול.
         feedback: >-
@@ -142,7 +145,7 @@ questions:
     level: bagrut
     prompt: >-
       שדה וקטורי $\vec F = b\,(y\,\hat x + 2x\,\hat y)$, עם $b = 1.0\,\text{N}/(\text{C}\cdot\text{m})$ ו-$x, y$ במטרים. חשבו את
-      $\displaystyle\int\vec F\cdot d\vec l$ מהראשית לנקודה $(1, 1)\,\text{m}$ לאורך הפרבולה $y = x^2$.
+      $\displaystyle\int\vec F\cdot d\vec l$ מהראשית לנקודה $(1, 1)\,\text{m}$ לאורך הפרבולה $y = x^2$. היחידות $\text{N/C}$ הן של שדה חשמלי (פרק 1); כאן הן רק יחידות, והאינטגרל יוצא ביחידות של שדה כפול אורך, $\text{N}\cdot\text{m/C}$.
     answer: 1.67
     unit: N·m/C
     correctFeedback: >-
@@ -193,35 +196,34 @@ questions:
     hints:
       - 'מה הרדיוס של המעגל ש-$\varphi$ מסתובבת עליו בגובה $\theta$?'
 
-  - id: Q-0.3-flat-surface
+  - id: Q-0.3-plate-mass
     type: numeric
     objectives: [OBJ-0.3-2]
     level: basic
     prompt: >-
-      ריבוע שטוח בצלע $L = 0.20\,\text{m}$ מונח במישור $xy$. וקטור אלמנט השטח שלו ניצב לריבוע ופונה בכיוון ציר $z$
-      החיובי: $d\vec A = \hat z\,dA$. שדה אחיד $\vec E = (300\,\hat x + 400\,\hat z)\,\text{N/C}$ ממלא את המרחב. חשבו את
-      האינטגרל המשטחי $\displaystyle\int\vec E\cdot d\vec A$ על הריבוע.
-    answer: 16.0
-    unit: N·m²/C
+      לוח ריבועי דק בצלע $L = 0.50\,\text{m}$ מונח במישור $xy$, בין $x = 0$ ל-$x = L$ ובין $y = 0$ ל-$y = L$. הלוח עבה יותר
+      בצד ימין: המסה ליחידת שטח שלו גדלה עם $x$, $\sigma(x) = \sigma_0\left(1 + x/L\right)$, עם $\sigma_0 = 2.0\,\text{kg/m}^2$.
+      חשבו את מסת הלוח, $M = \int\sigma\,dA$.
+    answer: 0.75
+    unit: kg
     correctFeedback: >-
-      נכון. בכל נקודה $\vec E\cdot d\vec A = E_z\,dA$: רק הרכיב של השדה בכיוון הנורמל נספר. השדה אחיד והריבוע שטוח, ולכן
-      האינטגרל הוא $E_zA = 400\cdot0.040 = 16.0\,\text{N}\cdot\text{m}^2/\text{C}$. אותו דבר בעזרת הזווית $\alpha$ בין השדה לנורמל:
-      $|\vec E|A\cos\alpha = 500\cdot0.040\cdot0.80$.
+      נכון. במישור $dA = dx\,dy$, והצפיפות לא תלויה ב-$y$, ולכן האינטגרל על $y$ נותן פשוט $L$:
+      קודם על $y$, ב-$x$ קבוע (פרוסה ברוחב $dx$), ואחר כך על $x$:
+      $M = \displaystyle\int_0^L\!\!\int_0^L\sigma_0\left(1 + \frac xL\right)dy\,dx = \sigma_0L\left(L + \frac L2\right) = 1.5\,\sigma_0L^2 = 0.750\,\text{kg}$.
+      הצפיפות הממוצעת, $1.5\,\sigma_0$, היא בדיוק באמצע בין $\sigma_0$ ל-$2\sigma_0$, כי היא משתנה ליניארית.
     wrongFeedback: >-
-      כתבו $d\vec A = \hat z\,dA$ וחשבו את המכפלה הסקלרית $\vec E\cdot\hat z$. השדה אחיד, ולכן נשאר לכפול בשטח $L^2$.
+      כתבו $dA = dx\,dy$ ובצעו אינטגרציה על $y$ מ-0 עד $L$ ועל $x$ מ-0 עד $L$. איזה מהשניים פשוט?
     commonWrong:
-      - value: 20.0
+      - value: 0.5
+        feedback: 'זה $\sigma_0L^2$, כאילו הצפיפות $\sigma_0$ בכל הלוח. היא $\sigma_0$ רק בקצה $x = 0$, וגדלה עד $2\sigma_0$.'
+      - value: 1.0
+        feedback: 'זה $2\sigma_0L^2$: לקחתם את הצפיפות המרבית, שבקצה $x = L$, לכל הלוח.'
+      - value: 1.5
         feedback: >-
-          זה $|\vec E|A = 500\cdot0.040$, כאילו השדה מקביל לנורמל. השדה נוטה ממנו, ורק הרכיב שלו בכיוון $\hat z$ נכנס
-          למכפלה הסקלרית.
-        misconception: MC-0-dot-product-dropped
-      - value: 12.0
-        feedback: >-
-          זה $E_xA$, הרכיב של השדה שמקביל למשטח. וקטור השטח ניצב למשטח, ולכן דווקא הרכיב הזה לא תורם: $\hat x\cdot\hat z = 0$.
-      - value: 80.0
-        feedback: 'כפלתם בצלע, $L = 0.20\,\text{m}$, ולא בשטח. שטח הריבוע $L^2 = 0.040\,\text{m}^2$.'
+          זה $\int_0^L\sigma\,dx$ בלבד, ביחידות $\text{kg/m}$: שכחתם את האינטגרל על $y$, שמוסיף את הגורם $L$. אינטגרל משטחי
+          סוכם על שני כיוונים.
     hints:
-      - 'וקטור השטח ניצב לריבוע. איזה רכיב של $\vec E$ מקביל לו?'
+      - 'הצפיפות תלויה רק ב-$x$. מה נותן האינטגרל על $y$?'
 
   - id: Q-0.3-cylinder-volume-element
     type: twotier
@@ -288,15 +290,16 @@ questions:
     objectives: [OBJ-0.3-2]
     level: bagrut
     prompt: >-
-      כדור ברדיוס $R = 0.10\,\text{m}$ טעון בצפיפות מטען נפחית שגדלה ליניארית מהמרכז, $\rho(r) = \rho_0\,\dfrac{r}{R}$, עם
+      כדור ברדיוס $R = 0.10\,\text{m}$ טעון במטען שמפוזר בנפחו. המטען ליחידת נפח (בשיעור 1.4 ייקרא צפיפות מטען נפחית) גדל
+      ליניארית מהמרכז, $\rho(r) = \rho_0\,\dfrac{r}{R}$, עם
       $\rho_0 = 3.0\,\mu\text{C/m}^3$. מה המטען הכולל של הכדור?
     answer: 9.42
     unit: nC
     correctFeedback: >-
       נכון. הצפיפות תלויה רק ב-$r$, ולכן מחלקים לקליפות דקות בנפח $4\pi r^2\,dr$:
       $Q = \displaystyle\int_0^R\rho_0\frac{r}{R}\,4\pi r^2\,dr = \frac{4\pi\rho_0}{R}\cdot\frac{R^4}{4} = \pi\rho_0R^3 = 9.42\,\text{nC}$.
-      **בדיקת גבולות:** הצפיפות הממוצעת יוצאת $Q/V = \tfrac34\rho_0$, בין 0 במרכז ל-$\rho_0$ בשפה, וקרובה ל-$\rho_0$ כי רוב
-      הנפח נמצא ליד השפה.
+      **בדיקת גבולות:** לצפיפות $\rho_0(r/R)^k$ אותו חישוב נותן $Q = \dfrac{4\pi\rho_0R^3}{k + 3}$. כש-$k \to 0$ הצפיפות אחידה,
+      ו-$Q \to \tfrac43\pi R^3\rho_0$, הצפיפות כפול הנפח, כמו שצריך; $k = 1$ נותן את $\pi\rho_0R^3$ שלנו.
     wrongFeedback: >-
       חלקו את הכדור לקליפות דקות ברדיוס $r$ ובעובי $dr$. מה הנפח של קליפה כזו? הכפילו בצפיפות בה, ובצעו אינטגרציה מ-0 עד $R$.
     commonWrong:
@@ -314,28 +317,36 @@ questions:
     hints:
       - 'נפח של קליפה כדורית דקה: $dV = 4\pi r^2\,dr$.'
 
-  - id: Q-0.3-hemisphere-integral
+  - id: Q-0.3-shell-cos2
     type: numeric
     objectives: [OBJ-0.3-2]
     level: bagrut
     prompt: >-
-      שדה אחיד $\vec E = E_0\,\hat z$, עם $E_0 = 200\,\text{N/C}$. חשבו את האינטגרל המשטחי $\displaystyle\int\vec E\cdot d\vec A$ על
-      חצי הכדור העליון ($z \ge 0$) ברדיוס $R = 0.30\,\text{m}$ שמרכזו בראשית, כאשר $d\vec A = \hat r\,dA$ מצביע החוצה מהכדור.
-    answer: 56.5
-    unit: N·m²/C
+      קליפה כדורית דקה ברדיוס $R = 0.20\,\text{m}$, שמרכזה בראשית, צבועה בשכבת צבע שעובייה תלוי בזווית $\theta$ מציר $z$:
+      המסה ליחידת שטח היא $\sigma(\theta) = \sigma_0\cos^2\theta$, עם $\sigma_0 = 0.30\,\text{kg/m}^2$. השכבה עבה בשני הקטבים
+      ונעלמת על קו המשווה. מה מסת הצבע כולו, בגרמים?
+    answer: 50.3
+    unit: g
     correctFeedback: >-
-      נכון. $\hat z\cdot\hat r = \cos\theta$ ו-$dA = R^2\sin\theta\,d\theta\,d\varphi$, ולכן
-      $\displaystyle\int\vec E\cdot d\vec A = E_0R^2\int_0^{2\pi}\!\!d\varphi\int_0^{\pi/2}\cos\theta\sin\theta\,d\theta = E_0R^2\cdot2\pi\cdot\frac12 = \pi R^2E_0 = 56.5\,\text{N}\cdot\text{m}^2/\text{C}$.
-      **בדיקת גבולות:** התוצאה היא $E_0$ כפול השטח של העיגול השטוח שסוגר את חצי הכדור, ההיטל שלו על מישור $xy$. אילו השדה
-      היה לאורך $\hat x$, החצי הקדמי והאחורי היו מבטלים זה את זה, והאינטגרל היה אפס.
+      נכון. הצפיפות תלויה רק ב-$\theta$, ולכן מחלקים את פני הכדור לרצועות בין $\theta$ ל-$\theta + d\theta$, שעל כל אחת
+      הצפיפות קבועה: $dA = 2\pi R^2\sin\theta\,d\theta$. עם $u = \cos\theta$, $du = -\sin\theta\,d\theta$:
+      $M = 2\pi R^2\sigma_0\displaystyle\int_0^\pi\cos^2\theta\sin\theta\,d\theta = 2\pi R^2\sigma_0\int_{-1}^{1}u^2\,du = \frac{4\pi}{3}\sigma_0R^2 = 50.3\,\text{g}$.
+      **בדיקת גבולות:** לצפיפות $\sigma_0\cos^{2k}\theta$ אותה הצבה נותנת $M = \dfrac{4\pi\sigma_0R^2}{2k + 1}$. כש-$k \to 0$ השכבה
+      אחידה, ו-$M \to 4\pi R^2\sigma_0$, הצפיפות כפול שטח הכדור; $k = 1$ נותן את $\tfrac{4\pi}{3}\sigma_0R^2$ שלנו.
     wrongFeedback: >-
-      $\vec E\cdot d\vec A = E_0\cos\theta\,dA$: רק הרכיב של השדה בכיוון הנורמל נספר. כתבו את $dA$ בכדוריות ובצעו אינטגרציה
-      על $\theta$ מ-0 עד $\pi/2$.
+      חלקו את פני הכדור לרצועות דקות שעל כל אחת $\theta$ כמעט קבועה. מה השטח של רצועה כזו? הכפילו בצפיפות ובצעו אינטגרציה
+      על $\theta$ מ-0 עד $\pi$.
     commonWrong:
-      - value: 113
+      - value: 151
+        feedback: 'זה $4\pi R^2\sigma_0$, כאילו הצפיפות $\sigma_0$ בכל מקום. היא $\sigma_0$ רק בקטבים, ואפס על קו המשווה.'
+      - value: 118
         feedback: >-
-          זה $E_0\cdot2\pi R^2$, השדה כפול השטח של חצי הכדור, כאילו הנורמל מקביל לשדה בכל נקודה. ליד קו המשווה הנורמל
-          כמעט ניצב לשדה, ושם התרומה כמעט אפס: צריך $\cos\theta$.
-        misconception: MC-0-dot-product-dropped
+          זה $\pi^2R^2\sigma_0$: השמטתם את $\sin\theta$ מאלמנט השטח. בלי $\sin\theta$ הרצועות ליד הקטבים, שם הצבע עבה, נספרות
+          גדולות כמו רצועות על קו המשווה, אבל הן קטנות בהרבה.
+        misconception: MC-0-area-element-no-jacobian
+      - value: 25.1
+        feedback: 'זה חצי מהתשובה: עצרתם ב-$\theta = \pi/2$, קו המשווה. הצבע מכסה את כל הכדור, $0 \le \theta \le \pi$.'
+      - value: 8.0
+        feedback: 'שכחתם את $2\pi$: הרצועה מקיפה את כל הכדור, וההיקף שלה $2\pi R\sin\theta$.'
     hints:
-      - '$\hat z\cdot\hat r = \cos\theta$. ומה $dA$ על הכדור?'
+      - 'שטח של רצועה בין $\theta$ ל-$\theta + d\theta$: $dA = 2\pi R^2\sin\theta\,d\theta$.'

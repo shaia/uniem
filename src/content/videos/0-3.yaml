@@ -1,0 +1,33 @@
+# Videos of lesson 0.3 (line, surface and volume integrals). Every id was checked on 2026-12-19 against YouTube oEmbed
+# (exists; title and channel exactly as returned) and its watch page was read for the player data (lengthSeconds,
+# playableInEmbed, captionTracks, shortDescription). `captions` lists only tracks the channel uploaded, not
+# auto-generated ones. `why` claims only what the title and the description support. No Hebrew video on the topic was
+# found (searches for אינטגרל קווי on YouTube returned course pages and an encyclopedia entry, no lecture).
+#   t3cJYNdQLYg: 1006 s, embeddable; English uploaded (plus other languages); description "Using line integrals to find
+#     the work done on a particle moving through a vector field".
+#   RMBGQtwkoyU: 3065 s, embeddable; English uploaded; description "Lecture 26: Spherical coordinates; surface area",
+#     MIT 18.02 (Fall 2007), from the complete course on OCW. Its OCW transcript (RMBGQtwkoyU_transcript.pdf) was read: ρ is
+#     the distance from the origin, φ the angle down from the z axis, θ the angle about it; the area element on a sphere
+#     a² sin φ dφ dθ is built first, then the box ρ² sin φ dρ dφ dθ, then the volume of a spherical cap.
+
+- id: v-0-3-khan-line-integral
+  youtubeId: t3cJYNdQLYg
+  title: 'Line integrals and vector fields | Multivariable Calculus | Khan Academy'
+  channel: Khan Academy
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 17
+  why: 'אינטגרל קווי של שדה וקטורי, דרך העבודה של כוח על חלקיק שנע לאורך מסלול. השוו לסעיף "פרמטריזציה" בשיעור: איפה מופיעה המכפלה הסקלרית, ואיך הפרמטריזציה הופכת את האינטגרל לאינטגרל רגיל במשתנה אחד?'
+  verified: '2026-12-19'
+
+- id: v-0-3-mit-spherical
+  youtubeId: RMBGQtwkoyU
+  title: 'Lec 26: Spherical coordinates; surface area | MIT 18.02 Multivariable Calculus, Fall 2007'
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 51
+  why: 'הרצאה מקורס 18.02 של MIT. לפי התמליל, המרצה בונה קודם את אלמנט השטח על כדור, טלאי שצלעותיו נקבעות משתי הזוויות, ואחר כך מכפיל בעובי ומקבל תיבה קטנה, את אלמנט הנפח. שימו לב לסימון: אצלו ρ הוא המרחק מהראשית, φ הזווית מציר z ו-θ הזווית סביב הציר. ה-ρ, ה-φ וה-θ שלו הם ה-r, ה-θ וה-φ שלנו. כתבו את התוצאה שלו בסימון של השיעור.'
+  verified: '2026-12-19'

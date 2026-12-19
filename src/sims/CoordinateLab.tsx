@@ -1,20 +1,25 @@
 /**
- * CoordinateLab (lesson 0.7): three views of curvilinear coordinates.
+ * CoordinateLab (lessons 0.2 and 0.3): three views of curvilinear coordinates.
  *
  * - mode 'polar': a polar grid over the Cartesian axes and a point P the reader drags (or sets with the
  *   r and θ sliders). Drawn: r, θ, the Cartesian x and y of P, the unit vectors r̂ and θ̂ at P, and on
  *   request x̂ and ŷ at P (the same everywhere) and r̂, θ̂ at twelve points of P's circle (they turn).
+ *   With names 'cyl' (lesson 0.2) the same view is the xy plane of cylindrical coordinates seen from +z:
+ *   every label, readout, slider and task text says s, φ, ŝ, φ̂ instead of r, θ, r̂, θ̂ (the course keeps θ
+ *   for the spherical angle from +z), and a ⊙ at O marks the z axis coming out of the page.
  * - mode 'area': the patch r…r+dr, θ…θ+dθ at P, its two sides dr and r dθ, and on request the whole
  *   ring r…r+dr. The readout compares the exact patch area with r dr dθ and with dr dθ.
  * - mode 'space': spherical (r, θ, φ) or cylindrical (s, φ, z) coordinates of a point in an oblique
  *   projection, the unit vectors there and the volume element with its three edges
- *   (dr, r dθ, r sin θ dφ, or ds, s dφ, dz).
+ *   (dr, r dθ, r sin θ dφ, or ds, s dφ, dz). With element false (lesson 0.2) the volume element, its size
+ *   slider and its readouts are left out, and the readout gives the point in both systems, (r, θ, φ) and
+ *   (s, φ, z); the point set in the other system is drawn as a hollow ring, so the reader can match the two.
  *
  * Physics (geometry) from src/physics/coords.ts. World units are metres; angles in the state are radians.
  *
- * Props: id (required), mode, r, thetaDeg, dr, dth, ring, many, xy, system, systems, sr, sthDeg, phiDeg,
- * cs, cz, d, basis, tasks.
- * Step `set` keys: the same names except id, mode, systems and tasks.
+ * Props: id (required), mode, names, element, r, thetaDeg, dr, dth, ring, many, xy, system, systems, sr,
+ * sthDeg, phiDeg, cs, cz, d, basis, tasks.
+ * Step `set` keys: the same names except id, mode, names, element, systems and tasks.
  *
  * Tasks (ticked only by the reader's own drags and sliders, never by a text step):
  *   theta-down  polar: θ̂ points straight down (θ within 4° of 180°)
@@ -23,6 +28,9 @@
  *   shrink      area: dr and dθ at their smallest
  *   pole        space (spherical): θ within 15° of a pole
  *   far-r       space (spherical): r at least twice its starting value
+ *   theta-equator  space (spherical): the reader set θ to 90°
+ *   same-point  space (cylindrical): the reader set s and z so that P is within 3 cm of the point the
+ *               spherical sliders give (φ is shared by the two systems)
  */
 
 import { useEffect, useRef, useState } from 'preact/hooks';
@@ -48,7 +56,7 @@ import {
 import { markTask } from '~/progress/store';
 import { subscribeSteps } from '~/ui/steps';
 import { toScreen, toWorld, useFigureCanvas, type FrameInfo, type Palette, type View } from './core/canvas';
-import { arrow, withAlpha } from './core/ink';
+import { arrow, depthGlyph, withAlpha } from './core/ink';
 import { sci } from './core/format';
 import SimShell, { Slider, Toggle, type TaskDef } from './core/SimShell';
 
@@ -90,7 +98,29 @@ const TASK_LABEL: Record<string, string> = {
   shrink: 'הקטינו את dr ואת dθ עד הסוף. מה היחס בין השטח המדויק לבין r dr dθ עכשיו?',
   pole: 'בקואורדינטות כדוריות, הזיזו את θ אל אחד הקטבים. מה קורה לצלע r sin θ dφ?',
   'far-r': 'בקואורדינטות כדוריות, הכפילו את r. פי כמה גדל r² sin θ dr dθ dφ?',
+  'theta-equator': 'בקואורדינטות כדוריות, הביאו את P למישור xy (θ = 90°). לאן מצביע θ̂ שם?',
+  'same-point': 'קראו את (r, θ, φ) של P, עברו לגליליות, וקבעו את s ואת z כך ש-P יחזור לאותה נקודה (הטבעת הריקה).',
 };
+/** the polar view as the xy plane of cylindrical coordinates: the same tasks, in the course's letters */
+const TASK_LABEL_CYL: Record<string, string> = {
+  'theta-down': 'גררו את P למקום שבו φ̂ מצביע ישר למטה. מה הזווית φ שם, ולאן מצביע ŝ?',
+  ray: 'שנו את s פי 2 לפחות בלי לשנות את φ (בפס הגרירה של s). האם ŝ ו-φ̂ השתנו?',
+};
+type Names = 'polar' | 'cyl';
+/** the letters of the plane view: distance, angle and their unit vectors */
+const LETTERS: Record<Names, { r: string; t: string; rh: string; th: string }> = {
+  polar: { r: 'r', t: 'θ', rh: 'r̂', th: 'θ̂' },
+  cyl: { r: 's', t: 'φ', rh: 'ŝ', th: 'φ̂' },
+};
+/** the 'same-point' tolerance [m] */
+const SAME_TOL = 0.03;
+/**
+ * The cylindrical sliders without the volume element ('same-point'): they cover every point the spherical
+ * sliders reach (r ≤ 2.0 m, 5° ≤ θ ≤ 175°: s = r sin θ ≥ 0.044 m, |z| ≤ 1.99 m), on a 0.01 m step, so the
+ * nearest slider point is at most 0.007 m from the target, well inside SAME_TOL.
+ */
+const CYL_S: [number, number] = [0.04, 2.0];
+const CYL_Z: [number, number] = [-2.0, 2.0];
 
 interface State {
   r: number;
@@ -113,6 +143,10 @@ interface State {
 export interface CoordinateLabProps {
   id: string;
   mode?: Mode;
+  /** polar mode only: 'cyl' writes s, φ, ŝ, φ̂ for r, θ, r̂, θ̂ (default 'polar') */
+  names?: Names;
+  /** space mode only: draw the volume element and its readouts (default true) */
+  element?: boolean;
   r?: number;
   thetaDeg?: number;
   dr?: number;
@@ -172,13 +206,19 @@ export default function CoordinateLab(props: CoordinateLabProps) {
   /** the state object a text step produced: it never ticks a task */
   const stepState = useRef<State | null>(null);
   /** what the reader did since the last step or reset */
-  const user = useRef({ moved: false, rLo: Infinity, rHi: 0, thAnchor: NaN, movedS: false });
+  const user = useRef({ moved: false, rLo: Infinity, rHi: 0, thAnchor: NaN, movedS: false, movedC: false });
   const drag = useRef(false);
-  const tasks: TaskDef[] = (props.tasks ?? []).map((id) => ({ id, label: TASK_LABEL[id] ?? id }));
+  const nm: Names = props.names ?? 'polar';
+  const ltr = LETTERS[mode === 'polar' ? nm : 'polar'];
+  const element = props.element ?? true;
+  const tasks: TaskDef[] = (props.tasks ?? []).map((id) => ({
+    id,
+    label: (mode === 'polar' && nm === 'cyl' ? TASK_LABEL_CYL[id] : undefined) ?? TASK_LABEL[id] ?? id,
+  }));
   const init = initial(props);
 
   const resetUser = () => {
-    user.current = { moved: false, rLo: Infinity, rHi: 0, thAnchor: NaN, movedS: false };
+    user.current = { moved: false, rLo: Infinity, rHi: 0, thAnchor: NaN, movedS: false, movedC: false };
   };
 
   useEffect(
@@ -217,6 +257,12 @@ export default function CoordinateLab(props: CoordinateLabProps) {
     const thd = degrees360(s.sth);
     if (has('pole') && u.movedS && s.system === 'sph' && (thd <= 15 || thd >= 165)) done('pole');
     if (has('far-r') && u.movedS && s.system === 'sph' && s.sr >= 2 * init.sr - 1e-9) done('far-r');
+    if (has('theta-equator') && u.movedS && s.system === 'sph' && Math.abs(thd - 90) <= 0.5) done('theta-equator');
+    if (has('same-point') && u.movedC && s.system === 'cyl') {
+      const a = fromSpherical(s.sr, s.sth, s.phi);
+      const b = fromCylindrical(s.cs, s.phi, s.cz);
+      if (Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) <= SAME_TOL) done('same-point');
+    }
   }, [s, props.id, props.tasks]);
 
   /** the reader moved P to (r, θ): track the radial range while θ stays put, for the 'ray' task */
@@ -237,8 +283,8 @@ export default function CoordinateLab(props: CoordinateLabProps) {
   };
 
   const draw = ({ ctx, view, palette: p }: FrameInfo) => {
-    if (mode === 'space') drawSpace(ctx, view, p, s);
-    else drawPlane(ctx, view, p, s, mode, centreOf(mode));
+    if (mode === 'space') drawSpace(ctx, view, p, s, element);
+    else drawPlane(ctx, view, p, s, mode, centreOf(mode), mode === 'polar' ? nm : 'polar');
   };
 
   const { canvasRef, invalidate, viewRef } = useFigureCanvas(draw, {
@@ -313,27 +359,35 @@ export default function CoordinateLab(props: CoordinateLabProps) {
   const Pcyl = fromCylindrical(s.cs, s.phi, s.cz);
 
   function describe(): string {
+    if (mode === 'space' && !element) {
+      return `נקודה P: בכדוריות (r, θ, φ) = (${num(s.sr)} m, ${deg(s.sth)}, ${deg(s.phi)}), ובגליליות (s, φ, z) = (${num(s.cs)} m, ${deg(s.phi)}, ${num(s.cz)} m); מוצגת המערכת ה${s.system === 'sph' ? 'כדורית' : 'גלילית'}.`;
+    }
     if (mode === 'space') {
       return s.system === 'sph'
         ? `קואורדינטות כדוריות: r = ${num(s.sr)} m, θ = ${deg(s.sth)}, φ = ${deg(s.phi)}; הצלעות של המשבצת ${num(sph.edges[0])}, ${num(sph.edges[1])} ו-${num(sph.edges[2])} m.`
         : `קואורדינטות גליליות: s = ${num(s.cs)} m, φ = ${deg(s.phi)}, z = ${num(s.cz)} m; הצלעות של המשבצת ${num(cyl.edges[0])}, ${num(cyl.edges[1])} ו-${num(cyl.edges[2])} m.`;
     }
-    const base = `P ב-r = ${num(s.r)} m, θ = ${deg(s.th)}, כלומר x = ${num(x)} m, y = ${num(y)} m.`;
+    const base = `P ב-${ltr.r} = ${num(s.r)} m, ${ltr.t} = ${deg(s.th)}, כלומר x = ${num(x)} m, y = ${num(y)} m.`;
     return mode === 'area' ? `${base} שטח המשבצת ${num(exact)} m², ו-r dr dθ = ${num(elem)} m².` : base;
   }
 
   const userSphere = (patch: Partial<State>) => {
-    user.current.movedS = true;
+    if (s.system === 'cyl') user.current.movedC = true;
+    else user.current.movedS = true;
     setS((prev) => ({ ...prev, ...patch }));
   };
   const systems = props.systems ?? ['sph', 'cyl'];
 
   const label =
     mode === 'space'
-      ? 'איור חי: נקודה במרחב בקואורדינטות כדוריות או גליליות, וקטורי היחידה בה, ואלמנט הנפח עם שלוש הצלעות שלו. '
+      ? element
+        ? 'איור חי: נקודה במרחב בקואורדינטות כדוריות או גליליות, וקטורי היחידה בה, ואלמנט הנפח עם שלוש הצלעות שלו. '
+        : 'איור חי: נקודה במרחב בקואורדינטות כדוריות או גליליות, ווקטורי היחידה בה. '
       : mode === 'area'
         ? 'איור חי: רשת קוטבית, ומשבצת בין r ל-r + dr ובין θ ל-θ + dθ, עם שתי הצלעות שלה. '
-        : 'איור חי: רשת קוטבית על הצירים x ו-y, ונקודה P עם וקטורי היחידה הקוטביים בה. ';
+        : nm === 'cyl'
+          ? 'איור חי: מישור xy במבט מלמעלה, מציר z, ונקודה P עם וקטורי היחידה ŝ ו-φ̂ בה. '
+          : 'איור חי: רשת קוטבית על הצירים x ו-y, ונקודה P עם וקטורי היחידה הקוטביים בה. ';
 
   return (
     <SimShell
@@ -350,7 +404,32 @@ export default function CoordinateLab(props: CoordinateLabProps) {
       onPointerUp={onPointerUp}
       cursor={mode === 'space' ? 'default' : 'grab'}
       readout={
-        mode === 'space' ? (
+        mode === 'space' && !element ? (
+          <>
+            <span class="q" data-readout="xyz">
+              (x, y, z) = ({num((s.system === 'sph' ? Psph : Pcyl)[0])}, {num((s.system === 'sph' ? Psph : Pcyl)[1])},{' '}
+              {num((s.system === 'sph' ? Psph : Pcyl)[2])}) m
+            </span>
+            {s.system === 'sph' ? (
+              <b class="q" data-readout="sph">
+                (r, θ, φ) = ({num(s.sr)} m, {deg(s.sth)}, {deg(s.phi)})
+              </b>
+            ) : (
+              <span class="q" data-readout="sph">
+                (r, θ, φ) = ({num(s.sr)} m, {deg(s.sth)}, {deg(s.phi)})
+              </span>
+            )}
+            {s.system === 'cyl' ? (
+              <b class="q" data-readout="cyl">
+                (s, φ, z) = ({num(s.cs)} m, {deg(s.phi)}, {num(s.cz)} m)
+              </b>
+            ) : (
+              <span class="q" data-readout="cyl">
+                (s, φ, z) = ({num(s.cs)} m, {deg(s.phi)}, {num(s.cz)} m)
+              </span>
+            )}
+          </>
+        ) : mode === 'space' ? (
           s.system === 'sph' ? (
             <>
               <span class="q" data-readout="xyz">
@@ -379,15 +458,15 @@ export default function CoordinateLab(props: CoordinateLabProps) {
               x = {num(x)} m, y = {num(y)} m
             </span>
             <b class="q" data-readout="polar">
-              r = {num(s.r)} m, θ = {deg(s.th)}
+              {ltr.r} = {num(s.r)} m, {ltr.t} = {deg(s.th)}
             </b>
             {mode === 'polar' && (
               <>
                 <span class="q" data-readout="rhat">
-                  r̂ = ({num(rHat[0], 2)}, {num(rHat[1], 2)})
+                  {ltr.rh} = ({num(rHat[0], 2)}, {num(rHat[1], 2)})
                 </span>
                 <span class="q" data-readout="thetahat">
-                  θ̂ = ({num(thetaHat[0], 2)}, {num(thetaHat[1], 2)})
+                  {ltr.th} = ({num(thetaHat[0], 2)}, {num(thetaHat[1], 2)})
                 </span>
               </>
             )}
@@ -423,21 +502,23 @@ export default function CoordinateLab(props: CoordinateLabProps) {
               </>
             ) : (
               <>
-                <Slider label="s" min={0.3} max={1.8} step={0.05} value={s.cs} format={(v) => `${num(v)} m`} onChange={(v) => userSphere({ cs: v })} />
-                <Slider label="z" min={-1.2} max={1.6} step={0.05} value={s.cz} format={(v) => `${num(v)} m`} onChange={(v) => userSphere({ cz: v })} />
+                <Slider label="s" min={element ? 0.3 : CYL_S[0]} max={element ? 1.8 : CYL_S[1]} step={element ? 0.05 : 0.01} value={s.cs} format={(v) => `${num(v)} m`} onChange={(v) => userSphere({ cs: v })} />
+                <Slider label="z" min={element ? -1.2 : CYL_Z[0]} max={element ? 1.6 : CYL_Z[1]} step={element ? 0.05 : 0.01} value={s.cz} format={(v) => `${num(v)} m`} onChange={(v) => userSphere({ cz: v })} />
               </>
             )}
             <Slider label="φ" min={0} max={355} step={1} value={Math.round(s.phi / DEG)} format={(v) => `${v}°`} onChange={(v) => userSphere({ phi: v * DEG })} />
-            <Slider label="גודל המשבצת" min={0.1} max={0.5} step={0.05} value={s.d} format={(v) => `${num(v)}`} onChange={(v) => setS((prev) => ({ ...prev, d: v }))} />
+            {element && (
+              <Slider label="גודל המשבצת" min={0.1} max={0.5} step={0.05} value={s.d} format={(v) => `${num(v)}`} onChange={(v) => setS((prev) => ({ ...prev, d: v }))} />
+            )}
             <div class="group" role="group" aria-label="מה להציג">
               <Toggle label="וקטורי היחידה" on={s.basis} swatch="var(--accent)" onChange={(on) => setS((prev) => ({ ...prev, basis: on }))} />
             </div>
           </>
         ) : (
           <>
-            <Slider label="r" min={R_MIN} max={R_MAX} step={0.05} value={s.r} format={(v) => `${num(v)} m`} onChange={(v) => userMove(v, s.th)} />
+            <Slider label={ltr.r} min={R_MIN} max={R_MAX} step={0.05} value={s.r} format={(v) => `${num(v)} m`} onChange={(v) => userMove(v, s.th)} />
             <Slider
-              label="θ"
+              label={ltr.t}
               min={0}
               max={mode === 'area' ? 80 : 355}
               step={1}
@@ -454,7 +535,7 @@ export default function CoordinateLab(props: CoordinateLabProps) {
             <div class="group" role="group" aria-label="מה להציג">
               {mode === 'polar' && (
                 <>
-                  <Toggle label={<><bdi dir="ltr">r̂</bdi> ו-<bdi dir="ltr">θ̂</bdi> סביב המעגל</>} on={s.many} swatch="var(--accent)" onChange={(on) => setS((prev) => ({ ...prev, many: on }))} />
+                  <Toggle label={<><bdi dir="ltr">{ltr.rh}</bdi> ו-<bdi dir="ltr">{ltr.th}</bdi> סביב המעגל</>} on={s.many} swatch="var(--accent)" onChange={(on) => setS((prev) => ({ ...prev, many: on }))} />
                   <Toggle label={<><bdi dir="ltr">x̂</bdi> ו-<bdi dir="ltr">ŷ</bdi></>} on={s.xy} swatch="var(--ink-3)" onChange={(on) => setS((prev) => ({ ...prev, xy: on }))} />
                 </>
               )}
@@ -469,7 +550,8 @@ export default function CoordinateLab(props: CoordinateLabProps) {
 
 /* ------------------------------------------------------------------ the plane: polar and area modes */
 
-function drawPlane(ctx: CanvasRenderingContext2D, view: View, p: Palette, s: State, mode: Mode, centre: Vec2) {
+function drawPlane(ctx: CanvasRenderingContext2D, view: View, p: Palette, s: State, mode: Mode, centre: Vec2, names: Names) {
+  const lt = LETTERS[names];
   const at = (x: number, y: number) => toScreen(view, x - centre[0], y - centre[1]);
   const L = (text: string, x: number, y: number, color: string) => label(ctx, text, x, y, color, p, view);
   const O = at(0, 0);
@@ -499,6 +581,11 @@ function drawPlane(ctx: CanvasRenderingContext2D, view: View, p: Palette, s: Sta
   L('x', view.w - 14, O[1] + 14, p.ink2);
   L('y', O[0] - 14, 16, p.ink2);
   L('O', O[0] - 11, O[1] + 13, p.ink2);
+  if (names === 'cyl') {
+    // the z axis comes out of the page at O
+    depthGlyph(ctx, O[0] + 16, O[1] + 16, 6, 'out', p.ink3);
+    L('z', O[0] + 30, O[1] + 16, p.ink2);
+  }
   // ring labels on the +x axis: 1 m and 2 m
   // ring labels on the −x side of the axis, clear of the drops from P (or above the axis when −x is off-stage)
   for (const r of [1, 2]) {
@@ -592,8 +679,8 @@ function drawPlane(ctx: CanvasRenderingContext2D, view: View, p: Palette, s: Sta
     }
     ctx.restore();
     const mid = at(...fromPolar(s.r / 2, s.th));
-    L('r', mid[0] - 12 * Math.sin(s.th), mid[1] - 12 * Math.cos(s.th), p.ink);
-    if (s.th > 0.08) L('θ', O[0] + (a + 12) * Math.cos(s.th / 2), O[1] - (a + 12) * Math.sin(s.th / 2), p.ink2);
+    L(lt.r, mid[0] - 12 * Math.sin(s.th), mid[1] - 12 * Math.cos(s.th), p.ink);
+    if (s.th > 0.08) L(lt.t, O[0] + (a + 12) * Math.cos(s.th / 2), O[1] - (a + 12) * Math.sin(s.th / 2), p.ink2);
 
     // r̂ and θ̂ around the circle through P: they turn with θ
     if (s.many) {
@@ -621,8 +708,8 @@ function drawPlane(ctx: CanvasRenderingContext2D, view: View, p: Palette, s: Sta
     const T1: Vec2 = [P[0] + thetaHat[0] * k, P[1] - thetaHat[1] * k];
     arrow(ctx, P[0], P[1], R1[0], R1[1], { color: p.accent, width: 2.6, head: 11 });
     arrow(ctx, P[0], P[1], T1[0], T1[1], { color: p.accent, width: 2.6, head: 11 });
-    L('r̂', R1[0] + 8 * rHat[0] + 12 * thetaHat[0], R1[1] - 8 * rHat[1] - 12 * thetaHat[1], p.accent);
-    L('θ̂', T1[0] + 10 * thetaHat[0] - 12 * rHat[0], T1[1] - 10 * thetaHat[1] + 12 * rHat[1], p.accent);
+    L(lt.rh, R1[0] + 8 * rHat[0] + 12 * thetaHat[0], R1[1] - 8 * rHat[1] - 12 * thetaHat[1], p.accent);
+    L(lt.th, T1[0] + 10 * thetaHat[0] - 12 * rHat[0], T1[1] - 10 * thetaHat[1] + 12 * rHat[1], p.accent);
   }
 
   // the point P, with a handle ring
@@ -639,7 +726,7 @@ function drawPlane(ctx: CanvasRenderingContext2D, view: View, p: Palette, s: Sta
 
 /* ------------------------------------------------------------------ space: spherical and cylindrical */
 
-function drawSpace(ctx: CanvasRenderingContext2D, view: View, p: Palette, s: State) {
+function drawSpace(ctx: CanvasRenderingContext2D, view: View, p: Palette, s: State, withElement: boolean) {
   const sc = (q: Vec3): Vec2 => {
     const w = proj(q);
     return toScreen(view, w[0], w[1]);
@@ -700,7 +787,20 @@ function drawSpace(ctx: CanvasRenderingContext2D, view: View, p: Palette, s: Sta
   const d = s.d;
   // the unit vectors run along the element's edges from P, so with them on the edge labels would sit on the
   // arrows' labels: the edges are then named in the readout under the figure (which lists all three) instead
-  const edgeLabels = !s.basis;
+  const edgeLabels = withElement && !s.basis;
+  /** without the element, the point set in the other system: a hollow ring the reader can match */
+  const ghost = (q: Vec3) => {
+    if (withElement) return;
+    const G = sc(q);
+    ctx.save();
+    ctx.strokeStyle = p.ink;
+    ctx.lineWidth = 1.8;
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath();
+    ctx.arc(G[0], G[1], 9, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  };
   if (s.system === 'sph') {
     const r = s.sr;
     // the sphere: its outline (a circle in this projection), the equator, P's latitude circle and meridian
@@ -735,7 +835,8 @@ function drawSpace(ctx: CanvasRenderingContext2D, view: View, p: Palette, s: Sta
 
     // the volume element r…r+d, θ…θ+d, φ…φ+d
     const atS = (i: number, j: number, k: number) => fromSpherical(r + i * d, s.sth + j * d, s.phi + k * d);
-    element(atS, sc, ctx, p);
+    if (withElement) element(atS, sc, ctx, p);
+    ghost(fromCylindrical(s.cs, s.phi, s.cz));
     if (edgeLabels) {
       edgeLabel(ctx, p, view, sc, 'dr', atS(0, 0, 1), atS(1, 0, 1), atS(0.5, 0.5, 0.5));
       edgeLabel(ctx, p, view, sc, 'r dθ', atS(1, 0, 1), atS(1, 1, 1), atS(0.5, 0.5, 0.5));
@@ -771,7 +872,8 @@ function drawSpace(ctx: CanvasRenderingContext2D, view: View, p: Palette, s: Sta
     L('φ', phL[0], phL[1], p.ink2);
 
     const atC = (i: number, j: number, k: number) => fromCylindrical(sR + i * d, s.phi + j * d, z + k * d);
-    element(atC, sc, ctx, p);
+    if (withElement) element(atC, sc, ctx, p);
+    ghost(fromSpherical(s.sr, s.sth, s.phi));
     if (edgeLabels) {
       edgeLabel(ctx, p, view, sc, 'ds', atC(0, 0, 0), atC(1, 0, 0), atC(0.5, 0.5, 0.5));
       edgeLabel(ctx, p, view, sc, 's dφ', atC(1, 0, 0), atC(1, 1, 0), atC(0.5, 0.5, 0.5));

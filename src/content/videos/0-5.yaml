@@ -1,0 +1,33 @@
+# Videos of lesson 0.5 (numerical tools). Every id was checked on 2026-12-19 against YouTube oEmbed (exists; title and
+# channel exactly as returned) and its watch page was read for the player data (lengthSeconds, playableInEmbed,
+# captionTracks, shortDescription). `captions` lists only tracks the channel uploaded, not auto-generated ones.
+# `why` claims only what the title and the description support.
+#   SoT_Td1PnTU: 432 s, embeddable; Hebrew, auto-generated Hebrew captions only; description: why a numerical solution,
+#     "שיטת אוילר – הרעיון והיישום", "שיטת רונגה-קוטה (RK4) והיתרון שלה", "השפעת גודל הצעד על הדיוק והיציבות".
+#   HOWJp8NV5xU: 1821 s, embeddable; auto-generated English only; description: introduces RK2 and RK4 "and break[s]
+#     these algorithms down into simple and intuitive steps ... explained with pictures"; chapters 0:00 Overview,
+#     3:15 RK2, 8:07 geometric intuition for RK2, 19:59 4th order Runge-Kutta. Starts at the RK4 chapter (1199 s).
+# Also checked, not used: X5-ucBtneVM (MIT 18.03SC "Euler's Method", 616 s, English captions); A61NeKSYgJc (a Hebrew
+# lecture on Runge-Kutta, 1862 s, no description to say what it covers).
+
+- id: v-0-5-yeger-euler
+  youtubeId: SoT_Td1PnTU
+  title: 'פתרון נומרי למשוואות דיפרנציאליות – שיטת אוילר תרגיל חימום 1 | אנליזה נומרית'
+  channel: 'Yaron Yeger ירון יגר'
+  lang: he
+  captions: []
+  start: 0
+  minutes: 7
+  why: 'בעברית. לפי התיאור: למה צריך פתרון נומרי, שיטת אוילר, שיטת RK4 והיתרון שלה, והשפעת גודל הצעד על הדיוק. השוו את מה שהסרטון אומר על גודל הצעד למה שראיתם באיור 0.5א.'
+  verified: '2026-12-19'
+
+- id: v-0-5-brunton-rk4
+  youtubeId: HOWJp8NV5xU
+  title: 'Runge-Kutta Integrator Overview:  All Purpose Numerical Integration of Differential Equations'
+  channel: Steve Brunton
+  lang: en
+  captions: []
+  start: 1199
+  minutes: 11
+  why: 'לפי התיאור והפרקים שלו: הסבר בציורים של שיטות רונגה־קוטה. הקישור מתחיל בפרק על RK4: חפשו את ארבע ההערכות של הקצב בתוך צעד אחד, ואת הממוצע המשוקלל שלהן.'
+  verified: '2026-12-19'
