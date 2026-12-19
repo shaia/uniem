@@ -81,7 +81,7 @@ questions:
           - text: 'ב-$r = R/2$ השדה גדול יותר, כי הנקודה קרובה יותר לציר.'
             feedback: >-
               קרבה לציר מגדילה את השדה רק כשכל הזרם כלוא. בפנים מעגל ברדיוס $R/2$ כולא רק רבע מזרם ההעתקה, וזה מקטין את
-              השדה בדיוק פי 2 לעומת $\mu_0I/(2\pi r)$.
+              השדה בדיוק פי 4 לעומת $\mu_0I/(2\pi r)$.
           - text: 'ב-$r = 2R$ השדה גדול יותר, כי שם כל זרם ההעתקה כלוא.'
             feedback: 'כל הזרם אכן כלוא, אבל ההיקף גדול פי 4. שני הגורמים יחד נותנים בדיוק אותו שדה.'
         hints:
@@ -233,9 +233,9 @@ questions:
           (1) באזור ריק ($\rho = 0$, $\vec J = 0$) גזרו משוואת גלים עבור $\vec B$. השתמשו בזהות
           $\nabla\times(\nabla\times\vec B) = \nabla(\nabla\cdot\vec B) - \nabla^2\vec B$.
 
-          (2) מצאו את מהירות הגלים באמצעות $\mu_0$ ו-$\varepsilon_0$, ובדקו את היחידות של $\mu_0\varepsilon_0$.
+          (2) מצאו את מהירות הגלים באמצעות $\mu_0$ ו-$\varepsilon_0$, חשבו אותה, ובדקו את היחידות של $\mu_0\varepsilon_0$.
 
-          (3) בדקו מה היה מתקבל בלי האיבר $\mu_0\varepsilon_0\,\partial\vec E/\partial t$, וחשבו את המהירות.
+          (3) בדקו מה היה מתקבל בלי האיבר $\mu_0\varepsilon_0\,\partial\vec E/\partial t$.
         hints:
           - 'קחו רוטור של חוק אמפר־מקסוול והציבו את חוק פאראדיי.'
         solution:
@@ -325,7 +325,7 @@ questions:
           - { kind: law, text: 'חוק פאראדיי $\nabla\times\vec E = -\partial\vec B/\partial t$; צפיפות האנרגיה $u = \tfrac12\varepsilon_0E^2 + B^2/(2\mu_0)$; וקטור פוינטינג $\vec S = \vec E\times\vec B/\mu_0$; $\omega = ck$ ו-$c^2 = 1/(\mu_0\varepsilon_0)$.' }
           - { kind: manipulation, text: 'ל-$\vec E = E_x(z,t)\hat x$ הרוטור הוא $\dfrac{\partial E_x}{\partial z}\hat y = -kE_0\sin(kz - \omega t)\,\hat y$. לכן $\dfrac{\partial B_y}{\partial t} = kE_0\sin(kz - \omega t)$, ובשילוב לפי הזמן (בלי שדה קבוע): $B_y = \dfrac{k}{\omega}E_0\cos(kz - \omega t) = \dfrac{E_0}{c}\cos(kz - \omega t)$. אותו קוסינוס: באותו מופע.' }
           - { kind: manipulation, text: '$\dfrac{B^2}{2\mu_0} = \dfrac{E^2}{2\mu_0c^2} = \dfrac{\varepsilon_0E^2}{2}$ בכל נקודה ובכל רגע, ולכן $u = \varepsilon_0E^2$. ו-$S = \dfrac{EB}{\mu_0} = \dfrac{E^2}{\mu_0c} = c\,\varepsilon_0E^2 = cu$ בכל רגע, ולכן גם בממוצע: $\langle S\rangle = c\langle u\rangle$, עם $\langle u\rangle = \tfrac12\varepsilon_0E_0^2$.' }
-          - { kind: limit, text: 'הפירוש של $S = cu$: האנרגיה שבגליל ששטחו $A$ ואורכו $c\,dt$ עוברת דרך הבסיס שלו בזמן $dt$, כלומר האנרגיה זורמת במהירות $c$, כמו הגל. בגבול $E_0 \to 0$ כל הגדלים מתאפסים כמו $E_0^2$; ו-$\vec S = \vec E\times\vec B/\mu_0$ מכוון ל-$\hat x\times\hat y = +\hat z$, בכיוון ההתקדמות.' }
+          - { kind: limit, text: 'הפירוש של $S = cu$: האנרגיה שבגליל ששטחו $A$ ואורכו $c\,dt$ עוברת דרך הבסיס שלו בזמן $dt$, כלומר האנרגיה זורמת במהירות $c$, כמו הגל. בגבול $E_0 \to 0$ המשרעת $B_0$ מתאפסת כמו $E_0$, ו-$u$ ו-$S$ כמו $E_0^2$; ו-$\vec S = \vec E\times\vec B/\mu_0$ מכוון ל-$\hat x\times\hat y = +\hat z$, בכיוון ההתקדמות.' }
           - { kind: units, text: '$E_0/c$ ביחידות $(\text{V/m})/(\text{m/s}) = \text{V}\cdot\text{s/m}^2 = \text{T}$; $\varepsilon_0E^2$ ביחידות $\text{J/m}^3$; $cu$ ביחידות $\text{W/m}^2$.' }
           - { kind: substitution, text: '$B_0 = 600/(3.0\cdot10^{8}) = 2.0\cdot10^{-6}\,\text{T}$; $\langle u\rangle = \tfrac12\cdot8.85\cdot10^{-12}\cdot600^2 = 1.59\cdot10^{-6}\,\text{J/m}^3$; $c\langle u\rangle = 478\,\text{W/m}^2$, כמו בחלק ב.' }
           - { kind: result, text: '$\vec B = \dfrac{E_0}{c}\cos(kz - \omega t)\,\hat y$, באותו מופע; $u_B = u_E$ בכל רגע; $\langle S\rangle = c\langle u\rangle$. $B_0 = 2.0\cdot10^{-6}\,\text{T}$ ו-$\langle u\rangle = 1.59\cdot10^{-6}\,\text{J/m}^3$.' }

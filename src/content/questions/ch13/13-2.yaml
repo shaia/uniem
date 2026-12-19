@@ -86,7 +86,7 @@ questions:
         misconception: MC-3-every-field-conservative
       - text: '$\nabla\cdot\vec B = \mu_0\rho$'
         feedback: >-
-          לשדה המגנטי אין מקורות נקודתיים: $\nabla\cdot\vec B = 0$ תמיד. מטען חשמלי יוצר שדה חשמלי שיוצא ממנו, אבל אינו
+          לשדה המגנטי אין מקורות: $\nabla\cdot\vec B = 0$ תמיד. מטען חשמלי יוצר שדה חשמלי שיוצא ממנו, אבל אינו
           מקור של שדה מגנטי.
         misconception: MC-13-pole-flux-nonzero
       - text: '$\nabla\times\vec B = \mu_0\vec J - \mu_0\varepsilon_0\,\partial\vec E/\partial t$'

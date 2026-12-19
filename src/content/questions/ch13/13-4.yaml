@@ -47,7 +47,7 @@ questions:
       בגל מישורי מונוכרומטי שמתקדם בריק בכיוון $+x$, השדה החשמלי הוא $\vec E = E_0\cos(kx - \omega t)\,\hat y$. איך נראה
       השדה המגנטי בזמן ובמקום, ביחס לשדה החשמלי?
     choices:
-      - text: '$\vec B = (E_0/c)\cos(kx - \omega t)\,\hat z$: באותה מופע, כך ששני השדות מגיעים לשיא ולאפס באותו מקום ובאותו רגע.'
+      - text: '$\vec B = (E_0/c)\cos(kx - \omega t)\,\hat z$: באותו מופע, כך ששני השדות מגיעים לשיא ולאפס באותו מקום ובאותו רגע.'
         correct: true
         feedback: >-
           נכון. מחוק פאראדיי, $\partial E_y/\partial x = -\partial B_z/\partial t$: השמאלי הוא $-kE_0\sin(kx - \omega t)$,
