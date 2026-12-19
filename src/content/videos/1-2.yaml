@@ -1,0 +1,32 @@
+# Videos of lesson 1.2 (superposition). Every id was checked on 2026-12-19 against YouTube oEmbed (200; title and
+# channel exactly as returned) and its watch page was read for the player data (lengthSeconds, playableInEmbed,
+# captionTracks, shortDescription). `captions` lists only tracks the channel uploaded, not auto-generated ones.
+# `why` claims only what the title and the description support.
+#   AiwmQNBzC4g: 668 s, embeddable; auto-generated English only (captions: []); description "How to use Coulombs law to
+#     calculate the net force on one charge from two other charges arranged in a triangular shape."
+#   p3Xugztl9Ho: 136 s, embeddable; auto-generated English only (captions: []); description "Electric Forces add up just
+#     like all other vectors do."
+# No Hebrew video was found whose title or description says it sums the forces of several charges; Ariel Libson's
+# "בגרות פיזיקה חשמל 2009 שאלה 1" (2IbO2NkDrE0) says only that it is about Coulomb's law, so it is not listed.
+
+- id: v-1-2-doc-superposition
+  youtubeId: p3Xugztl9Ho
+  title: 'The Principle of Superposition for Coulomb''s Law of Electric Force | Doc Physics'
+  channel: Doc Schuster
+  lang: en
+  captions: []
+  start: 0
+  minutes: 2
+  why: 'סרטון קצר על עיקרון הסופרפוזיציה בחוק קולון. לפי התיאור שלו, כוחות חשמליים מתחברים כמו כל וקטור אחר: זה בדיוק מה שראיתם באיור 1.2א, בחיבור ראש לזנב.'
+  verified: '2026-12-19'
+
+- id: v-1-2-triangle
+  youtubeId: AiwmQNBzC4g
+  title: Coulomb's Law (6 of 7) Force from Three Charges Arranged in a Triangle
+  channel: Step by Step Science
+  lang: en
+  captions: []
+  start: 0
+  minutes: 11
+  why: 'לפי התיאור: חישוב הכוח השקול על מטען אחד משני מטענים אחרים שמסודרים במשולש. עקבו אחרי השלבים והשוו לשיטה של השיעור: כוח מכל מטען, פירוק לרכיבים, סכום רכיב לרכיב, ורק בסוף גודל וכיוון.'
+  verified: '2026-12-19'

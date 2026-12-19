@@ -1,0 +1,32 @@
+# Videos of lesson 1.5 (a charge in an electric field). Every id was checked on 2026-12-19 against YouTube oEmbed
+# (HTTP 200: exists and embeddable; title and channel exactly as returned) and its watch page was read for the player
+# data (lengthSeconds, playableInEmbed, captionTracks, shortDescription). `captions` lists only tracks the channel
+# uploaded, not auto-generated ones. `why` claims only what the title and the description support. A Hebrew search
+# (Campus IL, Davidson, Israeli lecturers) found no clip on this topic.
+#   9XvpKcqpOhM: 842 s, embeddable; auto-generated captions only; description "See proof that electrons are
+#     negatively charged and how they deflect in an electric field, and a bit of a revision of the electron gun."
+#   welfTRg3Lkw: 14 s, embeddable; no uploaded captions; description "We illustrate the oscillation of an electric
+#     dipole in a uniform electric field, starting very near the unstable equilibrium point ... The dipole passes
+#     through the stable equilibrium and now the torque reversed direction ... The dipole oscillates ..."
+
+- id: v-1-5-teltron-deflection
+  youtubeId: 9XvpKcqpOhM
+  title: "Electron Deflection in Electric Fields - Teltron Electron Deflection Tube - F-J's Physics - Video 97"
+  channel: Anthony Francis-Jones
+  lang: en
+  captions: []
+  start: 0
+  minutes: 14
+  why: 'הדגמה עם שפופרת הסטה אמיתית: אלומת אלקטרונים מוסטת בשדה חשמלי, ומכיוון ההסטה לומדים את סימן המטען שלהם. בסוף, חזרה קצרה על תותח האלקטרונים. השוו את המסלול על המסך לפרבולה של איור 1.5א.'
+  verified: '2026-12-19'
+
+- id: v-1-5-dipole-swing
+  youtubeId: welfTRg3Lkw
+  title: 'Oscillation of an electric dipole in a uniform electric field.'
+  channel: "Zak's Lab"
+  lang: en
+  captions: []
+  start: 0
+  minutes: 0.25
+  why: 'אנימציה של 14 שניות: דיפול משתחרר קרוב מאוד לשיווי המשקל הלא יציב, מאיץ דרך שיווי המשקל היציב, מאט וחוזר. השוו לאיור 1.5ב, כשמשחררים את המוט מ־175 מעלות.'
+  verified: '2026-12-19'

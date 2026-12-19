@@ -1,0 +1,30 @@
+# Videos of lesson 1.3 (the electric field and field lines). Every id was checked on 2026-12-19 against YouTube oEmbed
+# (exists; title and channel exactly as returned) and its watch page was read for the player data (lengthSeconds,
+# playableInEmbed, captionTracks, shortDescription). `captions` lists only tracks the channel uploaded, not
+# auto-generated ones. `why` claims only what the title and the description support.
+#   Fhp63yvJAHs: 103 s, embeddable; no caption tracks; description "How to use a EHT supply, castor oil and semolina
+#     seeds to show the electric field effect." The demonstration of the lesson's hook.
+#   Pd9HY8iLiCA: 2892 s, embeddable; English uploaded (plus auto-generated tracks); description "Electric Field, Field
+#     Lines, Superposition, Inductive Charging, Dipoles, Induced Dipoles, Great Demos". MIT 8.02, Walter Lewin.
+
+- id: v-1-3-seeds-demo
+  youtubeId: Fhp63yvJAHs
+  title: 'Electric field demo - with castor oil and semolina seeds'
+  channel: CLEAPSS
+  lang: en
+  captions: []
+  start: 0
+  minutes: 2
+  why: 'לפי התיאור: ספק מתח גבוה, שמן קיק וגרגרי סולת שמראים את השדה החשמלי, הניסוי של הפתיחה. השוו את הצורות שהגרגרים יוצרים לקווי השדה באיור 1.3ב.'
+  verified: '2026-12-19'
+
+- id: v-1-3-lewin-field-lines
+  youtubeId: Pd9HY8iLiCA
+  title: '8.02x - Lect 2 - Electric Field Lines, Superposition, Inductive Charging, Induced Dipoles'
+  channel: 'Lectures by Walter Lewin. They will make you ♥ Physics.'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 48
+  why: 'הרצאה שלמה מקורס 8.02 של MIT, לפי התיאור: שדה חשמלי, קווי שדה, סופרפוזיציה, הטענה בהשראה ודיפולים, עם הדגמות. השוו את כללי הציור של הקווים בהרצאה לכללים של השיעור.'
+  verified: '2026-12-19'

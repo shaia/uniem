@@ -1,14 +1,14 @@
 # Misconceptions first detected in lesson 1.4. Each is detected by at least one distractor (its
-# `misconception:` tag) and has a remedy: the lesson that refutes it. No anchors until the lesson is written.
+# `misconception:` tag) and has a remedy: the lesson that refutes it, and the element of lesson 1.4 that does.
 
 - id: MC-1-distribution-as-point
   title: התפלגות מטען היא מטען נקודתי במרכזה, בכל מרחק
   belief: את השדה של מוט, טבעת או דסקה טעונים אפשר לחשב בכל מקום כאילו כל המטען מרוכז במרכז שלהם.
   truth: החלפה של התפלגות במטען נקודתי במרכזה נכונה רק רחוק ממנה, במרחק גדול לעומת ממדיה. קרוב אליה צריך לסכום את התרומות של כל הקטעים באינטגרל, והגבול של מטען נקודתי הוא בדיקה של התוצאה.
-  remedy: { lesson: '1.4', label: 'שיעור 1.4: הגבול של מטען נקודתי' }
+  remedy: { lesson: '1.4', label: 'שיעור 1.4: הגבול של מטען נקודתי', anchor: point-limit }
 
 - id: MC-1-integrate-magnitudes
   title: מסכמים את גודלי השדות של הקטעים
   belief: השדה של התפלגות רציפה הוא האינטגרל של הגדלים dE של כל הקטעים.
   truth: השדה הוא סכום וקטורי, ולכן מסכמים רכיב לרכיב. בטבעת ובדסקה הרכיבים בניצב לציר מתבטלים בזוגות, ונשאר רק האינטגרל של הרכיב לאורך הציר, dE·cos θ.
-  remedy: { lesson: '1.4', label: 'שיעור 1.4: השדה של טבעת על צירה' }
+  remedy: { lesson: '1.4', label: 'שיעור 1.4: השדה של טבעת על צירה', anchor: components-not-magnitudes }

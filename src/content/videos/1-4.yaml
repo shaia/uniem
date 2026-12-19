@@ -1,0 +1,34 @@
+# Videos of lesson 1.4 (continuous charge distributions). Every id was checked on 2026-12-19 against YouTube oEmbed
+# (exists, embeddable; title and channel exactly as returned) and its watch page was read for the player data
+# (lengthSeconds, playableInEmbed, captionTracks, shortDescription with its chapter list). `captions` lists only
+# tracks the channel uploaded (both videos have uploaded English and Hebrew tracks, among many others), not
+# auto-generated ones. `why` claims only what the title, the description and its chapters support.
+#   YRLUPKve7dU: 351 s, embeddable; chapters 0:00 Understanding the Example, 1:05 Solving for the Electric Field,
+#     4:17 It acts like a point charge!! Description: the field at P a distance a from the end of a uniform rod,
+#     dq = λdx integrated from a to a + L; for a much larger than L it reduces to a point charge's field.
+#   xxusDw2Pi5M: 632 s, embeddable; chapters 0:00 The Example, 1:28 Solving for Electric Field, 5:57 It acts like a
+#     point charge!, 6:57 Simple Harmonic Motion. Description: the field on the axis of a uniform ring; the
+#     perpendicular components cancel by symmetry; the far limit is a point charge; near the centre a negative
+#     charge oscillates harmonically.
+
+- id: v-1-4-rod-axis
+  youtubeId: YRLUPKve7dU
+  title: Charged Rod Electric Field
+  channel: Flipping Physics
+  lang: en
+  captions: [en, he]
+  start: 0
+  minutes: 6
+  why: 'השדה של מוט טעון באופן אחיד בנקודה על ההמשך של צירו: אלמנט מטען dq = λdx, אינטגרל על אורך המוט, ובסוף הבדיקה שמרחוק המוט נראה כמו מטען נקודתי. זה החישוב של סעיף המוט בשיעור, בשפה של מרצה אחר.'
+  verified: '2026-12-19'
+
+- id: v-1-4-ring-axis
+  youtubeId: xxusDw2Pi5M
+  title: Thin Ring Electric Field
+  channel: Flipping Physics
+  lang: en
+  captions: [en, he]
+  start: 0
+  minutes: 11
+  why: 'השדה על הציר של טבעת טעונה: הרכיבים בניצב לציר מתבטלים בזוגות, אינטגרל על הרכיב לאורך הציר, והגבול של מטען נקודתי. מהדקה השביעית בערך הסרטון מראה שמטען שלילי ליד מרכז הטבעת מתנודד הרמונית, הנושא של שאלת החזרה על הטבעת והאלקטרון.'
+  verified: '2026-12-19'

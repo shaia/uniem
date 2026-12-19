@@ -1,0 +1,532 @@
+# Workbook, lesson 1.4 (continuous charge distributions). Format: CLAUDE.md, "The solution format".
+# Every number was recomputed by .scratch/ch1/1-4/lesson.ts against src/physics (K = 8.99e9, EPS0 = 1/(4πK)), with an
+# independent numerical check (riemann over the pieces, or rodField / ringAxisField / discAxisField) where one exists:
+#   W01 Q = 30 nC on R = 12 cm: σ = Q/(4πR²) = 1.66e-7 C/m²; the wrong "volume" density Q/(4/3 πR³) = 4.14e-6 C/m³;
+#   W02 λ = λ₀ sin(πx/L), λ₀ = 5 nC/m, L = 0.40 m: Q = 2λ₀L/π = 1.27 nC (riemann: same; uniform λ₀L: 2.00);
+#   W03 square of four rods, side a, one removed: E = kλa/((a/2)·a/√2) = 2√2 kλ/a, toward the gap; line at a/2: 4kλ/a;
+#   W04 ρ = ρ₀r/a, ρ₀ = 3 μC/m³, a = 2 cm: λ = 2πρ₀a²/3 = 2.51e-9 C/m (riemann: same; uniform 3.77e-9), 50 cm: 1.26e-9 C;
+#   W05 rod 0..L, L = 20 cm, λ = 5 nC/m, P = (0, 10 cm): rodField gives E_x = −248, E_y = 402 N/C (formulas: same),
+#       |E| = 473 N/C, 31.7° from the perpendicular, away from the rod; y = 1 mm: E_x/E_y = −0.995;
+#   W06 rings with r < z: 1 − 1/√2 = 0.293 of σ/(2ε₀) at every z (discAxisField(σ, z, z)); r < 10z: 0.900;
+#   W07 Q = 3 nC, R = 6 cm: z = R/√2 = 4.24 cm, E_max = 2kQ/(3√3R²) = 2.88e3 N/C (ringAxisField at the peak: same;
+#       at z = R: 2.65e3);
+#   W08 bisector, error measured against the exact field, model/exact = 1.01: line at r = (L/2)√(1.01²−1) = 0.0709 L,
+#       point at r = (L/2)/√(1.01²−1) = 3.53 L (lineField/rodBisectorField and kQ/r²/rodBisectorField: both 1.010);
+#   W09 hemisphere R = 10 cm, σ = 20 nC/m²: E = σ/(4ε₀) = 565 N/C (riemann over rings: same) = kQ/(2R²), Q = 1.26 nC;
+#   W10 +Q ring (R = 5 cm, Q = 2 nC) and −Q at its centre, z = 50 cm: exact −1.065 N/C, −3kQR²/(2z⁴) = −1.079 (1.2% apart;
+#       at 1 m 0.3%); the ring alone ringAxisField(2 nC, 5 cm, 50 cm) = 70.9 N/C, 66.5 times |E| (kQ/z² = 71.9 is the
+#       central charge alone, not the ring);
+#   c1 L = 1.0 m, R = 1.0 cm, Q = 10 nC: σ = 1.59e-7 C/m², ρ = 3.18e-5 C/m³, λ = 1.00e-8 C/m = 2πRσ = πR²ρ;
+#       2kλ/r at r = 5 cm: 3.60e3 N/C; the finite rod (rodBisectorField, L = 1 m): 3.58e3 (0.5% less);
+#   c2 λ₁ = λ₂ = 10 nC/m, l₁ = l₂ = 20 cm, D = 10 cm: F = kλ₁λ₂ ln((l₁+D)(l₂+D)/(D(l₁+l₂+D))) = kλ² ln 1.8 = 5.28e-7 N
+#       (riemann of λ₂ rodAxisField over rod 2: same); point charges at the centres (30 cm apart): 4.00e-7 N.
+# In a >- block consecutive lines fold into one paragraph: every part (א, ב, …) starts after a blank line.
+
+lesson: '1.4'
+practice:
+  - id: W-1.4-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-1.4-1]
+    prompt: >-
+      בלון גומי כדורי ברדיוס $R = 12\,\text{cm}$ טעון במטען $Q = 30\,\text{nC}$, שמפוזר באופן אחיד על הגומי.
+
+      א. באיזו צפיפות מטען נכון לתאר את הבלון, ומה ערכה?
+
+      ב. תלמיד חילק את המטען בנפח הבלון וקיבל צפיפות נפחית. מה הטעות שלו?
+    answer: >-
+      א. צפיפות משטחית, $\sigma = Q/(4\pi R^2) = 1.66\cdot10^{-7}\,\text{C/m}^2$. ב. המטען יושב על הגומי, לא באוויר שבתוך הבלון.
+    solution:
+      - kind: given
+        text: >-
+          $R = 0.12\,\text{m}$, $Q = 3.0\cdot10^{-8}\,\text{C}$. עובי הגומי זניח לעומת הרדיוס.
+      - kind: law
+        text: >-
+          מטען על משטח דק מתארים בצפיפות משטחית $\sigma = dq/dA$; בצפיפות אחידה $Q = \sigma A$.
+      - kind: reasoning
+        text: >-
+          השטח של פני כדור הוא $4\pi R^2$, ולכן $\sigma = Q/(4\pi R^2)$. החלוקה בנפח, $\tfrac43\pi R^3$, מניחה שהמטען
+          ממלא את הכדור, אבל בתוך הבלון יש רק אוויר ניטרלי.
+      - kind: limit
+        text: >-
+          בלון שמתנפח עם אותו מטען: $\sigma \propto 1/R^2$ קטנה, והמטען הכולל לא משתנה. צפיפות נפחית הייתה קטנה כמו $1/R^3$,
+          בלי שום שינוי בגומי עצמו, סימן שהיא לא מתארת אותו.
+      - kind: units
+        text: >-
+          $\text{C}/\text{m}^2$ ל־$\sigma$; החלוקה בנפח נותנת $\text{C/m}^3$, יחידות של $\rho$.
+      - kind: substitution
+        text: >-
+          $\sigma = 3.0\cdot10^{-8}/(4\pi\cdot0.0144) = 1.66\cdot10^{-7}\,\text{C/m}^2$. החלוקה השגויה נותנת
+          $4.14\cdot10^{-6}\,\text{C/m}^3$.
+      - kind: result
+        text: >-
+          $\sigma = 1.66\cdot10^{-7}\,\text{C/m}^2$; המטען על הגומי, ולכן צפיפות משטחית ולא נפחית.
+
+  - id: W-1.4-02
+    level: basic
+    objectives: [OBJ-1.4-1]
+    prompt: >-
+      מוט דק באורך $L = 40\,\text{cm}$ מונח על ציר $x$, מ־$x = 0$ עד $x = L$. צפיפות המטען שלו
+      $\lambda(x) = \lambda_0\sin(\pi x/L)$, עם $\lambda_0 = 5.0\,\text{nC/m}$: אפס בקצוות ומרבית באמצע. מה המטען הכולל?
+    answer: >-
+      $Q = 2\lambda_0L/\pi = 1.27\,\text{nC}$.
+    solution:
+      - kind: given
+        text: >-
+          $\lambda(x) = \lambda_0\sin(\pi x/L)$, $\lambda_0 = 5.0\cdot10^{-9}\,\text{C/m}$, $L = 0.40\,\text{m}$.
+      - kind: law
+        text: >-
+          $Q = \displaystyle\int_0^L\lambda(x)\,dx$.
+      - kind: manipulation
+        text: >-
+          $Q = \lambda_0\displaystyle\int_0^L\sin\frac{\pi x}{L}\,dx = \lambda_0\frac{L}{\pi}\Big[-\cos\frac{\pi x}{L}\Big]_0^L = \frac{2\lambda_0L}{\pi}$.
+      - kind: limit
+        text: >-
+          הצפיפות הממוצעת היא $2\lambda_0/\pi = 0.64\lambda_0$: פחות מ־$\lambda_0$, כי היא מרבית רק באמצע, ויותר מ־$\lambda_0/2$, כי
+          הסינוס "שמן" יותר ממשולש. מוט אחיד בצפיפות $\lambda_0$ היה נושא $\lambda_0L = 2.00\,\text{nC}$.
+      - kind: units
+        text: >-
+          $\lambda_0L$ ביחידות $\text{C/m}\cdot\text{m} = \text{C}$.
+      - kind: substitution
+        text: >-
+          $Q = 2\cdot5.0\cdot10^{-9}\cdot0.40/\pi = 1.27\cdot10^{-9}\,\text{C}$.
+      - kind: result
+        text: >-
+          $Q = 1.27\,\text{nC}$.
+
+  - id: W-1.4-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-1.4-2]
+    prompt: >-
+      ארבעה מוטות זהים, כל אחד באורך $a$ וטעון באופן אחיד בצפיפות $\lambda > 0$, יוצרים ריבוע.
+
+      א. מה השדה במרכז הריבוע? נמקו בלי אינטגרל.
+
+      ב. מסירים מוט אחד. לאן מכוון עכשיו השדה במרכז? מה גודלו? היעזרו בשדה של מוט על האנך האמצעי שלו,
+      $E = \dfrac{k\lambda L}{r\sqrt{r^2 + L^2/4}}$.
+    answer: >-
+      א. אפס. ב. אל הצלע החסרה, בגודל $2\sqrt2\,k\lambda/a$.
+    solution:
+      - kind: given
+        text: >-
+          הראשית במרכז הריבוע. המרכז נמצא על האנך האמצעי של כל מוט, במרחק $a/2$ ממנו.
+      - kind: law
+        text: >-
+          סופרפוזיציה: השדה במרכז הוא סכום השדות של המוטות. השדה של מוט על האנך האמצעי שלו ניצב לו ומכוון הרחק ממנו.
+      - kind: reasoning
+        text: >-
+          א: כל מוט נמצא מול מוט זהה בצד הנגדי, והשדות של שניהם במרכז שווים ומנוגדים: הסכום אפס. ב: שני המוטות שבצדדים
+          עדיין מבטלים זה את זה. נשאר המוט שמול הצלע החסרה, והשדה שלו מכוון הרחק ממנו, כלומר **אל** הצלע החסרה. גודלו הוא
+          השדה של מוט אחד עם $L = a$ ו־$r = a/2$.
+      - kind: manipulation
+        text: >-
+          $E = \dfrac{k\lambda a}{(a/2)\sqrt{a^2/4 + a^2/4}} = \dfrac{k\lambda a}{(a/2)(a/\sqrt2)} = \dfrac{2\sqrt2\,k\lambda}{a}$.
+      - kind: limit
+        text: >-
+          קו אינסופי במרחק $a/2$ היה נותן $2k\lambda/(a/2) = 4k\lambda/a$, ובמקרה גם מטען נקודתי $\lambda a$ באמצע המוט,
+          במרחק $a/2$, נותן $4k\lambda/a$. המוט נותן $1/\sqrt2 = 0.71$ מזה: המרחק $a/2$ לא קטן ולא גדול לעומת אורך המוט,
+          ושני המודלים מגזימים.
+      - kind: units
+        text: >-
+          $k\lambda/a$ ביחידות $(\text{N}\cdot\text{m}^2/\text{C}^2)\cdot(\text{C/m})/\text{m} = \text{N/C}$.
+      - kind: result
+        text: >-
+          א. אפס. ב. $2\sqrt2\,k\lambda/a$, מכוון מהמרכז אל הצלע החסרה.
+
+  - id: W-1.4-04
+    level: mid
+    objectives: [OBJ-1.4-1]
+    prompt: >-
+      גליל ארוך ומלא ברדיוס $a = 2.0\,\text{cm}$ טעון בצפיפות נפחית שגדלה עם המרחק מהציר, $\rho(r) = \rho_0r/a$, עם
+      $\rho_0 = 3.0\,\mu\text{C/m}^3$.
+
+      א. מה המטען ליחידת אורך של הגליל, $\lambda$?
+
+      ב. מה המטען על קטע של $50\,\text{cm}$ מהגליל?
+    answer: >-
+      א. $\lambda = 2\pi\rho_0a^2/3 = 2.51\cdot10^{-9}\,\text{C/m}$. ב. $1.26\cdot10^{-9}\,\text{C}$.
+    solution:
+      - kind: given
+        text: >-
+          $\rho_0 = 3.0\cdot10^{-6}\,\text{C/m}^3$, $a = 0.020\,\text{m}$; הצפיפות תלויה רק במרחק $r$ מהציר.
+      - kind: law
+        text: >-
+          $Q = \int\rho\,dV$. לקטע באורך $\ell$ של הגליל, אלמנט הנפח הוא קליפה גלילית דקה ברדיוס $r$ ובעובי $dr$:
+          $dV = 2\pi r\,\ell\,dr$, והצפיפות קבועה עליה.
+      - kind: manipulation
+        text: >-
+          $\lambda = \dfrac{Q}{\ell} = \displaystyle\int_0^a\rho_0\frac{r}{a}\,2\pi r\,dr = \frac{2\pi\rho_0}{a}\cdot\frac{a^3}{3} = \frac{2\pi\rho_0a^2}{3}$.
+      - kind: limit
+        text: >-
+          גליל אחיד בצפיפות $\rho_0$ היה נותן $\pi a^2\rho_0$; כאן $\tfrac23$ מזה, כי הצפיפות הממוצעת על פני **השטח** של החתך
+          היא $2\rho_0/3$: רוב השטח רחוק מהציר. כש־$a \to 0$ עם $\rho_0$ קבוע, $\lambda \to 0$.
+      - kind: units
+        text: >-
+          $\rho_0a^2$ ביחידות $\text{C/m}^3\cdot\text{m}^2 = \text{C/m}$.
+      - kind: substitution
+        text: >-
+          $\lambda = 2\pi\cdot3.0\cdot10^{-6}\cdot(0.020)^2/3 = 2.51\cdot10^{-9}\,\text{C/m}$, ובקטע של $0.50\,\text{m}$:
+          $1.26\cdot10^{-9}\,\text{C}$.
+      - kind: result
+        text: >-
+          $\lambda = 2.51\cdot10^{-9}\,\text{C/m}$; על $50\,\text{cm}$: $1.26\,\text{nC}$.
+
+  - id: W-1.4-05
+    level: mid
+    objectives: [OBJ-1.4-2]
+    prompt: >-
+      מוט דק באורך $L = 20\,\text{cm}$ טעון באופן אחיד בצפיפות $\lambda = 5.0\,\text{nC/m}$. הנקודה P נמצאת מעל
+      **קצה** אחד של המוט, במרחק $y = 10\,\text{cm}$ ממנו, על הניצב למוט שעובר דרך הקצה.
+
+      א. מצאו את שני רכיבי השדה ב־P, באינטגרל.
+
+      ב. חשבו את הגודל ואת הכיוון, ובדקו את התוצאה בגבולות $y \gg L$ ו־$y \ll L$.
+    answer: >-
+      $E_x = -k\lambda\left(\dfrac1y - \dfrac1{\sqrt{y^2 + L^2}}\right) = -248\,\text{N/C}$,
+      $E_y = \dfrac{k\lambda L}{y\sqrt{y^2 + L^2}} = 402\,\text{N/C}$; $|E| = 473\,\text{N/C}$, בזווית $31.7^\circ$ מהניצב, הרחק מהמוט.
+    solution:
+      - kind: given
+        text: >-
+          המוט על ציר $x$ מ־$x = 0$ עד $x = L$, ו־P בנקודה $(0,\ y)$. $\lambda = 5.0\cdot10^{-9}\,\text{C/m}$,
+          $L = 0.20\,\text{m}$, $y = 0.10\,\text{m}$.
+      - kind: law
+        text: >-
+          $d\vec E = k\lambda\,dx\,\dfrac{(0 - x,\ y)}{(x^2 + y^2)^{3/2}}$: אלמנט ב־$x$, והווקטור ממנו אל P.
+      - kind: manipulation
+        text: >-
+          אין סימטריה שמבטלת רכיב, ולכן מחשבים שניים:
+          $E_x = -k\lambda\displaystyle\int_0^L\frac{x\,dx}{(x^2 + y^2)^{3/2}} = -k\lambda\left(\frac1y - \frac1{\sqrt{y^2 + L^2}}\right)$,
+          $E_y = k\lambda y\displaystyle\int_0^L\frac{dx}{(x^2 + y^2)^{3/2}} = \frac{k\lambda L}{y\sqrt{y^2 + L^2}}$.
+      - kind: limit
+        text: >-
+          $y \gg L$: $E_y \to k\lambda L/y^2 = kQ/y^2$, ו־$E_x \approx -k\lambda L^2/(2y^3)$ זניח לעומתו: מטען נקודתי.
+          $y \ll L$: $E_x \to -k\lambda/y$ ו־$E_y \to k\lambda/y$, שני רכיבים שווים: חצי קו אינסופי, שהשדה שלו בזווית $45^\circ$.
+          (ב־$y = 1\,\text{mm}$ היחס $E_x/E_y = -0.995$.)
+      - kind: units
+        text: >-
+          $k\lambda/y$ ביחידות $\text{N/C}$, כמו בכל השיעור.
+      - kind: substitution
+        text: >-
+          $k\lambda = 45.0\,\text{N}\cdot\text{m/C}$; $\sqrt{y^2 + L^2} = 0.224\,\text{m}$. $E_x = -45.0\,(10.0 - 4.47) = -248\,\text{N/C}$,
+          $E_y = 45.0\cdot0.20/(0.10\cdot0.224) = 402\,\text{N/C}$, $|E| = 473\,\text{N/C}$, ו־$\tan\theta = 248/402$, $\theta = 31.7^\circ$.
+      - kind: result
+        text: >-
+          $473\,\text{N/C}$, בזווית $31.7^\circ$ מהניצב, נטוי הרחק מהמוט (רכיב $x$ שלילי). מטען נקודתי במרכז המוט היה נותן
+          $450\,\text{N/C}$ ובכיוון אחר.
+
+  - id: W-1.4-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-1.4-2]
+    prompt: >-
+      השדה של מישור אינסופי טעון, $\sigma/(2\varepsilon_0)$, לא תלוי במרחק מהמישור. זה נראה מוזר: רחוק יותר מכל אלמנט,
+      ובכל זאת אותו שדה.
+
+      א. היעזרו בשדה של דסקה על צירה: איזה חלק מהשדה בגובה $z$ באים מהטבעות שהרדיוס שלהן קטן מ־$z$? האם התשובה תלויה
+      ב־$z$?
+
+      ב. הסבירו בעזרת זה למה השדה של המישור לא תלוי ב־$z$.
+    answer: >-
+      א. $1 - 1/\sqrt2 = 29\%$, בכל גובה. ב. כשמתרחקים, כל אלמנט תורם פחות, אבל אותה זווית ראייה מכילה שטח גדול יותר, בדיוק
+      כמו $z^2$.
+    solution:
+      - kind: law
+        text: >-
+          דסקה ברדיוס $R$ על צירה: $E_z = \dfrac{\sigma}{2\varepsilon_0}\left(1 - \dfrac{z}{\sqrt{z^2 + R^2}}\right)$. הטבעות עם
+          $r < z$ הן בדיוק דסקה ברדיוס $z$.
+      - kind: manipulation
+        text: >-
+          עם $R = z$: $E_z = \dfrac{\sigma}{2\varepsilon_0}\left(1 - \dfrac1{\sqrt2}\right) = 0.293\,\dfrac{\sigma}{2\varepsilon_0}$, בלי $z$.
+          באותו אופן, הטבעות עם $r < \alpha z$ תורמות $1 - 1/\sqrt{1 + \alpha^2}$, לכל $\alpha$ ולכל $z$.
+      - kind: reasoning
+        text: >-
+          השדה של המישור מתחלק בין "חרוטים" סביב הציר: התרומה של כל החלקים שנראים מ־P בזווית קטנה מ־$\theta$ מהניצב תלויה
+          רק ב־$\theta$. כשמגדילים את $z$, האלמנטים רחוקים יותר ותורמים כל אחד פחות, כמו $1/z^2$, אבל אותו חרוט חותך מהמישור
+          שטח גדול יותר, כמו $z^2$. שני האפקטים מתקזזים. במישור אין אורך אופייני שאפשר להשוות אליו את $z$, ולכן השדה לא
+          יכול להיות תלוי בו.
+      - kind: limit
+        text: >-
+          בדסקה סופית יש אורך כזה, $R$, והשדה קבוע רק כל עוד $z \ll R$: אז כמעט כל החרוטים פוגעים בדסקה. טבעות עם $r < 10z$
+          כבר נותנות $90\%$ מהשדה.
+      - kind: units
+        text: >-
+          $\sigma/\varepsilon_0$ ביחידות $\text{N/C}$; היחס $0.293$ חסר ממדים, כמו שחייב להיות כשאין אורך להשוות אליו.
+      - kind: result
+        text: >-
+          $29\%$ מהשדה בא תמיד מהטבעות עם $r < z$, בכל גובה; לכן במישור אינסופי השדה לא תלוי ב־$z$.
+
+  - id: W-1.4-07
+    level: mid
+    objectives: [OBJ-1.4-2]
+    prompt: >-
+      טבעת דקה ברדיוס $R = 6.0\,\text{cm}$ טעונה באופן אחיד במטען $Q = 3.0\,\text{nC}$. באיזה גובה על הציר השדה חזק ביותר,
+      ומה גודלו שם?
+    answer: >-
+      $z = R/\sqrt2 = 4.24\,\text{cm}$, $E_{\max} = \dfrac{2kQ}{3\sqrt3\,R^2} = 2.88\cdot10^{3}\,\text{N/C}$.
+    solution:
+      - kind: given
+        text: >-
+          $Q = 3.0\cdot10^{-9}\,\text{C}$, $R = 0.060\,\text{m}$. ציר $z$ הוא ציר הטבעת, והראשית במרכזה.
+      - kind: law
+        text: >-
+          $E_z = \dfrac{kQz}{(z^2 + R^2)^{3/2}}$; במקסימום $dE_z/dz = 0$.
+      - kind: manipulation
+        text: >-
+          $\dfrac{dE_z}{dz} = kQ\,\dfrac{(z^2 + R^2) - 3z^2}{(z^2 + R^2)^{5/2}}$, ומתאפס כש־$R^2 = 2z^2$, $z = R/\sqrt2$. שם
+          $z^2 + R^2 = \tfrac32R^2$, ו־$E_{\max} = \dfrac{kQR/\sqrt2}{(3/2)^{3/2}R^3} = \dfrac{2kQ}{3\sqrt3\,R^2}$.
+      - kind: limit
+        text: >-
+          $E_z$ אפס במרכז ודועך כמו $kQ/z^2$ רחוק, ולכן חייב להיות לו מקסימום ביניהם. $E_{\max} = 0.385\,kQ/R^2$: פחות מ־$kQ/R^2$,
+          כמו שצריך, כי כל המטען במרחק גדול מ־$R$ ובזווית.
+      - kind: units
+        text: >-
+          $kQ/R^2$ ביחידות $\text{N/C}$.
+      - kind: substitution
+        text: >-
+          $z = 0.060/\sqrt2 = 0.0424\,\text{m}$, ו־$E_{\max} = \dfrac{2\cdot8.99\cdot10^9\cdot3.0\cdot10^{-9}}{3\sqrt3\cdot0.0036} = 2.88\cdot10^{3}\,\text{N/C}$.
+          (ב־$z = R$ השדה $2.65\cdot10^{3}\,\text{N/C}$, קצת פחות.)
+      - kind: result
+        text: >-
+          המקסימום ב־$z = 4.24\,\text{cm}$, ושם $E = 2.88\cdot10^{3}\,\text{N/C}$.
+
+  - id: W-1.4-08
+    level: bagrut
+    objectives: [OBJ-1.4-2]
+    prompt: >-
+      השדה של מוט באורך $L$ ובצפיפות $\lambda$, על האנך האמצעי שלו ובמרחק $r$ מאמצעו, הוא
+      $E = \dfrac{k\lambda L}{r\sqrt{r^2 + L^2/4}}$.
+
+      בשאלה הזו "טועה בפחות מ־1%" פירושו שהשדה של המודל שונה מהשדה המדויק $E$ בפחות מ־1% **של השדה המדויק**:
+      $|E_{\text{model}} - E| < 0.01\,E$.
+
+      א. עד איזה מרחק $r$, ביחידות של $L$, השדה של קו אינסופי, $2k\lambda/r$, טועה בפחות מ־1%?
+
+      ב. מאיזה מרחק השדה של מטען נקודתי $\lambda L$ באמצע המוט טועה בפחות מ־1%?
+
+      ג. מה המשמעות למוט באורך $1\,\text{m}$?
+    answer: >-
+      א. $r < 0.0709\,L$. ב. $r > 3.53\,L$. ג. קו אינסופי עד $7.1\,\text{cm}$ מהמוט, מטען נקודתי מ־$3.5\,\text{m}$.
+    solution:
+      - kind: given
+        text: >-
+          הביטוי המדויק, ושני המודלים: $E_{\text{line}} = 2k\lambda/r$ ו־$E_{\text{point}} = k\lambda L/r^2$.
+      - kind: manipulation
+        text: >-
+          $\dfrac{E}{E_{\text{line}}} = \dfrac{L/2}{\sqrt{r^2 + L^2/4}}$ ו־$\dfrac{E}{E_{\text{point}}} = \dfrac{r}{\sqrt{r^2 + L^2/4}}$. שני היחסים
+          קטנים מ־1: שני המודלים מגזימים, והשגיאה היחסית היא $E_{\text{model}}/E - 1$. לכן הגבול הוא $E_{\text{model}}/E = 1.01$.
+          א: $\dfrac{\sqrt{r^2 + L^2/4}}{L/2} = 1.01$ נותן $r = \dfrac L2\sqrt{1.01^2 - 1} = 0.0709\,L$.
+          ב: $\dfrac{\sqrt{r^2 + L^2/4}}{r} = 1.01$ נותן $r = \dfrac{L/2}{\sqrt{1.01^2 - 1}} = 3.53\,L$.
+      - kind: limit
+        text: >-
+          שני היחסים שואפים ל־1 בגבולות הנכונים: הראשון כש־$r/L \to 0$, השני כש־$r/L \to \infty$. וסכום הריבועים שלהם הוא 1:
+          $\left(\tfrac{E}{E_{\text{line}}}\right)^2 + \left(\tfrac{E}{E_{\text{point}}}\right)^2 = 1$, כך שאי אפשר ששני המודלים
+          יהיו טובים באותו מרחק.
+      - kind: units
+        text: >-
+          היחסים חסרי ממדים, ולכן התשובה היא מרחק ביחידות של $L$, לכל מוט.
+      - kind: substitution
+        text: >-
+          ל־$L = 1\,\text{m}$: $0.0709\,\text{m} = 7.1\,\text{cm}$ ו־$3.53\,\text{m}$.
+      - kind: result
+        text: >-
+          קו אינסופי ב־1% עד $r = 0.0709L$, מטען נקודתי ב־1% מ־$r = 3.53L$; בין שני המרחקים צריך את הנוסחה המלאה.
+
+  - id: W-1.4-09
+    level: bagrut
+    objectives: [OBJ-1.4-2, OBJ-1.4-1]
+    prompt: >-
+      חצי קליפה כדורית דקה ברדיוס $R = 10\,\text{cm}$, כמו קערה, טעונה באופן אחיד בצפיפות $\sigma = 20\,\text{nC/m}^2$.
+
+      א. מה המטען הכולל על חצי הקליפה?
+
+      ב. מצאו את השדה במרכז הכדור שחצי הקליפה שייך לו: ביטוי סימבולי, כיוון ומספר.
+
+      ג. בדקו: מה היה השדה במרכז של קליפה כדורית שלמה?
+    answer: >-
+      א. $Q = 2\pi R^2\sigma = 1.26\,\text{nC}$. ב. $E = \sigma/(4\varepsilon_0) = kQ/(2R^2) = 565\,\text{N/C}$, מכוון הרחק מהקערה.
+      ג. אפס.
+    solution:
+      - kind: given
+        text: >-
+          הראשית במרכז הכדור, וחצי הקליפה בחצי $z > 0$, כך שציר $z$ הוא ציר הסימטריה שלה. $\sigma = 2.0\cdot10^{-8}\,\text{C/m}^2$,
+          $R = 0.10\,\text{m}$. $\theta$ היא הזווית מציר $z$.
+      - kind: law
+        text: >-
+          $Q = \int\sigma\,dA$ ו־$\vec E = k\int dq\,\hat r/r^2$. האלמנט: טבעת על הקליפה בזווית $\theta$, ברדיוס $R\sin\theta$
+          (המרחק שלה מציר $z$) וברוחב $R\,d\theta$ (קשת ברדיוס $R$ שנפרשת בזווית $d\theta$, כמו בשיעור 0.3). שטחה הוא ההיקף כפול
+          הרוחב: $dA = 2\pi R\sin\theta\cdot R\,d\theta = 2\pi R^2\sin\theta\,d\theta$.
+      - kind: manipulation
+        text: >-
+          א: $Q = 2\pi R^2\sigma\displaystyle\int_0^{\pi/2}\sin\theta\,d\theta = 2\pi R^2\sigma$. ב: כל הטבעת במרחק $R$ מהמרכז, והרכיבים
+          בניצב לציר מתבטלים; נשאר הרכיב לאורך הציר, $\cos\theta$, מכוון ל־$(-z)$:
+          $E = \displaystyle\int_0^{\pi/2}\frac{k\sigma\,2\pi R^2\sin\theta\cos\theta\,d\theta}{R^2} = 2\pi k\sigma\cdot\frac12 = \frac{\sigma}{4\varepsilon_0}$.
+      - kind: limit
+        text: >-
+          ג: חצי הקליפה השנייה נותנת אותו גודל בכיוון ההפוך, ובמרכז קליפה שלמה השדה אפס. ובעזרת $Q$: $E = kQ/(2R^2)$, חצי
+          מהשדה של מטען נקודתי $Q$ במרחק $R$, כי הרכיבים נטויים.
+      - kind: units
+        text: >-
+          $\sigma/\varepsilon_0$ ביחידות $\text{N/C}$.
+      - kind: substitution
+        text: >-
+          $Q = 2\pi\cdot0.010\cdot2.0\cdot10^{-8} = 1.26\cdot10^{-9}\,\text{C}$; $E = 2.0\cdot10^{-8}/(4\cdot8.85\cdot10^{-12}) = 565\,\text{N/C}$.
+      - kind: result
+        text: >-
+          $Q = 1.26\,\text{nC}$; $E = \sigma/(4\varepsilon_0) = 565\,\text{N/C}$, מהקערה החוצה דרך הפתח, כלומר לכיוון $(-z)$.
+
+  - id: W-1.4-10
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-1.4-2]
+    prompt: >-
+      טבעת דקה ברדיוס $R = 5.0\,\text{cm}$ טעונה באופן אחיד במטען $+Q$, ובמרכזה יושב מטען נקודתי $-Q$, עם
+      $Q = 2.0\,\text{nC}$. המטען הכולל אפס.
+
+      א. מה נותנת כאן בדיקת הגבול של מטען נקודתי? האם המשמעות היא שרחוק השדה אפס?
+
+      ב. מצאו את השדה על הציר כש־$z \gg R$, עד האיבר הראשון שלא מתאפס. לאן הוא מכוון, ואיך הוא דועך?
+
+      ג. חשבו אותו ב־$z = 50\,\text{cm}$, והשוו לחישוב המדויק ולשדה של הטבעת לבדה.
+    answer: >-
+      א. אפס, אבל רק בסדר הראשון. ב. $E_z \approx -\dfrac{3kQR^2}{2z^4}$, אל המערכת, דועך כמו $1/z^4$. ג. $-1.08\,\text{N/C}$
+      (מדויק $-1.07$), לעומת $70.9\,\text{N/C}$ של הטבעת לבדה.
+    solution:
+      - kind: given
+        text: >-
+          ציר $z$ הוא ציר הטבעת, הראשית במרכזה, ו־P על הציר ב־$z > 0$. $Q = 2.0\cdot10^{-9}\,\text{C}$, $R = 0.050\,\text{m}$.
+      - kind: law
+        text: >-
+          סופרפוזיציה: $E_z = \dfrac{kQz}{(z^2 + R^2)^{3/2}} - \dfrac{kQ}{z^2}$.
+      - kind: manipulation
+        text: >-
+          $\dfrac{z}{(z^2 + R^2)^{3/2}} = \dfrac{1}{z^2}\left(1 + \dfrac{R^2}{z^2}\right)^{-3/2} \approx \dfrac1{z^2}\left(1 - \dfrac{3R^2}{2z^2}\right)$.
+          האיבר $kQ/z^2$ מתבטל מול המטען הנקודתי, ונשאר $E_z \approx -\dfrac{3kQR^2}{2z^4}$.
+      - kind: reasoning
+        text: >-
+          א: הגבול של מטען נקודתי נותן $k\cdot0/z^2 = 0$. זה לא אומר שהשדה אפס, אלא שהוא דועך מהר יותר מ־$1/z^2$, והבדיקה
+          חלשה: צריך את האיבר הבא. ב: הסימן שלילי: המטען השלילי, שבמרכז, קרוב יותר ל־P מהטבעת, ולכן הוא מנצח, והשדה מכוון אל
+          המערכת.
+      - kind: limit
+        text: >-
+          כש־$R \to 0$ הטבעת יושבת על המטען השלילי, הכול מתבטל, והשדה אפס, כמו הביטוי. הדעיכה $1/z^4$ מהירה גם מזו של זוג
+          מטענים מנוגדים ($1/z^3$, כמו בדוגמה 6 של שיעור 1.2): כאן הטבעת והמטען שבמרכז יושבים באותה נקודה בממוצע, ולכן גם האיבר
+          של $1/z^3$ מתבטל.
+      - kind: units
+        text: >-
+          $kQR^2/z^4$ ביחידות $\text{N}\cdot\text{m}^2/\text{C}^2\cdot\text{C}\cdot\text{m}^2/\text{m}^4 = \text{N/C}$.
+      - kind: substitution
+        text: >-
+          $-\dfrac{3\cdot8.99\cdot10^9\cdot2.0\cdot10^{-9}\cdot0.0025}{2\cdot0.0625} = -1.08\,\text{N/C}$. החישוב המדויק נותן $-1.07\,\text{N/C}$
+          (ההפרש 1.2%, ויורד כמו $R^2/z^2$). הטבעת לבדה נותנת $kQz/(z^2 + R^2)^{3/2} = 70.9\,\text{N/C}$, פי 66.5 יותר.
+      - kind: result
+        text: >-
+          $E_z \approx -3kQR^2/(2z^4)$: מכוון אל המערכת ודועך כמו $1/z^4$; ב־$50\,\text{cm}$ כ־$1.07\,\text{N/C}$, פי 66.5 פחות מהטבעת לבדה.
+
+challenge:
+  - id: W-1.4-c1
+    stars: 1
+    objectives: [OBJ-1.4-1, OBJ-1.4-2]
+    prompt: >-
+      שני גלילים באורך $L$ וברדיוס $R$, עם $L \gg R$, נושאים כל אחד מטען $Q$. בראשון המטען מפוזר באופן אחיד על הדופן בלבד
+      (קליפה גלילית, בלי מכסים); בשני הוא ממלא באופן אחיד את כל הנפח.
+
+      א. מה צפיפות המטען המשטחית של הקליפה, ומה הצפיפות הנפחית של הגליל המלא?
+
+      ב. ממרחק גדול בהרבה מ־$R$ שני הגלילים נראים כמו קו טעון. מה צפיפות המטען הקווית שלו? מה הקשר בינה לבין הצפיפויות
+      של סעיף א?
+
+      ג. עבור $L = 1.0\,\text{m}$, $R = 1.0\,\text{cm}$ ו־$Q = 10\,\text{nC}$, חשבו את שלוש הצפיפויות ואת השדה במרחק
+      $r = 5.0\,\text{cm}$ מהציר, מול אמצע הגליל, בקירוב של קו אינסופי. בדקו את הקירוב בנוסחה של מוט סופי.
+    answer: >-
+      א. $\sigma = \dfrac{Q}{2\pi RL}$, $\rho = \dfrac{Q}{\pi R^2L}$. ב. $\lambda = Q/L = 2\pi R\sigma = \pi R^2\rho$. ג. $\sigma = 1.59\cdot10^{-7}\,\text{C/m}^2$,
+      $\rho = 3.18\cdot10^{-5}\,\text{C/m}^3$, $\lambda = 1.00\cdot10^{-8}\,\text{C/m}$, $E \approx 2k\lambda/r = 3.60\cdot10^{3}\,\text{N/C}$ (מוט סופי: $3.58\cdot10^{3}$).
+    solution:
+      - kind: given
+        text: >-
+          גליל באורך $L$ וברדיוס $R$, $L \gg R$; מטען $Q$, על הדופן או בנפח. הנקודה במרחק $r$ מהציר, על האנך האמצעי.
+      - kind: law
+        text: >-
+          בצפיפות אחידה $Q = \sigma A$, $Q = \rho V$, $Q = \lambda L$. מוט על האנך האמצעי: $E = \dfrac{k\lambda L}{r\sqrt{r^2 + L^2/4}}$,
+          ובגבול $r \ll L$, $2k\lambda/r$.
+      - kind: manipulation
+        text: >-
+          א: שטח הדופן $2\pi RL$ והנפח $\pi R^2L$. ב: המטען ליחידת אורך הוא $Q/L$ בשני הגלילים; פרוסה באורך $d\ell$ נושאת
+          $\sigma\cdot2\pi R\,d\ell$ בקליפה ו־$\rho\cdot\pi R^2\,d\ell$ בגליל המלא, ולכן $\lambda = 2\pi R\sigma = \pi R^2\rho$:
+          הצפיפות הקווית היא הצפיפות כפול ההיקף, או כפול שטח החתך.
+      - kind: limit
+        text: >-
+          מרחוק, $r \gg R$, אי אפשר להבחין בין קליפה לגליל מלא: שניהם קו בצפיפות $\lambda$. כש־$R \to 0$ עם $Q$ קבוע, $\sigma$
+          ו־$\rho$ מתבדרות, ו־$\lambda$ לא משתנה. והקירוב של קו אינסופי דורש גם $r \ll L$: ב־$r = 5\,\text{cm}$ ממוט של $1\,\text{m}$
+          הוא טועה ב־0.5% בלבד. (בפרק 2 נראה שלגליל ארוך מאוד השדה מחוץ לו הוא $2k\lambda/r$ בכל מרחק $r > R$.)
+      - kind: units
+        text: >-
+          $R\sigma$ ו־$R^2\rho$ ביחידות $\text{C/m}$, כמו $\lambda$.
+      - kind: substitution
+        text: >-
+          $\sigma = 10^{-8}/(2\pi\cdot0.010\cdot1.0) = 1.59\cdot10^{-7}\,\text{C/m}^2$; $\rho = 10^{-8}/(\pi\cdot10^{-4}\cdot1.0) = 3.18\cdot10^{-5}\,\text{C/m}^3$;
+          $\lambda = 1.00\cdot10^{-8}\,\text{C/m}$; $2k\lambda/r = 2\cdot8.99\cdot10^9\cdot10^{-8}/0.050 = 3.60\cdot10^{3}\,\text{N/C}$, והמוט הסופי
+          $3.58\cdot10^{3}\,\text{N/C}$.
+      - kind: result
+        text: >-
+          $\lambda = 2\pi R\sigma = \pi R^2\rho = Q/L$; ב־$5\,\text{cm}$ השדה כ־$3.6\cdot10^{3}\,\text{N/C}$, כמו של קו אינסופי.
+    source:
+      name: MIT OpenCourseWare, 8.02T Electricity and Magnetism (Spring 2005), Problem Solving 2
+      year: 2005
+      problem: 'Problem 1 (continuous charge densities), questions 1–2'
+      url: https://ocw.mit.edu/courses/8-02t-electricity-and-magnetism-spring-2005/resources/solving02/
+      verified: '2026-12-19'
+      adapted: true
+
+  - id: W-1.4-c2
+    stars: 2
+    objectives: [OBJ-1.4-2]
+    prompt: >-
+      שני מוטות דקים מונחים על ציר $x$, זה בהמשך לזה. הראשון באורך $l_1$ ובצפיפות אחידה $\lambda_1$, השני באורך $l_2$ ובצפיפות
+      אחידה $\lambda_2$, והמרווח בין הקצוות הקרובים שלהם $D$.
+
+      א. מצאו את הכוח שהמוט הראשון מפעיל על השני.
+
+      ב. הראו שכאשר $D \gg l_1$ ו־$D \gg l_2$, הכוח הוא חוק קולון בין מטענים נקודתיים $q_1 = \lambda_1l_1$ ו־$q_2 = \lambda_2l_2$.
+      בדקו גם שהתוצאה מקיימת את החוק השלישי של ניוטון.
+
+      ג. חשבו את הכוח עבור $\lambda_1 = \lambda_2 = 10\,\text{nC/m}$, $l_1 = l_2 = 20\,\text{cm}$ ו־$D = 10\,\text{cm}$, והשוו לכוח בין
+      מטענים נקודתיים במרכזי המוטות.
+    answer: >-
+      א. $F = k\lambda_1\lambda_2\ln\dfrac{(l_1 + D)(l_2 + D)}{D(l_1 + l_2 + D)}$, דחייה. ג. $5.28\cdot10^{-7}\,\text{N}$, לעומת
+      $4.00\cdot10^{-7}\,\text{N}$ בין מטענים נקודתיים.
+    solution:
+      - kind: given
+        text: >-
+          המוט הראשון מ־$x = -l_1$ עד $x = 0$, השני מ־$x = D$ עד $x = D + l_2$. ציר $x$ חיובי מהראשון אל השני.
+      - kind: law
+        text: >-
+          השדה של מוט על ההמשך של צירו, במרחק $s$ מהקצה הקרוב: $E = k\lambda_1\left(\dfrac1s - \dfrac1{s + l_1}\right)$, בכיוון $+x$.
+          הכוח על אלמנט $\lambda_2\,dx$ של המוט השני הוא $\lambda_2E\,dx$, וכל הכוחות באותו כיוון.
+      - kind: manipulation
+        text: >-
+          $F = k\lambda_1\lambda_2\displaystyle\int_D^{D + l_2}\left(\frac1x - \frac1{x + l_1}\right)dx = k\lambda_1\lambda_2\left[\ln\frac{D + l_2}{D} - \ln\frac{D + l_1 + l_2}{D + l_1}\right]$,
+          כלומר $F = k\lambda_1\lambda_2\ln\dfrac{(l_1 + D)(l_2 + D)}{D(l_1 + l_2 + D)}$. כש־$\lambda_1\lambda_2 > 0$ הכוח ב־$+x$: דחייה.
+      - kind: limit
+        text: >-
+          $D \gg l_1, l_2$: עם $\ln(1 + u) \approx u - u^2/2$, הלוגריתם הוא
+          $\ln\left(1 + \tfrac{l_1}D\right) + \ln\left(1 + \tfrac{l_2}D\right) - \ln\left(1 + \tfrac{l_1 + l_2}D\right) \approx \dfrac{l_1l_2}{D^2}$, ו־$F \to \dfrac{kq_1q_2}{D^2}$.
+          הביטוי סימטרי בהחלפת 1 ו־2, ולכן הכוח של השני על הראשון שווה ומנוגד. כש־$D \to 0$ הכוח מתבדר, אבל רק לוגריתמית.
+      - kind: units
+        text: >-
+          $k\lambda_1\lambda_2$ ביחידות $(\text{N}\cdot\text{m}^2/\text{C}^2)\cdot(\text{C/m})^2 = \text{N}$, והלוגריתם חסר ממדים.
+      - kind: substitution
+        text: >-
+          $k\lambda^2 = 8.99\cdot10^9\cdot10^{-16} = 8.99\cdot10^{-7}\,\text{N}$, הלוגריתם $\ln\dfrac{0.30\cdot0.30}{0.10\cdot0.50} = \ln1.8 = 0.588$, ולכן
+          $F = 5.28\cdot10^{-7}\,\text{N}$. בין מטענים נקודתיים של $2.0\,\text{nC}$ במרחק $0.30\,\text{m}$: $4.00\cdot10^{-7}\,\text{N}$.
+      - kind: result
+        text: >-
+          $F = k\lambda_1\lambda_2\ln\dfrac{(l_1 + D)(l_2 + D)}{D(l_1 + l_2 + D)} = 5.28\cdot10^{-7}\,\text{N}$, דחייה; פי 1.3 מהמודל של מטענים
+          נקודתיים במרכזים, כי החלקים הקרובים של המוטות דוחים חזק.
+    source:
+      name: MIT OpenCourseWare, 8.022 Physics II (Fall 2004), Assignment 1
+      year: 2004
+      problem: 'Problem 7 (Coulomb force between line charges)'
+      url: https://www.ocw.mit.edu/courses/8-022-physics-ii-electricity-and-magnetism-fall-2004/ddbd87ccfda4c85b876171e4ec340c17_pset1.pdf
+      verified: '2026-12-19'
+      adapted: true

@@ -16,6 +16,7 @@
 #   disc-number: σ = 2.0 μC/m², R = 10 cm, z = 4.0 cm: E = σ/(2ε₀)(1 − z/√(z²+R²)) = 7.10e4 N/C (100 rings:
 #     same; plane σ/2ε₀: 1.13e5; σ/ε₀: 2.26e5; point kσπR²/z²: 3.53e5; without "1 −": 4.20e4);
 #   rod bisector: rodBisectorField / (2kλ/r) → 1 at r = L/1000, / (kλL/r²) → 1 at r = 1000L.
+# Review 2 (1.4): ring-axis prompt now says to use the lesson's on-axis result (the feedback still shows the sum).
 # Pedagogy pass (.scratch/ch1/ped.ts): ring-axis is now integrated by the learner (r = 5.0 cm, cos α = 0.6, a sum
 #   over 3600 elements gives the same 1.08e4 N/C); disc-number now sums rings (a 1e5-ring sum gives 7.10e4 N/C) and
 #   comes before disc-limit, which prints the formula; both of its limits overestimate (plane 1.13e5, point 3.53e5).
@@ -164,8 +165,8 @@ questions:
     objectives: [OBJ-1.4-2]
     level: mid
     prompt: >-
-      טבעת דקה ברדיוס $R = 4.0\,\text{cm}$ טעונה באופן אחיד במטען $Q = 5.0\,\text{nC}$. חשבו באינטגרל את גודל השדה
-      החשמלי על ציר הטבעת, במרחק $z = 3.0\,\text{cm}$ ממרכזה.
+      טבעת דקה ברדיוס $R = 4.0\,\text{cm}$ טעונה באופן אחיד במטען $Q = 5.0\,\text{nC}$. השתמשו בתוצאה של השיעור לשדה
+      של טבעת על הציר שלה, וחשבו את גודל השדה החשמלי על ציר הטבעת, במרחק $z = 3.0\,\text{cm}$ ממרכזה.
     answer: 1.08e4
     unit: N/C
     correctFeedback: >-

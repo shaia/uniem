@@ -1,26 +1,26 @@
 # Misconceptions first detected in lesson 1.3. Each is detected by at least one distractor (its
-# `misconception:` tag) and has a remedy: the lesson that refutes it. No anchors until the lesson is written.
+# `misconception:` tag) and has a remedy: the lesson that refutes it. Each remedy is anchored at the element of lesson 1.3 that refutes it.
 
 - id: MC-1-field-depends-on-test-charge
   title: השדה תלוי במטען הבוחן
   belief: השדה החשמלי בנקודה גדל כשמניחים בה מטען בוחן גדול יותר, ואין שדה במקום שאין בו מטען בוחן.
   truth: השדה נוצר על ידי מטעני המקור וקיים בכל נקודה. מטען הבוחן רק מודד אותו, E = F/q₀; מטען כפול מקבל כוח כפול, והשדה לא משתנה.
-  remedy: { lesson: '1.3', label: 'שיעור 1.3: השדה ככוח ליחידת מטען בוחן' }
+  remedy: { lesson: '1.3', label: 'שיעור 1.3: השדה ככוח ליחידת מטען בוחן', anchor: 'double-probe' }
 
 - id: MC-1-force-along-field
   title: הכוח החשמלי תמיד בכיוון השדה
   belief: כל מטען, חיובי או שלילי, מקבל כוח בכיוון השדה החשמלי.
   truth: F = qE. כיוון השדה מוגדר לפי מטען בוחן חיובי; מטען שלילי, כמו אלקטרון, מקבל כוח בכיוון הפוך לשדה.
-  remedy: { lesson: '1.3', label: 'שיעור 1.3: הכוח על מטען חיובי ועל מטען שלילי' }
+  remedy: { lesson: '1.3', label: 'שיעור 1.3: הכוח על מטען חיובי ועל מטען שלילי', anchor: 'sign-of-force' }
 
 - id: MC-1-field-line-is-trajectory
   title: קו שדה הוא המסלול של מטען
   belief: מטען חיובי ששוחרר על קו שדה נע לאורך הקו.
   truth: קו השדה מראה את כיוון הכוח, כלומר את כיוון התאוצה. כשהקו מתעקל, המהירות שהמטען צבר מוציאה אותו מהקו. קו ומסלול מתלכדים רק בקו ישר.
-  remedy: { lesson: '1.3', label: 'שיעור 1.3: קו שדה ומסלול' }
+  remedy: { lesson: '1.3', label: 'שיעור 1.3: קו שדה ומסלול', anchor: 'line-vs-path' }
 
 - id: MC-1-null-point-between
   title: השדה מתאפס בין שני המטענים
   belief: הנקודה שבה השדה של שני מטענים מתאפס נמצאת תמיד ביניהם.
   truth: השדה מתאפס רק במקום שבו שני השדות מנוגדים. בין מטענים בסימנים שווים זה בין המטענים, אבל בין מטענים בסימנים הפוכים השדות שם באותו כיוון, ונקודת האיפוס נמצאת מחוץ לקטע, ליד המטען הקטן.
-  remedy: { lesson: '1.3', label: 'שיעור 1.3: נקודות שבהן השדה מתאפס' }
+  remedy: { lesson: '1.3', label: 'שיעור 1.3: נקודות שבהן השדה מתאפס', anchor: 'null-points' }

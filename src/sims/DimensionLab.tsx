@@ -1,11 +1,11 @@
 /**
- * DimensionLab (lesson 0.1): dimensional analysis and orders of magnitude as arrows on a number line.
+ * DimensionLab (lesson 1.1): dimensional analysis and orders of magnitude as arrows on a number line.
  *
- * Mode 'dims': a quantity (the period T) is written as C·x₁^p₁·x₂^p₂·…, and the learner sets the
- * exponents with sliders. There is one row per base dimension (mass, length, time). In each row,
- * every variable adds pᵢ times its own exponent of that dimension, drawn as an arrow head to tail, so
- * the chain ends at the exponent of the whole product; the dashed line is the exponent the target
- * needs. When the three chains end on their lines, the product has the dimension of a time.
+ * Mode 'dims': a quantity (a force, a speed, a length) is written as C·x₁^p₁·x₂^p₂·…, and the learner
+ * sets the exponents with sliders. There is one row per base dimension (mass, length, time, charge). In
+ * each row, every variable adds pᵢ times its own exponent of that dimension, drawn as an arrow head to
+ * tail, so the chain ends at the exponent of the whole product; the dashed line is the exponent the
+ * target needs. When the four chains end on their lines, the product has the target's dimension.
  *
  * Mode 'estimate': a quantity is a product of factors, and each factor is an arrow of length log₁₀ of
  * its value on a logarithmic axis (multiplying is adding logs). The chain ends at the estimate, and
@@ -37,32 +37,31 @@ import { sci, superscript } from './core/format';
 import SimShell, { Slider, Toggle, type TaskDef } from './core/SimShell';
 
 /** width / height of the stage: the dimension rows need more height than the log ladder */
-const ASPECT = { dims: 1.0, estimate: 1.2 } as const;
+const ASPECT = { dims: 0.85, estimate: 1.2 } as const;
 /** the reset and fullscreen buttons cover the top-right corner of the stage, this many CSS px tall */
 const BUTTONS_H = 52;
 /** exponent sliders run over [−EXP_MAX, EXP_MAX] in steps of ½ */
 const EXP_MAX = 2;
-const ROW_NAMES = ['מסה', 'אורך', 'זמן'];
+const ROW_NAMES = ['מסה', 'אורך', 'זמן', 'מטען'];
+const N_ROWS = ROW_NAMES.length;
 
 const PRESET_LABEL: Record<DimensionPresetName, string> = {
-  pendulum: 'מטוטלת',
-  spring: 'מסה על קפיץ',
-  orbit: 'מסלול מעגלי',
-  amplitude: 'מטוטלת עם אמפליטודה',
+  coulomb: 'שני מטענים שווים',
+  'two-charges': 'שני מטענים שונים',
+  'orbit-speed': 'מהירות במסלול',
+  bohr: 'גודל האטום',
 };
 
 const ESTIMATE_LABEL: Record<EstimatePresetName, string> = {
-  'earth-mass': 'המסה של כדור הארץ',
-  'moon-g': 'תאוצת הנפילה על הירח',
+  neutrality: 'עודף של אלקטרונים',
 };
 
 const TASK_LABEL: Record<string, string> = {
-  'pendulum-balance': 'במטוטלת, הזיזו את החזקות עד ששלוש השורות מאוזנות. מה יצאה החזקה של m?',
-  'spring-balance': 'בחרו "מסה על קפיץ" ואזנו את שלוש השורות. האם זמן המחזור תלוי באמפליטודה A?',
-  'orbit-balance': 'בחרו "מסלול מעגלי" ואזנו את השורות. באיזו חזקה של r תלוי זמן המחזור?',
-  'amplitude-two': 'בחרו "מטוטלת עם אמפליטודה", אזנו את השורות, ואז שנו רק את החזקה של θ₀. האם האיזון נשבר?',
-  'earth-order': 'במסה של כדור הארץ, בחרו צפיפות שנותנת הערכה מאותו סדר גודל כמו המסה הנמדדת.',
-  'moon-order': 'בחרו "תאוצת הנפילה על הירח" ומצאו צפיפות שנותנת הערכה מאותו סדר גודל כמו הערך הנמדד.',
+  'coulomb-balance': 'בשני מטענים שווים, הזיזו את החזקות עד שארבע השורות מאוזנות. באיזו חזקה מופיע r?',
+  'two-free': 'בחרו "שני מטענים שונים", אזנו את השורות, ואז העבירו חזקה מ־q₁ ל־q₂. האם האיזון נשבר?',
+  'orbit-balance': 'בחרו "מהירות במסלול" ואזנו את השורות. באיזו חזקה של m תלויה המהירות?',
+  'bohr-balance': 'בחרו "גודל האטום" ואזנו את ארבע השורות. מה יצאה החזקה של ħ?',
+  'neutral-order': 'בחרו עודף אלקטרונים שנותן כוח מאותו סדר גודל כמו המשקל של אדם.',
 };
 
 interface State {
@@ -70,7 +69,7 @@ interface State {
   preset: DimensionPresetName;
   exps: number[];
   estimate: EstimatePresetName;
-  /** index of the chosen density; −1 before the learner chooses */
+  /** index of the chosen guess; −1 before the learner chooses */
   choice: number;
 }
 
@@ -93,12 +92,12 @@ const fitExps = (preset: DimensionPresetName, exps: readonly number[] | undefine
   Array.from({ length: nVars(preset) }, (_, i) => Math.max(-EXP_MAX, Math.min(EXP_MAX, Math.round((exps?.[i] ?? 0) * 2) / 2)));
 
 function initial(p: DimensionLabProps): State {
-  const preset = p.preset ?? 'pendulum';
+  const preset = p.preset ?? 'coulomb';
   return {
     mode: p.mode ?? 'dims',
     preset,
     exps: fitExps(preset, p.exps),
-    estimate: p.estimate ?? 'earth-mass',
+    estimate: p.estimate ?? 'neutrality',
     choice: p.choice ?? -1,
   };
 }
@@ -107,14 +106,14 @@ function initial(p: DimensionLabProps): State {
 function axisRange(preset: DimensionPresetName): number {
   const vars = DIMENSION_PRESETS[preset].vars;
   let m = 1;
-  for (let k = 0; k < 3; k++) {
+  for (let k = 0; k < N_ROWS; k++) {
     let s = 0;
     for (const x of vars) {
       s += EXP_MAX * Math.abs(x.dim[k]);
       m = Math.max(m, s);
     }
   }
-  return Math.min(8, Math.ceil(m));
+  return Math.min(10, Math.ceil(m));
 }
 
 /** "½"-style exponent text for the canvas */
@@ -125,10 +124,10 @@ export default function DimensionLab(props: DimensionLabProps) {
   const [s, setS] = useState<State>(() => initial(props));
   const [live, setLive] = useState('');
   const stepState = useRef<State | null>(null);
-  /** the learner moved a slider or chose a density since the last step, reset or problem change */
+  /** the learner moved a slider or chose a guess since the last step, reset or problem change */
   const userTouched = useRef(false);
-  /** θ₀ exponents at which the learner had the amplitude problem balanced */
-  const balancedTheta = useRef(new Set<number>());
+  /** q₁ exponents at which the learner had the two-charge problem balanced */
+  const balancedQ1 = useRef(new Set<number>());
   const tasks: TaskDef[] = (props.tasks ?? []).map((id) => ({ id, label: TASK_LABEL[id] ?? id }));
 
   const problem = DIMENSION_PRESETS[s.preset];
@@ -154,7 +153,7 @@ export default function DimensionLab(props: DimensionLabProps) {
           if (typeof step.choice === 'number') next.choice = step.choice;
           stepState.current = next;
           userTouched.current = false;
-          balancedTheta.current.clear();
+          balancedQ1.current.clear();
           return next;
         });
       }),
@@ -167,18 +166,15 @@ export default function DimensionLab(props: DimensionLabProps) {
     const has = (t: string) => props.tasks?.includes(t);
     const done = (t: string) => markTask(`${props.id}:${t}`);
     if (s.mode === 'dims' && balanced) {
-      if (has('pendulum-balance') && s.preset === 'pendulum') done('pendulum-balance');
-      if (has('spring-balance') && s.preset === 'spring') done('spring-balance');
-      if (has('orbit-balance') && s.preset === 'orbit') done('orbit-balance');
-      if (s.preset === 'amplitude') {
-        balancedTheta.current.add(s.exps[3]);
-        if (has('amplitude-two') && balancedTheta.current.size >= 2) done('amplitude-two');
+      if (has('coulomb-balance') && s.preset === 'coulomb') done('coulomb-balance');
+      if (has('orbit-balance') && s.preset === 'orbit-speed') done('orbit-balance');
+      if (has('bohr-balance') && s.preset === 'bohr') done('bohr-balance');
+      if (s.preset === 'two-charges') {
+        balancedQ1.current.add(s.exps[1]);
+        if (has('two-free') && balancedQ1.current.size >= 2) done('two-free');
       }
     }
-    if (s.mode === 'estimate' && estimateOk) {
-      if (has('earth-order') && s.estimate === 'earth-mass') done('earth-order');
-      if (has('moon-order') && s.estimate === 'moon-g') done('moon-order');
-    }
+    if (s.mode === 'estimate' && estimateOk && has('neutral-order') && s.estimate === 'neutrality') done('neutral-order');
   }, [s, props.id, props.tasks, balanced, estimateOk]);
 
   const draw = ({ ctx, view, palette: p }: FrameInfo) => {
@@ -198,7 +194,7 @@ export default function DimensionLab(props: DimensionLabProps) {
   };
   const choosePreset = (preset: DimensionPresetName) => {
     userTouched.current = false;
-    balancedTheta.current.clear();
+    balancedQ1.current.clear();
     setS((prev) => ({ ...prev, preset, exps: fitExps(preset, undefined) }));
     setLive(`נבחרה הבעיה: ${PRESET_LABEL[preset]}. כל החזקות אפס.`);
   };
@@ -207,14 +203,14 @@ export default function DimensionLab(props: DimensionLabProps) {
     setS((prev) => ({ ...prev, estimate, choice: -1 }));
     setLive(`נבחרה ההערכה: ${ESTIMATE_LABEL[estimate]}.`);
   };
-  const chooseDensity = (choice: number) => {
+  const chooseGuess = (choice: number) => {
     userTouched.current = true;
     setS((prev) => ({ ...prev, choice }));
   };
   const reset = () => {
     stepState.current = null;
     userTouched.current = false;
-    balancedTheta.current.clear();
+    balancedQ1.current.clear();
     setS(initial(props));
     setLive('האיור אופס.');
   };
@@ -226,11 +222,11 @@ export default function DimensionLab(props: DimensionLabProps) {
     return `${PRESET_LABEL[s.preset]}. ${parts}. ${rows}. ${balanced ? 'מאוזן.' : 'לא מאוזן.'}`;
   };
   const estimateLabel = () =>
-    `${ESTIMATE_LABEL[s.estimate]}: ${chosen ? `הערכה ${fmt(ladder.product)} ${est.unit}, ` : 'עוד לא נבחרה צפיפות, '}הערך הנמדד ${fmt(est.reference)} ${est.unit}.`;
+    `${ESTIMATE_LABEL[s.estimate]}: ${chosen ? `הערכה ${fmt(ladder.product)} ${est.unit}, ` : 'עוד לא נבחר ניחוש, '}${est.referenceLabel} ${fmt(est.reference)} ${est.unit}.`;
 
   const presets = props.presets ?? [];
   const estimates = props.estimates ?? [];
-  const densityChoices = est.factors.find((f) => f.choices)?.choices ?? [];
+  const guessChoices = est.factors.find((f) => f.choices)?.choices ?? [];
 
   return (
     <SimShell
@@ -260,11 +256,13 @@ export default function DimensionLab(props: DimensionLabProps) {
             <span data-readout="dims">
               הממד של הביטוי:{' '}
               <bdi class="q" dir="ltr">
-                M<sup>{expText(rowSums[0])}</sup> L<sup>{expText(rowSums[1])}</sup> T<sup>{expText(rowSums[2])}</sup>
+                M<sup>{expText(rowSums[0])}</sup> L<sup>{expText(rowSums[1])}</sup> T<sup>{expText(rowSums[2])}</sup> Q<sup>{expText(rowSums[3])}</sup>
               </bdi>
             </span>
-            <span data-readout="status">{balanced ? 'מאוזן: הביטוי הוא זמן.' : 'לא מאוזן: הביטוי אינו זמן.'}</span>
-            {balanced && groups > 0 && <span data-readout="free">θ₀ חסרת ממדים: כל חזקה שלה שומרת על האיזון.</span>}
+            <span data-readout="status">
+              {balanced ? `מאוזן: לביטוי יש הממד של ${problem.target.name}.` : `לא מאוזן: לביטוי אין הממד של ${problem.target.name}.`}
+            </span>
+            {balanced && groups > 0 && problem.freeNote && <span data-readout="free">{problem.freeNote}</span>}
           </>
         ) : (
           <>
@@ -272,14 +270,14 @@ export default function DimensionLab(props: DimensionLabProps) {
               {est.sym} ≈ {chosen ? `${fmt(ladder.product)} ${est.unit}` : '?'}
             </b>
             <span data-readout="reference">
-              נמדד:{' '}
+              {est.referenceLabel}:{' '}
               <bdi class="q" dir="ltr">
                 {fmt(est.reference)} {est.unit}
               </bdi>
             </span>
             {chosen && (
               <span data-readout="ratio">
-                יחס לערך הנמדד:{' '}
+                היחס ביניהם:{' '}
                 <bdi class="q" dir="ltr">
                   {fmt(ladder.product / est.reference)}
                 </bdi>
@@ -321,18 +319,14 @@ export default function DimensionLab(props: DimensionLabProps) {
                 ))}
               </div>
             )}
-            <div class="group" role="group" aria-label="ניחוש לצפיפות">
-              {densityChoices.map((c, i) => (
+            <div class="group" role="group" aria-label={est.choiceLabel}>
+              {guessChoices.map((c, i) => (
                 <Toggle
                   key={c.label}
-                  label={
-                    <>
-                      {c.label} <bdi dir="ltr">{c.value} kg/m³</bdi>
-                    </>
-                  }
+                  label={<bdi dir="ltr">{c.label}</bdi>}
                   on={s.choice === i}
                   swatch="var(--accent)"
-                  onChange={() => chooseDensity(i)}
+                  onChange={() => chooseGuess(i)}
                 />
               ))}
             </div>
@@ -356,12 +350,12 @@ function drawDims(ctx: CanvasRenderingContext2D, v: View, p: Palette, s: State) 
   const left = 58;
   const right = 16;
   const top = BUTTONS_H - 8;
-  const rowH = (v.h - top - 6) / 3;
+  const rowH = (v.h - top - 6) / N_ROWS;
   const X = (e: number) => left + ((e + R) / (2 * R)) * (v.w - left - right);
   const colors = varColors(p);
   const n = problem.vars.length;
 
-  for (let k = 0; k < 3; k++) {
+  for (let k = 0; k < N_ROWS; k++) {
     const y0 = top + k * rowH;
     const axisY = y0 + rowH - 20;
     // row band and name
@@ -396,7 +390,7 @@ function drawDims(ctx: CanvasRenderingContext2D, v: View, p: Palette, s: State) 
     ctx.stroke();
     ctx.restore();
 
-    // the target: the exponent a time needs in this row
+    // the target: the exponent the target quantity needs in this row
     const want = problem.target.dim[k];
     ctx.save();
     ctx.strokeStyle = p.accent;
@@ -512,7 +506,7 @@ function drawEstimate(ctx: CanvasRenderingContext2D, v: View, p: Palette, s: Sta
   ctx.lineTo(X(ref), yRes + rowH / 2 - 3);
   ctx.stroke();
   ctx.restore();
-  text(ctx, 'נמדד', X(ref), yRes - rowH / 2 - 4, p.accent, p, { size: 11, weight: 700 });
+  text(ctx, est.referenceLabel, X(ref), yRes - rowH / 2 - 4, p.accent, p, { size: 11, weight: 700 });
 
   // the factors
   const colors = varColors(p);

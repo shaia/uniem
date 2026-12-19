@@ -1,0 +1,513 @@
+# Workbook, lesson 1.1 (Coulomb's law: units and dimensions). Format: CLAUDE.md, "The solution format".
+# Every number was recomputed by .scratch/ch1/1-1/lesson.ts against src/physics (K = 8.99e9, E_CHARGE = 1.6e-19,
+# M_ELECTRON, M_PROTON, G = 9.8, G_NEWTON; coulombForce, forceFrom, electricToGravityRatio; HBAR from dimensions.ts):
+#   W02 two protons at 2.0e-15 m: F = 57.5 N (weight of 5.87 kg), a = 3.45e28 m/s²; F at 5.29e-11 m = 8.22e-8 N (r² ratio 7.0e8);
+#   W04 −3.0 μC at (0, 4.0) cm, +5.0 μC at (3.0, 0) cm: force on the first (32.4, −43.2) N, |F| = 53.9 N;
+#   W06 +6 and −2 nC at 10 cm: 1.08e-5 N (attraction); after touching +2, +2 nC: 3.60e-6 N (repulsion);
+#   W07 r₀ = 1.0 nm: √(ke²/(m r₀)) = 5.03e5 m/s, energy (work ke²/r₀ = 2.30e-19 J) gives √(2ke²/(m r₀)) = 7.11e5 m/s;
+#   W08 same height, ℓ₂ = 40 cm, m₁ = 2.0 g, m₂ = 4.0 g, θ₂ = 8°: θ₁ = 15.7°, h = 0.396 m, ℓ₁ = 41.1 cm, r = 16.7 cm,
+#       F = 5.51e-3 N, q = 92.4 nC (2q = 185 nC; kq·2q/r² gives F back);
+#   W09 r = 5.29e-11 m: v = 2.19e6 m/s, T = 1.52e-16 s (both ways), v/c = 7.28e-3;
+#   W10 +1.0 μC at 0, −2.0 μC at (10, −20, 20) cm: r = 30 cm, F on the second (−0.0666, 0.133, −0.133) N, |F| = 0.200 N,
+#       131.8° from +z; F = 0.050 N at r = 60.0 cm;
+#   c1 Fe/Fg in hydrogen = 2.27e39 (Fe = 8.22e-8 N at 5.29e-11 m);
+#   c2 δ = 1e-11, N/M = 1/(2m_p): Fe/Fg = kδ²e²/(G(2m_p)²) = 3.09e13; Fe/Fg = 1 at δ = 1.8e-18; δ = 1: 3.09e35.
+# In a >- block consecutive lines fold into one paragraph: every part (א, ב, …) starts after a blank line.
+
+lesson: '1.1'
+practice:
+  - id: W-1.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-1.1-1]
+    prompt: >-
+      שני כדורים קטנים טעונים נמצאים על ציר $x$: כדור A בראשית, עם מטען $q_A = -2\,\text{nC}$, וכדור B ב־$x = d > 0$, עם
+      מטען $q_B = -5\,\text{nC}$.
+
+      א. מה הכיוון של הכוח על A ומה הכיוון של הכוח על B? איזה מהכוחות גדול יותר?
+
+      ב. מחליפים את המטען של B ל־$+5\,\text{nC}$. מה משתנה בתשובה?
+
+      ג. במקום זה מרחיקים את B עד $x = 3d$. פי כמה קטן הכוח על A?
+    answer: >-
+      א. דחייה: הכוח על A בכיוון $-x$ והכוח על B בכיוון $+x$, שווים בגודלם. ב. משיכה: שני הכיוונים מתהפכים, הגדלים
+      לא משתנים. ג. פי 9.
+    solution:
+      - kind: law
+        text: >-
+          $\vec F_{12} = k\,\dfrac{q_1q_2}{r^2}\,\hat r_{12}$, עם המטענים בסימנים שלהם, ו־$\vec F_{21} = -\vec F_{12}$.
+      - kind: reasoning
+        text: >-
+          א: $\hat r_{AB} = +\hat x$ והמכפלה $q_Aq_B = +10\,\text{nC}^2$ חיובית, ולכן הכוח על B בכיוון $+\hat x$, הרחק מ־A,
+          והכוח על A בכיוון $-\hat x$. הגדלים שווים: המכפלה זהה לשניהם, וזה זוג של פעולה ותגובה, אף שהמטען של B גדול
+          יותר. ב: המכפלה שלילית, ושני הכוחות הופכים כיוון: משיכה. ג: הכוח פרופורציוני ל־$1/r^2$, ו־$r$ גדל פי 3.
+      - kind: limit
+        text: >-
+          אם $q_B \to 0$, שני הכוחות מתאפסים יחד: אין מצב שבו רק אחד המטענים מרגיש כוח.
+      - kind: units
+        text: >-
+          הנימוק לא תלוי ביחידות: יחס הכוחות $1/3^2$ הוא מספר טהור.
+      - kind: result
+        text: >-
+          א. דחייה, כוחות שווים והפוכים; ב. משיכה, אותו גודל; ג. הכוח קטן פי 9.
+
+  - id: W-1.1-02
+    level: basic
+    objectives: [OBJ-1.1-1]
+    prompt: >-
+      בגרעין של אטום הליום שני פרוטונים נמצאים במרחק של כ־$2.0\cdot10^{-15}\,\text{m}$ זה מזה. מה גודל כוח הדחייה
+      החשמלי ביניהם? מה המסה שמשקלה על פני כדור הארץ שווה לכוח הזה? ($e = 1.6\cdot10^{-19}\,\text{C}$,
+      $g = 9.8\,\text{m/s}^2$.)
+    answer: >-
+      $F = 57.5\,\text{N}$, כמו המשקל של גוף של $5.87\,\text{kg}$.
+    solution:
+      - kind: given
+        text: >-
+          $q_1 = q_2 = e = 1.6\cdot10^{-19}\,\text{C}$, $r = 2.0\cdot10^{-15}\,\text{m}$.
+      - kind: law
+        text: >-
+          $F = k\,\dfrac{|q_1q_2|}{r^2} = \dfrac{ke^2}{r^2}$.
+      - kind: limit
+        text: >-
+          כש־$r \to \infty$ הכוח מתאפס. במרחק אופייני של אטום, $5.29\cdot10^{-11}\,\text{m}$, גדול פי $2.6\cdot10^{4}$,
+          הכוח קטן פי $(2.6\cdot10^{4})^2 = 7.0\cdot10^{8}$, ל־$8.22\cdot10^{-8}\,\text{N}$. הכוח בגרעין עצום כי $r$ זעיר; מה
+          שמחזיק את הגרעין למרות זאת הוא כוח אחר, הכוח הגרעיני החזק, שפועל רק במרחקים כאלה.
+      - kind: units
+        text: >-
+          $\text{N}\cdot\text{m}^2/\text{C}^2\cdot\text{C}^2/\text{m}^2 = \text{N}$.
+      - kind: substitution
+        text: >-
+          $F = 8.99\cdot10^{9}\cdot(1.6\cdot10^{-19})^2/(2.0\cdot10^{-15})^2 = 57.5\,\text{N}$, ו־$F/g = 5.87\,\text{kg}$.
+          על פרוטון אחד, במסה $1.67\cdot10^{-27}\,\text{kg}$, הכוח הזה נותן תאוצה של $3.45\cdot10^{28}\,\text{m/s}^2$.
+      - kind: result
+        text: >-
+          $57.5\,\text{N}$: המשקל של $5.87\,\text{kg}$, על חלקיק שמסתו $10^{-27}\,\text{kg}$.
+
+  - id: W-1.1-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-1.1-2]
+    prompt: >-
+      א. כתבו את היחידות של $k$ ושל $\varepsilon_0$ ביחידות הבסיס $\text{kg}$, $\text{m}$, $\text{s}$ ו־$\text{C}$.
+
+      ב. כתבו אותן שוב עם האמפר במקום הקולון ($1\,\text{C} = 1\,\text{A}\cdot\text{s}$).
+
+      ג. סטודנט טוען ש־$k\varepsilon_0$ הוא קבוע עם יחידות. קבעו ונמקו.
+    answer: >-
+      א. $[k] = \text{kg}\cdot\text{m}^3\cdot\text{s}^{-2}\cdot\text{C}^{-2}$, $[\varepsilon_0] = \text{kg}^{-1}\cdot\text{m}^{-3}\cdot\text{s}^2\cdot\text{C}^2$.
+      ב. $[k] = \text{kg}\cdot\text{m}^3\cdot\text{s}^{-4}\cdot\text{A}^{-2}$, $[\varepsilon_0] = \text{kg}^{-1}\cdot\text{m}^{-3}\cdot\text{s}^4\cdot\text{A}^2$.
+      ג. לא: $k\varepsilon_0 = 1/(4\pi)$, מספר טהור.
+    solution:
+      - kind: law
+        text: >-
+          מחוק קולון $k = Fr^2/(q_1q_2)$, ו־$\varepsilon_0 = 1/(4\pi k)$. ניוטון הוא $\text{kg}\cdot\text{m}\cdot\text{s}^{-2}$.
+      - kind: manipulation
+        text: >-
+          $[k] = \text{kg}\cdot\text{m}\cdot\text{s}^{-2}\cdot\text{m}^2/\text{C}^2 = \text{kg}\cdot\text{m}^3\cdot\text{s}^{-2}\cdot\text{C}^{-2}$.
+          עם $\text{C}^{-2} = \text{A}^{-2}\text{s}^{-2}$ מקבלים $\text{s}^{-4}\text{A}^{-2}$. היחידות של $\varepsilon_0$ הפוכות.
+      - kind: reasoning
+        text: >-
+          ג: $k$ ו־$\varepsilon_0$ הם אותו קבוע בשתי צורות כתיבה, והיחידות שלהם הפוכות זו לזו בדיוק, ולכן המכפלה חסרת
+          יחידות: $k\varepsilon_0 = 1/(4\pi)$.
+      - kind: reasoning
+        text: >-
+          בשאלה על יחידות בלבד אין גבול פיזיקלי לבדוק; הבדיקה היא עקביות: עם היחידות של $k$ מסעיף א, הביטוי
+          $kq_1q_2/r^2$ חייב לצאת ניוטון.
+      - kind: units
+        text: >-
+          $kq_1q_2/r^2$: $\text{kg}\cdot\text{m}^3\cdot\text{s}^{-2}\cdot\text{C}^{-2}\cdot\text{C}^2/\text{m}^2 = \text{kg}\cdot\text{m}\cdot\text{s}^{-2}$,
+          ניוטון, כמו שצריך.
+      - kind: result
+        text: >-
+          $[k] = \text{kg}\cdot\text{m}^3\cdot\text{s}^{-2}\cdot\text{C}^{-2} = \text{kg}\cdot\text{m}^3\cdot\text{s}^{-4}\cdot\text{A}^{-2}$,
+          $\varepsilon_0$ ההפוך; $k\varepsilon_0$ חסר יחידות.
+
+  - id: W-1.1-04
+    level: mid
+    objectives: [OBJ-1.1-1]
+    prompt: >-
+      מטען $q_1 = -3.0\,\mu\text{C}$ נמצא בנקודה $(0,\ 4.0)\,\text{cm}$, ומטען $q_2 = +5.0\,\mu\text{C}$ נמצא בנקודה
+      $(3.0,\ 0)\,\text{cm}$. ציר $x$ ימינה וציר $y$ למעלה. מצאו את הכוח ש־$q_2$ מפעיל על $q_1$, ברכיבים, ואת גודלו.
+    answer: >-
+      $\vec F_{21} = (32.4,\ -43.2)\,\text{N}$, בגודל $53.9\,\text{N}$, מ־$q_1$ אל $q_2$.
+    solution:
+      - kind: given
+        text: >-
+          $\vec r_1 = (0,\ 0.040)\,\text{m}$, $\vec r_2 = (0.030,\ 0)\,\text{m}$, $q_1q_2 = -1.5\cdot10^{-11}\,\text{C}^2$.
+      - kind: law
+        text: >-
+          הכוח ש־$q_2$ מפעיל על $q_1$: $\vec F_{21} = k\,q_1q_2\,\dfrac{\vec r_1 - \vec r_2}{|\vec r_1 - \vec r_2|^3}$.
+      - kind: manipulation
+        text: >-
+          $\vec r_1 - \vec r_2 = (-3.0,\ 4.0)\,\text{cm}$, באורך $5.0\,\text{cm}$, ולכן $\hat r_{21} = (-0.6,\ 0.8)$. המכפלה
+          שלילית, ולכן $\vec F_{21} = -\dfrac{k|q_1q_2|}{r^2}\,(-0.6,\ 0.8)$: מ־$q_1$ אל $q_2$, ימינה ולמטה.
+      - kind: limit
+        text: >-
+          אם $q_1$ היה חיובי, הכוח היה מתהפך ל־$(-32.4,\ 43.2)\,\text{N}$, הרחק מ־$q_2$. והכוח ש־$q_1$ מפעיל על $q_2$ הוא
+          ההפוך, $(-32.4,\ 43.2)\,\text{N}$, אל $q_1$.
+      - kind: units
+        text: >-
+          $\text{N}\cdot\text{m}^2/\text{C}^2\cdot\text{C}^2/\text{m}^2 = \text{N}$; וקטור היחידה חסר ממדים.
+      - kind: substitution
+        text: >-
+          $k|q_1q_2|/r^2 = 8.99\cdot10^{9}\cdot1.5\cdot10^{-11}/0.050^2 = 53.9\,\text{N}$, ולכן
+          $\vec F_{21} = 53.9\cdot(0.6,\ -0.8) = (32.4,\ -43.2)\,\text{N}$.
+      - kind: result
+        text: >-
+          $\vec F_{21} = (32.4,\ -43.2)\,\text{N}$, $|\vec F_{21}| = 53.9\,\text{N}$, משיכה.
+
+  - id: W-1.1-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-1.1-2]
+    prompt: >-
+      טבעת ברדיוס $R$ טעונה במטען $q_0$. חלקיק במסה $m$ ובמטען $q$, בסימן הפוך ל־$q_0$ (כלומר $qq_0 < 0$, משיכה), מתנודד
+      לאורך הציר של הטבעת סביב מרכזה, במשרעת קטנה מאוד לעומת $R$. נניח שזמן המחזור $\tau$ תלוי רק ב־$m$, $R$, $k$,
+      $q$ ו־$q_0$. (בשאלה הזו $\tau$ הוא זמן המחזור, ו־$\mathsf T$, $\mathsf Q$ הם הממדים של זמן ושל מטען.)
+
+      א. הראו שניתוח ממדים לבדו לא קובע את $\tau$ עד כדי מקדם, ומצאו את הצירוף חסר הממדים שנשאר חופשי.
+
+      ב. הכוח החשמלי על החלקיק פרופורציוני ל־$q$ וגם ל־$q_0$ (חוק קולון וסופרפוזיציה). השתמשו בזה כדי לקבוע את $\tau$ עד
+      כדי מקדם.
+
+      ג. פי כמה משתנה $\tau$ אם מגדילים את הטבעת פי 4 ואת המטען שעליה פי 4?
+    answer: >-
+      א. $q/q_0$ חסר ממדים. ב. $\tau = C\sqrt{mR^3/(k|qq_0|)}$. ג. פי 4.
+    solution:
+      - kind: law
+        text: >-
+          $\tau = C\,m^{a}R^{b}k^{c}q^{d}q_0^{e}$, עם $[k] = \mathsf{M\,L^3\,T^{-2}\,Q^{-2}}$, ואיזון של ארבעת הממדים.
+          המשרעת $A$ לא ברשימה: בתנודות קטנות היא לא משפיעה על זמן המחזור. אילו הייתה גדולה, $A/R$ היה צירוף חסר
+          ממדים נוסף, וניתוח הממדים היה קובע עוד פחות.
+      - kind: manipulation
+        text: >-
+          מסה: $a + c = 0$. זמן: $-2c = 1$, ולכן $c = -\tfrac12$ ו־$a = \tfrac12$. אורך: $b + 3c = 0$, ולכן $b = \tfrac32$.
+          מטען: $-2c + d + e = 0$, כלומר $d + e = -1$: משוואה אחת לשני נעלמים. היחס $q/q_0$ חסר ממדים, ולכן
+          $\tau = \sqrt{mR^3/k}\cdot f(q, q_0)$ עם כל פונקציה שהממד שלה הוא מטען בחזקת $-1$, למשל $1/|q|$, $1/|q_0|$ או
+          $1/\sqrt{|qq_0|}$.
+      - kind: reasoning
+        text: >-
+          ב: הכוח פרופורציוני ל־$qq_0$, ולכן גם התאוצה. כל הדינמיקה תלויה במטענים רק דרך המכפלה $qq_0$, כלומר
+          $d = e = -\tfrac12$. המכפלה שלילית (משיכה, כוח מחזיר), ולכן בנוסחה מופיע הגודל שלה, $|qq_0|$.
+      - kind: limit
+        text: >-
+          כש־$q_0 \to 0$, $\tau \to \infty$: בלי כוח מחזיר אין תנודה. כש־$m$ גדל, $\tau$ גדל כמו $\sqrt m$, כמו בקפיץ.
+      - kind: units
+        text: >-
+          $\sqrt{\text{kg}\cdot\text{m}^3/(\text{N}\cdot\text{m}^2/\text{C}^2\cdot\text{C}^2)} = \sqrt{\text{kg}\cdot\text{m}/\text{N}} = \text{s}$.
+      - kind: reasoning
+        text: >-
+          ג: $\tau \propto \sqrt{R^3/|q_0|}$, ולכן $\tau$ משתנה פי $\sqrt{4^3/4} = \sqrt{16} = 4$.
+      - kind: result
+        text: >-
+          $\tau = C\sqrt{mR^3/(k|qq_0|)}$; הממדים לבדם משאירים את $q/q_0$ חופשי, והפרופורציה ל־$qq_0$ קובעת אותו; ג. פי 4.
+
+  - id: W-1.1-06
+    level: mid
+    objectives: [OBJ-1.1-1]
+    prompt: >-
+      שני כדורים מתכתיים קטנים וזהים נמצאים במרחק $10\,\text{cm}$ זה מזה (בין המרכזים). על אחד יש מטען $+6\,\text{nC}$
+      ועל השני $(-2\,\text{nC})$.
+
+      א. מה הכוח ביניהם?
+
+      ב. מקרבים את הכדורים עד שהם נוגעים זה בזה, והמטען מתחלק ביניהם שווה בשווה. אחר כך מחזירים אותם למרחק
+      $10\,\text{cm}$. מה הכוח עכשיו?
+    answer: >-
+      א. $1.08\cdot10^{-5}\,\text{N}$, משיכה. ב. $3.60\cdot10^{-6}\,\text{N}$, דחייה.
+    solution:
+      - kind: given
+        text: >-
+          $q_1 = +6\cdot10^{-9}\,\text{C}$, $q_2 = -2\cdot10^{-9}\,\text{C}$, $r = 0.10\,\text{m}$. הכדורים קטנים לעומת
+          $r$, ולכן מטפלים בהם כמטענים נקודתיים.
+      - kind: law
+        text: >-
+          חוק קולון, $F = k|q_1q_2|/r^2$, ושימור מטען: המטען הכולל נשמר במגע.
+      - kind: manipulation
+        text: >-
+          ב: המטען הכולל $+6 - 2 = +4\,\text{nC}$ מתחלק לשניים, $+2\,\text{nC}$ לכל כדור. שני המטענים חיוביים, ולכן דחייה.
+      - kind: limit
+        text: >-
+          אילו המטענים היו $+q$ ו־$(-q)$, אחרי המגע לא היה נשאר מטען, והכוח היה מתאפס. כאן נשאר עודף חיובי, והכוח
+          מתהפך מכוח משיכה לכוח דחייה.
+      - kind: units
+        text: >-
+          $\text{N}\cdot\text{m}^2/\text{C}^2\cdot\text{C}^2/\text{m}^2 = \text{N}$.
+      - kind: substitution
+        text: >-
+          א: $8.99\cdot10^{9}\cdot12\cdot10^{-18}/0.010 = 1.08\cdot10^{-5}\,\text{N}$. ב:
+          $8.99\cdot10^{9}\cdot4\cdot10^{-18}/0.010 = 3.60\cdot10^{-6}\,\text{N}$.
+      - kind: result
+        text: >-
+          א. $1.08\cdot10^{-5}\,\text{N}$, משיכה; ב. $3.60\cdot10^{-6}\,\text{N}$, דחייה, שליש מהכוח הקודם.
+
+  - id: W-1.1-07
+    level: mid
+    objectives: [OBJ-1.1-2, OBJ-1.1-1]
+    prompt: >-
+      אלקטרון (מסה $m$, מטען $-e$) משוחרר ממנוחה במרחק $r_0$ מאלקטרון אחר שמוחזק במקומו. נניח שמהירותו הסופית, רחוק
+      מאוד, תלויה רק ב־$k$, $e$, $m$ ו־$r_0$.
+
+      א. מצאו את המהירות הסופית בניתוח ממדים, עד כדי מקדם.
+
+      ב. חשבו את המהירות במדויק: העבודה של כוח הדחייה מ־$r_0$ עד אינסוף היא $\int_{r_0}^{\infty} ke^2/r^2\,dr$. מה המקדם?
+
+      ג. חשבו את שתי התשובות עבור $r_0 = 1.0\,\text{nm}$.
+    answer: >-
+      א. $v \sim \sqrt{ke^2/(mr_0)}$. ב. $v = \sqrt{2ke^2/(mr_0)}$, מקדם $\sqrt2$. ג. $5.03\cdot10^{5}$ ו־$7.11\cdot10^{5}\,\text{m/s}$.
+    solution:
+      - kind: law
+        text: >-
+          ניתוח ממדים: $v = C\,k^{a}e^{b}m^{c}r_0^{d}$. ומשפט העבודה והאנרגיה מהמכניקה: $W = \tfrac12mv^2$.
+      - kind: manipulation
+        text: >-
+          א: מסה $a + c = 0$, זמן $-2a = -1$, מטען $-2a + b = 0$, אורך $3a + d = 1$: $a = \tfrac12$, $c = -\tfrac12$, $b = 1$,
+          $d = -\tfrac12$. ב: $W = \int_{r_0}^{\infty} ke^2/r^2\,dr = ke^2/r_0$, ולכן $\tfrac12mv^2 = ke^2/r_0$.
+      - kind: limit
+        text: >-
+          כש־$r_0 \to \infty$, $v \to 0$: אלקטרון שמשוחרר רחוק כמעט לא מקבל דחיפה. כש־$r_0 \to 0$, $v$ גדל בלי גבול, וכבר
+          ב־$r_0$ קטן מספיק התוצאה מתקרבת למהירות האור, ומכניקה ניוטונית כבר לא תקפה.
+      - kind: units
+        text: >-
+          $\sqrt{\text{N}\cdot\text{m}^2\cdot\text{C}^{-2}\cdot\text{C}^2/(\text{kg}\cdot\text{m})} = \sqrt{\text{N}\cdot\text{m}/\text{kg}} = \text{m/s}$.
+      - kind: substitution
+        text: >-
+          $ke^2/r_0 = 8.99\cdot10^{9}\cdot(1.6\cdot10^{-19})^2/10^{-9} = 2.30\cdot10^{-19}\,\text{J}$;
+          $\sqrt{ke^2/(mr_0)} = 5.03\cdot10^{5}\,\text{m/s}$ ו־$\sqrt{2ke^2/(mr_0)} = 7.11\cdot10^{5}\,\text{m/s}$.
+      - kind: result
+        text: >-
+          $v = \sqrt{2ke^2/(mr_0)} = 7.11\cdot10^{5}\,\text{m/s}$; ניתוח הממדים נתן את הצורה ואת סדר הגודל, אבל לא את
+          המקדם $\sqrt2$.
+
+  - id: W-1.1-08
+    level: bagrut
+    objectives: [OBJ-1.1-1]
+    prompt: >-
+      שני כדורים קטנים תלויים מאותה נקודה על חוטים מבודדים קלים. מסת כדור 1 היא $m_1 = 2.0\,\text{g}$ והמטען שלו $q$;
+      מסת כדור 2 היא $m_2 = 4.0\,\text{g}$ והמטען שלו $2q$. אורכי החוטים נבחרו כך שבשיווי משקל שני הכדורים באותו גובה.
+
+      א. הראו שבשיווי משקל $m_1\tan\theta_1 = m_2\tan\theta_2$, כאשר $\theta_1, \theta_2$ הן הזוויות של החוטים עם האנך.
+      האם היחס בין הזוויות תלוי במטענים?
+
+      ב. החוט של כדור 2 ארוך $\ell_2 = 40\,\text{cm}$, ומודדים $\theta_2 = 8.0^\circ$. מצאו את $\theta_1$, את המרחק בין
+      הכדורים ואת $q$. ($g = 9.8\,\text{m/s}^2$.)
+    answer: >-
+      א. היחס לא תלוי במטענים. ב. $\theta_1 = 15.7^\circ$, $r = 16.7\,\text{cm}$, $q = 92.4\,\text{nC}$.
+    solution:
+      - kind: given
+        text: >-
+          ציר $y$ כלפי מעלה, ציר $x$ אופקי מכדור 1 אל כדור 2. הכדורים באותו גובה, ולכן הקו ביניהם אופקי, והכוח החשמלי
+          אופקי, בגודל $F = k\cdot q\cdot2q/r^2$. הגובה של שניהם מתחת לנקודת התלייה הוא $h = \ell_2\cos\theta_2$.
+      - kind: law
+        text: >-
+          לכל כדור: $T_i\cos\theta_i = m_ig$ ו־$T_i\sin\theta_i = F$, ולכן $F = m_ig\tan\theta_i$. והחוק השלישי: אותו $F$
+          פועל על שני הכדורים.
+      - kind: manipulation
+        text: >-
+          א: $m_1g\tan\theta_1 = F = m_2g\tan\theta_2$. המטענים קובעים את $F$, אבל לא את היחס: גם עם מטענים שונים, הכוחות
+          על שני הכדורים שווים בגודלם. ב: $\tan\theta_1 = 2\tan8^\circ = 0.281$; $r = h(\tan\theta_1 + \tan\theta_2)$;
+          $q = r\sqrt{F/(2k)}$.
+      - kind: limit
+        text: >-
+          כש־$m_2 = m_1$ הזוויות שוות, גם אם המטענים שונים. כש־$m_2 \to \infty$, $\theta_2 \to 0$: הכדור הכבד תלוי אנכית,
+          והקל לבדו נדחה.
+      - kind: units
+        text: >-
+          $r\sqrt{F/k}$: $\text{m}\cdot\sqrt{\text{N}/(\text{N}\cdot\text{m}^2/\text{C}^2)} = \text{C}$.
+      - kind: substitution
+        text: >-
+          $\theta_1 = 15.7^\circ$; $h = 0.40\cos8^\circ = 0.396\,\text{m}$ (והחוט של כדור 1 ארוך $h/\cos\theta_1 = 41.1\,\text{cm}$);
+          $r = 0.396\cdot(0.281 + 0.141) = 0.167\,\text{m}$; $F = 4.0\cdot10^{-3}\cdot9.8\cdot\tan8^\circ = 5.51\cdot10^{-3}\,\text{N}$;
+          $q = 0.167\cdot\sqrt{5.51\cdot10^{-3}/(2\cdot8.99\cdot10^{9})} = 9.24\cdot10^{-8}\,\text{C}$.
+      - kind: result
+        text: >-
+          $\theta_1 = 15.7^\circ$, $r = 16.7\,\text{cm}$, $q = 92.4\,\text{nC}$ (ו־$2q = 185\,\text{nC}$). הכדור הקל נדחה
+          יותר, אף שהמטען שלו קטן יותר.
+
+  - id: W-1.1-09
+    level: bagrut
+    objectives: [OBJ-1.1-1, OBJ-1.1-2]
+    prompt: >-
+      במודל פשוט של אטום המימן, אלקטרון (מסה $m$, מטען $-e$) נע במעגל ברדיוס $r$ סביב פרוטון קבוע.
+
+      א. מצאו את המהירות $v$ ואת זמן המחזור $T$ כפונקציה של $r$. הראו ש־$T^2 \propto r^3$, כמו בחוק השלישי של קפלר.
+
+      ב. בדקו בניתוח ממדים שהביטוי ל־$T$ הוא זמן.
+
+      ג. חשבו את $v$, את $T$ ואת $v/c$ עבור $r = 5.29\cdot10^{-11}\,\text{m}$.
+    answer: >-
+      א. $v = \sqrt{ke^2/(mr)}$, $T^2 = 4\pi^2mr^3/(ke^2)$. ג. $v = 2.19\cdot10^{6}\,\text{m/s}$, $T = 1.52\cdot10^{-16}\,\text{s}$, $v/c = 7.28\cdot10^{-3}$.
+    solution:
+      - kind: law
+        text: >-
+          החוק השני של ניוטון בכיוון הרדיאלי, אל הפרוטון: כוח קולון הוא הכוח המרכזי, $ke^2/r^2 = mv^2/r$; ו־$T = 2\pi r/v$.
+      - kind: manipulation
+        text: >-
+          $v^2 = ke^2/(mr)$, ולכן $T^2 = 4\pi^2r^2/v^2 = 4\pi^2mr^3/(ke^2)$. המבנה זהה לקפלר, $T^2 = 4\pi^2r^3/(GM)$, כי שני
+          הכוחות יורדים כמו $1/r^2$: $ke^2/m$ מחליף את $GM$.
+      - kind: reasoning
+        text: >-
+          ב: $[mr^3/(ke^2)] = \mathsf{M\,L^3}/(\mathsf{M\,L^3\,T^{-2}\,Q^{-2}}\cdot\mathsf{Q^2}) = \mathsf T^2$.
+      - kind: limit
+        text: >-
+          כש־$r \to \infty$, $T \to \infty$ ו־$v \to 0$; כש־$e \to 0$ אין כוח מרכזי, ואין מסלול סגור ($T \to \infty$).
+      - kind: units
+        text: >-
+          $\sqrt{\text{kg}\cdot\text{m}^3/(\text{N}\cdot\text{m}^2)} = \sqrt{\text{kg}\cdot\text{m}/\text{N}} = \text{s}$.
+      - kind: substitution
+        text: >-
+          $v = \sqrt{8.99\cdot10^{9}\cdot(1.6\cdot10^{-19})^2/(9.11\cdot10^{-31}\cdot5.29\cdot10^{-11})} = 2.19\cdot10^{6}\,\text{m/s}$;
+          $T = 2\pi\cdot5.29\cdot10^{-11}/(2.19\cdot10^{6}) = 1.52\cdot10^{-16}\,\text{s}$; $v/c = 7.28\cdot10^{-3}$.
+      - kind: result
+        text: >-
+          $v = 2.19\cdot10^{6}\,\text{m/s}$, $T = 1.52\cdot10^{-16}\,\text{s}$; $v$ קטנה מ־1% ממהירות האור, ולכן התיאור
+          הניוטוני של המהירות סביר.
+
+  - id: W-1.1-10
+    level: bagrut
+    objectives: [OBJ-1.1-1]
+    prompt: >-
+      מטען $q_1 = +1.0\,\mu\text{C}$ נמצא בראשית, ומטען $q_2 = -2.0\,\mu\text{C}$ נמצא בנקודה $(10,\ -20,\ 20)\,\text{cm}$
+      (צירים קרטזיים ימניים).
+
+      א. מצאו את הכוח על $q_2$, ברכיבים, ואת גודלו.
+
+      ב. מה הזווית בין הכוח לציר $z$ החיובי?
+
+      ג. מזיזים את $q_2$ לאורך הישר שמחבר אותו לראשית, עד שגודל הכוח $0.050\,\text{N}$. מה מרחקו מהראשית עכשיו? האם
+      הכיוון של הכוח השתנה?
+    answer: >-
+      א. $(-0.0666,\ 0.133,\ -0.133)\,\text{N}$, בגודל $0.200\,\text{N}$. ב. $131.8^\circ$. ג. $60.0\,\text{cm}$; הכיוון לא השתנה.
+    solution:
+      - kind: given
+        text: >-
+          $\vec r_2 - \vec r_1 = (0.10,\ -0.20,\ 0.20)\,\text{m}$, באורך $r = 0.30\,\text{m}$; $\hat r_{12} = \tfrac13(1,\ -2,\ 2)$;
+          $q_1q_2 = -2.0\cdot10^{-12}\,\text{C}^2$.
+      - kind: law
+        text: >-
+          $\vec F_{12} = k\,\dfrac{q_1q_2}{r^2}\,\hat r_{12}$; הזווית עם $\hat z$ מ־$\cos\alpha = F_z/|\vec F|$.
+      - kind: manipulation
+        text: >-
+          המכפלה שלילית, ולכן הכוח הפוך ל־$\hat r_{12}$: $\vec F_{12} = -\dfrac{k|q_1q_2|}{r^2}\cdot\tfrac13(1,\ -2,\ 2)$, אל
+          הראשית. ב: $\cos\alpha = -\tfrac23$. ג: הגודל יורד כמו $1/r^2$, ולכן $r' = r\sqrt{0.200/0.050} = 2r$; הכיוון
+          נקבע על ידי $\hat r_{12}$, שלא משתנה לאורך אותו ישר.
+      - kind: limit
+        text: >-
+          בדיקה של וקטור היחידה: $(1 + 4 + 4)/9 = 1$. ואם $q_2$ היה מגיע לנקודה על ציר $z$, הכוח היה אך ורק בכיוון $-\hat z$,
+          כלומר $\alpha = 180^\circ$.
+      - kind: units
+        text: >-
+          $\text{N}\cdot\text{m}^2/\text{C}^2\cdot\text{C}^2/\text{m}^2 = \text{N}$; $r' = \sqrt{k|q_1q_2|/F}$ במטרים.
+      - kind: substitution
+        text: >-
+          $k|q_1q_2|/r^2 = 8.99\cdot10^{9}\cdot2.0\cdot10^{-12}/0.090 = 0.200\,\text{N}$, ולכן
+          $\vec F_{12} = (-0.0666,\ 0.133,\ -0.133)\,\text{N}$; $\alpha = \arccos(-2/3) = 131.8^\circ$;
+          $r' = \sqrt{8.99\cdot10^{9}\cdot2.0\cdot10^{-12}/0.050} = 0.600\,\text{m}$.
+      - kind: result
+        text: >-
+          א. $(-0.0666,\ 0.133,\ -0.133)\,\text{N}$, $0.200\,\text{N}$; ב. $131.8^\circ$; ג. $60.0\,\text{cm}$, באותו כיוון.
+
+challenge:
+  - id: W-1.1-c1
+    stars: 1
+    objectives: [OBJ-1.1-1, OBJ-1.1-2]
+    prompt: >-
+      אטום המימן: אלקטרון ופרוטון.
+
+      א. מה היחס בין הכוח החשמלי שהם מפעילים זה על זה לבין כוח הכבידה ביניהם?
+
+      ב. האם אפשר למצוא מרחק, קרוב יותר או רחוק יותר, שבו כוח הכבידה ביניהם גדול מהכוח החשמלי? נמקו במשפט או שניים.
+
+      ג. אם כך, למה במרחקים אסטרונומיים הכבידה היא הכוח השולט?
+
+      ($G = 6.67\cdot10^{-11}\,\text{N}\cdot\text{m}^2/\text{kg}^2$, $m_e = 9.11\cdot10^{-31}\,\text{kg}$,
+      $m_p = 1.67\cdot10^{-27}\,\text{kg}$, $e = 1.6\cdot10^{-19}\,\text{C}$.)
+    answer: >-
+      א. $F_e/F_g = ke^2/(Gm_em_p) = 2.27\cdot10^{39}$. ב. לא: שני הכוחות יורדים כמו $1/r^2$, והיחס לא תלוי במרחק. ג. גופים
+      גדולים ניטרליים כמעט לגמרי, והכבידה אינה מתבטלת.
+    solution:
+      - kind: law
+        text: >-
+          חוק קולון, $F_e = ke^2/r^2$, וחוק הכבידה של ניוטון, $F_g = Gm_em_p/r^2$.
+      - kind: manipulation
+        text: >-
+          $\dfrac{F_e}{F_g} = \dfrac{ke^2}{Gm_em_p}$: ה־$r^2$ מצטמצם.
+      - kind: reasoning
+        text: >-
+          ב: היחס לא תלוי ב־$r$, ולכן אין מרחק שבו הכבידה גוברת: שני החוקים יורדים באותה חזקה. ג: לכוח החשמלי יש שני
+          סימנים, ולכוח הכבידה אחד. בגוף גדול ניטרלי הכוחות החשמליים של המטענים החיוביים והשליליים מבטלים זה את זה כמעט
+          לגמרי, ואילו הכבידה של כל המסות מצטברת. לכן בין כוכבי לכת שולטת הכבידה, אף שבין שני חלקיקים בודדים היא חלשה
+          בפקטור של $10^{39}$.
+      - kind: limit
+        text: >-
+          היחס לא תלוי ב־$r$ בכל טווח שבו שני החוקים נכונים. בין שני פרוטונים, שבהם $m_e$ מוחלף ב־$m_p$, היחס קטן פי
+          $m_p/m_e \approx 1800$, ועדיין עצום.
+      - kind: units
+        text: >-
+          $\dfrac{\text{N}\cdot\text{m}^2/\text{C}^2\cdot\text{C}^2}{\text{N}\cdot\text{m}^2/\text{kg}^2\cdot\text{kg}^2}$: מספר טהור.
+      - kind: substitution
+        text: >-
+          $\dfrac{8.99\cdot10^{9}\cdot(1.6\cdot10^{-19})^2}{6.67\cdot10^{-11}\cdot9.11\cdot10^{-31}\cdot1.67\cdot10^{-27}} = 2.27\cdot10^{39}$.
+      - kind: result
+        text: >-
+          $F_e/F_g = 2.27\cdot10^{39}$ בכל מרחק; הכבידה שולטת בגדול רק משום שהחומר ניטרלי.
+    source:
+      name: MIT OpenCourseWare, 8.02X Electricity and Magnetism (Spring 2005), Problem Set 1
+      year: 2005
+      problem: 'Problem 1 (electric vs gravitational force in a hydrogen atom)'
+      url: https://ocw.mit.edu/courses/8-02x-physics-ii-electricity-magnetism-with-an-experimental-focus-spring-2005/640bb7647f2a69ce330278b2ce565a76_802x_05_pset1.pdf
+      verified: '2026-12-19'
+      adapted: true
+
+  - id: W-1.1-c2
+    stars: 2
+    objectives: [OBJ-1.1-1, OBJ-1.1-2]
+    prompt: >-
+      נניח שהמטען של האלקטרון היה קטן בגודלו מהמטען של הפרוטון בחלק זעיר, $\delta = 10^{-11}$ (כלומר המטען של כל אלקטרון
+      הוא $-(1 - \delta)e$), וכל השאר כמו בטבע.
+
+      א. הסבירו למה גוף "ניטרלי" עם $N$ פרוטונים ו־$N$ אלקטרונים נושא אז מטען $N\delta e$, והעריכו את $N$ לגוף במסה $M$,
+      בהנחה שמחצית מהחלקיקים בגרעינים הם פרוטונים.
+
+      ב. מה היה היחס בין הכוח החשמלי שבין כדור הארץ לירח לבין כוח הכבידה ביניהם? הראו שהוא לא תלוי במסות ובמרחק.
+
+      ג. האם הירח היה נשאר במסלול סביב כדור הארץ? ומאיזה $\delta$ ומטה הכבידה הייתה גוברת?
+    answer: >-
+      א. $N \approx M/(2m_p)$. ב. $F_e/F_g = k\delta^2e^2/(G(2m_p)^2) = 3.09\cdot10^{13}$. ג. לא: דחייה חזקה פי $3\cdot10^{13}$
+      מהמשיכה; הכבידה גוברת רק כש־$\delta < 1.8\cdot10^{-18}$.
+    solution:
+      - kind: given
+        text: >-
+          כל גוף: $N$ פרוטונים במטען $+e$ ו־$N$ אלקטרונים במטען $-(1 - \delta)e$; $N \approx M/(2m_p)$ (מסת האלקטרונים
+          זניחה, ומספר הנויטרונים כמספר הפרוטונים). הגופים כדוריים, ולכן מבחוץ כל אחד פועל כמו מטען נקודתי ומסה נקודתית
+          במרכזו.
+      - kind: law
+        text: >-
+          חוק קולון וחוק הכבידה, שניהם $\propto 1/r^2$.
+      - kind: manipulation
+        text: >-
+          א: המטען הכולל $Ne - N(1 - \delta)e = N\delta e = \dfrac{M}{2m_p}\delta e$. ב: $F_e = k\dfrac{(M_E\delta e)(M_M\delta e)}{(2m_p)^2r^2}$
+          ו־$F_g = GM_EM_M/r^2$, ולכן $\dfrac{F_e}{F_g} = \dfrac{k\delta^2e^2}{G(2m_p)^2}$: המסות והמרחק מצטמצמים. ג: היחס הוא 1
+          כש־$\delta = 2m_p\sqrt{G/k}/e$.
+      - kind: limit
+        text: >-
+          כש־$\delta \to 0$ היחס מתאפס כמו $\delta^2$, והעולם המוכר חוזר. כש־$\delta = 1$ (אלקטרונים בלי מטען), $\delta e/(2m_p)$
+          הוא מטען ליחידת מסה של חומר רגיל, והיחס הוא $3\cdot10^{35}$.
+      - kind: units
+        text: >-
+          $\dfrac{\text{N}\cdot\text{m}^2/\text{C}^2\cdot\text{C}^2}{\text{N}\cdot\text{m}^2/\text{kg}^2\cdot\text{kg}^2}$: מספר טהור.
+      - kind: substitution
+        text: >-
+          $\dfrac{8.99\cdot10^{9}\cdot(10^{-11}\cdot1.6\cdot10^{-19})^2}{6.67\cdot10^{-11}\cdot(2\cdot1.67\cdot10^{-27})^2} = 3.09\cdot10^{13}$;
+          $\delta = 2\cdot1.67\cdot10^{-27}\sqrt{6.67\cdot10^{-11}/8.99\cdot10^{9}}/(1.6\cdot10^{-19}) = 1.8\cdot10^{-18}$.
+      - kind: result
+        text: >-
+          הדחייה החשמלית הייתה חזקה פי $3.09\cdot10^{13}$ מהמשיכה, בכל מרחק, והירח היה נהדף: אין מסלול. השוויון בין המטען
+          של האלקטרון לזה של הפרוטון חייב להתקיים טוב מ־$10^{-18}$ כדי שמערכת השמש תהיה קשורה בכבידה.
+    source:
+      name: MIT OpenCourseWare, 8.02X Electricity and Magnetism (Spring 2005), Problem Set 1
+      year: 2005
+      problem: 'Problem 2 (an electron charge smaller by 10⁻⁹ %: Earth and Moon)'
+      url: https://ocw.mit.edu/courses/8-02x-physics-ii-electricity-magnetism-with-an-experimental-focus-spring-2005/640bb7647f2a69ce330278b2ce565a76_802x_05_pset1.pdf
+      verified: '2026-12-19'
+      adapted: true

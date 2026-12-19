@@ -1,0 +1,537 @@
+# Workbook, lesson 1.5 (a charge in an electric field). Format: CLAUDE.md, "The solution format".
+# Every number was recomputed by .scratch/ch1/1-5/lesson.ts against src/physics (E_CHARGE = 1.6e-19, M_ELECTRON =
+# 9.11e-31, M_PROTON = 1.67e-27) and src/physics/charge-in-field.ts:
+#   W01 t_p/t_e = √(m_p/m_e) = 42.8;
+#   W02 proton, E = 3.0e3 N/C, s = 5.0 cm (fromRest): a = 2.87e11 m/s², t = 5.90e-7 s, v = 1.70e5 m/s;
+#   W04 electron v₀ = 3.0e6 m/s along E = 1.5e3 N/C: a = 2.63e14 m/s², stops after 1.71 cm, back after 2.28e-8 s;
+#   W05 v₀ = 1.5e7 m/s, L = 5.0 cm, half-gap 5.0 mm: E_max = 2m_e v₀² h/(eL²) = 5.12e3 N/C (proton: 9.39e6 N/C);
+#   W06 q = 1.5 nC, d = 2.0 cm, E = 4.0e4 N/C: p = 3.0e-11 C·m, τ_max = 1.20e-6 N·m, half at 30° and 150°,
+#       W(90° → 0°) = 1.20e-6 J, W(180° → 0°) = 2.40e-6 J;
+#   W08 v₀ = 1.0e7 m/s, E = 2.0e3 N/C, L = 4.0 cm: a = 3.51e14 m/s², sin 2α = 2aL/v₀² = 0.281, α = 8.16° or 81.8°;
+#       height at the exit 2.87 mm (α = 8.16°) and 13.9 cm (α = 81.8°); transit 4.04e-9 s;
+#   W09 pivot at −q, m = 2.0 g, q = 4.0 nC, E = 2.5e4 N/C, d = 5.0 cm: ω₀ = 1.00 rad/s, T = 6.28 s; from 60°: pivot force
+#       at θ = 0 is 2qE(1 − cos 60°) = 1.00e-4 N, at release qE sin 60° = 8.66e-5 N;
+#   W10 figure pair (3 nC, 8 cm, 1 g each, E = 2e4 N/C): ω₀ = 1.22 rad/s, T₀ = 5.13 s; from 170°: ω(0) = 2.44 rad/s,
+#       v = 0.0976 m/s (small-angle guess ω₀θ₀·d/2 = 0.145 m/s); T(170°) = 4𝒦(sin 85°)/ω₀ = 12.5 s (RK4: 12.5 s),
+#       𝒦 the complete elliptic integral (written \mathcal K in the text: K is the kinetic energy in W07);
+#   c1 p = 2e·1e-9 = 3.2e-28 C·m, τ_z = −3p = −9.6e-28 N·m, |E| = 4.24 N/C, W(45° → 0°) = pE(1 − cos 45°) = 3.98e-28 J;
+#   c2 Q = 2.0 nC, E = 1.0e4 N/C, m = 0.50 g, d = 4.0 cm: a_cm = QE/(2m) = 0.0200 m/s², ω² = 3QE/(md) = 3.00 s⁻²,
+#       ω = 1.73 rad/s, T = 3.63 s; the balanced pair would give ω² = 2.00 s⁻².
+# In a >- block consecutive lines fold into one paragraph: every part (א, ב, …) starts after a blank line.
+
+lesson: '1.5'
+practice:
+  - id: W-1.5-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-1.5-1]
+    prompt: >-
+      בין שני לוחות מקבילים השדה אחיד. באותו רגע משחררים ממנוחה, באמצע המרווח, אלקטרון ויון חיובי עם מטען $+e$ ומסה
+      $m_p$ (רחוקים זה מזה, כך שהם לא משפיעים זה על זה).
+
+      א. לאיזה לוח נע כל אחד מהם?
+
+      ב. מי מגיע ראשון ללוח שלו, ופי כמה מהר יותר?
+
+      ג. למי יש אנרגיה קינטית גדולה יותר כשהוא מגיע ללוח?
+    answer: >-
+      א. האלקטרון אל הלוח החיובי, היון אל השלילי. ב. האלקטרון, פי $\sqrt{m_p/m_e} = 42.8$. ג. האנרגיות שוות.
+    solution:
+      - kind: law
+        text: >-
+          $\vec F = q\vec E$ ו־$\vec a = \vec F/m$. ממנוחה, לאורך מרחק $s$: $t = \sqrt{2ms/(|q|E)}$ ו־$\tfrac12mv^2 = |q|Es$.
+      - kind: reasoning
+        text: >-
+          א: השדה מכוון מהלוח החיובי אל השלילי. היון החיובי מאיץ בכיוון השדה, אל הלוח השלילי, והאלקטרון נגדו, אל
+          הלוח החיובי. ב: שניהם עוברים אותו מרחק, חצי מרווח, תחת כוחות שווים בגודלם, $eE$. הזמן פרופורציוני ל־$\sqrt m$,
+          ולכן האלקטרון מגיע ראשון. ג: העבודה של כל כוח היא $eE$ כפול חצי המרווח, אותה עבודה לשניהם, ולכן אותה אנרגיה
+          קינטית. לאלקטרון יש מהירות גדולה יותר, ולא אנרגיה גדולה יותר.
+      - kind: limit
+        text: >-
+          אם היון היה כבד עוד יותר, הזמן שלו היה גדל כמו $\sqrt m$ בלי גבול, אבל האנרגיה בהגעה לא הייתה משתנה.
+      - kind: units
+        text: >-
+          $\sqrt{m_p/m_e}$ חסר ממדים, כמו יחס זמנים.
+      - kind: result
+        text: >-
+          א. אלקטרון אל החיובי, יון אל השלילי. ב. האלקטרון, פי $42.8$. ג. שווה.
+
+  - id: W-1.5-02
+    level: basic
+    objectives: [OBJ-1.5-1]
+    prompt: >-
+      פרוטון משתחרר ממנוחה בשדה אחיד $E = 3.0\cdot10^{3}\,\text{N/C}$. מה התאוצה שלו, כמה זמן לוקח לו לעבור
+      $5.0\,\text{cm}$, ומה מהירותו אז?
+    answer: >-
+      $a = 2.87\cdot10^{11}\,\text{m/s}^2$, $t = 5.90\cdot10^{-7}\,\text{s}$, $v = 1.70\cdot10^{5}\,\text{m/s}$.
+    solution:
+      - kind: given
+        text: >-
+          $E = 3.0\cdot10^{3}\,\text{N/C}$, $s = 0.050\,\text{m}$, $e = 1.6\cdot10^{-19}\,\text{C}$, $m_p = 1.67\cdot10^{-27}\,\text{kg}$.
+          ציר $s$ בכיוון השדה, שהוא גם כיוון הכוח על הפרוטון, וראשית בנקודת השחרור.
+      - kind: law
+        text: >-
+          $a = eE/m_p$, קבועה; ממנוחה $s = \tfrac12at^2$ ו־$v = at$.
+      - kind: manipulation
+        text: >-
+          $t = \sqrt{2s/a} = \sqrt{2m_ps/(eE)}$ ו־$v = \sqrt{2as} = \sqrt{2eEs/m_p}$.
+      - kind: limit
+        text: >-
+          כש־$E \to 0$, $t \to \infty$. ובדיקת אנרגיה: $\tfrac12m_pv^2 = eEs$, העבודה של כוח קבוע.
+      - kind: units
+        text: >-
+          $eE/m_p$: $\text{C}\cdot(\text{N/C})/\text{kg} = \text{m/s}^2$.
+      - kind: substitution
+        text: >-
+          $a = 1.6\cdot10^{-19}\cdot3.0\cdot10^{3}/1.67\cdot10^{-27} = 2.87\cdot10^{11}\,\text{m/s}^2$;
+          $t = \sqrt{2\cdot0.050/2.87\cdot10^{11}} = 5.90\cdot10^{-7}\,\text{s}$; $v = 2.87\cdot10^{11}\cdot5.90\cdot10^{-7} = 1.70\cdot10^{5}\,\text{m/s}$.
+      - kind: result
+        text: >-
+          $2.87\cdot10^{11}\,\text{m/s}^2$, $5.90\cdot10^{-7}\,\text{s}$, $1.70\cdot10^{5}\,\text{m/s}$.
+
+  - id: W-1.5-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-1.5-2]
+    prompt: >-
+      מוט קל עם מטענים $+q$ ו־$(-q)$ בקצותיו נמצא בשדה אחיד שמצביע ימינה. $\theta$ היא הזווית מכיוון השדה אל הכיוון
+      מ־$(-q)$ ל־$+q$, נגד כיוון השעון. בודקים ארבעה מצבים: $\theta = 0^\circ, 45^\circ, 90^\circ, 180^\circ$.
+
+      א. באיזה מצב הכוח השקול על המוט הגדול ביותר?
+
+      ב. דרגו את המצבים לפי גודל מומנט הכוח.
+
+      ג. באילו מצבים המוט יכול להישאר במנוחה, ובאיזה מהם הוא חוזר אחרי הטיה קטנה?
+    answer: >-
+      א. בכולם הכוח השקול אפס. ב. $90^\circ > 45^\circ > 0^\circ = 180^\circ$. ג. ב־$0^\circ$ וב־$180^\circ$; חוזר רק ב־$0^\circ$.
+    solution:
+      - kind: law
+        text: >-
+          $\vec F_{\text{net}} = q\vec E + (-q)\vec E = 0$ בשדה אחיד, ו־$|\vec\tau| = qdE\sin\theta$.
+      - kind: reasoning
+        text: >-
+          א: השדה זהה בשני הקצוות, ולכן שני הכוחות שווים ומנוגדים בכל זווית. ב: $\sin90^\circ = 1$, $\sin45^\circ = 0.71$,
+          $\sin0^\circ = \sin180^\circ = 0$. ג: במנוחה רק כשמומנט הכוח אפס. ב־$0^\circ$ הטיה קטנה יוצרת מומנט שמחזיר את
+          $+q$ אל כיוון השדה; ב־$180^\circ$ אותה הטיה יוצרת מומנט שמגדיל אותה.
+      - kind: limit
+        text: >-
+          כש־$\theta$ עובר דרך $90^\circ$ מומנט הכוח מרבי, אבל לא מחליף סימן; הוא מחליף סימן רק ב־$0^\circ$ וב־$180^\circ$, שם הוא מתאפס.
+      - kind: units
+        text: >-
+          $qdE$ ב־$\text{N}\cdot\text{m}$, כמו כל מומנט כוח.
+      - kind: result
+        text: >-
+          כוח שקול אפס תמיד; $90^\circ > 45^\circ > 0^\circ = 180^\circ$; יציב ב־$0^\circ$, לא יציב ב־$180^\circ$.
+
+  - id: W-1.5-04
+    level: mid
+    objectives: [OBJ-1.5-1]
+    prompt: >-
+      אלקטרון נע במהירות $v_0 = 3.0\cdot10^{6}\,\text{m/s}$ **בכיוון** של שדה אחיד $E = 1.5\cdot10^{3}\,\text{N/C}$.
+
+      א. איזה מרחק הוא עובר עד שהוא נעצר?
+
+      ב. אחרי כמה זמן הוא חוזר לנקודת ההתחלה, ובאיזו מהירות?
+    answer: >-
+      א. $1.71\,\text{cm}$. ב. אחרי $2.28\cdot10^{-8}\,\text{s}$, במהירות $3.0\cdot10^{6}\,\text{m/s}$ בכיוון ההפוך.
+    solution:
+      - kind: given
+        text: >-
+          ציר $x$ בכיוון השדה, ראשית בנקודת ההתחלה. $v_0 = +3.0\cdot10^{6}\,\text{m/s}$; הכוח על האלקטרון נגד השדה, ולכן
+          $a = -eE/m_e$.
+      - kind: law
+        text: >-
+          תאוצה קבועה: $v^2 = v_0^2 + 2ax$ ו־$x = v_0t + \tfrac12at^2$.
+      - kind: manipulation
+        text: >-
+          עצירה: $0 = v_0^2 - 2(eE/m_e)x_{\max}$, ולכן $x_{\max} = m_ev_0^2/(2eE)$. חזרה ל־$x = 0$: $t(v_0 - \tfrac12(eE/m_e)t) = 0$,
+          כלומר $t = 2m_ev_0/(eE)$, ואז $v = v_0 - (eE/m_e)t = -v_0$.
+      - kind: limit
+        text: >-
+          כש־$E \to 0$, $x_{\max} \to \infty$: בלי כוח האלקטרון לא נעצר. ובדיקת אנרגיה: $eE\,x_{\max} = \tfrac12m_ev_0^2$.
+      - kind: units
+        text: >-
+          $m_ev_0^2/(eE)$: $\text{J}/\text{N} = \text{m}$.
+      - kind: substitution
+        text: >-
+          $eE/m_e = 1.6\cdot10^{-19}\cdot1.5\cdot10^{3}/9.11\cdot10^{-31} = 2.63\cdot10^{14}\,\text{m/s}^2$;
+          $x_{\max} = (3.0\cdot10^{6})^2/(2\cdot2.63\cdot10^{14}) = 1.71\cdot10^{-2}\,\text{m}$; $t = 2\cdot3.0\cdot10^{6}/2.63\cdot10^{14} = 2.28\cdot10^{-8}\,\text{s}$.
+      - kind: result
+        text: >-
+          א. $1.71\,\text{cm}$. ב. $2.28\cdot10^{-8}\,\text{s}$, במהירות $3.0\cdot10^{6}\,\text{m/s}$ נגד השדה.
+
+  - id: W-1.5-05
+    level: mid
+    objectives: [OBJ-1.5-1]
+    prompt: >-
+      אלקטרון נכנס באמצע המרווח, במקביל ללוחות, במהירות $v_0 = 1.5\cdot10^{7}\,\text{m/s}$. אורך הלוחות
+      $L = 5.0\,\text{cm}$, והמרווח ביניהם $1.0\,\text{cm}$. השדה ביניהם אחיד.
+
+      א. מה השדה הגדול ביותר שבו האלקטרון עוד יוצא מבין הלוחות בלי לפגוע בלוח?
+
+      ב. ופרוטון באותה מהירות?
+    answer: >-
+      א. $5.12\cdot10^{3}\,\text{N/C}$. ב. $9.39\cdot10^{6}\,\text{N/C}$, גדול פי $m_p/m_e = 1833$.
+    solution:
+      - kind: given
+        text: >-
+          $v_0 = 1.5\cdot10^{7}\,\text{m/s}$, $L = 0.050\,\text{m}$, חצי מרווח $h = 0.0050\,\text{m}$. ציר $x$ בכיוון הכניסה,
+          ציר $y$ בכיוון הכוח, ראשית בנקודת הכניסה.
+      - kind: law
+        text: >-
+          ההסטה ביציאה, $y_L = \dfrac{eEL^2}{2mv_0^2}$; החלקיק פוגע בלוח אם $y_L > h$.
+      - kind: manipulation
+        text: >-
+          הגבול: $y_L = h$, כלומר $E_{\max} = \dfrac{2mv_0^2h}{eL^2}$. בשדה גדול יותר הפרבולה מגיעה ל־$y = h$ לפני $x = L$.
+      - kind: limit
+        text: >-
+          כש־$v_0 \to \infty$, $E_{\max} \to \infty$: חלקיק מהיר מאוד עובר בכל שדה. כש־$L \to 0$ גם כן: אין זמן להיות מוסט.
+      - kind: units
+        text: >-
+          $mv_0^2h/(eL^2)$: $\text{J}\cdot\text{m}/(\text{C}\cdot\text{m}^2) = \text{N}/\text{C}$.
+      - kind: substitution
+        text: >-
+          $E_{\max} = 2\cdot9.11\cdot10^{-31}\cdot(1.5\cdot10^{7})^2\cdot0.0050/(1.6\cdot10^{-19}\cdot0.050^2) = 5.12\cdot10^{3}\,\text{N/C}$.
+          לפרוטון מציבים $m_p$: $9.39\cdot10^{6}\,\text{N/C}$.
+      - kind: result
+        text: >-
+          א. $5.12\cdot10^{3}\,\text{N/C}$. ב. $9.39\cdot10^{6}\,\text{N/C}$.
+
+  - id: W-1.5-06
+    level: mid
+    objectives: [OBJ-1.5-2]
+    prompt: >-
+      מטענים $+q$ ו־$(-q)$, $q = 1.5\,\text{nC}$, בקצות מוט קל באורך $d = 2.0\,\text{cm}$, בשדה אחיד $E = 4.0\cdot10^{4}\,\text{N/C}$.
+
+      א. מה מומנט הדיפול $p$, ומה מומנט הכוח הגדול ביותר?
+
+      ב. באילו זוויות $\theta$ בין $0^\circ$ ל־$180^\circ$ מומנט הכוח הוא חצי מהמרבי?
+
+      ג. כמה עבודה עושה השדה כשהמוט מסתובב מ־$90^\circ$ ל־$0^\circ$? ומ־$180^\circ$ ל־$0^\circ$?
+    answer: >-
+      א. $p = 3.0\cdot10^{-11}\,\text{C}\cdot\text{m}$, $\tau_{\max} = 1.20\cdot10^{-6}\,\text{N}\cdot\text{m}$. ב. $30^\circ$ ו־$150^\circ$.
+      ג. $1.20\cdot10^{-6}\,\text{J}$ ו־$2.40\cdot10^{-6}\,\text{J}$.
+    solution:
+      - kind: given
+        text: >-
+          $q = 1.5\cdot10^{-9}\,\text{C}$, $d = 0.020\,\text{m}$, $E = 4.0\cdot10^{4}\,\text{N/C}$; $\theta$ מכיוון השדה אל
+          הכיוון מ־$(-q)$ ל־$+q$.
+      - kind: law
+        text: >-
+          $p = qd$, $|\tau| = pE\sin\theta$; העבודה של השדה בסיבוב מ־$\theta_0$ ל־$\theta$: $W = qEd(\cos\theta - \cos\theta_0)$.
+      - kind: manipulation
+        text: >-
+          ב: $\sin\theta = \tfrac12$ בשתי זוויות, $30^\circ$ ו־$150^\circ$. ג: מ־$90^\circ$, $W = qEd(1 - 0)$; מ־$180^\circ$,
+          $W = qEd(1 - (-1)) = 2qEd$. בסיבוב השני כל כדור מתקדם $d$ בכיוון הכוח עליו, ולא $d/2$.
+      - kind: limit
+        text: >-
+          סיבוב מ־$0^\circ$ ל־$0^\circ$ נותן $W = 0$, וסיבוב חזרה מ־$0^\circ$ ל־$90^\circ$ נותן $W = -qEd$: השדה עושה עבודה
+          שלילית כשמסובבים את הדיפול נגדו.
+      - kind: units
+        text: >-
+          $qEd$: $\text{C}\cdot(\text{N/C})\cdot\text{m} = \text{J}$, כמו $pE$ ב־$\text{N}\cdot\text{m}$.
+      - kind: substitution
+        text: >-
+          $p = 1.5\cdot10^{-9}\cdot0.020 = 3.0\cdot10^{-11}\,\text{C}\cdot\text{m}$; $pE = 3.0\cdot10^{-11}\cdot4.0\cdot10^{4} = 1.20\cdot10^{-6}$.
+      - kind: result
+        text: >-
+          א. $3.0\cdot10^{-11}\,\text{C}\cdot\text{m}$, $1.20\cdot10^{-6}\,\text{N}\cdot\text{m}$. ב. $30^\circ$, $150^\circ$. ג. $1.20\cdot10^{-6}\,\text{J}$, $2.40\cdot10^{-6}\,\text{J}$.
+
+  - id: W-1.5-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-1.5-1]
+    prompt: >-
+      אלומה מכילה פרוטונים (מטען $e$, מסה $m_p$) וחלקיקי אלפא (מטען $2e$, מסה $4m_p$). היא נכנסת בין לוחות הסטה,
+      במקביל ללוחות. בכל אחד מהמקרים, איזה חלקיק מוסט יותר, ופי כמה?
+
+      א. לכל החלקיקים אותה מהירות.
+
+      ב. לכל החלקיקים אותה אנרגיה קינטית.
+
+      ג. כל החלקיקים הואצו ממנוחה באותו שדה, לאורך אותו מרחק, לפני שנכנסו ללוחות.
+    answer: >-
+      א. הפרוטון, פי 2. ב. האלפא, פי 2. ג. ההסטות שוות.
+    solution:
+      - kind: law
+        text: >-
+          $y_L = \dfrac{qEL^2}{2mv_0^2} = \dfrac{qEL^2}{4K}$, כאשר $K$ האנרגיה הקינטית בכניסה.
+      - kind: reasoning
+        text: >-
+          א: באותה $v_0$, $y_L \propto q/m$: לפרוטון $e/m_p$, לאלפא $2e/(4m_p) = e/(2m_p)$. ב: באותה $K$, $y_L \propto q$, והמטען
+          של האלפא כפול. ג: בהאצה $K = qE_1s$, ולכן $y_L = E\,L^2/(4E_1s)$, בלי $q$ ובלי $m$.
+      - kind: limit
+        text: >-
+          בכל המקרים כש־$E \to 0$ אין הסטה, וההשוואה מאבדת משמעות. ובמקרה ג, כל חלקיק חיובי, כבד ככל שיהיה, נוחת באותה נקודה.
+      - kind: units
+        text: >-
+          $qEL^2/K$: $\text{N}\cdot\text{m}^2/\text{J} = \text{m}$.
+      - kind: result
+        text: >-
+          א. פרוטון, פי 2. ב. אלפא, פי 2. ג. שוות.
+
+  - id: W-1.5-08
+    level: bagrut
+    objectives: [OBJ-1.5-1]
+    prompt: >-
+      אלקטרון נכנס בין שני לוחות אופקיים באמצע המרווח (המרווח $1.0\,\text{cm}$), במהירות $v_0 = 1.0\cdot10^{7}\,\text{m/s}$
+      בזווית $\alpha$ מעל הכיוון האופקי. השדה בין הלוחות אחיד, $E = 2.0\cdot10^{3}\,\text{N/C}$, ודוחף את האלקטרון כלפי
+      מטה. אורך הלוחות $L = 4.0\,\text{cm}$.
+
+      א. מצאו ביטוי לזווית $\alpha$ שבה האלקטרון יוצא מקצה הלוחות כשהוא נע אופקית.
+
+      ב. יש שתי זוויות כאלה. חשבו אותן, ובדקו באיזו מהן האלקטרון באמת יוצא מבין הלוחות.
+    answer: >-
+      א. $\sin2\alpha = \dfrac{2eEL}{m_ev_0^2}$. ב. $8.16^\circ$ (עולה $2.87\,\text{mm}$, פחות מ־$5.0\,\text{mm}$) או $81.8^\circ$ (פוגע בלוח העליון).
+    solution:
+      - kind: given
+        text: >-
+          ציר $x$ אופקי בכיוון התנועה, ציר $y$ כלפי מעלה, ראשית בנקודת הכניסה. $a_y = -eE/m_e$, $a_x = 0$.
+          חצי המרווח $h = 5.0\,\text{mm}$.
+      - kind: law
+        text: >-
+          $x = v_0\cos\alpha\,t$, $v_y = v_0\sin\alpha - (eE/m_e)t$, $y = v_0\sin\alpha\,t - \tfrac12(eE/m_e)t^2$.
+      - kind: manipulation
+        text: >-
+          ביציאה $t = L/(v_0\cos\alpha)$, ושם צריך $v_y = 0$: $v_0\sin\alpha = (eE/m_e)L/(v_0\cos\alpha)$, כלומר
+          $v_0^2\sin\alpha\cos\alpha = eEL/m_e$, או $\sin2\alpha = 2eEL/(m_ev_0^2)$. כשהמהירות האנכית מתאפסת האלקטרון
+          בשיא, בגובה $y = v_0^2\sin^2\alpha\,m_e/(2eE)$.
+      - kind: limit
+        text: >-
+          כש־$E \to 0$, $\sin2\alpha \to 0$: רק $\alpha = 0$ (או $90^\circ$, אלקטרון שלא מתקדם) נותן יציאה אופקית. כש־$2eEL/(m_ev_0^2) > 1$
+          אין פתרון: השדה חזק מדי, והאלקטרון חוזר מטה לפני קצה הלוחות.
+      - kind: units
+        text: >-
+          $eEL/(m_ev_0^2)$: $\text{N}\cdot\text{m}/\text{J}$, חסר ממדים, כמו סינוס.
+      - kind: substitution
+        text: >-
+          $eE/m_e = 3.51\cdot10^{14}\,\text{m/s}^2$; $\sin2\alpha = 2\cdot3.51\cdot10^{14}\cdot0.040/(1.0\cdot10^{7})^2 = 0.281$, ולכן
+          $2\alpha = 16.3^\circ$ או $163.7^\circ$: $\alpha = 8.16^\circ$ או $81.8^\circ$. הגובה בשיא: $2.87\,\text{mm}$ ו־$13.9\,\text{cm}$.
+      - kind: result
+        text: >-
+          $\alpha = 8.16^\circ$: האלקטרון עולה $2.87\,\text{mm}$ ויוצא אופקית אחרי $4.04\cdot10^{-9}\,\text{s}$. ב־$81.8^\circ$ הוא
+          היה צריך לעלות $13.9\,\text{cm}$, ופוגע בלוח העליון.
+
+
+  - id: W-1.5-09
+    level: bagrut
+    objectives: [OBJ-1.5-2]
+    prompt: >-
+      מוט קל ומבודד באורך $d = 5.0\,\text{cm}$ מחובר בקצה אחד לציר קבוע וחלק, על שולחן אופקי חלק. בקצה שעל הציר מטען
+      $(-q)$, ובקצה החופשי כדור קטן במסה $m = 2.0\,\text{g}$ עם מטען $+q$, $q = 4.0\,\text{nC}$. שדה אחיד ואופקי
+      $E = 2.5\cdot10^{4}\,\text{N/C}$ פועל במישור השולחן. $\theta$ היא הזווית מכיוון השדה אל המוט (מהציר אל הכדור).
+
+      א. מה זמן המחזור של תנודות קטנות סביב $\theta = 0$?
+
+      ב. משחררים את המוט ממנוחה ב־$\theta_0 = 60^\circ$. סטודנט טוען: "הכוח החשמלי השקול על המוט אפס, ולכן הציר לא
+      מפעיל עליו כוח". מצאו את הכוח שהציר מפעיל על המוט ברגע השחרור וברגע שהמוט עובר את $\theta = 0$.
+
+      רמז לסעיף ב: כמו בסעיף ד של הדוגמה "מוט עם מסות שונות" בשיעור. המוט קל, ולכן הוא רק מעביר כוחות. כתבו את החוק השני של ניוטון למערכת כולה
+      (מוט, שני המטענים והכדור): סכום הכוחות החיצוניים, כולל הכוח של הציר, שווה ל־$m\vec a$ של הכדור. אחר כך פרקו את
+      $\vec a$ לרכיב משיקי, $d\,\ddot\theta$, ולרכיב צנטריפטלי, $\omega^2d$, אל הציר.
+    answer: >-
+      א. $T = 2\pi\sqrt{md/(qE)} = 6.28\,\text{s}$. ב. ברגע השחרור $qE\sin\theta_0 = 8.66\cdot10^{-5}\,\text{N}$, בניצב למוט;
+      ב־$\theta = 0$, $2qE(1 - \cos\theta_0) = 1.00\cdot10^{-4}\,\text{N}$, לאורך המוט אל הציר (נגד השדה).
+    solution:
+      - kind: given
+        text: >-
+          הראשית בציר, ציר $x$ בכיוון השדה. הכדור נע על מעגל ברדיוס $d$ סביב הציר, והקצה של $(-q)$ לא זז.
+      - kind: law
+        text: >-
+          סביב הציר הקבוע: $I\ddot\theta = \tau$, עם $I = md^2$. המוט קל: אין לו מסה, ולכן הוא לא צובר תנע, ורק מעביר
+          כוחות בין הציר, המטען $(-q)$ והכדור. לכן לכל המערכת (מוט, $(-q)$ וכדור) הכוח של הציר ועוד $q\vec E + (-q)\vec E$
+          שווה ל־$m\vec a$, כאשר $\vec a$ התאוצה של הכדור, היחיד שיש לו מסה.
+      - kind: manipulation
+        text: >-
+          א: לכוח על $(-q)$ אין זרוע סביב הציר; לכוח על $+q$ זרוע $d\sin\theta$, ולכן $md^2\ddot\theta = -qEd\sin\theta$ ו־$\omega_0^2 = qE/(md)$.
+          ב: הכוחות החשמליים מתבטלים, ולכן הכוח של הציר הוא $m\vec a$. ברגע השחרור $\omega = 0$ ויש רק תאוצה משיקית,
+          $d\,|\ddot\theta| = qE\sin\theta_0/m$. ב־$\theta = 0$ מומנט הכוח אפס, ויש רק תאוצה צנטריפטלית, $\omega^2d$, עם
+          $\tfrac12md^2\omega^2 = qEd(1 - \cos\theta_0)$.
+      - kind: limit
+        text: >-
+          כש־$\theta_0 \to 0$ שני הכוחות של הציר מתאפסים: מוט שמונח בכיוון השדה לא צריך ציר. וכוחות הציר לא תלויים ב־$m$
+          וב־$d$, רק ב־$qE$ ובזווית; $m$ ו־$d$ קובעים רק את הקצב.
+      - kind: units
+        text: >-
+          $md/(qE)$: $\text{kg}\cdot\text{m}/\text{N} = \text{s}^2$.
+      - kind: substitution
+        text: >-
+          $qE = 4.0\cdot10^{-9}\cdot2.5\cdot10^{4} = 1.0\cdot10^{-4}\,\text{N}$ ו־$md = 1.0\cdot10^{-4}\,\text{kg}\cdot\text{m}$, ולכן
+          $\omega_0 = 1.00\,\text{rad/s}$ ו־$T = 6.28\,\text{s}$. ברגע השחרור $1.0\cdot10^{-4}\cdot\sin60^\circ = 8.66\cdot10^{-5}\,\text{N}$;
+          ב־$\theta = 0$, $2\cdot1.0\cdot10^{-4}\cdot0.5 = 1.00\cdot10^{-4}\,\text{N}$.
+      - kind: result
+        text: >-
+          א. $6.28\,\text{s}$. ב. הטענה שגויה: הכוח החשמלי השקול אפס, אבל הכדור מאיץ, והציר הוא שמספק לו את הכוח:
+          $8.66\cdot10^{-5}\,\text{N}$ בניצב למוט ברגע השחרור, ו־$1.00\cdot10^{-4}\,\text{N}$ אל הציר ב־$\theta = 0$.
+
+  - id: W-1.5-10
+    level: bagrut
+    objectives: [OBJ-1.5-2]
+    prompt: >-
+      המוט של איור 1.5ב: מטענים $+q$ ו־$(-q)$, $q = 3.0\,\text{nC}$, בקצות מוט קל באורך $d = 8.0\,\text{cm}$, עם
+      $1.0\,\text{g}$ בכל קצה, על שולחן חלק בשדה $E = 2.0\cdot10^{4}\,\text{N/C}$. משחררים אותו ממנוחה ב־$\theta_0 = 170^\circ$,
+      קרוב לשיווי המשקל הלא יציב.
+
+      א. תארו את התנועה במילים.
+
+      ב. מה המהירות הזוויתית ומה מהירות כל כדור כשהמוט עובר את כיוון השדה?
+
+      ג. סטודנטית משתמשת בנוסחה של תנודה הרמונית, $\omega_{\max} = \omega_0\theta_0$. איזו מהירות היא מקבלת לכל כדור, ולמה זה
+      שגוי?
+
+      ד. האם זמן המחזור ארוך מ־$T_0 = 2\pi/\omega_0$ או קצר ממנו? בדקו באיור.
+    answer: >-
+      ב. $\omega = 2.44\,\text{rad/s}$, $v = 0.0976\,\text{m/s}$. ג. $0.145\,\text{m/s}$, גדול מדי בכמחצית. ד. ארוך בהרבה:
+      $12.5\,\text{s}$, לעומת $T_0 = 5.13\,\text{s}$.
+    solution:
+      - kind: given
+        text: >-
+          $\theta$ מכיוון השדה אל הכיוון מ־$(-q)$ ל־$+q$. מרכז המוט נשאר במנוחה (כוח שקול אפס), $I = \tfrac12md^2$ ו־
+          $\omega_0^2 = 2qE/(md)$.
+      - kind: law
+        text: >-
+          עבודה–אנרגיה בסיבוב סביב המרכז: $\tfrac12I\omega^2 = qEd(\cos\theta - \cos\theta_0)$.
+      - kind: reasoning
+        text: >-
+          א: בהתחלה מומנט הכוח קטן מאוד ($\sin170^\circ$ קטן), והמוט מתחיל להסתובב לאט. הוא מאיץ, עובר את כיוון השדה
+          במהירות המרבית, מאט, נעצר ב־$(-170^\circ)$ וחוזר. התנועה מחזורית אבל לא הרמונית: רוב הזמן המוט מתעכב ליד
+          נקודות ההיפוך.
+      - kind: manipulation
+        text: >-
+          ב: $\omega_{\max}^2 = \dfrac{2qEd(1 - \cos\theta_0)}{\tfrac12md^2} = 2\omega_0^2(1 - \cos\theta_0) = 4\omega_0^2\sin^2(\theta_0/2)$, ולכן
+          $\omega_{\max} = 2\omega_0\sin(\theta_0/2)$ ו־$v = \omega_{\max}d/2$. ג: $\omega_0\theta_0$ מניח מומנט מחזיר שגדל כמו
+          $\theta$, אבל בזווית גדולה $\sin\theta < \theta$, והשדה עושה פחות עבודה ממה שהקירוב מניח.
+      - kind: limit
+        text: >-
+          בזוויות קטנות $2\sin(\theta_0/2) \approx \theta_0$, והתשובה המדויקת חוזרת ל־$\omega_0\theta_0$. כש־$\theta_0 \to 180^\circ$,
+          $\omega_{\max} \to 2\omega_0$, אבל זמן המחזור שואף לאינסוף: מהמצב הלא יציב המוט כמעט לא מתחיל לזוז.
+      - kind: units
+        text: >-
+          $qEd/I$: $\text{N}\cdot\text{m}/(\text{kg}\cdot\text{m}^2) = \text{s}^{-2}$.
+      - kind: substitution
+        text: >-
+          $\omega_0^2 = 2\cdot3.0\cdot10^{-9}\cdot2.0\cdot10^{4}/(1.0\cdot10^{-3}\cdot0.080) = 1.50\,\text{s}^{-2}$, $\omega_0 = 1.22\,\text{rad/s}$.
+          $\omega_{\max} = 2\cdot1.22\cdot\sin85^\circ = 2.44\,\text{rad/s}$ ו־$v = 2.44\cdot0.040 = 0.0976\,\text{m/s}$. הקירוב:
+          $1.22\cdot2.97\cdot0.040 = 0.145\,\text{m/s}$. זמן המחזור המדויק הוא $T = 4\mathcal K(\sin85^\circ)/\omega_0$, כאשר $\mathcal K(k)$ הוא האינטגרל האליפטי
+          השלם $K$, הוא $12.5\,\text{s}$; באיור, שחררו מ־$170^\circ$ ומדדו.
+      - kind: result
+        text: >-
+          ב. $2.44\,\text{rad/s}$ ו־$0.0976\,\text{m/s}$. ג. $0.145\,\text{m/s}$: הקירוב ההרמוני לא חל בזווית גדולה. ד. ארוך:
+          $12.5\,\text{s}$, יותר מפי 2 מ־$T_0 = 5.13\,\text{s}$.
+
+challenge:
+  - id: W-1.5-c1
+    stars: 1
+    objectives: [OBJ-1.5-2]
+    prompt: >-
+      דיפול חשמלי עשוי משני מטענים, $q_1 = +2e$ ו־$q_2 = -2e$, במרחק $d = 1.0\cdot10^{-9}\,\text{m}$ זה מזה על ציר $y$:
+      $q_1$ ב־$y = +d/2$ ו־$q_2$ ב־$y = -d/2$. מפעילים שדה חיצוני קבוע $\vec E = (3\hat x + 3\hat y)\,\text{N/C}$.
+
+      א. מה הגודל והכיוון של מומנט הדיפול?
+
+      ב. מה הגודל והכיוון של מומנט הכוח על הדיפול?
+
+      ג. האם השדות של $q_1$ ושל $q_2$ עצמם תורמים למומנט הכוח? הסבירו.
+
+      ד. אם הדיפול חופשי להסתובב ויש מעט חיכוך, באיזה כיוון הוא ייעצר בסוף, וכמה עבודה יעשה השדה עד אז?
+    answer: >-
+      א. $3.2\cdot10^{-28}\,\text{C}\cdot\text{m}$ בכיוון $+\hat y$. ב. $9.6\cdot10^{-28}\,\text{N}\cdot\text{m}$ בכיוון $-\hat z$. ג. לא.
+      ד. בכיוון השדה, $45^\circ$ בין $\hat x$ ל־$\hat y$; $3.98\cdot10^{-28}\,\text{J}$.
+    solution:
+      - kind: given
+        text: >-
+          $q = 2e = 3.2\cdot10^{-19}\,\text{C}$, $\vec d$ מ־$q_2$ אל $q_1$, כלומר $d\,\hat y$. $\vec E = (3, 3, 0)\,\text{N/C}$:
+          $|\vec E| = 4.24\,\text{N/C}$, בזווית $45^\circ$ מציר $x$.
+      - kind: law
+        text: >-
+          $\vec p = q\vec d$ ו־$\vec\tau = \vec p\times\vec E$. העבודה של השדה כשהזווית בין $\vec p$ ל־$\vec E$ קטנה מ־$\theta_0$ ל־$0$:
+          $W = pE(1 - \cos\theta_0)$.
+      - kind: manipulation
+        text: >-
+          ב: $\vec p\times\vec E = p\,\hat y\times(3\hat x + 3\hat y)\,\text{N/C} = 3p\,(\hat y\times\hat x) = -3p\,\hat z$ (במספרים, עם
+          $E$ ב־$\text{N/C}$). ג: הכוחות בין שני המטענים שווים ומנוגדים ופועלים לאורך הקו שמחבר אותם, ולכן מומנט הכוח שלהם
+          אפס; ומטען לא מפעיל כוח על עצמו. ד: מומנט הכוח מסובב את $\vec p$ עם כיוון השעון כשמסתכלים מ־$+z$, עד שהוא מקביל
+          ל־$\vec E$; הזווית ההתחלתית ביניהם $45^\circ$.
+      - kind: limit
+        text: >-
+          אילו $\vec E$ היה מקביל ל־$\hat y$ בלבד, $\vec\tau = 0$ והדיפול כבר בשיווי משקל: רק רכיב השדה שניצב ל־$\vec p$ מסובב.
+      - kind: units
+        text: >-
+          $pE$: $\text{C}\cdot\text{m}\cdot\text{N/C} = \text{N}\cdot\text{m}$, וכעבודה, $\text{J}$.
+      - kind: substitution
+        text: >-
+          $p = 3.2\cdot10^{-19}\cdot1.0\cdot10^{-9} = 3.2\cdot10^{-28}\,\text{C}\cdot\text{m}$; $|\tau| = 3\cdot3.2\cdot10^{-28} = 9.6\cdot10^{-28}\,\text{N}\cdot\text{m}$;
+          $W = 3.2\cdot10^{-28}\cdot4.24\cdot(1 - 0.707) = 3.98\cdot10^{-28}\,\text{J}$.
+      - kind: result
+        text: >-
+          א. $3.2\cdot10^{-28}\,\text{C}\cdot\text{m}$ בכיוון $+\hat y$. ב. $9.6\cdot10^{-28}\,\text{N}\cdot\text{m}$ בכיוון $-\hat z$. ג. לא.
+          ד. מקביל ל־$\vec E$; $3.98\cdot10^{-28}\,\text{J}$.
+    source:
+      name: MIT OpenCourseWare, 8.02T Electricity and Magnetism (Spring 2005), Course Notes Chapter 2
+      year: 2005
+      problem: 'Problem 2.15.8 (Torque on an Electric Dipole)'
+      url: https://www.ocw.mit.edu/courses/8-02t-electricity-and-magnetism-spring-2005/c31cd03c1b74a450ec131921f5625f0a_chap2coulomb_law.pdf
+      verified: '2026-12-19'
+      adapted: true
+
+  - id: W-1.5-c2
+    stars: 2
+    objectives: [OBJ-1.5-2, OBJ-1.5-1]
+    prompt: >-
+      שני כדורים קטנים, כל אחד במסה $m$, מחוברים במוט קל ומבודד באורך $d$ ומונחים על שולחן אופקי חלק, בשדה חשמלי
+      אופקי $\vec E$.
+
+      א. על הכדורים מטענים $+Q$ ו־$(-Q)$. ידוע שעל המערכת לא פועל כוח שקול ולא פועל מומנט כוח, ושאחרי הטיה קטנה היא
+      חוזרת למצבה. מה אפשר להסיק על השדה ועל הכיוון של המוט?
+
+      ב. מעכשיו השדה אחיד בכל האזור. מכפילים את המטען של הכדור החיובי, ל־$+2Q$, בלי לשנות דבר אחר. תארו את התנועה:
+      מה עושה מרכז המסה, ומה עושה הכיוון של המוט, אם הוא מקביל לשדה כמו ב־א, ואם הוא מוטה ממנו מעט?
+
+      ג. מצאו את התאוצה של מרכז המסה ואת זמן המחזור של תנודות קטנות של כיוון המוט (כשהוא מוטה מעט), עבור $Q = 2.0\,\text{nC}$,
+      $E = 1.0\cdot10^{4}\,\text{N/C}$, $m = 0.50\,\text{g}$ ו־$d = 4.0\,\text{cm}$.
+    answer: >-
+      א. השדה זהה בשני המקומות של הכדורים (לא בהכרח אחיד בכל מקום), והכיוון מ־$(-Q)$ אל $+Q$ בכיוון השדה שם. ב. מרכז
+      המסה מאיץ בכיוון השדה; מוט מקביל לשדה לא מסתובב, ומוט מוטה מתנודד סביב כיוון השדה. ג. $a = QE/(2m) = 0.0200\,\text{m/s}^2$; $\omega^2 = 3QE/(md)$ ו־$T = 3.63\,\text{s}$.
+    solution:
+      - kind: given
+        text: >-
+          ציר $x$ בכיוון השדה; $\theta$ הזווית מ־$\vec E$ אל הכיוון מהכדור השלילי אל החיובי. המסות שוות, ולכן מרכז המסה
+          במרכז המוט.
+      - kind: law
+        text: >-
+          הכוח השקול שווה ל־$2m\vec a_{\text{cm}}$; סביב מרכז המסה $I\ddot\theta = \tau_z$ עם $I = 2m(d/2)^2 = \tfrac12md^2$, גם
+          כשמרכז המסה מאיץ.
+      - kind: reasoning
+        text: >-
+          א: כוח שקול אפס דורש שהכוחות על שני הכדורים יתבטלו, כלומר אותו שדה בשני המקומות של הכדורים. זה לא אומר שהשדה
+          אחיד בכל האזור: מספיק שהוא שווה בשתי הנקודות האלה. מומנט אפס דורש $\vec p \parallel \vec E$ שם, ויציבות דורשת
+          ש־$\vec p$ יצביע בכיוון השדה ולא נגדו. ב: עכשיו המטען הכולל $+Q$, ולכן הכוח השקול $Q\vec E$: מרכז המסה מאיץ
+          בכיוון השדה בתאוצה קבועה. אם המוט מקביל לשדה, כמו ב־א, מומנט הכוח אפס, והמוט רק מאיץ בלי להסתובב. אם הוא
+          מוטה מעט, יש סביב מרכז המסה מומנט מחזיר, והמוט מתנודד סביב כיוון השדה תוך כדי שהוא מאיץ.
+      - kind: manipulation
+        text: >-
+          ג: $a_{\text{cm}} = QE/(2m)$. מומנט הכוח סביב המרכז: על $+2Q$ פועל $2QE$ ועל $(-Q)$ פועל $QE$, בכיוונים מנוגדים,
+          שניהם בזרוע $\tfrac d2\sin\theta$ ושניהם מסובבים לאותו כיוון: $\tau_z = -\tfrac32QEd\sin\theta$. לכן
+          $\tfrac12md^2\ddot\theta = -\tfrac32QEd\,\theta$ בזוויות קטנות, ו־$\omega^2 = 3QE/(md)$.
+      - kind: limit
+        text: >-
+          אם מחזירים את המטען ל־$+Q$, $\omega^2 = 2QE/(md)$ ו־$a_{\text{cm}} = 0$: הזוג המאוזן של השיעור. ובמערכת שנעה עם מרכז
+          המסה, הכוח המדומה $m\vec a_{\text{cm}}$ (נגד התאוצה) פועל על שני הכדורים בשווה ובזרועות מנוגדות, ולכן לא תורם
+          למומנט.
+      - kind: units
+        text: >-
+          $QE/(md)$: $\text{N}/(\text{kg}\cdot\text{m}) = \text{s}^{-2}$; $QE/m$ ב־$\text{m/s}^2$.
+      - kind: substitution
+        text: >-
+          $QE = 2.0\cdot10^{-9}\cdot1.0\cdot10^{4} = 2.0\cdot10^{-5}\,\text{N}$; $a_{\text{cm}} = 2.0\cdot10^{-5}/(1.0\cdot10^{-3}) = 0.0200\,\text{m/s}^2$;
+          $\omega^2 = 3\cdot2.0\cdot10^{-5}/(5.0\cdot10^{-4}\cdot0.040) = 3.00\,\text{s}^{-2}$, $\omega = 1.73\,\text{rad/s}$, $T = 3.63\,\text{s}$.
+      - kind: result
+        text: >-
+          א. שדה שווה בשני הכדורים, $\vec p$ בכיוונו. ב. מרכז המסה מאיץ בכיוון השדה; מוט מוטה מתנודד סביב כיוון השדה. ג. $0.0200\,\text{m/s}^2$ ו־$3.63\,\text{s}$.
+    source:
+      name: MIT OpenCourseWare, 8.02X Physics II (Spring 2005), Practice Quiz 1B
+      year: 2005
+      problem: 'Problem 3 (dipole: no net force, no net torque, stable)'
+      url: https://ocw.mit.edu/courses/8-02x-physics-ii-electricity-magnetism-with-an-experimental-focus-spring-2005/2b1151dfdc2c878a862172bc505f582e_pract_qz1b_05.pdf
+      verified: '2026-12-19'
+      adapted: true

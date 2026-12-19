@@ -1,0 +1,30 @@
+# Videos of lesson 1.1 (Coulomb's law: units and dimensions). Every id was checked on 2026-12-19 against YouTube
+# oEmbed (HTTP 200; title and channel exactly as returned) and its watch page was read for the player data
+# (lengthSeconds, playableInEmbed, captionTracks, shortDescription). `captions` lists only tracks the channel uploaded,
+# not auto-generated ones. `why` claims only what the title and the description support.
+#   FmPH9O28mbc: 1219 s, embeddable; no caption tracks; description "בשיעור זה נלמד על חוק קולון - גודל הכוח החשמלי
+#     שפועל בין המטענים", lesson 2 of the series "חוק קולון והשדה החשמלי" (a Bagrut-level course).
+#   x1-SibwIPM4: 2833 s, embeddable; English uploaded (and auto-generated); description "What holds our world together?
+#     Electric Charges (Historical), Polarization, Electric Force, Coulomb's Law, Van de Graaff, Great Demos".
+
+- id: v-1-1-libson-coulomb
+  youtubeId: FmPH9O28mbc
+  title: 'הכוח החשמלי: חוק קולון | חוק קולון והשדה החשמלי, שיעור מספר 2 | קורס חשמל, אריאל ליבזון'
+  channel: 'אריאל ליבזון - Ariel Libson'
+  lang: he
+  captions: []
+  start: 0
+  minutes: 20
+  why: 'שיעור בעברית, ברמת בגרות, על גודל הכוח החשמלי בין שני מטענים. השוו לשיעור: הסרטון עוסק בגודל הכוח, ובשיעור הוספנו את הכיוון, בצורה וקטורית עם וקטור היחידה, ואת המקור של הקבוע.'
+  verified: '2026-12-19'
+
+- id: v-1-1-lewin-coulomb
+  youtubeId: x1-SibwIPM4
+  title: "8.02x - Lect 1 - Electric Charges and Forces - Coulomb's Law - Polarization"
+  channel: 'Lectures by Walter Lewin. They will make you ♥ Physics.'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 47
+  why: 'ההרצאה הראשונה של קורס 8.02 של MIT: מטען חשמלי, קיטוב, הכוח החשמלי וחוק קולון, עם הדגמות (לפי התיאור, גם מכונת ואן דה גראף). שימו לב איך הוא מציג את חוק קולון ואת הגודל של הקבוע, והשוו לחישוב בפתיחת השיעור.'
+  verified: '2026-12-19'
