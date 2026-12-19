@@ -1,0 +1,31 @@
+# Terms first defined in lesson 11.4.
+
+- id: mutual-inductance
+  term: השראות הדדית
+  en: mutual inductance
+  symbol: 'M = \Phi_{21}/I_1'
+  unit: H
+  definition: השטף המגנטי דרך סליל 2 לכל אמפר של זרם בסליל 1. הכא״מ בסליל 2 הוא −M dI₁/dt. ההשראות ההדדית סימטרית, M₁₂ = M₂₁, ותלויה רק בצורה, במיקום ובמספר הכריכות של שני הסלילים.
+  lesson: '11.4'
+
+- id: self-inductance
+  term: השראות עצמית
+  en: self-inductance
+  symbol: 'L = \Phi/I'
+  unit: H
+  definition: השטף המגנטי דרך סליל, שנוצר מהזרם שלו עצמו, לכל אמפר של הזרם. הכא״מ העצמי הוא −L dI/dt, והוא מתנגד לשינוי של הזרם. בסליל ארוך L = μ₀n²Aℓ; היא תלויה בגאומטריה ולא בזרם.
+  lesson: '11.4'
+
+- id: inductor
+  term: משרן
+  en: inductor
+  definition: רכיב במעגל שתכונתו העיקרית היא השראות עצמית, בדרך כלל סליל. המתח עליו, בהסכם הסימנים הפסיבי, הוא L dI/dt. הזרם בו לא יכול לקפוץ, ובזרם ישר אחרי זמן ארוך הוא מתנהג כמו חוט.
+  reject: [סליל השראה]
+  lesson: '11.4'
+
+- id: henry
+  term: הנרי
+  en: henry
+  symbol: 'H'
+  definition: היחידה של השראות, H = Wb/A = V·s/A = Ω·s. במשרן של הנרי אחד, זרם שמשתנה בקצב של אמפר אחד לשנייה יוצר כא״מ עצמי של וולט אחד.
+  lesson: '11.4'

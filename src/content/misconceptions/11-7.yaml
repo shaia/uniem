@@ -1,0 +1,7 @@
+# Misconceptions first detected in lesson 11.7. No anchors until the lesson is written.
+
+- id: MC-11-more-resistance-faster-decay
+  title: התנגדות גדולה יותר מרסנת מהר יותר
+  belief: כדי שמעגל RLC יחזור למנוחה הכי מהר, צריך התנגדות גדולה ככל האפשר.
+  truth: מעל הריסון הקריטי, התנגדות גדולה יותר מאטה את הפריקה, כי השורש האיטי של המשוואה האופיינית, בערך 1/(RC), קטן ככל ש-R גדל. החזרה המהירה ביותר בלי תנודות היא בריסון קריטי, R = 2√(L/C).
+  remedy: { lesson: '11.7', label: 'שיעור 11.7: ריסון חלש, קריטי וחזק' }

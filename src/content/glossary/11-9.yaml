@@ -1,0 +1,23 @@
+# Terms first defined in lesson 11.9.
+
+- id: rms-value
+  term: ערך אפקטיבי
+  en: rms value
+  symbol: 'V_{\text{rms}} = V_0/\sqrt2'
+  definition: השורש של הממוצע של ריבוע הגודל על פני מחזור. לגודל סינוסי הוא המשרעת חלקי √2. זרם חילופין עם ערך אפקטיבי I_rms מחמם נגד כמו זרם ישר I_rms. מתח הרשת, 230 וולט, הוא ערך אפקטיבי.
+  lesson: '11.9'
+
+- id: power-factor
+  term: מקדם הספק
+  en: power factor
+  symbol: '\cos\varphi'
+  definition: הקוסינוס של הפרש המופע בין המתח לזרם. ההספק הממוצע שרכיב או מעגל מקבלים הוא V_rms I_rms cos φ, ובמשרעות ½V₀I₀ cos φ. מקדם הספק 1 פירושו עכבה ממשית; 0 פירושו היגב בלבד.
+  lesson: '11.9'
+
+- id: resonance-width
+  term: רוחב התהודה
+  en: resonance width
+  symbol: '\Delta\omega = R/L'
+  unit: rad/s
+  definition: המרחק בין שתי התדירויות שבהן ההספק הממוצע של מעגל RLC טורי מאולץ יורד לחצי מערכו בתהודה. הוא שווה בדיוק ל-R/L, ומקדם האיכות הוא Q = ω₀/Δω.
+  lesson: '11.9'

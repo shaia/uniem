@@ -1,0 +1,9 @@
+# Terms first defined in lesson 11.6.
+
+- id: rc-time-constant
+  term: קבוע זמן
+  en: time constant
+  symbol: '\tau = RC,\quad \tau = L/R'
+  unit: s
+  definition: הזמן שבו ההפרש בין גודל במעגל לערכו הסופי קטן פי e, בתהליך שבו הגודל מתקרב לערכו הסופי כמו e^(−t/τ). במעגל RC הוא RC, ובמעגל RL הוא L/R. אחרי כחמישה קבועי זמן המעגל קרוב מאוד למצבו הסופי.
+  lesson: '11.6'

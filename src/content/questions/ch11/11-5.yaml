@@ -1,0 +1,206 @@
+# Lesson 11.5 question bank: the comprehension ladder of "אנרגיה מגנטית".
+# U = ½LI² as the work against the self-EMF, and U = ∫B²/(2μ₀) dτ, used both ways (energy from L, and L from the
+# field energy). Levels basic → mid → bagrut. Fields of the solenoid and the coaxial line are given as known results.
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed by .scratch/ch11/numbers.ts with src/physics/constants.ts (MU0 = 4π·10⁻⁷), the field
+# energies also by a Simpson integral of B²/(2μ₀) over the cross-section:
+#   energy-basic: L = 0.40 H, I = 3.0 A: ½LI² = 1.80 J (LI²: 3.60; ½LI: 0.600; LI: 1.20);
+#   energy-density: B = 1.5 T: B²/(2μ₀) = 8.95·10⁵ J/m³ (B²/μ₀: 1.79·10⁶; B/(2μ₀): 5.97·10⁵);
+#   solenoid-two-ways: n = 1000 /m, I = 2.0 A, A = 4.0 cm², ℓ = 0.40 m: B = μ₀nI = 2.51·10⁻³ T, u = 2.51 J/m³,
+#     U = uAℓ = 4.02·10⁻⁴ J = ½LI² with L = μ₀n²Aℓ = 2.01·10⁻⁴ H (no ½: 8.04·10⁻⁴; u·A without ℓ: 1.01·10⁻³);
+#   coax-energy: I = 10 A, a = 1.0 mm, b = 4.0 mm: U/ℓ = (μ₀I²/4π) ln(b/a) = 1.39·10⁻⁵ J/m (Simpson 1.386·10⁻⁵; no ½:
+#     2.77·10⁻⁵; the field taken constant at its value at a: 3.00·10⁻⁵);
+#   internal-L: solid wire, uniform current: U/ℓ = μ₀I²/(16π), L/ℓ = μ₀/(8π) = 5.00·10⁻⁸ H/m (Simpson 2U/I²: 5.000·10⁻⁸;
+#     μ₀/(4π): 1.00·10⁻⁷; μ₀/(16π): 2.50·10⁻⁸).
+
+chapter: 11
+questions:
+  # ---------------------------------------------------------------- OBJ-11.5-1 the energy in an inductor as work against the self-EMF
+  - id: Q-11.5-energy-basic
+    type: numeric
+    objectives: [OBJ-11.5-1]
+    level: basic
+    prompt: 'במשרן שהשראותו $L = 0.40\,\text{H}$ זורם זרם קבוע $I = 3.0\,\text{A}$. כמה אנרגיה אגורה בו?'
+    answer: 1.8
+    unit: J
+    correctFeedback: 'נכון. $U = \tfrac12LI^2 = \tfrac12\cdot0.40\cdot9.0 = 1.80\,\text{J}$.'
+    wrongFeedback: 'האנרגיה במשרן היא $\tfrac12LI^2$, בדומה ל-$\tfrac12mv^2$.'
+    commonWrong:
+      - value: 3.6
+        feedback: 'שכחתם את ה-$\tfrac12$. הוא מגיע מהאינטגרל $\int_0^I LI''\,dI''$: בזמן ההקמה הזרם עלה מאפס, ולא היה $I$ כל הזמן.'
+      - value: 0.6
+        feedback: 'הזרם מופיע בריבוע: $\tfrac12LI^2$.'
+      - value: 1.2
+        feedback: '$LI$ הוא השטף דרך המשרן, בוובר. האנרגיה היא $\tfrac12LI^2$.'
+    hints:
+      - 'כמו $\tfrac12mv^2$, עם $L$ במקום $m$ ו-$I$ במקום $v$.'
+
+  - id: Q-11.5-double-current
+    type: mc
+    objectives: [OBJ-11.5-1]
+    qualitative: true
+    level: basic
+    prompt: 'מכפילים את הזרם הקבוע במשרן. פי כמה גדלה האנרגיה האגורה בו?'
+    choices:
+      - text: פי 4.
+        correct: true
+        feedback: 'נכון. $U = \tfrac12LI^2$, ו-$L$ לא תלויה בזרם. גם בשדה: $B$ גדל פי 2, וצפיפות האנרגיה $B^2/2\mu_0$ פי 4.'
+      - text: פי 2.
+        feedback: 'האנרגיה ריבועית בזרם, כמו שהאנרגיה הקינטית ריבועית במהירות.'
+      - text: 'פי 8, כי גם ההשראות גדלה פי 2.'
+        feedback: 'ההשראות תלויה רק בגאומטריה של המשרן. זרם כפול נותן שטף כפול, והיחס $\Phi/I$ לא משתנה.'
+        misconception: MC-11-inductance-depends-on-current
+    hints:
+      - 'איך $U$ תלויה ב-$I$, ואיך $L$ תלויה ב-$I$?'
+
+  - id: Q-11.5-ramp-speed
+    type: twotier
+    objectives: [OBJ-11.5-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מעלים את הזרם במשרן אידאלי מאפס ל-$I$ פעמיים: פעם תוך מילישנייה ופעם תוך שנייה. איך משתווה העבודה שהמקור עושה
+      נגד הכא״מ העצמי בשתי הפעמים?
+    choices:
+      - text: 'היא שווה בשני המקרים, $\tfrac12LI^2$.'
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: 'בהעלאה המהירה העבודה גדולה יותר.'
+        feedback: >-
+          הכא״מ העצמי אכן גדול פי אלף בהעלאה המהירה, אבל הוא פועל זמן קצר פי אלף, והמכפלה לא משתנה.
+      - text: 'בהעלאה האיטית העבודה גדולה יותר.'
+        feedback: >-
+          במשרן אידאלי אין התנגדות, ולכן אין הפסד שמצטבר עם הזמן. ההספק בהעלאה האיטית קטן פי אלף, והזמן ארוך פי אלף.
+    reasons:
+      - text: >-
+          ההספק נגד הכא״מ העצמי הוא $P = I\cdot L\,\dfrac{dI}{dt}$, ולכן $W = \displaystyle\int P\,dt = \int_0^I LI'\,dI' = \tfrac12LI^2$:
+          הזמן מתבטל מהאינטגרל, והעבודה תלויה רק בזרם הסופי.
+        correct: true
+        feedback: >-
+          זה הנימוק. כיוון שהעבודה תלויה רק במצב הסופי, אפשר לראות בה אנרגיה שאגורה במשרן, או בשדה שלו, ולהחזיר אותה
+          כשהזרם יורד.
+      - text: 'העבודה היא הכא״מ העצמי כפול המטען שעבר, והכא״מ גדול יותר בהעלאה מהירה.'
+        feedback: >-
+          גם המטען שעובר תלוי בקצב: בהעלאה מהירה עובר מטען קטן פי אלף, $\int I\,dt$ על זמן קצר. רק האינטגרל המלא,
+          $\int LI\,dI$, נותן את התשובה.
+      - text: 'העבודה היא הספק כפול זמן, והזמן בהעלאה האיטית ארוך יותר.'
+        feedback: 'ההספק עצמו, $IL\,dI/dt$, קטן פי אלף בהעלאה האיטית. שני הגורמים מתקזזים בדיוק.'
+    hints:
+      - 'כתבו את ההספק $P = I\,L\,dI/dt$ ושלבו אותו בזמן. מה קורה ל-$dt$?'
+
+  # ---------------------------------------------------------------- OBJ-11.5-2 the energy density B²/2μ₀, and inductance from the field energy
+  - id: Q-11.5-energy-density
+    type: numeric
+    objectives: [OBJ-11.5-2]
+    level: basic
+    prompt: 'בתוך מגנט של מכשיר MRI השדה המגנטי $1.5\,\text{T}$. מה צפיפות האנרגיה המגנטית שם?'
+    answer: 8.95e5
+    unit: J/m³
+    correctFeedback: >-
+      נכון. $u = \dfrac{B^2}{2\mu_0} = \dfrac{2.25}{2\cdot4\pi\cdot10^{-7}} = 8.95\cdot10^5\,\text{J/m}^3$, כמעט מגה־ג׳אול בכל
+      מטר מעוקב. לשם השוואה, צפיפות האנרגיה החשמלית $\tfrac12\varepsilon_0E^2$ בשדה של $3\,\text{MV/m}$, סף הפריצה של
+      אוויר, היא רק כ-$40\,\text{J/m}^3$.
+    wrongFeedback: 'צפיפות האנרגיה המגנטית היא $B^2/(2\mu_0)$, עם $\mu_0 = 4\pi\cdot10^{-7}\,\text{T}\cdot\text{m/A}$.'
+    commonWrong:
+      - value: 1.79e6
+        feedback: 'שכחתם את ה-2 במכנה: $u = B^2/(2\mu_0)$.'
+      - value: 5.97e5
+        feedback: 'השדה מופיע בריבוע: $B^2/(2\mu_0)$.'
+    hints:
+      - 'הנוסחה מקבילה ל-$\tfrac12\varepsilon_0E^2$ של השדה החשמלי.'
+
+  - id: Q-11.5-solenoid-two-ways
+    type: numeric
+    objectives: [OBJ-11.5-1, OBJ-11.5-2]
+    level: mid
+    prompt: >-
+      בסליל ארוך, $n = 1000$ כריכות למטר, שטח חתך $A = 4.0\,\text{cm}^2$ ואורך $\ell = 40\,\text{cm}$, זורם זרם
+      $I = 2.0\,\text{A}$. השדה בתוכו אחיד, $B = \mu_0nI$, ומחוצה לו אפס. חשבו את האנרגיה המגנטית שבו.
+    answer: 4.02e-4
+    unit: J
+    correctFeedback: >-
+      נכון. דרך השדה: $B = \mu_0nI = 2.51\cdot10^{-3}\,\text{T}$, $u = B^2/(2\mu_0) = 2.51\,\text{J/m}^3$, ובנפח $A\ell = 1.6\cdot10^{-4}\,\text{m}^3$:
+      $U = 4.02\cdot10^{-4}\,\text{J}$. דרך המשרן: $L = \mu_0n^2A\ell = 2.01\cdot10^{-4}\,\text{H}$ ו-$\tfrac12LI^2 = 4.02\cdot10^{-4}\,\text{J}$.
+      שתי הדרכים חייבות להסכים, וזו בדיקה טובה לנוסחה של $L$.
+    wrongFeedback: 'חשבו את $B$, את צפיפות האנרגיה $B^2/(2\mu_0)$, והכפילו בנפח של הסליל, $A\ell$. או: $\tfrac12LI^2$ עם $L = \mu_0n^2A\ell$.'
+    commonWrong:
+      - value: 8.04e-4
+        feedback: 'שכחתם את ה-$\tfrac12$, בצפיפות האנרגיה או ב-$\tfrac12LI^2$.'
+      - value: 1.01e-3
+        feedback: 'הכפלתם את צפיפות האנרגיה בשטח החתך בלבד. האנרגיה היא צפיפות כפול **נפח**, $A\ell$.'
+    hints:
+      - 'המירו $4.0\,\text{cm}^2 = 4.0\cdot10^{-4}\,\text{m}^2$. האנרגיה היא $u\cdot A\ell$.'
+
+  - id: Q-11.5-two-coils
+    type: mc
+    objectives: [OBJ-11.5-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      שני סלילים ארוכים זהים מלופפים יחד על אותו גליל, כריכה של זה ליד כריכה של זה, כך שהם תופסים אותו נפח. כשזרם $I$
+      זורם רק באחד מהם, האנרגיה המגנטית היא $U_0$. עכשיו זורם זרם $I$ בשניהם, באותו כיוון סיבוב. מה האנרגיה המגנטית?
+    choices:
+      - text: '$4U_0$.'
+        correct: true
+        feedback: >-
+          נכון. השדות מתחברים, $B = 2B_0$ בכל הנפח, וצפיפות האנרגיה, $B^2/2\mu_0$, גדלה פי 4. בשפת ההשראות: $U = \tfrac12L_1I^2 + \tfrac12L_2I^2 + MI^2$,
+          וכאן $M = L$, כך שהאיבר ההדדי לבדו הוא $2U_0$. אילו הזרמים היו בכיוונים הפוכים, השדות היו מתבטלים והאנרגיה
+          הייתה אפס.
+      - text: '$2U_0$, כי לכל סליל יש אנרגיה $U_0$.'
+        feedback: >-
+          מחברים שדות, לא צפיפויות אנרגיה. $(B_0 + B_0)^2 = 4B_0^2$, לא $2B_0^2$. האנרגיה של שני הזרמים יחד כוללת איבר
+          הדדי, $MI^2$, שהוא כאן $2U_0$.
+        misconception: MC-3-energy-density-superposes
+      - text: '$U_0$, כי השדה בנפח נקבע על ידי הזרם $I$, והוא אותו זרם.'
+        feedback: 'כל סליל תורם שדה $B_0$ באותו נפח, והשדות מתחברים ל-$2B_0$.'
+    hints:
+      - 'מה השדה בתוך הנפח כששני הסלילים פועלים? ומה צפיפות האנרגיה שלו?'
+
+  - id: Q-11.5-coax-energy
+    type: numeric
+    objectives: [OBJ-11.5-2]
+    level: bagrut
+    prompt: >-
+      בכבל קואקסיאלי זורם זרם $I = 10\,\text{A}$ במוליך הפנימי, ברדיוס $a = 1.0\,\text{mm}$, וחוזר בקליפה הדקה ברדיוס
+      $b = 4.0\,\text{mm}$. בין המוליכים $B = \mu_0I/(2\pi r)$, ומחוץ לקליפה אפס. כמה אנרגיה מגנטית יש בכל מטר של כבל,
+      במרחב שבין המוליכים?
+    answer: 1.39e-5
+    unit: J/m
+    correctFeedback: >-
+      נכון. בקליפה גלילית ברדיוס $r$, בעובי $dr$ ובאורך $\ell$:
+      $$\frac U\ell = \int_a^b\frac{1}{2\mu_0}\left(\frac{\mu_0I}{2\pi r}\right)^2 2\pi r\,dr = \frac{\mu_0I^2}{4\pi}\ln\frac ba = 10^{-7}\cdot100\cdot\ln4 = 1.39\cdot10^{-5}\,\text{J/m}$$
+      בהשוואה ל-$\tfrac12LI^2$ זה נותן $L/\ell = \dfrac{\mu_0}{2\pi}\ln\dfrac ba$, אותה השראות שמתקבלת מהשטף. בדיקת גבולות:
+      כש-$b \to a$ אין נפח לשדה והאנרגיה אפס.
+    wrongFeedback: 'שלבו את $B^2/(2\mu_0)$ על קליפות גליליות, עם אלמנט נפח $2\pi r\ell\,dr$.'
+    commonWrong:
+      - value: 2.77e-5
+        feedback: 'שכחתם את ה-2 במכנה של צפיפות האנרגיה, $B^2/(2\mu_0)$.'
+      - value: 3.0e-5
+        feedback: 'לקחתם את השדה כקבוע, בערכו ליד המוליך הפנימי. השדה דועך כמו $1/r$, והאינטגרל נותן לוגריתם.'
+    hints:
+      - 'אלמנט הנפח הוא $dV = 2\pi r\ell\,dr$. מה נשאר באינטגרנד אחרי ש-$B^2 \propto 1/r^2$ פוגש את ה-$r$ של $dV$?'
+
+  - id: Q-11.5-internal-L
+    type: numeric
+    objectives: [OBJ-11.5-2]
+    level: bagrut
+    prompt: >-
+      תיל ישר וארוך ברדיוס $a$ נושא זרם $I$ שמפולג באחידות על החתך שלו. בתוך התיל $B = \dfrac{\mu_0Ir}{2\pi a^2}$. מה
+      תרומת השדה **שבתוך** התיל להשראות העצמית ליחידת אורך, כשמחשבים אותה דרך האנרגיה, $U = \tfrac12LI^2$?
+    answer: 5.0e-8
+    unit: H/m
+    correctFeedback: >-
+      נכון. האנרגיה ליחידת אורך בתוך התיל:
+      $$\frac U\ell = \int_0^a\frac{1}{2\mu_0}\left(\frac{\mu_0Ir}{2\pi a^2}\right)^2 2\pi r\,dr = \frac{\mu_0I^2}{4\pi a^4}\int_0^a r^3\,dr = \frac{\mu_0I^2}{16\pi}$$
+      ולכן $\dfrac L\ell = \dfrac{2U}{\ell I^2} = \dfrac{\mu_0}{8\pi} = 5.0\cdot10^{-8}\,\text{H/m}$. בדיקת גבולות: התוצאה לא תלויה
+      ב-$a$, כי השדה החזק בתיל דק מתקזז עם הנפח הקטן. כאן השטף "דרך" התיל לא מוגדר היטב, ולכן הדרך של האנרגיה היא
+      הדרך הנקייה.
+    wrongFeedback: 'שלבו $B^2/(2\mu_0)$ על חתך התיל עם $dA = 2\pi r\,dr$, ואז השוו ל-$\tfrac12LI^2$.'
+    commonWrong:
+      - value: 1.0e-7
+        feedback: 'השוויתם את האנרגיה ל-$LI^2$ בלי ה-$\tfrac12$. מ-$U = \tfrac12LI^2$ יוצא $L = 2U/I^2$.'
+      - value: 2.5e-8
+        feedback: 'זה $U/(\ell I^2)$, כלומר $\mu_0/(16\pi)$. ההשראות היא $2U/I^2$: הכפילו ב-2.'
+    hints:
+      - '$\int_0^a r^3\,dr = a^4/4$. בסוף השוו את $U$ ל-$\tfrac12LI^2$.'

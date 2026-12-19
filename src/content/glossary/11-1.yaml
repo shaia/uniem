@@ -1,0 +1,33 @@
+# Terms first defined in lesson 11.1. One spelling per concept, course-wide; `reject` lists spellings that must not
+# appear in course text (lint-content enforces it).
+
+- id: magnetic-flux
+  term: שטף מגנטי
+  en: magnetic flux
+  symbol: '\Phi_B = \int \vec B\cdot d\vec a'
+  unit: Wb
+  definition: האינטגרל של הרכיב הניצב של השדה המגנטי על משטח, עם נורמל שבוחרים. במשטח שלולאה תוחמת, הנורמל נקבע מכיוון ההקפה של הלולאה בכלל יד ימין. היחידה היא ובר, Wb = T·m². השטף המגנטי דרך משטח סגור הוא תמיד אפס, ולכן השטף דרך לולאה לא תלוי במשטח שבוחרים.
+  lesson: '11.1'
+
+- id: faraday-law
+  term: חוק פאראדיי
+  en: Faraday's law
+  symbol: '\mathcal{E} = -\dfrac{d\Phi_B}{dt}'
+  definition: הכא״מ המושרה סביב לולאה שווה למינוס קצב השינוי של השטף המגנטי דרך המשטח שהיא תוחמת, כשהנורמל של המשטח קשור לכיוון ההקפה בכלל יד ימין. השטף יכול להשתנות כי השדה משתנה, כי הלולאה זזה או משנה צורה, או כי היא מסתובבת.
+  reject: [חוק פרדיי, חוק פארדיי]
+  lesson: '11.1'
+
+- id: lenz-law
+  term: כלל לנץ
+  en: Lenz's law
+  definition: הזרם המושרה זורם בכיוון שבו השדה המגנטי שלו מתנגד לשינוי של השטף, לא לשטף עצמו. זהו סימן המינוס של חוק פאראדיי, ולא כוח נוסף, והוא נובע משימור האנרגיה. אילו הזרם המושרה היה מגביר את השינוי, הוא היה מזין את עצמו בלי מקור אנרגיה.
+  reject: [חוק לנץ]
+  lesson: '11.1'
+
+- id: induced-emf
+  term: כא״מ מושרה
+  en: induced emf
+  symbol: '\mathcal{E}'
+  unit: V
+  definition: הכוח האלקטרו־מניע שנוצר בלולאה כשהשטף המגנטי דרכה משתנה, האינטגרל סביב הלולאה של הכוח ליחידת מטען. הוא קיים גם כשהלולאה פתוחה או לא מוליכה; זרם זורם רק כשיש מסלול מוליך סגור.
+  lesson: '11.1'

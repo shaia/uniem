@@ -1,0 +1,245 @@
+# Lesson 11.6 question bank: the comprehension ladder of "מעגלי RC ו־RL: זמני מעבר".
+# Every circuit states its sign convention: the current is positive in the direction the source drives it, and each
+# element's voltage follows the passive sign convention (V_R = IR, V_L = L dI/dt, V_C = Q/C). Capacitor voltage and
+# inductor current are continuous across a switch. Levels basic → mid → bagrut.
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed by .scratch/ch11/numbers.ts, the transients also by an RK4 integration of the circuit
+# equation (ode.ts integrate / rk4Step):
+#   rc-charge: R = 2.0 kΩ, C = 50 μF, ℰ = 12 V, t = 0.15 s: τ = 0.100 s, V_C = ℰ(1 − e^(−1.5)) = 9.32 V (RK4 9.322;
+#     discharge formula ℰe^(−1.5): 2.68; final value 12.0);
+#   rl-current: L = 0.50 H, R = 10 Ω, ℰ = 20 V, t = 0.10 s: τ = 0.050 s, I = 2.0(1 − e^(−2)) = 1.73 A (RK4 1.729; decay
+#     form: 0.271; τ = RL = 5 s: 0.0396; final 2.00);
+#   mixed: ℰ = 12 V, R₁ = 4.0 Ω, R₂ = 6.0 Ω ∥ L: at t = 0⁺ I = ℰ/(R₁ + R₂) = 1.20 A, after a long time ℰ/R₁ = 3.00 A
+#     (ℰ/R₂: 2.00);
+#   charging-heat: C = 200 μF, ℰ = 30 V: ½Cℰ² = 0.0900 J in the resistor (battery Cℰ²: 0.180);
+#   rank-tau: 10 ms, 4 ms, 5 ms, 20 ms, 2 ms;
+#   flyback: ℰ = 12 V, R₁ = 24 Ω → I₀ = 0.50 A, L = 2.0 H, R₂ = 400 Ω: V = I₀R₂ = 200 V at t = 0⁺, τ = L/R₂ = 5.0 ms,
+#     half-time 3.47 ms;
+#   half-energy: τ = 0.10 s: U = U∞(1 − e^(−t/τ))² = U∞/2 at t = −τ ln(1 − 1/√2) = 0.123 s (RK4 0.1228; τ ln 2: 0.0693;
+#     τ ln 2 / 2: 0.0347; τ: 0.100).
+
+chapter: 11
+questions:
+  # ---------------------------------------------------------------- OBJ-11.6-1 the differential equations of RC and RL, solved
+  - id: Q-11.6-ode-sign
+    type: mc
+    objectives: [OBJ-11.6-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      סוללה עם כא״מ $\mathcal{E}$, נגד $R$ ומשרן $L$ מחוברים בטור, ובזמן $t = 0$ סוגרים את המתג. הזרם $I$ חיובי בכיוון
+      שהסוללה דוחפת אותו, והמתחים על הרכיבים בהסכם הסימנים הפסיבי. איזו משוואה מתארת את הזרם, ומה הפתרון שלה עם
+      $I(0) = 0$?
+    choices:
+      - text: '$L\dfrac{dI}{dt} + RI = \mathcal{E}$, עם הפתרון $I = \dfrac{\mathcal{E}}{R}\left(1 - e^{-Rt/L}\right)$.'
+        correct: true
+        feedback: >-
+          נכון. סכום המפלים סביב הלולאה שווה לכא״מ: $RI + L\,dI/dt = \mathcal{E}$. ב-$t = 0$ הזרם אפס, וכל הכא״מ נופל על
+          המשרן: $dI/dt = \mathcal{E}/L$. אחרי זמן ארוך $dI/dt \to 0$ ו-$I \to \mathcal{E}/R$. קבוע הזמן $L/R$.
+      - text: '$L\dfrac{dI}{dt} - RI = \mathcal{E}$, עם פתרון שגדל אקספוננציאלית.'
+        feedback: >-
+          בסימן הזה הנגד היה מוסיף אנרגיה למעגל, והזרם היה גדל בלי גבול. בהסכם הפסיבי המפל על הנגד בכיוון הזרם הוא
+          $+RI$, ושני המפלים מתחברים.
+      - text: '$RI = \mathcal{E}$, כלומר $I = \mathcal{E}/R$ מהרגע הראשון.'
+        feedback: >-
+          זה המצב אחרי זמן ארוך. ברגע הראשון המשרן לא נותן לזרם לקפוץ: יש לו מפל $L\,dI/dt$, ובלעדיו המשוואה מתעלמת
+          ממנו.
+        misconception: MC-11-inductor-current-jumps
+      - text: '$L\dfrac{dI}{dt} + RI = 0$, עם הפתרון $I = I_0e^{-Rt/L}$.'
+        feedback: 'זו המשוואה של משרן שמתפרק דרך נגד, אחרי שמנתקים את הסוללה. כאן הסוללה מחוברת, והכא״מ שלה באגף הימני.'
+    hints:
+      - 'כתבו את חוק הלולאה של קירכהוף: הכא״מ שווה לסכום המפלים, $V_R = RI$ ו-$V_L = L\,dI/dt$.'
+
+  - id: Q-11.6-rc-charge
+    type: numeric
+    objectives: [OBJ-11.6-1]
+    level: basic
+    prompt: >-
+      קבל לא טעון, $C = 50\,\mu\text{F}$, מחובר בזמן $t = 0$ דרך נגד $R = 2.0\,\text{k}\Omega$ לסוללה של $12\,\text{V}$. מה
+      המתח על הקבל בזמן $t = 0.15\,\text{s}$?
+    answer: 9.32
+    unit: V
+    correctFeedback: >-
+      נכון. $R\,dQ/dt + Q/C = \mathcal{E}$, ולכן $V_C = \mathcal{E}\left(1 - e^{-t/RC}\right)$ עם $\tau = RC = 0.100\,\text{s}$:
+      $V_C = 12\left(1 - e^{-1.5}\right) = 9.32\,\text{V}$.
+    wrongFeedback: 'חשבו את $\tau = RC$ (בשניות), ואז $V_C = \mathcal{E}\left(1 - e^{-t/\tau}\right)$ לטעינה.'
+    commonWrong:
+      - value: 2.68
+        feedback: 'זה $\mathcal{E}e^{-t/\tau}$, הנוסחה של פריקה, או המתח על הנגד. בטעינה המתח על הקבל עולה מאפס: $\mathcal{E}(1 - e^{-t/\tau})$.'
+      - value: 12.0
+        feedback: 'זה הערך הסופי, אחרי זמן ארוך. ב-$t = 1.5\tau$ הקבל עדיין לא טעון עד הסוף.'
+    hints:
+      - '$RC = 2.0\cdot10^3\cdot50\cdot10^{-6}\,\text{s}$.'
+
+  - id: Q-11.6-rl-current
+    type: numeric
+    objectives: [OBJ-11.6-1]
+    level: basic
+    prompt: >-
+      משרן $L = 0.50\,\text{H}$ ונגד $R = 10\,\Omega$ מחוברים בטור לסוללה של $20\,\text{V}$, ובזמן $t = 0$ סוגרים את המתג.
+      מה הזרם בזמן $t = 0.10\,\text{s}$?
+    answer: 1.73
+    unit: A
+    correctFeedback: >-
+      נכון. $\tau = L/R = 0.050\,\text{s}$, ו-$I = \dfrac{\mathcal{E}}{R}\left(1 - e^{-t/\tau}\right) = 2.0\left(1 - e^{-2}\right) = 1.73\,\text{A}$.
+    wrongFeedback: 'קבוע הזמן של מעגל RL הוא $L/R$. הזרם עולה מאפס אל $\mathcal{E}/R$.'
+    commonWrong:
+      - value: 0.271
+        feedback: 'זה $\tfrac{\mathcal{E}}{R}e^{-t/\tau}$, הזרם בדעיכה. כאן הזרם עולה מאפס: $\tfrac{\mathcal{E}}{R}(1 - e^{-t/\tau})$.'
+      - value: 0.0396
+        feedback: 'השתמשתם ב-$\tau = RL = 5\,\text{s}$. בדקו יחידות: $L/R$ ביחידות $\text{H}/\Omega = \text{s}$, ו-$RL$ לא.'
+      - value: 2.0
+        feedback: 'זה הזרם הסופי, $\mathcal{E}/R$. ב-$t = 2\tau$ הזרם עוד לא הגיע אליו.'
+    hints:
+      - '$\tau = L/R$; כמה קבועי זמן הם $0.10\,\text{s}$?'
+
+  - id: Q-11.6-rank-tau
+    type: rank
+    objectives: [OBJ-11.6-1]
+    level: mid
+    prompt: 'דרגו את המעגלים לפי קבוע הזמן שלהם, מהארוך לקצר.'
+    items:
+      - { id: a, label: '$R = 1.0\,\text{k}\Omega$ עם $C = 10\,\mu\text{F}$' }
+      - { id: b, label: '$R = 2.0\,\text{k}\Omega$ עם $C = 2.0\,\mu\text{F}$' }
+      - { id: c, label: '$L = 0.50\,\text{H}$ עם $R = 100\,\Omega$' }
+      - { id: d, label: '$L = 2.0\,\text{H}$ עם $R = 100\,\Omega$' }
+      - { id: e, label: '$L = 0.10\,\text{H}$ עם $R = 50\,\Omega$' }
+    order: [d, a, c, b, e]
+    correctFeedback: >-
+      נכון. $RC$: $10\,\text{ms}$ ו-$4\,\text{ms}$. $L/R$: $5\,\text{ms}$, $20\,\text{ms}$ ו-$2\,\text{ms}$. שימו לב שבמעגל RL
+      התנגדות גדולה **מקצרת** את קבוע הזמן, ובמעגל RC היא מאריכה אותו.
+    wrongFeedback: 'במעגל RC $\tau = RC$, ובמעגל RL $\tau = L/R$, לא $LR$. חשבו כל אחד במילישניות.'
+    hints:
+      - '$\text{k}\Omega\cdot\mu\text{F} = \text{ms}$.'
+
+  # ---------------------------------------------------------------- OBJ-11.6-2 just after a switch and after a long time; the energy balance
+  - id: Q-11.6-switch-inductor
+    type: twotier
+    objectives: [OBJ-11.6-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      סוללה של $12\,\text{V}$, נגד $R = 6.0\,\Omega$ ומשרן אידאלי מחוברים בטור, והמתג פתוח זמן רב. סוגרים את המתג. מה
+      המצב **מיד** אחרי הסגירה?
+    choices:
+      - text: 'הזרם אפס, והמתח על המשרן $12\,\text{V}$.'
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: 'הזרם $2.0\,\text{A}$, והמתח על המשרן אפס.'
+        feedback: >-
+          זה המצב אחרי זמן ארוך, כשהזרם קבוע. מיד אחרי הסגירה הזרם במשרן עדיין אפס, כמו לפני הסגירה.
+        misconception: MC-11-inductor-current-jumps
+      - text: 'הזרם $1.0\,\text{A}$, והמתח מתחלק שווה בין הנגד למשרן.'
+        feedback: 'אין סיבה לחלוקה שווה. הזרם במשרן רציף, ולכן מיד אחרי הסגירה הוא אפס, והמפל על הנגד אפס.'
+    reasons:
+      - text: >-
+          הזרם במשרן לא יכול לקפוץ: קפיצה הייתה דורשת $dI/dt$ אינסופי, כא״מ עצמי אינסופי, ושינוי של האנרגיה $\tfrac12LI^2$
+          ברגע אחד. לכן $I(0^+) = I(0^-) = 0$, אין מפל על הנגד, וכל הכא״מ נופל על המשרן.
+        correct: true
+        feedback: >-
+          זה הנימוק. מה שרציף במיתוג הוא הזרם במשרן (והמתח על קבל), לא המתח על המשרן: המתח עליו קופץ מאפס ל-$12\,\text{V}$.
+      - text: 'למשרן אידאלי אין התנגדות, ולכן הוא מתנהג תמיד כמו חוט.'
+        feedback: >-
+          משרן מתנהג כמו חוט רק כשהזרם בו קבוע. כשהזרם משתנה, יש עליו מתח $L\,dI/dt$ גם בלי התנגדות.
+        misconception: MC-11-inductor-current-jumps
+      - text: 'הזרם בכל מעגל מגיע מיד לערך של חוק אוהם, $\mathcal{E}/R$.'
+        feedback: 'במעגל עם משרן הזרם עולה בהדרגה, בקבוע זמן $L/R$. רק במעגל של נגדים בלבד הוא מגיע מיד לערך הסופי.'
+        misconception: MC-11-inductor-current-jumps
+    hints:
+      - 'מה היה הזרם במשרן רגע לפני הסגירה? מה היה קורה לכא״מ העצמי אילו הזרם היה קופץ?'
+
+  - id: Q-11.6-mixed-t0
+    type: numeric
+    objectives: [OBJ-11.6-2]
+    level: mid
+    prompt: >-
+      סוללה של $12\,\text{V}$ מחוברת בטור לנגד $R_1 = 4.0\,\Omega$, ואחריו שני ענפים במקביל: באחד נגד $R_2 = 6.0\,\Omega$,
+      ובשני משרן אידאלי. המתג פתוח זמן רב, ובזמן $t = 0$ סוגרים אותו. מה הזרם בסוללה **מיד** אחרי הסגירה?
+    answer: 1.2
+    unit: A
+    correctFeedback: >-
+      נכון. הזרם במשרן היה אפס ונשאר אפס ברגע הסגירה, ולכן ענף המשרן מתנהג ברגע הזה כמו נתק. הזרם עובר דרך $R_1$ ו-$R_2$
+      בטור: $I = 12/(4.0 + 6.0) = 1.20\,\text{A}$. אחרי זמן ארוך המשרן מתנהג כמו חוט, מקצר את $R_2$, והזרם $12/4.0 = 3.00\,\text{A}$.
+    wrongFeedback: 'ברגע הסגירה הזרם במשרן שווה לזרם שהיה בו קודם. איזה ענף נשאר לזרם?'
+    commonWrong:
+      - value: 3.0
+        feedback: >-
+          זה הזרם אחרי זמן ארוך, כשהמשרן מקצר את $R_2$. ברגע הסגירה הזרם במשרן עוד אפס, והוא לא יכול לקפוץ.
+        misconception: MC-11-inductor-current-jumps
+      - value: 2.0
+        feedback: 'זה $12/R_2$, כאילו $R_1$ לא בדרך. הזרם של הסוללה עובר גם דרך $R_1$, שבטור עם הענפים.'
+    hints:
+      - 'ברגע הסגירה: משרן שהזרם בו היה אפס מתנהג כמו נתק. אחרי זמן ארוך: כמו חוט.'
+
+  - id: Q-11.6-charging-heat
+    type: numeric
+    objectives: [OBJ-11.6-2]
+    level: mid
+    prompt: >-
+      קבל לא טעון, $C = 200\,\mu\text{F}$, נטען דרך נגד מסוללה של $30\,\text{V}$ עד שהזרם נעצר. כמה חום מתפזר בנגד
+      במהלך הטעינה?
+    answer: 0.09
+    unit: J
+    correctFeedback: >-
+      נכון. הסוללה מעבירה מטען $Q = C\mathcal{E}$ דרך הכא״מ שלה ועושה עבודה $Q\mathcal{E} = C\mathcal{E}^2 = 0.180\,\text{J}$.
+      הקבל אוגר $\tfrac12C\mathcal{E}^2 = 0.0900\,\text{J}$, והשאר, $0.0900\,\text{J}$, מתפזר בנגד. בדיקה ישירה:
+      $\displaystyle\int_0^\infty I^2R\,dt = \frac{\mathcal{E}^2}{R}\cdot\frac{RC}{2} = \tfrac12C\mathcal{E}^2$, בלי תלות ב-$R$.
+    wrongFeedback: 'השוו את העבודה של הסוללה, $Q\mathcal{E}$, לאנרגיה שנאגרת בקבל בסוף. ההפרש הוא החום.'
+    commonWrong:
+      - value: 0.18
+        feedback: 'זו כל העבודה של הסוללה. חצי ממנה נשאר בקבל כאנרגיה חשמלית, $\tfrac12C\mathcal{E}^2$.'
+        misconception: MC-11-charging-stores-all-energy
+    hints:
+      - 'העבודה של הסוללה היא $Q\mathcal{E}$, והאנרגיה בקבל $\tfrac12CV^2$.'
+
+  - id: Q-11.6-flyback
+    type: numeric
+    objectives: [OBJ-11.6-1, OBJ-11.6-2]
+    level: bagrut
+    prompt: >-
+      סוללה של $12\,\text{V}$ מחוברת דרך מתג ונגד $R_1 = 24\,\Omega$ למשרן אידאלי $L = 2.0\,\text{H}$. במקביל למשרן מחובר
+      כל הזמן נגד $R_2 = 400\,\Omega$. אחרי זמן רב פותחים את המתג, והסוללה ו-$R_1$ מתנתקים. מה גודל המתח על $R_2$ מיד
+      אחרי הפתיחה?
+    answer: 200
+    unit: V
+    correctFeedback: >-
+      נכון. לפני הפתיחה המשרן מקצר את $R_2$, והזרם בו $I_0 = 12/24 = 0.50\,\text{A}$. הזרם במשרן רציף, ואחרי הפתיחה הדרך
+      היחידה שלו היא דרך $R_2$: $V = I_0R_2 = 200\,\text{V}$, פי 17 מהסוללה. משם $L\,dI/dt + R_2I = 0$, והזרם דועך
+      בקבוע זמן $L/R_2 = 5.0\,\text{ms}$. בדיקת גבולות: כש-$R_2 \to \infty$, כלומר בלי נגד במקביל, המתח שואף לאינסוף,
+      ולכן ניתוק של משרן גדול יוצר ניצוץ במתג.
+    wrongFeedback: 'מה הזרם במשרן רגע לפני הפתיחה? הוא לא יכול לקפוץ, ואחרי הפתיחה יש לו רק דרך אחת.'
+    commonWrong:
+      - value: 12
+        feedback: 'המתח אחרי הפתיחה לא נקבע על ידי הסוללה, שכבר מנותקת. הוא נקבע על ידי הזרם במשרן, שזורם עכשיו דרך $R_2$.'
+      - value: 0
+        feedback: >-
+          הזרם במשרן לא מתאפס ברגע הפתיחה: הוא נשאר $0.50\,\text{A}$ וממשיך דרך $R_2$, ומתח גדול מופיע עליו.
+        misconception: MC-11-inductor-current-jumps
+    hints:
+      - 'לפני הפתיחה, אחרי זמן רב, המשרן מתנהג כמו חוט. מה הזרם בו?'
+
+  - id: Q-11.6-half-energy
+    type: numeric
+    objectives: [OBJ-11.6-1]
+    level: bagrut
+    prompt: >-
+      קבל לא טעון נטען דרך נגד מסוללה, בקבוע זמן $\tau = RC = 0.10\,\text{s}$. באיזה זמן האנרגיה האגורה בקבל מגיעה לחצי
+      מערכה הסופי?
+    answer: 0.123
+    unit: s
+    correctFeedback: >-
+      נכון. $U = \tfrac12CV_C^2$ עם $V_C = \mathcal{E}\left(1 - e^{-t/\tau}\right)$, ולכן $U/U_\infty = \left(1 - e^{-t/\tau}\right)^2 = \tfrac12$:
+      $$1 - e^{-t/\tau} = \frac{1}{\sqrt2}\quad\Rightarrow\quad t = -\tau\ln\left(1 - \frac{1}{\sqrt2}\right) = 1.23\,\tau = 0.123\,\text{s}$$
+      זה מאוחר מהזמן שבו **המתח** מגיע לחצי, $\tau\ln2 = 0.069\,\text{s}$: האנרגיה ריבועית במתח, ובחצי מתח יש רבע
+      אנרגיה.
+    wrongFeedback: 'האנרגיה היא $\tfrac12CV^2$, ולכן $U/U_\infty = (V/\mathcal{E})^2$. איזה מתח נותן חצי אנרגיה?'
+    commonWrong:
+      - value: 0.0693
+        feedback: 'זה הזמן שבו המתח מגיע לחצי מהסופי. בחצי מהמתח האנרגיה רק רבע מהסופית, כי היא ריבועית במתח.'
+      - value: 0.0347
+        feedback: 'זה $\tfrac12\tau\ln2$, הזמן שבו אנרגיה שדועכת כמו $e^{-2t/\tau}$ יורדת לחצי. בטעינה האנרגיה היא $(1 - e^{-t/\tau})^2$, לא אקספוננט בודד.'
+      - value: 0.1
+        feedback: 'ב-$t = \tau$ המתח הוא $1 - e^{-1} = 63\%$ מהסופי, והאנרגיה $0.40$ ממנה, עוד לא חצי.'
+    hints:
+      - 'כתבו $U(t)/U_\infty$ כפונקציה של $t/\tau$ והשוו לחצי.'

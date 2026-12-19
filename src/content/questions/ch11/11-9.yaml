@@ -1,0 +1,254 @@
+# Lesson 11.9 question bank: the comprehension ladder of "תהודה והספק בזרם חילופין".
+# Series RLC driven by v(t) = V₀ cos ωt, time dependence e^(iωt); every prompt says whether a value is an amplitude or
+# an RMS value. Average power ½V₀I₀ cos φ = V_rms I_rms cos φ; the power width is exactly R/L. Levels basic → mid →
+# bagrut.
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed by .scratch/ch11/numbers.ts with complexnum.ts, and checked against the driven oscillator
+# of oscillator.ts (steadyState: charge amplitude times ω) and its halfPowerFrequencies:
+#   resonance: L = 40 mH, C = 0.25 μF: ω₀ = 1.00·10⁴ rad/s, f₀ = 1.59·10³ Hz (ω₀: 1.00·10⁴);
+#   width: R = 10 Ω: Δω = R/L = 250 rad/s (half-power points 9876 and 10126 rad/s; R/2L: 125; Δf = 39.8 Hz), Q = 40;
+#   vl-at-resonance: V₀ = 2.0 V: I₀ = V₀/R = 0.200 A, V_L = I₀ω₀L = 80.0 V = QV₀ (source: 2.00);
+#   off-resonance: ω = 1.1ω₀ = 1.10·10⁴ rad/s: X = ωL − 1/(ωC) = 76.4 Ω, |Z| = 77.0 Ω, I₀ = 0.0260 A (oscillator check
+#     0.02597; R + X: 0.0232; X_L only: 0.00455; resonance 0.200);
+#   power-amplitude: V₀ = 170 V on R = 100 Ω: V₀²/(2R) = 144.5 W (V₀²/R: 289), V_rms = 120 V;
+#   power-factor: R = 50 Ω, X_L = 120 Ω, V₀ = 130 V: I₀ = 1.00 A, cos φ = 0.385, P = ½V₀I₀ cos φ = 25.0 W
+#     (meanProduct 25.0; no ½: 50.0; no cos φ: 65.0; V₀I₀: 130);
+#   long-time: 2L/R = 8.0 ms.
+
+chapter: 11
+questions:
+  # ---------------------------------------------------------------- OBJ-11.9-1 the current against frequency, resonance and its width
+  - id: Q-11.9-resonance-frequency
+    type: numeric
+    objectives: [OBJ-11.9-1]
+    level: basic
+    prompt: >-
+      מעגל RLC טורי עם $L = 40\,\text{mH}$ ו-$C = 0.25\,\mu\text{F}$ מחובר למקור חילופין שאפשר לשנות את התדירות שלו. באיזו
+      תדירות $f$, בהרץ, משרעת הזרם מרבית?
+    answer: 1590
+    unit: Hz
+    correctFeedback: >-
+      נכון. $|Z| = \sqrt{R^2 + (\omega L - 1/\omega C)^2}$ מינימלי כשההיגבים מתבטלים, $\omega_0L = 1/(\omega_0C)$:
+      $\omega_0 = 1/\sqrt{LC} = 1/\sqrt{10^{-8}} = 1.00\cdot10^4\,\text{rad/s}$, ו-$f_0 = \omega_0/2\pi = 1.59\cdot10^3\,\text{Hz}$. בטור, התהודה
+      של הזרם בדיוק ב-$\omega_0$, בלי תלות ב-$R$.
+    wrongFeedback: 'משרעת הזרם היא $V_0/|Z|$. מתי $|Z|$ מינימלי? והמירו את $\omega$ להרץ.'
+    commonWrong:
+      - value: 10000
+        feedback: 'זו התדירות הזוויתית, ברדיאנים לשנייה. בהרץ חלקו ב-$2\pi$.'
+    hints:
+      - 'ההיגב הכולל $\omega L - 1/(\omega C)$ מתאפס ב-$\omega_0 = 1/\sqrt{LC}$.'
+
+  - id: Q-11.9-current-at-resonance
+    type: twotier
+    objectives: [OBJ-11.9-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מעגל RLC טורי, עם $R = 10\,\Omega$, מחובר למקור שמשרעת המתח שלו $2.0\,\text{V}$, בדיוק בתדירות התהודה. מה משרעת
+      הזרם?
+    choices:
+      - text: '$0.20\,\text{A}$.'
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: 'אינסופית, כי המשרן והקבל מבטלים זה את זה.'
+        feedback: 'הם מבטלים זה את זה, ונשאר הנגד. הזרם מוגבל על ידי $R$ בלבד, והוא סופי.'
+        misconception: MC-11-resonance-current-extreme
+      - text: 'אפס, כי המתחים על המשרן ועל הקבל מתבטלים ולא נשאר מתח שידחוף זרם.'
+        feedback: >-
+          המתחים על המשרן ועל הקבל מבטלים זה את זה, ולכן **כל** מתח המקור נופל על הנגד. זה המצב של זרם מרבי, לא אפס.
+        misconception: MC-11-resonance-current-extreme
+    reasons:
+      - text: >-
+          בתהודה $Z = R + i\left(\omega_0L - \dfrac{1}{\omega_0C}\right) = R$, ממשית ומינימלית, ולכן $I_0 = V_0/R = 0.20\,\text{A}$,
+          באותו מופע עם המקור.
+        correct: true
+        feedback: >-
+          זה הנימוק. בדיקת גבולות: רק כש-$R \to 0$ המשרעת בתהודה שואפת לאינסוף, ובמעגל אמיתי תמיד יש התנגדות.
+      - text: 'בתהודה המעגל אוגר יותר ויותר אנרגיה בכל מחזור, ולכן הזרם גדל בלי גבול.'
+        feedback: >-
+          אחרי זמן ארוך האנרגיה שהמקור נותן בכל מחזור שווה לחום שמתפזר בנגד באותו מחזור. האנרגיה האגורה מגיעה לערך
+          קבוע.
+        misconception: MC-11-resonance-current-extreme
+      - text: 'העכבה בתהודה היא $\omega_0L + 1/(\omega_0C)$, ולכן הזרם קטן.'
+        feedback: 'ההיגבים מופיעים בעכבה בסימנים הפוכים, $+i\omega L$ ו-$-i/(\omega C)$, ולכן בתהודה הם מתבטלים ולא מתחברים.'
+        misconception: MC-11-phasors-add-as-magnitudes
+    hints:
+      - 'מה העכבה הכוללת כש-$\omega L = 1/(\omega C)$?'
+
+  - id: Q-11.9-width
+    type: numeric
+    objectives: [OBJ-11.9-1]
+    level: mid
+    prompt: >-
+      מעגל RLC טורי, $R = 10\,\Omega$, $L = 40\,\text{mH}$ ו-$C = 0.25\,\mu\text{F}$, מחובר למקור חילופין. מה רוחב התהודה:
+      המרחק, בתדירות זוויתית, בין שתי התדירויות שבהן ההספק הממוצע יורד לחצי מערכו בתהודה?
+    answer: 250
+    unit: rad/s
+    correctFeedback: >-
+      נכון. $\overline P \propto \dfrac{R}{R^2 + X^2}$ יורד לחצי כש-$|X| = |\omega L - 1/(\omega C)| = R$. שתי התדירויות הן
+      $\omega_\pm = \sqrt{\omega_0^2 + (R/2L)^2} \pm R/2L$, וההפרש ביניהן בדיוק $\Delta\omega = R/L = 250\,\text{rad/s}$. מקדם האיכות
+      $Q = \omega_0/\Delta\omega = 40$: תהודה צרה.
+    wrongFeedback: 'ההספק יורד לחצי כש-$|X| = R$. פתרו את $\omega L - 1/(\omega C) = \pm R$ והחסירו את שני הפתרונות החיוביים.'
+    commonWrong:
+      - value: 125
+        feedback: 'זה $R/2L$, חצי הרוחב: המרחק מ-$\omega_0$ לכל אחת מהתדירויות, בקירוב. הרוחב המלא הוא $R/L$.'
+      - value: 39.8
+        feedback: 'זה הרוחב בהרץ, $\Delta f = \Delta\omega/2\pi$. השאלה שואלת על תדירות זוויתית.'
+    hints:
+      - 'בתדירויות חצי ההספק $|Z|^2 = 2R^2$.'
+
+  - id: Q-11.9-vl-at-resonance
+    type: numeric
+    objectives: [OBJ-11.9-1]
+    level: bagrut
+    prompt: >-
+      במעגל RLC טורי, $R = 10\,\Omega$, $L = 40\,\text{mH}$ ו-$C = 0.25\,\mu\text{F}$, המקור נותן מתח שמשרעתו $2.0\,\text{V}$, בדיוק
+      בתדירות התהודה. מה משרעת המתח על המשרן?
+    answer: 80
+    unit: V
+    correctFeedback: >-
+      נכון. $I_0 = V_0/R = 0.20\,\text{A}$ ו-$\omega_0 = 10^4\,\text{rad/s}$, ולכן $V_L = I_0\omega_0L = 0.20\cdot400 = 80\,\text{V}$,
+      פי 40 ממתח המקור. היחס הוא בדיוק $Q = \omega_0L/R$. על הקבל אותה משרעת במופע הפוך, ולכן הם מבטלים זה את זה. בדיקת
+      גבולות: כש-$R \to 0$ גם $V_L = QV_0 \to \infty$; ולכן קבלים במעגלי תהודה צריכים לעמוד במתח גבוה בהרבה ממתח המקור.
+    wrongFeedback: 'מצאו את משרעת הזרם בתהודה, $V_0/R$, ואז את המתח על המשרן, $I_0\omega_0L$.'
+    commonWrong:
+      - value: 2
+        feedback: >-
+          זה מתח המקור. המתח על רכיב אחד יכול להיות גדול בהרבה ממתח המקור, כי המתחים על המשרן ועל הקבל מנוגדים ומבטלים זה
+          את זה.
+        misconception: MC-11-phasors-add-as-magnitudes
+      - value: 0.2
+        feedback: 'זו משרעת הזרם, באמפר. המתח על המשרן הוא הזרם כפול $\omega_0L = 400\,\Omega$.'
+    hints:
+      - 'העכבה של המשרן בתהודה היא $\omega_0L$. כמה זה באוהם?'
+
+  - id: Q-11.9-off-resonance
+    type: numeric
+    objectives: [OBJ-11.9-1]
+    level: bagrut
+    prompt: >-
+      אותו מעגל: $R = 10\,\Omega$, $L = 40\,\text{mH}$, $C = 0.25\,\mu\text{F}$, ומקור שמשרעת המתח שלו $2.0\,\text{V}$. עכשיו
+      התדירות הזוויתית גבוהה ב-10% מתדירות התהודה, $\omega = 1.1\cdot10^4\,\text{rad/s}$. מה משרעת הזרם?
+    answer: 0.026
+    unit: A
+    correctFeedback: >-
+      נכון. $\omega L = 440\,\Omega$ ו-$1/(\omega C) = 364\,\Omega$, ולכן $X = 76.4\,\Omega$ ו-$|Z| = \sqrt{10^2 + 76.4^2} = 77.0\,\Omega$:
+      $I_0 = 2.0/77.0 = 0.0260\,\text{A}$, פחות מ-$\tfrac18$ מהזרם בתהודה. כשהתהודה חדה, $Q = 40$, סטייה של 10% בתדירות
+      מוציאה את המעגל הרחק מחוץ לרוחב התהודה, $250\,\text{rad/s}$.
+    wrongFeedback: 'חשבו את ההיגב הכולל $\omega L - 1/(\omega C)$ ואת $|Z| = \sqrt{R^2 + X^2}$.'
+    commonWrong:
+      - value: 0.2
+        feedback: 'זה הזרם בתהודה. מחוץ לתהודה ההיגבים לא מתבטלים, ו-$76.4\,\Omega$ נשארים.'
+      - value: 0.0232
+        feedback: 'חיברתם $R + X = 86.4\,\Omega$ כמספרים. ההתנגדות וההיגב ניצבים: $|Z| = \sqrt{R^2 + X^2}$.'
+        misconception: MC-11-phasors-add-as-magnitudes
+      - value: 0.00455
+        feedback: 'זה $V_0/(\omega L)$, בלי הקבל. ההיגב של הקבל מנוגד לזה של המשרן ומקטין את העכבה.'
+    hints:
+      - '$\omega L = 1.1\cdot10^4\cdot0.040$ ו-$1/(\omega C) = 1/(1.1\cdot10^4\cdot0.25\cdot10^{-6})$.'
+
+  # ---------------------------------------------------------------- OBJ-11.9-2 average power, RMS values, power factor, the long-time state
+  - id: Q-11.9-power-amplitude
+    type: numeric
+    objectives: [OBJ-11.9-2]
+    level: basic
+    prompt: 'על נגד $R = 100\,\Omega$ מופעל מתח חילופין שה**משרעת** שלו $170\,\text{V}$. מה ההספק הממוצע בנגד?'
+    answer: 144.5
+    unit: W
+    correctFeedback: >-
+      נכון. $\overline P = \dfrac{V_0^2}{2R} = \dfrac{170^2}{200} = 145\,\text{W}$. או בערכים אפקטיביים: $V_{\text{rms}} = 170/\sqrt2 = 120\,\text{V}$
+      ו-$V_{\text{rms}}^2/R = 145\,\text{W}$.
+    wrongFeedback: 'הממוצע של $\cos^2\omega t$ על מחזור הוא חצי. או: המירו את המשרעת לערך אפקטיבי.'
+    commonWrong:
+      - value: 289
+        feedback: >-
+          הצבתם את המשרעת בנוסחה $V^2/R$, שנכונה לזרם ישר או לערך אפקטיבי. המתח מגיע ל-$170\,\text{V}$ רק לרגע; הממוצע
+          של $V^2$ הוא $\tfrac12V_0^2$.
+        misconception: MC-11-rms-equals-amplitude
+    hints:
+      - '$\overline{V_0^2\cos^2\omega t} = \tfrac12V_0^2$.'
+
+  - id: Q-11.9-inductor-power
+    type: mc
+    objectives: [OBJ-11.9-2]
+    qualitative: true
+    level: basic
+    prompt: 'משרן אידאלי מחובר למקור חילופין, וזורם בו זרם שהערך האפקטיבי שלו $I_{\text{rms}}$. מה ההספק הממוצע שהמשרן מקבל?'
+    choices:
+      - text: אפס.
+        correct: true
+        feedback: >-
+          נכון. הזרם מפגר אחרי המתח ב-$90^\circ$, ו-$\cos\varphi = 0$. ברבע מחזור אחד המשרן מקבל אנרגיה ובונה שדה, וברבע
+          הבא מחזיר אותה למקור. אין בו התנגדות, ולכן שום דבר לא מתחמם.
+      - text: '$I_{\text{rms}}^2\,\omega L$, כמו נגד שהתנגדותו $\omega L$.'
+        feedback: 'היגב אינו התנגדות: הוא קובע את משרעת הזרם, אבל המתח והזרם במופע של $90^\circ$, וההספק הממוצע $V_{\text{rms}}I_{\text{rms}}\cos90^\circ = 0$.'
+      - text: '$V_{\text{rms}}I_{\text{rms}}$.'
+        feedback: 'שכחתם את מקדם ההספק. המכפלה $V_{\text{rms}}I_{\text{rms}}$ היא ההספק הממוצע רק כשהמתח והזרם באותו מופע.'
+    hints:
+      - 'מה הפרש המופע בין המתח לזרם במשרן, ומה הקוסינוס שלו?'
+
+  - id: Q-11.9-power-factor
+    type: numeric
+    objectives: [OBJ-11.9-2]
+    level: mid
+    prompt: >-
+      נגד $R = 50\,\Omega$ ומשרן שההיגב שלו $120\,\Omega$ מחוברים בטור למקור חילופין שמשרעת המתח שלו $130\,\text{V}$. מה
+      ההספק הממוצע שהמקור נותן?
+    answer: 25
+    unit: W
+    correctFeedback: >-
+      נכון. $|Z| = 130\,\Omega$, משרעת הזרם $I_0 = 1.00\,\text{A}$, ומקדם ההספק $\cos\varphi = R/|Z| = 0.385$:
+      $\overline P = \tfrac12V_0I_0\cos\varphi = \tfrac12\cdot130\cdot1.00\cdot0.385 = 25.0\,\text{W}$. בדיקה: כל ההספק מתפזר בנגד,
+      $\tfrac12I_0^2R = 25.0\,\text{W}$.
+    wrongFeedback: 'מצאו את $I_0 = V_0/|Z|$, ואז $\overline P = \tfrac12I_0^2R$, או $\tfrac12V_0I_0\cos\varphi$.'
+    commonWrong:
+      - value: 50
+        feedback: 'שכחתם את ה-$\tfrac12$: עם משרעות $\overline P = \tfrac12V_0I_0\cos\varphi$. הנוסחה בלי ה-$\tfrac12$ היא לערכים אפקטיביים.'
+        misconception: MC-11-rms-equals-amplitude
+      - value: 65
+        feedback: 'שכחתם את מקדם ההספק. המתח והזרם לא באותו מופע, ורק $\cos\varphi = 0.385$ מהמכפלה הוא הספק שמתפזר.'
+      - value: 130
+        feedback: 'זה $V_0I_0$, בלי ה-$\tfrac12$ ובלי מקדם ההספק.'
+    hints:
+      - 'רק הנגד מפזר הספק. מה משרעת הזרם בו?'
+
+  - id: Q-11.9-long-time
+    type: twotier
+    objectives: [OBJ-11.9-2]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      מעגל RLC טורי, $R = 10\,\Omega$, $L = 40\,\text{mH}$ ו-$C = 0.25\,\mu\text{F}$ (תדירות עצמית $10^4\,\text{rad/s}$), מחובר
+      בזמן $t = 0$ למקור שתדירותו הזוויתית $8000\,\text{rad/s}$. בזמן $t = 0$ הקבל טעון. מה המצב אחרי $0.1\,\text{s}$?
+    choices:
+      - text: 'הזרם מתנודד בתדירות המקור, $8000\,\text{rad/s}$, ומשרעתו לא תלויה במטען ההתחלתי של הקבל.'
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: 'הזרם מתנודד בתדירות העצמית, $10^4\,\text{rad/s}$, כי זו התדירות שהמעגל "בוחר".'
+        feedback: >-
+          התנודה בתדירות העצמית היא החלק החופשי של הפתרון, והוא דועך. אחרי זמן ארוך המקור קובע את התדירות.
+        misconception: MC-11-steady-at-natural-frequency
+      - text: 'הזרם הוא סכום של תנודה בתדירות המקור ותנודה בתדירות העצמית, ושתיהן נשארות לתמיד.'
+        feedback: >-
+          זה נכון בזמנים קצרים, ובמעגל בלי התנגדות. עם $R = 10\,\Omega$ החלק החופשי דועך בקבוע זמן $2L/R = 8\,\text{ms}$,
+          ואחרי $0.1\,\text{s}$, יותר מ-12 קבועי זמן, לא נשאר ממנו דבר.
+        misconception: MC-11-steady-at-natural-frequency
+      - text: 'המשרעת תלויה במטען ההתחלתי, כי האנרגיה שהייתה בקבל עדיין במעגל.'
+        feedback: 'האנרגיה ההתחלתית התפזרה בנגד תוך כמה קבועי זמן של $8\,\text{ms}$. המצב הקבוע נקבע רק על ידי המקור והרכיבים.'
+    reasons:
+      - text: >-
+          הפתרון הוא סכום של פתרון פרטי, בתדירות המקור, ושל פתרון חופשי של המעגל, שדועך כמו $e^{-Rt/2L}$. תנאי ההתחלה
+          נכנסים רק לחלק החופשי. אחרי זמן ארוך לעומת $2L/R$ נשאר הפתרון הפרטי, $\tilde I = \tilde V/Z(\omega)$.
+        correct: true
+        feedback: >-
+          זה הנימוק, וזה מה ש"פתרון עבור זמנים ארוכים" בסילבוס אומר: שיטת העכבות נותנת בדיוק את החלק שנשאר. בדיקת
+          גבולות: כש-$R \to 0$ קבוע הזמן $2L/R \to \infty$, והחלק החופשי לא דועך לעולם.
+      - text: 'כל מעגל RLC מתנודד בסוף בתדירות העצמית שלו, כמו מיתר של גיטרה.'
+        feedback: >-
+          מיתר שנפרט ועוזבים אותו מתנודד בתדירות העצמית, ודועך. מיתר שמאלצים אותו כל הזמן מתנודד בתדירות של הכוח המאלץ.
+        misconception: MC-11-steady-at-natural-frequency
+      - text: 'האנרגיה של המעגל נשמרת, ולכן התנודה ההתחלתית נשארת.'
+        feedback: 'בנגד מתפזרת אנרגיה בקצב $I^2R$. בלי מקור, כל האנרגיה הייתה מתפזרת; עם מקור, הוא מספק בדיוק את מה שמתפזר במצב הקבוע.'
+    hints:
+      - 'כתבו את הפתרון הכללי כפתרון פרטי ועוד פתרון של המשוואה ההומוגנית. מה קורה לכל אחד מהם עם הזמן?'

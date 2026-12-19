@@ -1,0 +1,454 @@
+# Chapter 11 review problems (שאלות חזרה): a scenario with lettered parts (א, ב, ג…), 25 points each, climbing basic →
+# mid → bagrut (exam level). Each problem joins objectives from at least two lessons, and together they touch every
+# lesson of the chapter: 1 (11.1, 11.2), 2 (11.3, 11.4, 11.5), 3 (11.6, 11.7), 4 (11.8, 11.9).
+# Open parts carry ≥ 13 of 25 points, the first part is auto-graded, and the last part is a symbolic result with a
+# limit check, in the course format: law → manipulation → limit → units → substitution → result.
+#   1: mc 4, numeric 5, open 7, open 9: open 16
+#   2: numeric 4, numeric 4, open 8, open 9: open 17
+#   3: numeric 4, numeric 4, open 8, open 9: open 17
+#   4: numeric 4, numeric 4, open 8, open 9: open 17
+# Every loop states its orientation and ties it to the normal by the right-hand rule; every circuit states its sign
+# convention. YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed by .scratch/ch11/numbers.ts with src/physics/constants.ts (MU0 = 4π·10⁻⁷, G = 9.8),
+# transients and oscillations also by RK4 (ode.ts, oscillator.ts), AC by complexnum.ts and oscillator.ts steadyState:
+#   1: ℓ = 0.20 m, B = 0.40 T, R = 0.080 Ω, m = 10 g: ℰ(0.50 m/s) = Bℓv = 0.0400 V (Bv: 0.200; vℓ: 0.100);
+#      v_t = mgR/(B²ℓ²) = 1.225 m/s, τ = mR/(B²ℓ²) = v_t/g = 0.125 s (RK4 v(τ) = 0.7744 = v_t(1 − e⁻¹)),
+#      P = mgv_t = I²R = 0.120 W with I = mg/(Bℓ) = 1.225 A;
+#   2: n = 2000 /m, R = 2.0 cm, dI/dt = 50 A/s, ring b = 4.0 cm: L/ℓ = μ₀n²πR² = 6.32·10⁻³ H/m (n not squared:
+#      3.16·10⁻⁶; no π: 2.01·10⁻³); dB/dt = 0.126 T/s, E(b) = R²Ḃ/(2b) = 6.28·10⁻⁴ V/m (inside formula: 2.51·10⁻³);
+#      M = μ₀nπR² = 3.16·10⁻⁶ H, ring EMF M dI/dt = 1.58·10⁻⁴ V = E·2πb; at I = 3.0 A: B = 7.54·10⁻³ T,
+#      U/ℓ = ½(L/ℓ)I² = 0.0284 J/m = (B²/2μ₀)πR²;
+#   3: ℰ = 12 V, R₁ = 6.0 Ω, L = 0.30 H, C = 30 μF: I₀ = 2.00 A (ℰ/L: 40.0); dV_C/dt = I₀/C = 6.67·10⁴ V/s
+#      (I₀C: 6.0·10⁻⁵); ω₀ = 333 rad/s, f = 53.1 Hz, T/4 = 4.71 ms, V_max = I₀√(L/C) = 200 V, U₀ = 0.600 J; with
+#      R = 2.0 Ω: R_c = 200 Ω, L/R = 0.150 s, ω_d = 333.3 rad/s, cycles in L/R: 7.96 (RK4 U(L/R)/U₀ = 0.370, e⁻¹ = 0.368;
+#      RK4 first maximum of V_C with R: 197 V);
+#   4: R = 20 Ω, L = 0.10 H, C = 10 μF, V₀ = 10 V: at ω = 500 rad/s Z = 20 − 150i, |Z| = 151 Ω (R + |X|: 170;
+#      √(R² + (X_L + X_C)²): 251; R + X_L + X_C: 270), current leads by 82.4° (complement 7.59), I₀ = 0.0661 A,
+#      P = 0.0437 W; ω₀ = 1000 rad/s, I₀ = 0.500 A (RMS 0.354 A), P = 2.50 W, V_C = 50.0 V, Q = 5;
+#      half-power ω± = √(ω₀² + (R/2L)²) ± R/2L = 905, 1105 rad/s, width R/L = 200 rad/s.
+
+chapter: 11
+questions:
+  # ------------------------------------------------------------ 1: a rod falling on vertical rails
+  - id: Q-11-bagrut-1
+    type: bagrut
+    title: מוט נופל על מסילות אנכיות
+    prompt: >-
+      שתי מסילות מוליכות אנכיות, במישור הדף, במרחק $\ell = 0.20\,\text{m}$ זו מזו, מחוברות בקצה העליון בנגד $R = 0.080\,\Omega$.
+      שדה מגנטי אחיד $B = 0.40\,\text{T}$ יוצא מהדף (⊙). מוט אופקי שמסתו $m = 10\,\text{g}$ מחליק על המסילות בלי חיכוך,
+      נשאר במגע חשמלי איתן, ומשוחרר ממנוחה. ציר $x$ ימינה, ציר $y$ למעלה וציר $z$ מחוץ לדף. הלולאה היא הנגד, קטעי
+      המסילות והמוט; כיוון ההקפה החיובי שלה נגד כיוון השעון במבט של הקורא, ולכן לפי כלל יד ימין הנורמל שלה $+z$.
+      להתנגדות של המסילות ושל המוט אין משקל, $g = 9.8\,\text{m/s}^2$.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        level: basic
+        qualitative: true
+        objectives: [OBJ-11.1-2]
+        prompt: בזמן שהמוט נופל, באיזה כיוון זורם הזרם המושרה במוט?
+        choices:
+          - text: 'שמאלה: הזרם בלולאה זורם עם כיוון השעון, במבט של הקורא.'
+            correct: true
+            feedback: >-
+              נכון. המוט מתרחק מהנגד, השטח של הלולאה גדל, והשטף בכיוון $+z$ גדל. לפי כלל לנץ השדה של הזרם המושרה בתוך
+              הלולאה פונה ל-$-z$, ולכן הזרם עם כיוון השעון: במוט, שהוא הצלע התחתונה, שמאלה. בדיקה בכוח לורנץ: על נשא
+              חיובי במוט $q\vec v\times\vec B$ עם $\vec v$ למטה ו-$\vec B$ ב-$+z$ פונה שמאלה. והכוח על המוט, $I\vec\ell\times\vec B$
+              עם $\vec\ell$ שמאלה, פונה למעלה: נגד הנפילה.
+          - text: 'ימינה: הזרם בלולאה זורם נגד כיוון השעון.'
+            feedback: >-
+              בזרם כזה הכוח המגנטי על המוט היה פונה למטה, והמוט היה מואץ יותר ויותר, עם זרם שגדל: אנרגיה יש מאין. הזרם
+              המושרה מתנגד לגידול בשטף.
+          - text: 'אין זרם, כי השדה המגנטי אחיד וקבוע בזמן.'
+            feedback: 'השדה קבוע, אבל השטח של הלולאה גדל, ולכן השטף משתנה. גם בלי חוק השטף: כוח לורנץ פועל על הנשאים במוט שנע.'
+        hints:
+          - 'האם השטף דרך הלולאה, בכיוון $+z$, גדל או קטן כשהמוט יורד?'
+
+      - label: ב
+        type: numeric
+        points: 5
+        level: mid
+        objectives: [OBJ-11.2-1]
+        prompt: מה גודל הכא״מ המושרה ברגע שבו מהירות המוט $0.50\,\text{m/s}$?
+        answer: 0.04
+        unit: V
+        correctFeedback: >-
+          נכון. הכוח ליחידת מטען על נשא במוט, $vB$, פועל לאורך המוט, והעבודה שלו לאורך $\ell$ היא
+          $\mathcal{E} = B\ell v = 0.40\cdot0.20\cdot0.50 = 0.040\,\text{V}$. חוק השטף נותן אותו דבר: השטח גדל בקצב $\ell v$.
+        wrongFeedback: 'הכא״מ התנועתי הוא העבודה של $\vec v\times\vec B$ ליחידת מטען לאורך המוט.'
+        commonWrong:
+          - value: 0.2
+            feedback: 'זה $vB$, הכוח ליחידת מטען, ביחידות $\text{V/m}$. הכפילו באורך המוט $\ell$.'
+          - value: 0.1
+            feedback: 'זה $v\ell$, בלי השדה: הקצב שבו השטח גדל. הכפילו ב-$B$ כדי לקבל את קצב השינוי של השטף.'
+        hints:
+          - '$\mathcal{E} = B\ell v$.'
+
+      - label: ג
+        type: open
+        points: 7
+        level: mid
+        objectives: [OBJ-11.2-2, OBJ-11.2-1]
+        prompt: >-
+          (1) כתבו את משוואת התנועה של המוט, עם ציר חיובי כלפי מטה, כשהמהירות שלו $v$.
+
+          (2) מצאו את המהירות הסופית $v_t$ באמצעות $m$, $g$, $R$, $B$ ו-$\ell$, בדקו אותה בגבולות וביחידות, וחשבו אותה.
+        hints:
+          - 'הזרם הוא $I = B\ell v/R$, והכוח המגנטי על המוט $IB\ell$, כלפי מעלה.'
+        solution:
+          - { kind: law, text: 'הכא״מ התנועתי $\mathcal{E} = B\ell v$ (מכוח לורנץ על הנשאים), הזרם $I = \mathcal{E}/R$, והכוח על מוט עם זרם בשדה $I\ell B$. לפי חלק א הוא פונה למעלה, נגד התנועה.' }
+          - { kind: manipulation, text: 'עם ציר חיובי כלפי מטה: $$m\frac{dv}{dt} = mg - \frac{B^2\ell^2}{R}v$$ במהירות הסופית $dv/dt = 0$, ולכן $v_t = \dfrac{mgR}{B^2\ell^2}$.' }
+          - { kind: limit, text: 'כש-$B \to 0$, $v_t \to \infty$: אין בלימה, נפילה חופשית. כש-$R \to 0$, $v_t \to 0$: זרם גדול בולם את המוט כמעט מיד. מוט כבד יותר, $m$ גדול, מגיע למהירות סופית גדולה יותר.' }
+          - { kind: units, text: '$\dfrac{\text{kg}\cdot\text{m/s}^2\cdot\Omega}{\text{T}^2\cdot\text{m}^2}$: עם $\text{T} = \text{N}/(\text{A}\cdot\text{m})$ ו-$\Omega = \text{V/A}$ מתקבל $\dfrac{\text{N}\cdot\text{V/A}}{\text{N}^2/\text{A}^2} = \dfrac{\text{V}\cdot\text{A}}{\text{N}} = \dfrac{\text{W}}{\text{N}} = \text{m/s}$.' }
+          - { kind: substitution, text: '$v_t = \dfrac{0.010\cdot9.8\cdot0.080}{0.16\cdot0.040} = 1.23\,\text{m/s}$.' }
+          - { kind: result, text: '$m\dot v = mg - B^2\ell^2v/R$, ו-$v_t = \dfrac{mgR}{B^2\ell^2} = 1.23\,\text{m/s}$.' }
+        rubric:
+          - text: 'גזרתי את הכוח המגנטי על המוט, $B^2\ell^2v/R$, מהכא״מ $B\ell v$ ומהכוח $I\ell B$, עם הכיוון שלו נגד התנועה.'
+          - text: 'כתבתי את משוואת התנועה עם ציר מוגדר, ומצאתי $v_t = mgR/(B^2\ell^2)$.'
+          - text: 'בדקתי את הגבולות $B \to 0$ ו-$R \to 0$ ואת היחידות, וקיבלתי $1.23\,\text{m/s}$.'
+
+      - label: ד
+        type: open
+        points: 9
+        level: bagrut
+        objectives: [OBJ-11.2-2, OBJ-11.1-2]
+        prompt: >-
+          (1) פתרו את משוואת התנועה של חלק ג ומצאו את $v(t)$ מהשחרור, עם קבוע הזמן $\tau$ באמצעות $m$, $R$, $B$ ו-$\ell$.
+
+          (2) כתבו את מאזן האנרגיה ברגע כלשהו: לאן הולך ההספק של הכבידה? הראו שבמהירות הסופית כולו הופך לחום, וחשבו
+          אותו.
+
+          (3) בדקו את $v(t)$ בגבול של זמנים קצרים, $t \ll \tau$, ובגבול $B \to 0$, והסבירו את הקשר לכלל לנץ.
+        hints:
+          - 'המשוואה מהצורה $\dot v = g - v/\tau$, משוואה ליניארית מסדר ראשון עם $v(0) = 0$.'
+          - 'הכפילו את משוואת התנועה ב-$v$.'
+        solution:
+          - { kind: law, text: 'משוואת התנועה של חלק ג: $\dot v = g - v/\tau$ עם $\tau = \dfrac{mR}{B^2\ell^2}$, ותנאי ההתחלה $v(0) = 0$.' }
+          - { kind: manipulation, text: 'הפתרון הוא $v(t) = g\tau\left(1 - e^{-t/\tau}\right) = v_t\left(1 - e^{-t/\tau}\right)$, כי $v_t = g\tau$. מכפילים את משוואת התנועה ב-$v$: $$mgv = \frac{d}{dt}\left(\tfrac12mv^2\right) + \frac{B^2\ell^2v^2}{R} = \frac{d}{dt}\left(\tfrac12mv^2\right) + I^2R$$ ההספק של הכבידה הולך לאנרגיה קינטית ולחום בנגד. במהירות הסופית האיבר הקינטי מתאפס, וכולו חום.' }
+          - { kind: limit, text: 'כש-$t \ll \tau$: $1 - e^{-t/\tau} \approx t/\tau$, ולכן $v \approx g\tau\cdot t/\tau = gt$, נפילה חופשית: בהתחלה המהירות קטנה, הזרם קטן, והבלימה זניחה. כש-$B \to 0$, $\tau \to \infty$ ו-$v = gt$ לתמיד. כש-$t \to \infty$, $v \to v_t$. הכוח המגנטי תמיד נגד התנועה: זה כלל לנץ, ובלעדיו מאזן האנרגיה היה מחייב חום שלילי.' }
+          - { kind: units, text: '$\tau = mR/(B^2\ell^2)$ הוא $v_t/g$, כלומר $(\text{m/s})/(\text{m/s}^2) = \text{s}$. ההספק $mgv$ ביחידות $\text{N}\cdot\text{m/s} = \text{W}$, כמו $I^2R$.' }
+          - { kind: substitution, text: '$\tau = v_t/g = 1.225/9.8 = 0.125\,\text{s}$. במהירות הסופית $P = mgv_t = 0.010\cdot9.8\cdot1.225 = 0.120\,\text{W}$, וגם $I = mg/(B\ell) = 1.23\,\text{A}$ ו-$I^2R = 0.120\,\text{W}$.' }
+          - { kind: result, text: '$v(t) = \dfrac{mgR}{B^2\ell^2}\left(1 - e^{-t/\tau}\right)$ עם $\tau = \dfrac{mR}{B^2\ell^2} = 0.125\,\text{s}$; במהירות הסופית $mgv_t = I^2R = 0.120\,\text{W}$.' }
+        rubric:
+          - text: 'פתרתי את המשוואה וקיבלתי $v = v_t(1 - e^{-t/\tau})$ עם $\tau = mR/(B^2\ell^2) = v_t/g$.'
+          - text: 'כתבתי את מאזן האנרגיה $mgv = \frac{d}{dt}(\tfrac12mv^2) + I^2R$ והראיתי שבמהירות הסופית הכול חום.'
+          - text: 'בדקתי ש-$v \approx gt$ בזמנים קצרים וכש-$B \to 0$, וקשרתי את סימן הכוח לכלל לנץ.'
+          - text: 'חישבתי $\tau = 0.125\,\text{s}$ ו-$P = 0.120\,\text{W}$, בשתי דרכים.'
+
+  # ------------------------------------------------------------ 2: a solenoid, a ring around it, and the energy in its field
+  - id: Q-11-bagrut-2
+    type: bagrut
+    title: סליל, טבעת ושדה מושרה
+    prompt: >-
+      סליל ארוך מאוד, עם $n = 2000$ כריכות למטר ורדיוס $R = 2.0\,\text{cm}$, באוויר. בתוכו השדה אחיד, $B = \mu_0nI$, לאורך
+      הציר, ומחוצה לו אפס. הזרם בסליל גדל בקצב קבוע $dI/dt = 50\,\text{A/s}$. טבעת מוליכה של כריכה אחת, ברדיוס
+      $b = 4.0\,\text{cm}$, מקיפה את הסליל, על אותו ציר ובמישור שניצב לו. כיוון ההקפה של הטבעת קשור בכלל יד ימין לנורמל
+      בכיוון השדה של הסליל. ($\mu_0 = 4\pi\cdot10^{-7}\,\text{T}\cdot\text{m/A}$)
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        level: basic
+        objectives: [OBJ-11.4-1]
+        prompt: מה ההשראות העצמית של הסליל ליחידת אורך?
+        answer: 6.32e-3
+        unit: H/m
+        correctFeedback: >-
+          נכון. באורך $\ell$ יש $n\ell$ כריכות, וכל אחת מקיפה שטף $\mu_0nI\cdot\pi R^2$: $L = \mu_0n^2\pi R^2\ell$, ולכן
+          $L/\ell = 4\pi\cdot10^{-7}\cdot4\cdot10^6\cdot\pi\cdot4\cdot10^{-4} = 6.32\cdot10^{-3}\,\text{H/m}$.
+        wrongFeedback: 'השטף דרך כל הכריכות שבאורך $\ell$ הוא $(n\ell)\cdot\mu_0nI\pi R^2$. חלקו ב-$I$ וב-$\ell$.'
+        commonWrong:
+          - value: 3.16e-6
+            feedback: 'זה $\mu_0n\pi R^2$, השטף דרך כריכה אחת לכל אמפר. באורך $\ell$ יש $n\ell$ כריכות, ולכן $n$ מופיע בריבוע.'
+          - value: 2.01e-3
+            feedback: 'הצבתם $R^2$ במקום שטח החתך $\pi R^2$.'
+        hints:
+          - '$L = N\Phi_1/I$, עם $N = n\ell$.'
+
+      - label: ב
+        type: numeric
+        points: 4
+        level: mid
+        objectives: [OBJ-11.3-1]
+        prompt: מה גודל השדה החשמלי המושרה בנקודות של הטבעת?
+        answer: 6.28e-4
+        unit: V/m
+        correctFeedback: >-
+          נכון. $dB/dt = \mu_0n\,dI/dt = 0.126\,\text{T/s}$. על מעגל ברדיוס $b$ הסימטריה נותנת שדה משיק בגודל קבוע, והמעגל
+          מקיף את כל השטף של הסליל:
+          $$E\cdot2\pi b = \pi R^2\frac{dB}{dt}\quad\Rightarrow\quad E = \frac{R^2}{2b}\frac{dB}{dt} = 6.28\cdot10^{-4}\,\text{V/m}$$
+        wrongFeedback: 'השטף דרך עיגול ברדיוס $b \gt R$ הוא $\pi R^2B$. השוו את קצב השינוי שלו ל-$E\cdot2\pi b$.'
+        commonWrong:
+          - value: 0
+            feedback: 'על הטבעת $B = 0$, אבל היא מקיפה את השטף המשתנה של הסליל, ולכן הסירקולציה של $\vec E$ עליה שונה מאפס.'
+            misconception: MC-11-induced-e-only-where-b
+          - value: 2.51e-3
+            feedback: 'השתמשתם ב-$E = \tfrac b2\,dB/dt$, הביטוי שבתוך הסליל. מחוץ לסליל השטף המוקף הוא $\pi R^2B$, לא $\pi b^2B$.'
+        hints:
+          - '$dB/dt = \mu_0n\,dI/dt$.'
+
+      - label: ג
+        type: open
+        points: 8
+        level: mid
+        objectives: [OBJ-11.4-2, OBJ-11.4-1]
+        prompt: >-
+          (1) מצאו את ההשראות ההדדית $M$ בין הסליל לטבעת, והראו שהיא לא תלויה ב-$b$.
+
+          (2) מעבירים עכשיו זרם משתנה $I_2(t)$ ב**טבעת**, והסליל לא מחובר למקור. הסבירו למה קשה לחשב ישירות את הכא״מ בסליל,
+          ואיך עושים זאת בכל זאת.
+
+          (3) חשבו את $M$ ואת הכא״מ בטבעת במצב של השאלה, ובדקו שהוא מתאים לשדה של חלק ב.
+        hints:
+          - 'בכיוון הקל: זרם בסליל, והשטף שלו דרך הטבעת.'
+        solution:
+          - { kind: law, text: 'ההשראות ההדדית היא $M = \Phi_{21}/I_1$, והיא סימטרית: $M_{12} = M_{21}$. בוחרים את הכיוון שבו השדה ידוע: זרם $I_1$ בסליל.' }
+          - { kind: manipulation, text: 'השדה של הסליל אחיד בתוכו ואפס בחוץ, ולכן השטף דרך הטבעת הוא $\mu_0nI_1\cdot\pi R^2$, בלי תלות ב-$b$: $M = \mu_0n\pi R^2$. בכיוון ההפוך, השדה של הטבעת מסובך, ולחשב את השטף שלו דרך כל הכריכות של הסליל, לאורך כל הסליל, דורש אינטגרל קשה. אבל $M_{12} = M_{21}$, ולכן הכא״מ בסליל הוא פשוט $-M\,dI_2/dt$ עם אותו $M$.' }
+          - { kind: limit, text: 'כש-$b \to R$ הטבעת צמודה לסליל ומקבלת אותו שטף, $\mu_0nI\pi R^2$, כמו כריכה של הסליל עצמו. כש-$R \to 0$, $M \to 0$: סליל דק לא שולח שטף. וכל טבעת שמקיפה את הסליל, בכל רדיוס, מקבלת אותו כא״מ, אף שהשדה החשמלי עליה דועך כמו $1/b$: הסירקולציה $E\cdot2\pi b$ קבועה.' }
+          - { kind: units, text: '$\mu_0n\pi R^2$: $\text{T}\cdot\text{m/A}\cdot\text{m}^{-1}\cdot\text{m}^2 = \text{T}\cdot\text{m}^2/\text{A} = \text{Wb/A} = \text{H}$.' }
+          - { kind: substitution, text: '$M = 4\pi\cdot10^{-7}\cdot2000\cdot\pi\cdot4\cdot10^{-4} = 3.16\cdot10^{-6}\,\text{H}$, והכא״מ בטבעת $M\,dI/dt = 1.58\cdot10^{-4}\,\text{V}$. מחלק ב: $E\cdot2\pi b = 6.28\cdot10^{-4}\cdot2\pi\cdot0.040 = 1.58\cdot10^{-4}\,\text{V}$, אותו ערך.' }
+          - { kind: result, text: '$M = \mu_0n\pi R^2 = 3.16\cdot10^{-6}\,\text{H}$, בלי תלות ב-$b$; הכא״מ בטבעת $1.58\cdot10^{-4}\,\text{V}$, ובסליל, כשהזרם בטבעת משתנה, $M\,|dI_2/dt|$.' }
+        rubric:
+          - text: 'חישבתי את $M$ בכיוון הקל, מהשטף של הסליל דרך הטבעת, וקיבלתי $\mu_0n\pi R^2$ בלי $b$.'
+          - text: 'הסברתי שבכיוון ההפוך החישוב הישיר קשה, והשתמשתי ב-$M_{12} = M_{21}$.'
+          - text: 'בדקתי גבולות ויחידות, וחישבתי את הכא״מ בטבעת בשתי דרכים: $M\,dI/dt$ ו-$E\cdot2\pi b$.'
+
+      - label: ד
+        type: open
+        points: 9
+        level: bagrut
+        objectives: [OBJ-11.5-1, OBJ-11.5-2]
+        prompt: >-
+          (1) חשבו את העבודה ליחידת אורך שהמקור עושה נגד הכא״מ העצמי של הסליל כשהזרם עולה מאפס ל-$I$.
+
+          (2) חשבו את האנרגיה המגנטית ליחידת אורך מצפיפות האנרגיה $B^2/(2\mu_0)$, והראו ששתי התוצאות זהות.
+
+          (3) בדקו בגבולות וביחידות, וחשבו את התוצאה כשהזרם הגיע ל-$I = 3.0\,\text{A}$.
+        hints:
+          - 'ההספק נגד הכא״מ העצמי הוא $I\cdot L\,dI/dt$.'
+        solution:
+          - { kind: law, text: 'הכא״מ העצמי הוא $-L\,dI/dt$, וההספק שהמקור משקיע נגדו $P = IL\,dI/dt$. צפיפות האנרגיה המגנטית $u = B^2/(2\mu_0)$.' }
+          - { kind: manipulation, text: 'העבודה: $W = \displaystyle\int_0^t IL\frac{dI}{dt}\,dt = \int_0^I LI''\,dI'' = \tfrac12LI^2$, ליחידת אורך $\tfrac12\mu_0n^2\pi R^2I^2$; קצב העלייה של הזרם לא משנה. דרך השדה: $u = \dfrac{(\mu_0nI)^2}{2\mu_0} = \tfrac12\mu_0n^2I^2$ בתוך הסליל ואפס בחוץ, וכפול שטח החתך $\pi R^2$: $\dfrac U\ell = \tfrac12\mu_0n^2\pi R^2I^2$. אותו ביטוי.' }
+          - { kind: limit, text: 'כש-$R \to 0$ אין נפח לשדה והאנרגיה אפס. כש-$I \to 0$ היא אפס, והיא ריבועית ב-$I$: זרם כפול, אנרגיה פי 4. הזהות $\tfrac12LI^2 = \int u\,d\tau$ היא גם דרך לחשב $L$ מהשדה.' }
+          - { kind: units, text: '$\mu_0n^2R^2I^2$: $\text{T}\cdot\text{m/A}\cdot\text{m}^{-2}\cdot\text{m}^2\cdot\text{A}^2 = \text{T}\cdot\text{A}\cdot\text{m} = \text{N}$, כלומר $\text{J/m}$.' }
+          - { kind: substitution, text: '$B = \mu_0nI = 7.54\cdot10^{-3}\,\text{T}$, ו-$\dfrac U\ell = \tfrac12\cdot6.32\cdot10^{-3}\cdot9.0 = 0.0284\,\text{J/m}$.' }
+          - { kind: result, text: '$\dfrac U\ell = \tfrac12\dfrac L\ell I^2 = \dfrac{B^2}{2\mu_0}\pi R^2 = \tfrac12\mu_0n^2\pi R^2I^2 = 0.0284\,\text{J/m}$ ב-$I = 3.0\,\text{A}$.' }
+        rubric:
+          - text: 'חישבתי את העבודה נגד הכא״מ העצמי כאינטגרל של $IL\,dI/dt$, וקיבלתי $\tfrac12LI^2$ בלי תלות בקצב.'
+          - text: 'חישבתי את האנרגיה מ-$B^2/(2\mu_0)$ כפול שטח החתך, והראיתי שזה אותו ביטוי.'
+          - text: 'בדקתי גבולות ויחידות, וקיבלתי $0.0284\,\text{J/m}$.'
+
+  # ------------------------------------------------------------ 3: from an RL circuit to an LC oscillation
+  - id: Q-11-bagrut-3
+    type: bagrut
+    title: ממעגל RL לתנודות LC
+    prompt: >-
+      סוללה של $\mathcal{E} = 12\,\text{V}$ מחוברת זמן רב בטור לנגד $R_1 = 6.0\,\Omega$ ולמשרן $L = 0.30\,\text{H}$. בזמן $t = 0$
+      מתג מנתק את הסוללה ואת $R_1$, ובאותו רגע מחבר את המשרן לקבל לא טעון $C = 30\,\mu\text{F}$, כך שהמשרן והקבל יוצרים
+      לולאה. הזרם $I$ חיובי בכיוון שבו הוא זרם במשרן לפני המיתוג, והמטען $q$ הוא המטען על לוח הקבל שהזרם החיובי זורם
+      אליו, כך ש-$I = dq/dt$. המתחים בהסכם הסימנים הפסיבי.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        level: basic
+        objectives: [OBJ-11.6-2]
+        prompt: מה הזרם במשרן רגע לפני המיתוג?
+        answer: 2.0
+        unit: A
+        correctFeedback: >-
+          נכון. אחרי זמן רב הזרם קבוע, $dI/dt = 0$, ואין מתח על המשרן: הוא מתנהג כמו חוט. $I_0 = \mathcal{E}/R_1 = 2.00\,\text{A}$.
+        wrongFeedback: 'אחרי זמן רב הזרם קבוע. מה המתח על המשרן כשהזרם בו לא משתנה?'
+        commonWrong:
+          - value: 0
+            feedback: 'משרן חוסם שינויים בזרם, לא זרם קבוע. אחרי זמן רב אין עליו מתח, וכל הכא״מ נופל על הנגד.'
+          - value: 40
+            feedback: 'זה $\mathcal{E}/L$, קצב העלייה של הזרם ברגע החיבור, ביחידות $\text{A/s}$. אחרי זמן רב הזרם קבוע, $\mathcal{E}/R_1$.'
+        hints:
+          - 'אחרי זמן רב המשרן מתנהג כמו חוט.'
+
+      - label: ב
+        type: numeric
+        points: 4
+        level: mid
+        objectives: [OBJ-11.6-2]
+        prompt: מה קצב העלייה של המתח על הקבל מיד אחרי המיתוג, $dV_C/dt$ ב-$t = 0^+$?
+        answer: 6.67e4
+        unit: V/s
+        correctFeedback: >-
+          נכון. הזרם במשרן רציף: מיד אחרי המיתוג הוא עדיין $2.00\,\text{A}$, ועכשיו כולו זורם אל הקבל. המתח על הקבל רציף
+          גם הוא, ומתחיל מאפס. $\dfrac{dV_C}{dt} = \dfrac IC = \dfrac{2.0}{30\cdot10^{-6}} = 6.67\cdot10^4\,\text{V/s}$.
+        wrongFeedback: 'מה הזרם במשרן מיד אחרי המיתוג? ומה הקשר בין הזרם שנכנס לקבל לקצב השינוי של המתח עליו?'
+        commonWrong:
+          - value: 0
+            feedback: 'הזרם במשרן לא מתאפס ברגע המיתוג: הוא נשאר $2.00\,\text{A}$ וטוען את הקבל. המתח על הקבל מתחיל מאפס, אבל עולה מיד.'
+            misconception: MC-11-inductor-current-jumps
+          - value: 6.0e-5
+            feedback: 'הכפלתם $IC$. מ-$q = CV_C$ יוצא $I = C\,dV_C/dt$, ולכן מחלקים ב-$C$.'
+        hints:
+          - '$I = dq/dt = C\,dV_C/dt$.'
+
+      - label: ג
+        type: open
+        points: 8
+        level: mid
+        objectives: [OBJ-11.7-1]
+        prompt: >-
+          הזניחו כל התנגדות בלולאת ה-LC.
+
+          (1) גזרו את המשוואה הדיפרנציאלית של $q(t)$ ופתרו אותה עם תנאי ההתחלה של חלק ב.
+
+          (2) מצאו את המתח המרבי על הקבל ואת הזמן הראשון שבו הוא מושג, באמצעות $I_0$, $L$ ו-$C$.
+
+          (3) בדקו בשימור אנרגיה, בגבולות וביחידות, וחשבו.
+        hints:
+          - 'סביב הלולאה: $L\,dI/dt + q/C = 0$.'
+        solution:
+          - { kind: law, text: 'חוק הלולאה של קירכהוף בהסכם הפסיבי: סכום המתחים סביב הלולאה אפס, $L\dfrac{dI}{dt} + \dfrac qC = 0$, ועם $I = \dot q$: $\ddot q + \omega_0^2q = 0$, $\omega_0 = 1/\sqrt{LC}$. זה מתנד הרמוני.' }
+          - { kind: manipulation, text: 'תנאי ההתחלה: $q(0) = 0$ (המתח על הקבל רציף) ו-$\dot q(0) = I_0$ (הזרם במשרן רציף). הפתרון: $q(t) = \dfrac{I_0}{\omega_0}\sin\omega_0t$, והמתח $V_C = q/C$ מרבי ב-$\omega_0t = \pi/2$, כלומר ב-$t = T/4 = \dfrac\pi2\sqrt{LC}$: $$V_{\max} = \frac{I_0}{\omega_0C} = I_0\sqrt{\frac LC}$$' }
+          - { kind: limit, text: 'שימור אנרגיה: $\tfrac12LI_0^2 = \tfrac12CV_{\max}^2$ נותן בדיוק $V_{\max} = I_0\sqrt{L/C}$. כש-$C \to \infty$ הקבל "בולע" את המטען בלי מתח, $V_{\max} \to 0$; כש-$L \to 0$ אין אנרגיה במשרן, ושוב $V_{\max} \to 0$.' }
+          - { kind: units, text: '$\sqrt{L/C}$: $\sqrt{(\text{V}\cdot\text{s/A})/(\text{A}\cdot\text{s/V})} = \text{V/A} = \Omega$, ולכן $I_0\sqrt{L/C}$ בוולט. $\sqrt{LC}$: $\sqrt{\Omega\cdot\text{s}\cdot\text{s}/\Omega} = \text{s}$.' }
+          - { kind: substitution, text: '$\omega_0 = 1/\sqrt{0.30\cdot30\cdot10^{-6}} = 333\,\text{rad/s}$, $t = T/4 = 4.71\,\text{ms}$, $V_{\max} = 2.0\cdot\sqrt{10^4} = 200\,\text{V}$, ו-$\tfrac12LI_0^2 = 0.600\,\text{J} = \tfrac12CV_{\max}^2$.' }
+          - { kind: result, text: '$q(t) = \dfrac{I_0}{\omega_0}\sin\omega_0t$; $V_{\max} = I_0\sqrt{L/C} = 200\,\text{V}$ ב-$t = \tfrac\pi2\sqrt{LC} = 4.71\,\text{ms}$.' }
+        rubric:
+          - text: 'כתבתי את חוק הלולאה עם הסימנים של ההסכם, וזיהיתי מתנד הרמוני עם $\omega_0 = 1/\sqrt{LC}$.'
+          - text: 'השתמשתי ברציפות: $q(0) = 0$ ו-$\dot q(0) = I_0$, וקיבלתי $q = (I_0/\omega_0)\sin\omega_0t$.'
+          - text: 'מצאתי $V_{\max} = I_0\sqrt{L/C}$ ב-$T/4$, ובדקתי בשימור אנרגיה וביחידות.'
+          - text: 'חישבתי $200\,\text{V}$ ו-$4.71\,\text{ms}$.'
+
+      - label: ד
+        type: open
+        points: 9
+        level: bagrut
+        objectives: [OBJ-11.7-2, OBJ-11.6-1]
+        prompt: >-
+          בלולאת ה-LC יש בעצם התנגדות קטנה, $R = 2.0\,\Omega$.
+
+          (1) קבעו את סוג הריסון.
+
+          (2) גזרו את הקצב שבו האנרגיה במעגל, $U = \dfrac{q^2}{2C} + \tfrac12LI^2$, קטנה, ומצאו את הזמן שבו האנרגיה הממוצעת
+          יורדת פי $e$. כמה תנודות מלאות עושה המעגל בזמן הזה?
+
+          (3) כמה חום מתפזר בנגד עד שהמעגל נרגע? בדקו בגבולות $R \to 0$ ו-$R \to 2\sqrt{L/C}$.
+        hints:
+          - 'הכפילו את משוואת המעגל, $L\ddot q + R\dot q + q/C = 0$, ב-$\dot q$.'
+        solution:
+          - { kind: law, text: 'משוואת המעגל: $L\ddot q + R\dot q + q/C = 0$, מתנד מרוסן עם $\gamma = R/L$ ו-$\omega_0 = 1/\sqrt{LC}$. הריסון חלש כש-$R \lt R_c = 2\sqrt{L/C}$.' }
+          - { kind: manipulation, text: '$R_c = 2\sqrt{0.30/(30\cdot10^{-6})} = 200\,\Omega$, ו-$R = 2.0\,\Omega$ קטן ממנו פי 100: ריסון חלש. מכפילים את המשוואה ב-$\dot q = I$: $$\frac{dU}{dt} = \frac{d}{dt}\left(\tfrac12LI^2 + \frac{q^2}{2C}\right) = -I^2R$$ הממוצע של $I^2$ על מחזור הוא $U/L$ (חצי מהאנרגיה מגנטית בממוצע, $\tfrac12L\overline{I^2} = \tfrac12U$), ולכן $d\overline U/dt = -(R/L)\overline U$ ו-$\overline U = U_0e^{-Rt/L}$. הזמן לירידה פי $e$: $L/R$. מספר התנודות: $\dfrac{L/R}{2\pi/\omega_d}$ עם $\omega_d \approx \omega_0$.' }
+          - { kind: limit, text: 'כש-$R \to 0$, $L/R \to \infty$: מעגל LC אידאלי שמתנודד לתמיד, כמו בחלק ג. כש-$R \to R_c$ המעטפת והתנודה באותו סדר גודל, $\omega_d \to 0$, ואין תנודה בכלל: ההנחה של ריסון חלש נשברת. החום הכולל לא תלוי ב-$R$: בסוף הכול מתפזר.' }
+          - { kind: units, text: '$L/R$ ביחידות $\text{H}/\Omega = (\Omega\cdot\text{s})/\Omega = \text{s}$; $I^2R$ ביחידות $\text{W}$, כמו $dU/dt$.' }
+          - { kind: substitution, text: '$L/R = 0.30/2.0 = 0.150\,\text{s}$; $\omega_d = \sqrt{\omega_0^2 - (R/2L)^2} = 333\,\text{rad/s}$, ולכן $0.150\cdot333/(2\pi) = 7.96$, כמעט 8 תנודות. החום הכולל הוא כל האנרגיה ההתחלתית, $\tfrac12LI_0^2 = 0.600\,\text{J}$.' }
+          - { kind: result, text: 'ריסון חלש ($R \ll 200\,\Omega$); $dU/dt = -I^2R$, $\overline U = U_0e^{-Rt/L}$, ירידה פי $e$ אחרי $L/R = 0.150\,\text{s}$, כ-8 תנודות; חום כולל $0.600\,\text{J}$.' }
+        rubric:
+          - text: 'השוויתי את $R$ ל-$R_c = 2\sqrt{L/C} = 200\,\Omega$ וקבעתי ריסון חלש.'
+          - text: 'גזרתי $dU/dt = -I^2R$ והסקתי שהאנרגיה הממוצעת דועכת כמו $e^{-Rt/L}$.'
+          - text: 'חישבתי $L/R = 0.150\,\text{s}$, כ-8 תנודות, וחום כולל $0.600\,\text{J}$.'
+          - text: 'בדקתי את הגבולות $R \to 0$ ו-$R \to R_c$ ואת היחידות.'
+
+  # ------------------------------------------------------------ 4: a driven series RLC circuit
+  - id: Q-11-bagrut-4
+    type: bagrut
+    title: מעגל RLC מאולץ
+    prompt: >-
+      נגד $R = 20\,\Omega$, משרן $L = 0.10\,\text{H}$ וקבל $C = 10\,\mu\text{F}$ מחוברים בטור למקור $v(t) = V_0\cos\omega t$
+      שמשרעתו $V_0 = 10\,\text{V}$ ושתדירותו הזוויתית ניתנת לשינוי. משתמשים בתלות בזמן $e^{i\omega t}$: $v = \mathrm{Re}(\tilde Ve^{i\omega t})$,
+      $\tilde V = Z\tilde I$. כל הערכים הם משרעות, אלא אם נאמר אחרת.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        level: basic
+        objectives: [OBJ-11.8-1, OBJ-11.8-2]
+        prompt: מה גודל העכבה של המעגל בתדירות $\omega = 500\,\text{rad/s}$?
+        answer: 151
+        unit: Ω
+        correctFeedback: >-
+          נכון. $i\omega L = 50i\,\Omega$ ו-$1/(i\omega C) = -200i\,\Omega$, ולכן $Z = 20 - 150i\,\Omega$ ו-$|Z| = \sqrt{20^2 + 150^2} = 151\,\Omega$.
+          מתחת לתדירות התהודה הקבל שולט.
+        wrongFeedback: 'כתבו $Z = R + i\left(\omega L - \dfrac{1}{\omega C}\right)$ וחשבו את הערך המוחלט.'
+        commonWrong:
+          - value: 170
+            feedback: 'חיברתם $R + |X|$ כמספרים. ההתנגדות וההיגב ניצבים במישור המרוכב: $|Z| = \sqrt{R^2 + X^2}$.'
+            misconception: MC-11-phasors-add-as-magnitudes
+          - value: 251
+            feedback: 'חיברתם את ההיגבים של המשרן והקבל, $50 + 200$. הם בסימנים הפוכים, $+50i$ ו-$-200i$, ולכן מחסרים.'
+            misconception: MC-11-phasors-add-as-magnitudes
+          - value: 270
+            feedback: 'חיברתם את שלוש העכבות כמספרים חיוביים. הן מספרים מרוכבים עם מופעים שונים.'
+            misconception: MC-11-phasors-add-as-magnitudes
+        hints:
+          - '$\omega L = 50\,\Omega$, $1/(\omega C) = 200\,\Omega$.'
+
+      - label: ב
+        type: numeric
+        points: 4
+        level: mid
+        objectives: [OBJ-11.8-2]
+        prompt: 'ב-$\omega = 500\,\text{rad/s}$: בכמה מעלות הזרם מקדים את מתח המקור? (אם הוא מפגר, כתבו מספר שלילי.)'
+        answer: 82.4
+        unit: °
+        correctFeedback: >-
+          נכון. $\tilde I = \tilde V/Z$, והארגומנט של $1/Z$ הוא $-\arg Z = \arctan(150/20) = 82.4^\circ$: הזרם מקדים, כמעט כמו בקבל
+          לבדו.
+        wrongFeedback: 'הארגומנט של $\tilde I$ ביחס ל-$\tilde V$ הוא $-\arg Z$. מה הזווית של $20 - 150i$?'
+        commonWrong:
+          - value: 7.59
+            feedback: 'זו הזווית המשלימה, $\arctan(R/|X|)$. הזווית של $Z$ נמדדת מהציר הממשי: $\tan\varphi = X/R$.'
+          - value: -82.4
+            feedback: 'הגודל נכון, אבל הסימן לא. $\arg Z \lt 0$ כשהקבל שולט, ולכן הזרם **מקדים**.'
+        hints:
+          - '$\arg(1/Z) = -\arg Z$.'
+
+      - label: ג
+        type: open
+        points: 8
+        level: mid
+        objectives: [OBJ-11.9-1, OBJ-11.9-2]
+        prompt: >-
+          (1) מצאו את תדירות התהודה, ואת משרעת הזרם והערך האפקטיבי שלו בתהודה.
+
+          (2) חשבו את ההספק הממוצע בתהודה ואת משרעת המתח על הקבל, והשוו אותה למתח המקור.
+
+          (3) השוו את ההספק בתהודה להספק ב-$\omega = 500\,\text{rad/s}$.
+        hints:
+          - 'בתהודה $Z = R$.'
+        solution:
+          - { kind: law, text: '$Z(\omega) = R + i\left(\omega L - \dfrac{1}{\omega C}\right)$, $\tilde I = \tilde V/Z$, וההספק הממוצע $\overline P = \tfrac12V_0I_0\cos\varphi = \tfrac12I_0^2R$.' }
+          - { kind: manipulation, text: 'התהודה, $|Z|$ מינימלי, ב-$\omega_0 = 1/\sqrt{LC}$, ושם $Z = R$: $I_0 = V_0/R$, $\cos\varphi = 1$, $\overline P = V_0^2/(2R)$. המתח על הקבל $I_0/(\omega_0C) = V_0\cdot\dfrac{1}{\omega_0RC} = QV_0$ עם $Q = \omega_0L/R$. ב-$\omega = 500\,\text{rad/s}$: $I_0 = V_0/|Z|$ ו-$\overline P = \tfrac12I_0^2R$.' }
+          - { kind: limit, text: 'כש-$R \to 0$ הזרם וההספק בתהודה שואפים לאינסוף, ו-$Q \to \infty$; כל התנגדות סופית מגבילה אותם. מחוץ לתהודה ההספק קטן כי $\cos\varphi$ קטן והזרם קטן: ב-$500\,\text{rad/s}$, $\cos\varphi = 20/151$.' }
+          - { kind: units, text: '$V_0^2/R$ ביחידות $\text{V}^2/\Omega = \text{W}$; $\omega_0L/R$ חסר ממדים, כפי שמקדם איכות צריך להיות.' }
+          - { kind: substitution, text: '$\omega_0 = 1/\sqrt{10^{-6}} = 1000\,\text{rad/s}$; $I_0 = 10/20 = 0.500\,\text{A}$, $I_{\text{rms}} = 0.354\,\text{A}$; $\overline P = 100/40 = 2.50\,\text{W}$; $Q = 1000\cdot0.10/20 = 5$, $V_C = 50.0\,\text{V}$, פי 5 ממתח המקור. ב-$500\,\text{rad/s}$: $I_0 = 10/151 = 0.0661\,\text{A}$ ו-$\overline P = 0.0437\,\text{W}$, פחות מ-2% מההספק בתהודה.' }
+          - { kind: result, text: '$\omega_0 = 1000\,\text{rad/s}$; $I_0 = 0.500\,\text{A}$ ($I_{\text{rms}} = 0.354\,\text{A}$); $\overline P = 2.50\,\text{W}$; $V_C = 50.0\,\text{V} = QV_0$; ב-$500\,\text{rad/s}$ רק $0.0437\,\text{W}$.' }
+        rubric:
+          - text: 'מצאתי $\omega_0 = 1000\,\text{rad/s}$ והשתמשתי בכך שבתהודה $Z = R$.'
+          - text: 'הבחנתי בין משרעת ($0.500\,\text{A}$) לערך אפקטיבי ($0.354\,\text{A}$), וחישבתי $\overline P = 2.50\,\text{W}$ עם ה-$\tfrac12$.'
+          - text: 'חישבתי $V_C = 50\,\text{V} = QV_0$, גדול ממתח המקור, והסברתי למה זה אפשרי.'
+          - text: 'השוויתי להספק ב-$500\,\text{rad/s}$, $0.0437\,\text{W}$.'
+
+      - label: ד
+        type: open
+        points: 9
+        level: bagrut
+        objectives: [OBJ-11.9-1, OBJ-11.9-2]
+        prompt: >-
+          (1) גזרו את ההספק הממוצע $\overline P(\omega)$ כפונקציה של התדירות.
+
+          (2) מצאו את שתי התדירויות שבהן $\overline P$ יורד לחצי מערכו בתהודה, והראו שההפרש ביניהן הוא בדיוק $R/L$.
+
+          (3) בדקו את $\overline P(\omega)$ בגבולות $\omega \to 0$, $\omega \to \infty$ ו-$R \to 0$, וחשבו את התדירויות ואת הרוחב.
+        hints:
+          - 'ההספק יורד לחצי כש-$|X| = R$.'
+          - 'כתבו $\omega L - \dfrac{1}{\omega C} = \pm R$ כמשוואה ריבועית ב-$\omega$.'
+        solution:
+          - { kind: law, text: '$\overline P = \tfrac12I_0^2R$ עם $I_0 = V_0/|Z|$ ו-$|Z|^2 = R^2 + \left(\omega L - \dfrac{1}{\omega C}\right)^2$.' }
+          - { kind: manipulation, text: '$$\overline P(\omega) = \frac{V_0^2}{2}\,\frac{R}{R^2 + \left(\omega L - \dfrac{1}{\omega C}\right)^2}$$ המקסימום ב-$\omega_0$, $V_0^2/(2R)$, וחצי ממנו כש-$\omega L - \dfrac{1}{\omega C} = \pm R$. כפל ב-$\omega/L$: $\omega^2 \mp \dfrac RL\omega - \omega_0^2 = 0$, והשורשים החיוביים $\omega_\pm = \sqrt{\omega_0^2 + \left(\dfrac{R}{2L}\right)^2} \pm \dfrac{R}{2L}$. ההפרש: $\omega_+ - \omega_- = R/L$, בדיוק.' }
+          - { kind: limit, text: 'כש-$\omega \to 0$ הקבל חוסם, $|Z| \to \infty$ ו-$\overline P \to 0$; כש-$\omega \to \infty$ המשרן חוסם, ושוב $\overline P \to 0$. כש-$R \to 0$ הרוחב $R/L \to 0$ והשיא $V_0^2/(2R) \to \infty$: תהודה אינסופית בצורתה וברוחב אפס. ובקירוב של תהודה חדה $\omega_\pm \approx \omega_0 \pm R/2L$.' }
+          - { kind: units, text: '$R/L$ ביחידות $\Omega/\text{H} = 1/\text{s}$, כמו תדירות זוויתית; $V_0^2R/|Z|^2$ ביחידות $\text{V}^2/\Omega = \text{W}$.' }
+          - { kind: substitution, text: '$R/2L = 100\,\text{s}^{-1}$: $\omega_\pm = \sqrt{10^6 + 10^4} \pm 100 = 1105$ ו-$905\,\text{rad/s}$, והרוחב $R/L = 200\,\text{rad/s}$. מקדם האיכות $\omega_0/\Delta\omega = 5$, כמו בחלק ג.' }
+          - { kind: result, text: '$\overline P(\omega) = \dfrac{V_0^2R/2}{R^2 + (\omega L - 1/\omega C)^2}$; חצי הספק ב-$\omega_\pm = \sqrt{\omega_0^2 + (R/2L)^2} \pm R/2L = 905,\ 1105\,\text{rad/s}$; רוחב התהודה $R/L = 200\,\text{rad/s}$.' }
+        rubric:
+          - text: 'גזרתי את $\overline P(\omega)$ מ-$\tfrac12I_0^2R$ עם $|Z|^2 = R^2 + X^2$.'
+          - text: 'פתרתי את $X = \pm R$ כמשוואות ריבועיות והראיתי שההפרש בין השורשים הוא בדיוק $R/L$.'
+          - text: 'בדקתי את שלושת הגבולות ואת היחידות.'
+          - text: 'חישבתי $905$ ו-$1105\,\text{rad/s}$ ורוחב $200\,\text{rad/s}$.'

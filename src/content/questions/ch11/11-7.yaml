@@ -1,0 +1,243 @@
+# Lesson 11.7 question bank: the comprehension ladder of "מעגלי LC ו־RLC".
+# L q̈ + R q̇ + q/C = 0, with q the charge on the capacitor's plate that the positive current I = dq/dt flows onto
+# (passive sign convention around the loop). The mechanics course had the damped oscillator; the analogy q ↔ x,
+# L ↔ m, R ↔ b, 1/C ↔ k is used, not re-taught. Levels basic → mid → bagrut.
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed by .scratch/ch11/numbers.ts, and checked by a second method: the closed forms of ode.ts
+# (solveSecondOrder) and an RK4 integration of the circuit equation (oscillator.ts integrate):
+#   lc-frequency: L = 20 mH, C = 5.0 μF: ω₀ = 3162 rad/s, f = 503 Hz (ω₀ for f: 3162; √(LC): 3.16·10⁻⁴);
+#   lc-max-current: C = 10 μF at 40 V, L = 25 mH: ω₀ = 2000 rad/s, I_max = Q₀ω₀ = V₀√(C/L) = 0.800 A (RK4 at T/4:
+#     0.800; with f for ω: 0.127; V₀√(L/C): 2000);
+#   critical-R: L = 0.10 H, C = 10 μF: R_c = 2√(L/C) = 200 Ω (√(L/C): 100; ω₀: 1000);
+#   overdamped: same L, C: time for q to stay below 1 % of q₀ (from rest): R = 200 Ω (critical) 6.6 ms, R = 800 Ω (over)
+#     36 ms, slow root −127 1/s ≈ −1/(RC) = −125 1/s; R = 50 Ω (under) 17 ms;
+#   energy-half: L = 0.10 H, R = 2.0 Ω, C = 10 μF (Q = 50): t = (L/R) ln 2 = 34.7 ms (RK4 energy ratio at that time
+#     0.501; charge halving 2(L/R) ln 2: 69.3 ms; L/R: 50.0 ms);
+#   damped-frequency: L = 0.10 H, C = 10 μF, R = 120 Ω: γ = R/L = 1200 1/s, ω_d = √(ω₀² − γ²/4) = 800 rad/s
+#     (solveSecondOrder roots ±800i − 600, regime under; ω₀: 1000; ω₀ − γ/2: 400).
+
+chapter: 11
+questions:
+  # ---------------------------------------------------------------- OBJ-11.7-1 the LC equation as a harmonic oscillator
+  - id: Q-11.7-lc-frequency
+    type: numeric
+    objectives: [OBJ-11.7-1]
+    level: basic
+    prompt: 'מעגל LC עם $L = 20\,\text{mH}$ ו-$C = 5.0\,\mu\text{F}$. מה התדירות $f$ של התנודות החופשיות שלו, בהרץ?'
+    answer: 503
+    unit: Hz
+    correctFeedback: >-
+      נכון. $L\ddot q + q/C = 0$ היא משוואת המתנד ההרמוני עם $\omega_0 = 1/\sqrt{LC} = 1/\sqrt{10^{-7}} = 3162\,\text{rad/s}$, ו-$f = \omega_0/2\pi = 503\,\text{Hz}$.
+    wrongFeedback: '$\omega_0 = 1/\sqrt{LC}$, והתדירות בהרץ היא $\omega_0/2\pi$.'
+    commonWrong:
+      - value: 3162
+        feedback: 'זו התדירות הזוויתית $\omega_0$, ברדיאנים לשנייה. התדירות בהרץ קטנה ממנה פי $2\pi$.'
+      - value: 3.16e-4
+        feedback: 'זה $\sqrt{LC}$, ביחידות של שניות. התדירות הזוויתית היא ההופכי שלו.'
+    hints:
+      - 'השוו את $L\ddot q + q/C = 0$ ל-$m\ddot x + kx = 0$.'
+
+  - id: Q-11.7-analogy
+    type: multi
+    objectives: [OBJ-11.7-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      משוואת המעגל $L\ddot q + R\dot q + q/C = 0$ דומה למשוואה של מסה על קפיץ עם ריסון, $m\ddot x + b\dot x + kx = 0$,
+      כש-$q$ מקביל ל-$x$. אילו מההתאמות הבאות נכונות? סמנו את כל הנכונות.
+    choices:
+      - text: 'ההשראות $L$ מקבילה למסה $m$.'
+        correct: true
+        feedback: 'נכון. שתיהן "אינרציה": $L$ מתנגדת לשינוי בזרם כמו ש-$m$ מתנגדת לשינוי במהירות, וגם האנרגיה $\tfrac12LI^2$ מקבילה ל-$\tfrac12mv^2$.'
+      - text: 'ההופכי של הקיבול, $1/C$, מקביל לקבוע הקפיץ $k$.'
+        correct: true
+        feedback: 'נכון. $q/C$ הוא "כוח מחזיר" ליניארי במטען, והאנרגיה $q^2/2C$ מקבילה ל-$\tfrac12kx^2$.'
+      - text: 'ההתנגדות $R$ מקבילה לקבוע הריסון $b$.'
+        correct: true
+        feedback: 'נכון. שניהם מכפילים את הנגזרת הראשונה ומפזרים אנרגיה: $I^2R$ מקביל ל-$bv^2$.'
+      - text: 'הזרם $I = \dot q$ מקביל למהירות $v$.'
+        correct: true
+        feedback: 'נכון, כי $q$ מקביל ל-$x$.'
+      - text: 'הקיבול $C$ מקביל לקבוע הקפיץ $k$.'
+        feedback: 'במשוואה מופיע $q/C$, לא $Cq$. קבל גדול הוא "קפיץ רך": אותו מטען נותן מתח קטן.'
+      - text: 'ההשראות $L$ מקבילה לקבוע הקפיץ $k$.'
+        feedback: '$L$ מכפילה את $\ddot q$, הנגזרת השנייה, כמו $m$ שמכפילה את התאוצה. קבוע הקפיץ מכפיל את $x$ עצמו.'
+    hints:
+      - 'התאימו איבר לאיבר: מה מכפיל את $\ddot q$, מה את $\dot q$, ומה את $q$?'
+
+  - id: Q-11.7-lc-max-current
+    type: numeric
+    objectives: [OBJ-11.7-1]
+    level: mid
+    prompt: >-
+      קבל $C = 10\,\mu\text{F}$ טעון ל-$40\,\text{V}$ ומחובר בזמן $t = 0$ למשרן אידאלי $L = 25\,\text{mH}$. אין התנגדות
+      במעגל. מה הזרם המרבי במעגל?
+    answer: 0.8
+    unit: A
+    correctFeedback: >-
+      נכון. $q = Q_0\cos\omega_0t$ עם $Q_0 = CV_0 = 4.0\cdot10^{-4}\,\text{C}$ ו-$\omega_0 = 1/\sqrt{LC} = 2000\,\text{rad/s}$, ולכן
+      $I_{\max} = Q_0\omega_0 = 0.800\,\text{A}$. אותה תוצאה משימור אנרגיה: $\tfrac12CV_0^2 = \tfrac12LI_{\max}^2$, כלומר
+      $I_{\max} = V_0\sqrt{C/L}$.
+    wrongFeedback: 'השוו את האנרגיה ההתחלתית בקבל לאנרגיה במשרן ברגע שבו הקבל ריק.'
+    commonWrong:
+      - value: 0.127
+        feedback: 'הכפלתם את $Q_0$ בתדירות $f$ במקום ב-$\omega_0 = 2\pi f$. הנגזרת של $\cos\omega_0t$ מוציאה $\omega_0$.'
+      - value: 2000
+        feedback: 'הפכתם את היחס: $I_{\max} = V_0\sqrt{C/L}$, לא $V_0\sqrt{L/C}$. בדקו יחידות: $\sqrt{L/C}$ הוא באוהם, ומתח חלקי אוהם הוא זרם.'
+    hints:
+      - '$\tfrac12CV_0^2 = \tfrac12LI_{\max}^2$.'
+
+  - id: Q-11.7-energy-swap
+    type: mc
+    objectives: [OBJ-11.7-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      במעגל LC אידאלי הקבל טעון במלואו ברגע $t = 0$, והזרם אפס. מה המצב רבע מחזור אחר כך, ב-$t = T/4$?
+    choices:
+      - text: 'הקבל ריק, הזרם מרבי, וכל האנרגיה במשרן.'
+        correct: true
+        feedback: >-
+          נכון. $q = Q_0\cos\omega_0t$ מתאפס ב-$T/4$, ושם $|I| = Q_0\omega_0$ מרבי. כמו מסה על קפיץ שעוברת דרך נקודת
+          שיווי המשקל: אין "מתיחה", והמהירות מרבית. הזרם ממשיך וטוען את הקבל בסימן הפוך.
+      - text: 'הקבל ריק, ולכן הזרם נעצר.'
+        feedback: >-
+          המשרן לא נותן לזרם להיעצר פתאום: ברגע שהקבל מתרוקן הזרם בשיאו, והוא ממשיך לזרום וטוען את הקבל בסימן הפוך. כמו
+          מסה שלא נעצרת בנקודת שיווי המשקל.
+      - text: 'חצי מהאנרגיה בקבל וחצי במשרן.'
+        feedback: 'זה המצב ב-$T/8$, כש-$\cos^2\omega_0t = \tfrac12$. ב-$T/4$ המטען אפס, וכל האנרגיה מגנטית.'
+      - text: 'הקבל טעון במלואו בסימן הפוך.'
+        feedback: 'זה קורה בחצי מחזור, $T/2$. ברבע מחזור הקבל באמצע הדרך, ריק.'
+    hints:
+      - 'כתבו $q(t) = Q_0\cos\omega_0t$ ו-$I = \dot q$, והציבו $\omega_0t = \pi/2$.'
+
+  # ---------------------------------------------------------------- OBJ-11.7-2 RLC: under, critical and over damping; the rate of energy loss
+  - id: Q-11.7-critical-R
+    type: numeric
+    objectives: [OBJ-11.7-2]
+    level: basic
+    prompt: 'במעגל RLC טורי $L = 0.10\,\text{H}$ ו-$C = 10\,\mu\text{F}$. איזו התנגדות נותנת ריסון קריטי?'
+    answer: 200
+    unit: Ω
+    correctFeedback: >-
+      נכון. המשוואה האופיינית $Ls^2 + Rs + 1/C = 0$ נותנת שורש כפול כש-$R^2 = 4L/C$, כלומר $R_c = 2\sqrt{L/C} = 2\sqrt{10^4} = 200\,\Omega$.
+      בשפת המתנד: $\gamma/2 = \omega_0$ עם $\gamma = R/L$ ו-$\omega_0 = 1000\,\text{rad/s}$.
+    wrongFeedback: 'כתבו את המשוואה האופיינית $Ls^2 + Rs + 1/C = 0$. מתי יש לה שורש כפול?'
+    commonWrong:
+      - value: 100
+        feedback: 'שכחתם את ה-2: הדיסקרימיננטה מתאפסת כש-$R^2 = 4L/C$, כלומר $R = 2\sqrt{L/C}$.'
+      - value: 1000
+        feedback: 'זו התדירות העצמית $\omega_0 = 1/\sqrt{LC}$, ברדיאנים לשנייה. ההתנגדות הקריטית היא $2\sqrt{L/C}$, באוהם.'
+    hints:
+      - 'במתנד מכני הריסון קריטי כש-$b = 2\sqrt{km}$. החליפו $b \to R$, $m \to L$, $k \to 1/C$.'
+
+  - id: Q-11.7-loss-rate
+    type: mc
+    objectives: [OBJ-11.7-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      במעגל RLC בריסון חלש, האנרגיה $U = \dfrac{q^2}{2C} + \tfrac12LI^2$ קטנה עם הזמן. באילו רגעים קצב איבוד האנרגיה,
+      $|dU/dt|$, הוא אפס?
+    choices:
+      - text: 'ברגעים שבהם המטען על הקבל מרבי בגודלו.'
+        correct: true
+        feedback: >-
+          נכון. מכפילים את משוואת המעגל ב-$I = \dot q$: $\dfrac{d}{dt}\left(\tfrac12LI^2 + \dfrac{q^2}{2C}\right) = -I^2R$. האנרגיה
+          מתפזרת רק בנגד, בקצב $I^2R$, וזה מתאפס כש-$I = 0$, ברגעים שבהם הקבל טעון במלואו. לכן הירידה באנרגיה היא
+          "מדרגות" רכות, ולא אקספוננט חלק.
+      - text: 'ברגעים שבהם הזרם מרבי.'
+        feedback: 'כשהזרם מרבי, ההספק בנגד $I^2R$ מרבי. שם האנרגיה יורדת הכי מהר.'
+      - text: 'אף פעם: האנרגיה דועכת כמו $e^{-Rt/L}$ בכל רגע באותו קצב יחסי.'
+        feedback: >-
+          $e^{-Rt/L}$ מתאר את המעטפת, הממוצע על מחזור. בתוך מחזור הקצב משתנה כמו $I^2R$, ומתאפס פעמיים בכל מחזור.
+      - text: 'ברגעים שבהם הקבל ריק.'
+        feedback: 'כשהקבל ריק הזרם בשיאו, וההספק בנגד מרבי.'
+    hints:
+      - 'הכפילו את $L\ddot q + R\dot q + q/C = 0$ ב-$\dot q$ וזהו נגזרת של אנרגיה.'
+
+  - id: Q-11.7-overdamped
+    type: twotier
+    objectives: [OBJ-11.7-2]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      במעגל RLC טורי, $L = 0.10\,\text{H}$ ו-$C = 10\,\mu\text{F}$, הקבל טעון והזרם אפס בזמן $t = 0$. עם $R = 200\,\Omega$
+      (ריסון קריטי) המטען יורד אל מתחת לאחוז מערכו ההתחלתי תוך כ-$7\,\text{ms}$. מחליפים את הנגד ב-$R = 800\,\Omega$. מה
+      יקרה?
+    choices:
+      - text: 'המטען יירד בלי תנודות, אבל לאט יותר: מתחת לאחוז רק אחרי כ-$36\,\text{ms}$.'
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: 'המטען יירד מהר יותר, כי יותר התנגדות מפזרת אנרגיה מהר יותר.'
+        feedback: >-
+          התנגדות גדולה גם מגבילה את הזרם, והקבל מתרוקן דרכה לאט. מעל הריסון הקריטי, ככל ש-$R$ גדל הפריקה איטית יותר.
+        misconception: MC-11-more-resistance-faster-decay
+      - text: 'המטען יתנודד סביב אפס, כי ריסון חזק גורם ל"קפיצה" מעבר לאפס.'
+        feedback: 'בריסון חזק שני השורשים ממשיים ושליליים, ומטען שמתחיל ממנוחה לא חוצה את האפס בכלל.'
+    reasons:
+      - text: >-
+          בריסון חזק שני השורשים של $Ls^2 + Rs + 1/C = 0$ ממשיים. השורש האיטי, $s \approx -1/(RC) = -125\,\text{s}^{-1}$
+          כאן, קובע את הקצב, והוא קטן בגודלו ככל ש-$R$ גדל: הקבל מתרוקן כמו במעגל RC עם $\tau \approx RC = 8\,\text{ms}$.
+        correct: true
+        feedback: >-
+          זה הנימוק. בדיקת גבולות: כש-$R \to \infty$ הקבל לא מתרוקן כלל, $\tau \approx RC \to \infty$. הפריקה המהירה ביותר
+          בלי תנודות היא בדיוק בריסון הקריטי.
+      - text: 'קצב איבוד האנרגיה הוא $I^2R$, ולכן הוא גדל עם $R$, והמטען יורד מהר יותר.'
+        feedback: >-
+          $I^2R$ גדל עם $R$ רק כשהזרם קבוע. כאן הזרם עצמו קטן בערך כמו $1/R$, ולכן $I^2R$ דווקא קטן.
+        misconception: MC-11-more-resistance-faster-decay
+      - text: 'קצב הדעיכה הוא תמיד $\gamma/2 = R/2L$, ולכן הוא גדל עם $R$.'
+        feedback: >-
+          $R/2L$ הוא קצב הדעיכה של המעטפת בריסון חלש בלבד. בריסון חזק השורש האיטי הוא $-\gamma/2 + \sqrt{\gamma^2/4 - \omega_0^2}$,
+          והוא מתקרב לאפס כש-$\gamma$ גדל.
+        misconception: MC-11-more-resistance-faster-decay
+    hints:
+      - 'מצאו את שני השורשים של המשוואה האופיינית עם $R = 800\,\Omega$. איזה מהם שולט אחרי זמן קצר?'
+
+  - id: Q-11.7-energy-half
+    type: numeric
+    objectives: [OBJ-11.7-2]
+    level: bagrut
+    prompt: >-
+      במעגל RLC טורי, $L = 0.10\,\text{H}$, $C = 10\,\mu\text{F}$ ו-$R = 2.0\,\Omega$, הקבל טעון והזרם אפס בזמן $t = 0$.
+      אחרי כמה זמן האנרגיה במעגל, בממוצע על מחזור, יורדת לחצי מערכה ההתחלתי?
+    answer: 0.0347
+    unit: s
+    correctFeedback: >-
+      נכון. הריסון חלש, $R \ll R_c = 200\,\Omega$, והמטען הוא $q \approx Q_0e^{-Rt/2L}\cos\omega_dt$. האנרגיה ריבועית במטען
+      ובזרם, ולכן המעטפת שלה $U_0e^{-Rt/L}$:
+      $$t_{1/2} = \frac LR\ln2 = 0.050\cdot0.693 = 0.0347\,\text{s}$$
+      בדיקת גבולות: $R \to 0$ נותן $t_{1/2} \to \infty$, מעגל LC אידאלי. מקדם האיכות $Q = \omega_0L/R = 50$: האנרגיה
+      יורדת לחצי אחרי כ-5.5 מחזורים.
+    wrongFeedback: 'המשרעת של המטען דועכת כמו $e^{-Rt/2L}$. איך דועכת האנרגיה, שהיא ריבועית בו?'
+    commonWrong:
+      - value: 0.0693
+        feedback: 'זה הזמן שבו **משרעת** המטען יורדת לחצי, $\tfrac{2L}{R}\ln2$. האנרגיה ריבועית במשרעת, ולכן היא יורדת לחצי מהר פי 2.'
+      - value: 0.05
+        feedback: 'זה $L/R$, הזמן שבו האנרגיה יורדת פי $e$, לא פי 2. הכפילו ב-$\ln2$.'
+    hints:
+      - 'בריסון חלש $U(t) \approx U_0e^{-\gamma t}$ עם $\gamma = R/L$.'
+
+  - id: Q-11.7-damped-frequency
+    type: numeric
+    objectives: [OBJ-11.7-2]
+    level: bagrut
+    prompt: >-
+      במעגל RLC טורי, $L = 0.10\,\text{H}$, $C = 10\,\mu\text{F}$ ו-$R = 120\,\Omega$. מה התדירות הזוויתית של התנודות
+      המרוסנות?
+    answer: 800
+    unit: rad/s
+    correctFeedback: >-
+      נכון. $\omega_0 = 1/\sqrt{LC} = 1000\,\text{rad/s}$ ו-$\gamma/2 = R/2L = 600\,\text{s}^{-1}$, פחות מ-$\omega_0$: ריסון חלש.
+      השורשים $s = -600 \pm 800i\,\text{s}^{-1}$, ולכן $\omega_d = \sqrt{\omega_0^2 - \gamma^2/4} = 800\,\text{rad/s}$. בדיקת
+      גבולות: כש-$R \to 0$, $\omega_d \to \omega_0$; כש-$R \to R_c = 200\,\Omega$, $\omega_d \to 0$ ונשארת דעיכה בלי תנודה.
+    wrongFeedback: 'פתרו את $Ls^2 + Rs + 1/C = 0$. החלק המדומה של השורשים הוא $\omega_d$.'
+    commonWrong:
+      - value: 1000
+        feedback: 'זו התדירות העצמית $\omega_0$, בלי ריסון. כאן $\gamma/2 = 600\,\text{s}^{-1}$ לא זניח לעומת $\omega_0$.'
+      - value: 400
+        feedback: 'חיסרתם $\omega_0 - \gamma/2$. הריסון נכנס בריבוע: $\omega_d = \sqrt{\omega_0^2 - \gamma^2/4}$.'
+    hints:
+      - '$\omega_d = \sqrt{\omega_0^2 - (R/2L)^2}$.'

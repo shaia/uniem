@@ -1,0 +1,250 @@
+# Lesson 11.8 question bank: the comprehension ladder of "זרם חילופין ושיטת העכבות".
+# Time dependence e^(iωt): v(t) = Re(Ṽe^(iωt)), Ṽ = ZĨ, Z_R = R, Z_L = iωL, Z_C = 1/(iωC). Every prompt says whether a
+# value is an amplitude or an RMS value; here all are amplitudes. Levels basic → mid → bagrut.
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed by .scratch/ch11/numbers.ts with the complex arithmetic of complexnum.ts:
+#   reactance-C: C = 10 μF, f = 50 Hz: 1/(ωC) = 318 Ω (1/(fC): 2000; ωC: 3.14·10⁻³);
+#   phasor-sum: V_R = 30, V_L = 80, V_C = 40 V amplitudes: |30 + i(80 − 40)| = 50.0 V (sum: 150; 30 + 80 − 40: 70.0;
+#     √(30² + 120²): 124);
+#   series-RL: R = 50 Ω, L = 0.30 H, ω = 400 rad/s, V₀ = 26 V: Z = 50 + 120i, |Z| = 130 Ω, I₀ = 0.200 A (|Z| as R + X:
+#     0.153; RMS 0.141; L ignored: 0.520), φ = 67.4°;
+#   rc-phase: R = 100 Ω, C = 20 μF, ω = 1000 rad/s: Z = 100 − 50i, arg(1/Z) = +26.6°, the current leads (arctan(R/X):
+#     63.4; sign: −26.6);
+#   parallel-LC: R = 100 Ω in series with L = 0.20 H ∥ C = 10 μF, ω = 1000 rad/s, V₀ = 10 V: Z_L = 200i, Z_C = −100i,
+#     Z_∥ = −200i, Z = 100 − 200i, |Z| = 224 Ω, I₀ = 0.0447 A, the current leads by 63.4° (L and C in series: 0.0707;
+#     R only: 0.100; reactances combined as resistors 200 ∥ 100 = 66.7 Ω: 0.0832).
+
+chapter: 11
+questions:
+  # ---------------------------------------------------------------- OBJ-11.8-1 phasors and the impedances of R, C and L
+  - id: Q-11.8-reactance-C
+    type: numeric
+    objectives: [OBJ-11.8-1]
+    level: basic
+    prompt: 'מה גודל העכבה של קבל $C = 10\,\mu\text{F}$ בזרם חילופין בתדירות $f = 50\,\text{Hz}$?'
+    answer: 318
+    unit: Ω
+    correctFeedback: >-
+      נכון. $|Z_C| = \dfrac{1}{\omega C} = \dfrac{1}{2\pi\cdot50\cdot10^{-5}} = 318\,\Omega$. בתדירות גבוהה יותר העכבה
+      קטנה: הקבל "מעביר" זרם חילופין מהיר בקלות.
+    wrongFeedback: '$Z_C = 1/(i\omega C)$, עם $\omega = 2\pi f$.'
+    commonWrong:
+      - value: 2000
+        feedback: 'הצבתם $f$ במקום $\omega = 2\pi f$. העכבה נובעת מהנגזרת, $I = C\,dV/dt$, והנגזרת מוציאה $\omega$.'
+      - value: 3.14e-3
+        feedback: 'זה $\omega C$, ביחידות $\Omega^{-1}$. העכבה היא ההופכי שלו.'
+    hints:
+      - '$\omega = 2\pi f = 314\,\text{rad/s}$.'
+
+  - id: Q-11.8-inductor-phase
+    type: mc
+    objectives: [OBJ-11.8-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      על משרן אידאלי מופעל מתח חילופין $v(t) = V_0\cos\omega t$. בייצוג עם $e^{i\omega t}$, מה הקשר בין הזרם למתח?
+    choices:
+      - text: 'הזרם מפגר אחרי המתח ברבע מחזור, $90^\circ$.'
+        correct: true
+        feedback: >-
+          נכון. $\tilde I = \dfrac{\tilde V}{i\omega L} = -i\,\dfrac{\tilde V}{\omega L}$, והכפל ב-$-i$ מסובב את הפאזור ב-$-90^\circ$:
+          $i(t) = \dfrac{V_0}{\omega L}\sin\omega t$. הזרם מגיע לשיא רבע מחזור אחרי המתח, כי המתח קובע את **קצב השינוי** של
+          הזרם: כשהמתח בשיאו, הזרם עולה הכי מהר, ועדיין אפס.
+      - text: 'הזרם מקדים את המתח ב-$90^\circ$.'
+        feedback: 'זה המצב בקבל, $\tilde I = i\omega C\tilde V$. במשרן $1/i = -i$, והסיבוב הפוך.'
+      - text: 'הזרם והמתח באותו מופע, כי למשרן אידאלי אין התנגדות.'
+        feedback: 'זרם ומתח באותו מופע יש בנגד. במשרן $v = L\,di/dt$: המתח פרופורציוני לנגזרת של הזרם, לא לזרם.'
+      - text: 'הזרם מפגר ב-$180^\circ$, כי הכא״מ העצמי מתנגד לזרם.'
+        feedback: 'הכא״מ העצמי מתנגד ל**שינוי** בזרם, לא לזרם עצמו. הנגזרת של סינוס מזיזה את המופע ברבע מחזור, לא בחצי.'
+    hints:
+      - 'כתבו $\tilde I = \tilde V/Z_L$ עם $Z_L = i\omega L$. מה עושה החלוקה ב-$i$ לזווית של הפאזור?'
+
+  - id: Q-11.8-frequency-limits
+    type: multi
+    objectives: [OBJ-11.8-1]
+    qualitative: true
+    level: basic
+    prompt: 'אילו מהטענות על העכבות של רכיבים אידאליים נכונות? סמנו את כל הנכונות.'
+    choices:
+      - text: 'בתדירות נמוכה מאוד, $\omega \to 0$, קבל מתנהג כמו נתק.'
+        correct: true
+        feedback: 'נכון. $|Z_C| = 1/(\omega C) \to \infty$: בזרם ישר, אחרי זמן ארוך, קבל לא מעביר זרם.'
+      - text: 'בתדירות נמוכה מאוד משרן מתנהג כמו חוט.'
+        correct: true
+        feedback: 'נכון. $|Z_L| = \omega L \to 0$: בזרם ישר קבוע אין על המשרן מתח.'
+      - text: 'בתדירות גבוהה מאוד קבל מתנהג כמו חוט.'
+        correct: true
+        feedback: 'נכון. $|Z_C| \to 0$: הקבל נטען ונפרק כל כך מהר שהמתח עליו לא מספיק לגדול.'
+      - text: 'בתדירות גבוהה מאוד משרן מתנהג כמו חוט.'
+        feedback: 'הפוך: $|Z_L| = \omega L \to \infty$. ככל שהזרם צריך להשתנות מהר יותר, הכא״מ העצמי גדול יותר, והמשרן חוסם.'
+      - text: 'העכבה של נגד גדלה עם התדירות.'
+        feedback: 'העכבה של נגד אידאלי היא $R$ בכל תדירות, ממשית וקבועה.'
+    hints:
+      - 'כתבו $|Z_C| = 1/(\omega C)$ ו-$|Z_L| = \omega L$ ובדקו את שני הגבולות.'
+
+  - id: Q-11.8-phasor-sum
+    type: numeric
+    objectives: [OBJ-11.8-1, OBJ-11.8-2]
+    level: mid
+    prompt: >-
+      במעגל RLC טורי שמחובר למקור חילופין מודדים את המשרעות של המתחים: על הנגד $30\,\text{V}$, על המשרן $80\,\text{V}$ ועל
+      הקבל $40\,\text{V}$. מה המשרעת של מתח המקור?
+    answer: 50
+    unit: V
+    correctFeedback: >-
+      נכון. בטור הזרם משותף, $\tilde I$. ביחס אליו המתח על הנגד באותו מופע, על המשרן מקדים ב-$90^\circ$ ($i\omega L\tilde I$), ועל
+      הקבל מפגר ב-$90^\circ$. סכום הפאזורים:
+      $$|\tilde V| = |30 + 80i - 40i| = \sqrt{30^2 + 40^2} = 50\,\text{V}$$
+      המשרעת של המקור **קטנה** מהמשרעת על המשרן לבדו: המתחים על המשרן ועל הקבל מנוגדים בכל רגע ומבטלים זה את זה בחלקם.
+    wrongFeedback: 'המתחים לא מגיעים לשיא באותו רגע. כתבו כל אחד כפאזור ביחס לזרם המשותף וחברו כמספרים מרוכבים.'
+    commonWrong:
+      - value: 150
+        feedback: 'חיברתם את המשרעות כמספרים. זה היה נכון רק אם שלושת המתחים היו באותו מופע. הם לא: חברו פאזורים.'
+        misconception: MC-11-phasors-add-as-magnitudes
+      - value: 70
+        feedback: 'הנגד והמשרן לא באותו מופע. המתח על הנגד ניצב, כפאזור, למתחים על המשרן ועל הקבל.'
+        misconception: MC-11-phasors-add-as-magnitudes
+      - value: 124
+        feedback: 'חיברתם את המתחים על המשרן ועל הקבל. הם מנוגדים במופע, $+i$ ו-$-i$ ביחס לזרם, ולכן מחסרים: $80 - 40$.'
+    hints:
+      - 'ביחס לזרם: $\tilde V_R$ ממשי, $\tilde V_L$ על הציר המדומה החיובי, $\tilde V_C$ על השלילי.'
+
+  - id: Q-11.8-real-part
+    type: twotier
+    objectives: [OBJ-11.8-1]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      במעגל זרם חילופין $v(t) = \mathrm{Re}\left(\tilde Ve^{i\omega t}\right)$ ו-$i(t) = \mathrm{Re}\left(\tilde Ie^{i\omega t}\right)$. סטודנט מחשב
+      את ההספק הרגעי כ-$p(t) = \mathrm{Re}\left(\tilde V\tilde Ie^{2i\omega t}\right)$. האם זה נכון?
+    choices:
+      - text: לא.
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: כן, כי מותר לעבוד עם הפאזורים ולקחת חלק ממשי רק בסוף.
+        feedback: >-
+          "חלק ממשי בסוף" מותר רק כשכל הפעולות ליניאריות. מכפלה של שני גדלים היא לא פעולה כזאת.
+      - text: רק בתהודה, כשהזרם והמתח באותו מופע.
+        feedback: >-
+          גם בתהודה $\mathrm{Re}(a)\,\mathrm{Re}(b) \ne \mathrm{Re}(ab)$: למשל $a = b = e^{i\omega t}$ נותן $\cos^2\omega t$ מול $\cos2\omega t$.
+    reasons:
+      - text: >-
+          לקיחת חלק ממשי מתחלפת עם חיבור, עם גזירה בזמן ועם כפל במספר ממשי, אבל לא עם כפל של שני מספרים מרוכבים:
+          $\mathrm{Re}(a)\,\mathrm{Re}(b) \ne \mathrm{Re}(ab)$. ההספק הממוצע הנכון הוא $\overline{p} = \tfrac12\mathrm{Re}\left(\tilde V\tilde I^*\right)$.
+        correct: true
+        feedback: >-
+          זה הנימוק. שיטת הפאזורים עובדת כי משוואות המעגל ליניאריות עם מקדמים ממשיים. הספק ריבועי בגדלים, ולכן חוזרים
+          לגדלים הממשיים, או משתמשים ב-$\tfrac12\mathrm{Re}(\tilde V\tilde I^*)$, שמתקבל מהממוצע על מחזור של $v(t)\,i(t)$.
+      - text: 'החלק הממשי של $\tilde V\tilde I$ הוא ההספק הממוצע, והחלק המדומה הוא ההספק הרגעי.'
+        feedback: >-
+          ההספק הממוצע הוא $\tfrac12\mathrm{Re}(\tilde V\tilde I^*)$, עם צמוד מרוכב, ולא $\mathrm{Re}(\tilde V\tilde I)$, שתלוי במופע
+          ההתחלתי השרירותי. וההספק הרגעי ממשי לגמרי, $v(t)\,i(t)$.
+      - text: 'הביטוי שגוי רק בגורם $\tfrac12$, כי הממוצע של $\cos^2$ הוא חצי.'
+        feedback: >-
+          הבעיה לא בגורם: $\mathrm{Re}(\tilde V\tilde Ie^{2i\omega t})$ מתנודד סביב אפס, והממוצע שלו אפס תמיד, גם בנגד שמתחמם.
+          חסר בו האיבר הקבוע $\tfrac12\mathrm{Re}(\tilde V\tilde I^*)$.
+    hints:
+      - 'נסו $a = b = e^{i\omega t}$: השוו $\mathrm{Re}(a)\,\mathrm{Re}(b)$ ל-$\mathrm{Re}(ab)$.'
+
+  # ---------------------------------------------------------------- OBJ-11.8-2 series and parallel complex impedances, with the phase
+  - id: Q-11.8-series-RL
+    type: numeric
+    objectives: [OBJ-11.8-2]
+    level: mid
+    prompt: >-
+      נגד $R = 50\,\Omega$ ומשרן $L = 0.30\,\text{H}$ מחוברים בטור למקור חילופין שמשרעת המתח שלו $26\,\text{V}$ והתדירות
+      הזוויתית שלו $\omega = 400\,\text{rad/s}$. מה **משרעת** הזרם?
+    answer: 0.2
+    unit: A
+    correctFeedback: >-
+      נכון. $Z = R + i\omega L = 50 + 120i\,\Omega$, $|Z| = \sqrt{50^2 + 120^2} = 130\,\Omega$, ו-$I_0 = V_0/|Z| = 26/130 = 0.200\,\text{A}$.
+      הזרם מפגר אחרי המתח ב-$\arctan(120/50) = 67.4^\circ$.
+    wrongFeedback: 'העכבה בטור היא $Z = R + i\omega L$, והמשרעת של הזרם $V_0/|Z|$.'
+    commonWrong:
+      - value: 0.153
+        feedback: 'חיברתם $R + \omega L = 170\,\Omega$ כמספרים. העכבות מתחברות כמספרים מרוכבים: $|50 + 120i| = 130\,\Omega$.'
+        misconception: MC-11-phasors-add-as-magnitudes
+      - value: 0.141
+        feedback: 'זה הערך האפקטיבי, $I_0/\sqrt2$. השאלה שואלת על המשרעת, ומתח המקור נתון כמשרעת.'
+        misconception: MC-11-rms-equals-amplitude
+      - value: 0.52
+        feedback: 'זה $V_0/R$, בלי המשרן. ב-$400\,\text{rad/s}$ ההיגב של המשרן, $120\,\Omega$, גדול מההתנגדות.'
+    hints:
+      - '$\omega L = 120\,\Omega$. מה $|50 + 120i|$?'
+
+  - id: Q-11.8-rc-phase
+    type: numeric
+    objectives: [OBJ-11.8-2]
+    level: mid
+    prompt: >-
+      נגד $R = 100\,\Omega$ וקבל $C = 20\,\mu\text{F}$ מחוברים בטור למקור חילופין בתדירות זוויתית $\omega = 1000\,\text{rad/s}$.
+      בכמה מעלות הזרם **מקדים** את מתח המקור? (אם הוא מפגר, כתבו מספר שלילי.)
+    answer: 26.6
+    unit: °
+    correctFeedback: >-
+      נכון. $Z = R + \dfrac{1}{i\omega C} = 100 - 50i\,\Omega$, ו-$\tilde I = \tilde V/Z$. הארגומנט של $1/Z$ הוא $+\arctan(50/100) = +26.6^\circ$:
+      הזרם מקדים. בדיקת גבולות: כש-$C \to \infty$ הקבל הוא חוט והמופע אפס; כש-$\omega \to 0$ המופע שואף ל-$90^\circ$.
+    wrongFeedback: 'כתבו $Z = R - i/(\omega C)$ וחשבו את הארגומנט של $1/Z$. $\tan\varphi = X_C/R$, לא להפך.'
+    commonWrong:
+      - value: 63.4
+        feedback: 'חישבתם $\arctan(R/X)$. הזווית של $Z$ היא החלק המדומה חלקי הממשי: $\tan\varphi = -50/100$.'
+      - value: -26.6
+        feedback: 'הגודל נכון, אבל במעגל קיבולי הזרם **מקדים**: הארגומנט של $Z$ שלילי, ושל $1/Z$ חיובי.'
+    hints:
+      - '$1/(i\omega C) = -i/(\omega C) = -50i\,\Omega$.'
+
+  - id: Q-11.8-rc-filter
+    type: mc
+    objectives: [OBJ-11.8-2]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      מקור חילופין מחובר לנגד $R$ ולקבל $C$ בטור, ומודדים את המתח על הקבל. מה המתח הזה, ביחס למתח המקור, כשהתדירות
+      גבוהה מאוד, $\omega \gg 1/(RC)$?
+    choices:
+      - text: 'קטן מאוד, בערך פי $1/(\omega RC)$ מהמקור, ומפגר אחריו בכמעט $90^\circ$.'
+        correct: true
+        feedback: >-
+          נכון. מחלק מתח מרוכב: $\dfrac{\tilde V_C}{\tilde V} = \dfrac{1/(i\omega C)}{R + 1/(i\omega C)} = \dfrac{1}{1 + i\omega RC}$. כש-$\omega RC \gg 1$
+          זה $\approx \dfrac{1}{i\omega RC}$: גודל $1/(\omega RC)$ ומופע $-90^\circ$. בדיקת גבולות: כש-$\omega \to 0$ היחס
+          $1$, הקבל נתק וכל המתח עליו. זה מסנן מעביר־נמוכים.
+      - text: 'שווה למתח המקור, כי קבל חוסם זרם חילופין וכל המתח נופל עליו.'
+        feedback: >-
+          קבל חוסם זרם **ישר**. בתדירות גבוהה העכבה שלו, $1/(\omega C)$, קטנה מאוד, והמתח נופל כמעט כולו על הנגד.
+      - text: 'חצי ממתח המקור, כי שני רכיבים בטור מתחלקים במתח.'
+        feedback: 'המתח מתחלק לפי העכבות, $R$ מול $1/(\omega C)$, והן שוות רק ב-$\omega = 1/(RC)$. גם שם המשרעת על הקבל $1/\sqrt2$, לא חצי.'
+        misconception: MC-11-phasors-add-as-magnitudes
+      - text: 'גדול ממתח המקור, כי הקבל אוגר מטען מכל מחזור.'
+        feedback: 'במעגל RC אין תהודה, והיחס $|1/(1 + i\omega RC)|$ תמיד קטן מ-1. בכל מחזור הקבל נטען ונפרק.'
+    hints:
+      - 'כתבו את המחלק המרוכב $\tilde V_C/\tilde V = Z_C/(R + Z_C)$ ובדקו את הגבול.'
+
+  - id: Q-11.8-parallel-LC
+    type: numeric
+    objectives: [OBJ-11.8-2]
+    level: bagrut
+    prompt: >-
+      נגד $R = 100\,\Omega$ מחובר בטור לצירוף **מקבילי** של משרן $L = 0.20\,\text{H}$ וקבל $C = 10\,\mu\text{F}$. המקור נותן
+      מתח שמשרעתו $10\,\text{V}$ בתדירות זוויתית $\omega = 1000\,\text{rad/s}$. מה משרעת הזרם במקור?
+    answer: 0.0447
+    unit: A
+    correctFeedback: >-
+      נכון. $Z_L = 200i\,\Omega$ ו-$Z_C = -100i\,\Omega$. במקביל:
+      $$Z_\parallel = \frac{Z_LZ_C}{Z_L + Z_C} = \frac{(200i)(-100i)}{100i} = -200i\,\Omega$$
+      הצירוף מתנהג כמו קבל. $Z = 100 - 200i$, $|Z| = 224\,\Omega$, ו-$I_0 = 10/224 = 0.0447\,\text{A}$, מקדים ב-$63.4^\circ$.
+      בדיקת גבולות: ב-$\omega = 1/\sqrt{LC} = 707\,\text{rad/s}$ המכנה $Z_L + Z_C$ מתאפס, $Z_\parallel \to \infty$, והזרם
+      במקור אפס.
+    wrongFeedback: 'חשבו את $Z_\parallel = Z_LZ_C/(Z_L + Z_C)$ כמספרים מרוכבים, הוסיפו את $R$ בטור, וחלקו את $V_0$ ב-$|Z|$.'
+    commonWrong:
+      - value: 0.0707
+        feedback: 'חיברתם את המשרן והקבל בטור, $200i - 100i$. הם במקביל: $Z_\parallel = Z_LZ_C/(Z_L + Z_C)$.'
+      - value: 0.1
+        feedback: 'זה $V_0/R$, כאילו הצירוף המקבילי הוא חוט. ההיגבים כאן לא מתבטלים בטור; במקביל הם נותנים $-200i\,\Omega$.'
+      - value: 0.0832
+        feedback: >-
+          חיברתם את ההיגבים במקביל כמו התנגדויות חיוביות, $200\parallel100 = 66.7\,\Omega$. הם בסימנים הפוכים, ולכן
+          הצירוף גדול משניהם: $|Z_\parallel| = 200\,\Omega$.
+        misconception: MC-11-phasors-add-as-magnitudes
+    hints:
+      - '$(200i)(-100i) = 20000$, ו-$200i + (-100i) = 100i$.'
