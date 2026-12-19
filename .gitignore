@@ -39,3 +39,7 @@ public/media/
 
 # scratch scripts of question authors (recomputations), never committed
 .scratch/
+
+# Python environment for the notebooks (notebooks/requirements.txt)
+.venv/
+.ipynb_checkpoints/

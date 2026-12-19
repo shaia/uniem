@@ -1,0 +1,30 @@
+---
+/**
+ * A lesson's Python notebook (src/lib/notebooks.ts): what it computes, in the slot, and two links, a download
+ * and "open in Colab". The build fails if the lesson has no notebook in public/notebooks/ch<N>/.
+ */
+import { notebookFor } from '~/lib/notebooks';
+
+interface Props {
+  /** the lesson id, '2.2' */
+  id: string;
+  title?: string;
+}
+
+const { id, title = 'מחברת פייתון' } = Astro.props;
+const nb = notebookFor(id);
+if (!nb) throw new Error(`<Notebook id="${id}">: no public/notebooks/ch${id.split('.')[0]}/${id.replace('.', '-')}-*.ipynb`);
+---
+
+<aside class="notebook" id={`notebook-${id.replace('.', '-')}`} data-notebook={nb.file}>
+  <p class="kicker">חישוב במחשב</p>
+  <p class="notebook-title">{title}</p>
+  <slot />
+  <p class="notebook-links">
+    <a class="btn" href={nb.href} download={nb.file}>הורדת המחברת</a>
+    <a class="btn" href={nb.colab} target="_blank" rel="noopener">פתיחה ב־Colab</a>
+  </p>
+  <p class="notebook-note">
+    המחברת כתובה בפייתון (numpy, scipy, matplotlib). אפשר להריץ אותה ב־Colab בלי להתקין דבר, או במחשב שלכם עם Jupyter.
+  </p>
+</aside>

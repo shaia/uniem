@@ -238,6 +238,33 @@
   color: var(--accent);
 }
 
+.notebook {
+  margin: 1.4em 0;
+  padding: 10px 18px 12px;
+  border-radius: 12px;
+  border: 1px dashed var(--rule);
+  background: var(--paper-2);
+}
+.notebook .kicker {
+  margin: 0;
+}
+.notebook-title {
+  margin: 0.2em 0 0.4em;
+  font-family: var(--font-ui);
+  font-weight: 700;
+}
+.notebook-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0.8em 0 0.4em;
+}
+.notebook-note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+
 .formula-card {
   margin: 1.1em 0;
   padding: 8px 18px 4px;

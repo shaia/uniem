@@ -598,6 +598,51 @@ for (const g of glossary as (typeof glossary[number] & { symbol?: string })[]) {
   }
 }
 
+/* ------------------------------------------------------------- notebooks */
+// Python notebooks (public/notebooks/ch<N>/<lesson slug>-<name>.ipynb, src/lib/notebooks.ts): the syllabus's numerical
+// outcome. A notebook belongs to a lesson of the course map, is valid nbformat 4, checks itself (an assert against an
+// analytic result, which CI executes), and is linked by its lesson once the lesson is written; a <Notebook id> in a
+// lesson points at a file that exists.
+const NOTEBOOKS = join(ROOT, 'public/notebooks');
+const notebookFiles = walk(NOTEBOOKS).filter((f) => f.endsWith('.ipynb'));
+const notebookOf = new Map<string, string>();
+for (const file of notebookFiles) {
+  const r = rel(file);
+  const m = r.match(/^public\/notebooks\/ch(\d+)\/(\d+)-(\d+)-[a-z0-9-]+\.ipynb$/);
+  if (!m) {
+    fail(r, 'a notebook is public/notebooks/ch<N>/<chapter>-<lesson>-<kebab-name>.ipynb');
+    continue;
+  }
+  const id = `${m[2]}.${m[3]}`;
+  if (m[1] !== m[2]) fail(r, `lesson ${id} belongs in public/notebooks/ch${m[2]}/`);
+  if (!plannedById.has(id)) fail(r, `lesson ${id} is not in the course map`);
+  if (notebookOf.has(id)) fail(r, `lesson ${id} already has a notebook (${notebookOf.get(id)})`);
+  notebookOf.set(id, r);
+  let nb: { nbformat?: number; cells?: { cell_type: string; source: string | string[] }[] };
+  try {
+    nb = JSON.parse(readFileSync(file, 'utf8'));
+  } catch (e) {
+    fail(r, `not valid JSON: ${(e as Error).message}`);
+    continue;
+  }
+  if (nb.nbformat !== 4 || !Array.isArray(nb.cells)) {
+    fail(r, 'not an nbformat 4 notebook');
+    continue;
+  }
+  const src = (c: { source: string | string[] }) => (Array.isArray(c.source) ? c.source.join('') : c.source);
+  const code = nb.cells.filter((c) => c.cell_type === 'code').map(src);
+  if (!code.some((c) => /^\s*assert\b/m.test(c))) fail(r, 'no assert: a notebook checks its numerical result against an analytic one');
+  const md = nb.cells.filter((c) => c.cell_type === 'markdown').map(src);
+  if (md.some((c) => /[\u0590-\u05FF]/.test(c) && !/dir="rtl"/.test(c))) fail(r, 'a Hebrew markdown cell is wrapped in <div dir="rtl">');
+}
+for (const l of lessons) {
+  for (const m of l.body.matchAll(/<Notebook\s+id="([^"]+)"/g)) {
+    if (m[1] !== l.id) fail(l.file, `<Notebook id="${m[1]}"> in lesson ${l.id}: a lesson links its own notebook`);
+    else if (!notebookOf.has(m[1])) fail(l.file, `<Notebook id="${m[1]}">: no notebook public/notebooks/ch${l.id.split('.')[0]}/${l.id.replace('.', '-')}-*.ipynb`);
+  }
+  if (notebookOf.has(l.id) && !l.body.includes(`<Notebook id="${l.id}"`)) fail(l.file, `lesson ${l.id} has a notebook (${notebookOf.get(l.id)}) but no <Notebook id="${l.id}" />`);
+}
+
 /* --------------------------------------------------------------- report */
 
 if (pending.length) {
@@ -617,4 +662,4 @@ if (problems.length) {
   for (const p of problems) console.error(`  ✗ ${p}`);
   process.exit(1);
 }
-console.log(`lint-content: ok${onlyFile ? ` for ${onlyFile}` : ''} (${lessons.length} lessons, ${questions.length} questions, ${misconceptions.length} misconceptions, ${glossary.length} terms, ${videos.length} videos, ${workbooks.length} workbooks, ${summaries.length} chapter summaries, ${examFiles.length} exam questions)`);
+console.log(`lint-content: ok${onlyFile ? ` for ${onlyFile}` : ''} (${lessons.length} lessons, ${questions.length} questions, ${misconceptions.length} misconceptions, ${glossary.length} terms, ${videos.length} videos, ${workbooks.length} workbooks, ${summaries.length} chapter summaries, ${examFiles.length} exam questions, ${notebookFiles.length} notebooks)`);

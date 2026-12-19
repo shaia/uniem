@@ -10,6 +10,7 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
 import { chapters, lessonSlug } from '~/course';
 import { url } from '~/lib/url';
 import { chaptersWithSummary, lessonsWithWorkbook } from '~/lib/companions';
+import { notebookFor } from '~/lib/notebooks';
 import '~/styles/lesson.css';
 import '~/styles/platform.css';
 
@@ -67,6 +68,7 @@ let counter = 0;
             <span class="ltr">{g.lesson}</span> {lessonTitle(g.lesson)}
             {written.has(g.lesson) && <a href={url(`lessons/${lessonSlug(g.lesson)}/`)}>לשיעור</a>}
             {workbooks.has(g.lesson) && <a href={url(`workbook/${lessonSlug(g.lesson)}/`)}>תרגול כתוב</a>}
+            {notebookFor(g.lesson) && <a href={notebookFor(g.lesson)!.href} download={notebookFor(g.lesson)!.file}>מחברת פייתון</a>}
           </h2>
           {objectivesOf(g.lesson).length > 0 && (
             <div class="practice-objectives">
