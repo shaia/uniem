@@ -1,0 +1,14 @@
+# Misconceptions first detected in lesson 10.6. Each is detected by at least one distractor (its
+# `misconception:` tag) and has a remedy: the lesson that refutes it. Anchors are added once the lesson is written.
+
+- id: MC-10-moment-depends-on-shape
+  title: המומנט המגנטי תלוי בצורה של הלולאה
+  belief: שתי לולאות שטוחות עם אותו זרם ואותו שטח, למשל מעגל וריבוע, יוצרות מרחוק שדות שונים, כי הצורה או ההיקף שלהן שונים.
+  truth: המומנט המגנטי של לולאה שטוחה הוא m = IA n̂, ותלוי רק בזרם, בשטח ובכיוון הנורמל. מרחוק שורד רק שדה הדיפול, ולכן שתי הלולאות יוצרות אותו שדה רחוק; הצורה משפיעה רק קרוב ללולאה.
+  remedy: { lesson: '10.6', label: 'שיעור 10.6: המומנט המגנטי של לולאה' }
+
+- id: MC-10-moment-in-plane-of-loop
+  title: המומנט המגנטי נמצא במישור הלולאה
+  belief: המומנט המגנטי של לולאת זרם פונה בכיוון הזרם או במישור הלולאה.
+  truth: המומנט המגנטי ניצב למישור הלולאה, בכיוון הנורמל שנקבע מכיוון הזרם בכלל יד ימין. זה גם כיוון השדה במרכז הלולאה.
+  remedy: { lesson: '10.6', label: 'שיעור 10.6: הכיוון של המומנט המגנטי' }

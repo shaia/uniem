@@ -1,0 +1,307 @@
+# Lesson 13.5 question bank: the comprehension ladder of "אנרגיה ווקטור פוינטינג".
+# Objectives: OBJ-13.5-1 (Poynting's theorem; S as the energy flux), OBJ-13.5-2 (intensity and radiation pressure of a
+# plane wave; the energy flow into a resistor and into a charging capacitor).
+# The intensity I = ⟨S⟩ is a time average; amplitudes E0, B0 are peak values, and E_rms = E0/√2 is named when used.
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed with src/physics/constants.ts (EPS0, MU0, C_LIGHT = 3.0e8) by .scratch/ch13/numbers.ts;
+# c = C_LIGHT, so E0²/(2μ0c) and ½cε0E0² differ by 0.1% (c²μ0ε0 = 1.001):
+#   energy-shared: E0 = 600 V/m, B0 = 2.0e-6 T: ε0E0²/2 = 1.593e-6 J/m³, B0²/(2μ0) = 1.592e-6 J/m³ (equal with
+#     c = 1/√(μ0ε0));
+#   theorem-budget: −dU/dt = 5.0 W, ∫J·E dV = 3.0 W: ∮S·dA = 2.0 W (added: 8.0; sign: −2.0);
+#   intensity: E0 = 50 V/m: E0²/(2μ0c) = 3.32 W/m², ½cε0E0² = 3.32, and the numerical time average of E·B/μ0 over a
+#     period = 3.316 (no ½: 6.63; ¼: 1.66);
+#   sun-field: I = 1.36e3 W/m²: E0 = √(2μ0cI) = 1.01e3 V/m, √(2I/(cε0)) = 1.01e3 (E_rms = √(μ0cI) = 716; √(4μ0cI) = 1.43e3);
+#   sail-force: I = 1.36e3 W/m², A = 100 m², mirror: 2IA/c = 9.07e-4 N (absorber 4.53e-4; 4IA/c: 1.81e-3);
+#   pressure-rank: in units of IA/c: mirror (I, 2A) 4; mirror (I, A) 2 = absorber (2I, A) 2; absorber (I, A) 1 =
+#     mirror (I/2, A) 1;
+#   wire-poynting: a = 1.0 mm, L = 2.0 m, I = 3.0 A, R = 0.50 Ω: E = IR/L = 0.75 V/m, B = μ0I/(2πa) = 6.0e-4 T,
+#     S = EB/μ0 = 358 W/m² = I²R/(2πaL); S·2πaL = 4.50 W = I²R (I²R: 4.5; I²R/(πa²): 1.43e6; I²R/(πaL): 716).
+
+chapter: 13
+questions:
+  # ---------------------------------------------------------------- OBJ-13.5-1 Poynting's theorem; S is the energy flux
+  - id: Q-13.5-what-s-measures
+    type: mc
+    objectives: [OBJ-13.5-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      וקטור פוינטינג מוגדר כ-$\vec S = \dfrac{1}{\mu_0}\vec E\times\vec B$, ויחידותיו $\text{W/m}^2$. מה הוא מתאר?
+    choices:
+      - text: >-
+          את זרימת האנרגיה האלקטרומגנטית: הכיוון שלו הוא הכיוון שבו האנרגיה זורמת, והגודל שלו הוא האנרגיה שעוברת ביחידת
+          זמן דרך יחידת שטח שניצבת לו.
+        correct: true
+        feedback: >-
+          נכון. השטף שלו דרך משטח סגור, $\oint\vec S\cdot d\vec A$ עם נורמל חיצוני, הוא ההספק שיוצא מהנפח בדרך השדות.
+          זה תוכן משפט פוינטינג.
+      - text: 'את צפיפות האנרגיה של השדה, כלומר כמה אנרגיה יש ביחידת נפח.'
+        feedback: >-
+          צפיפות האנרגיה היא $u = \varepsilon_0E^2/2 + B^2/(2\mu_0)$, ביחידות $\text{J/m}^3$. וקטור פוינטינג מתאר **זרימה**:
+          ג׳אול לשנייה למטר רבוע. בגל מישורי $\langle S\rangle = c\langle u\rangle$: האנרגיה זורמת במהירות $c$.
+      - text: 'את הכוח שהשדות מפעילים על מטען בוחן ביחידת שטח.'
+        feedback: 'כוח ליחידת שטח הוא לחץ, ביחידות $\text{N/m}^2$. לחץ קרינה קשור ל-$S$ (הוא $S/c$ לגוף בולע), אבל $S$ עצמו הוא הספק ליחידת שטח.'
+      - text: 'את הכיוון שבו נעים המטענים שיוצרים את השדות.'
+        feedback: 'וקטור פוינטינג מתאר את האנרגיה של השדות, לא את תנועת המטענים. בנגד, למשל, הזרם זורם לאורך התיל ו-$\vec S$ מכוון אל תוכו מהצד.'
+        misconception: MC-13-resistor-energy-along-wire
+    hints:
+      - 'בדקו יחידות: $\text{W/m}^2$ הם ג׳אול לשנייה למטר רבוע.'
+
+  - id: Q-13.5-energy-shared
+    type: twotier
+    objectives: [OBJ-13.5-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בגל מישורי בריק $E_0 = 600\,\text{V/m}$ ו-$B_0 = 2.0\cdot10^{-6}\,\text{T}$. בנקודה וברגע שבהם שני השדות בשיא, איך
+      משתווה צפיפות האנרגיה החשמלית, $u_E = \varepsilon_0E^2/2$, לצפיפות האנרגיה המגנטית, $u_B = B^2/(2\mu_0)$?
+    choices:
+      - text: 'הן שוות.'
+        correct: true
+        feedback: >-
+          נכון: $u_E = 1.59\cdot10^{-6}\,\text{J/m}^3$ ו-$u_B = 1.59\cdot10^{-6}\,\text{J/m}^3$. בחרו את הנימוק.
+      - text: '$u_E$ גדולה בהרבה, כי $B_0$ זעיר לעומת $E_0$.'
+        feedback: >-
+          המספרים $600$ ו-$2\cdot10^{-6}$ ביחידות שונות ואי אפשר להשוות אותם ישירות. בצפיפות האנרגיה $B^2$ מחולק
+          ב-$\mu_0$, מספר זעיר, וכשמחשבים יוצא $u_B = 1.59\cdot10^{-6}\,\text{J/m}^3$, בדיוק כמו $u_E$.
+        misconception: MC-13-b-weaker-less-energy
+      - text: '$u_B$ גדולה בהרבה, כי מחלקים ב-$\mu_0$ הזעיר.'
+        feedback: 'המכנה הקטן מפצה בדיוק על $B$ הקטן: $B^2/\mu_0 = E^2/(\mu_0c^2) = \varepsilon_0E^2$. אף אחת מהן לא גדולה מהשנייה.'
+    reasons:
+      - text: 'עם $B = E/c$ ו-$c^2 = 1/(\mu_0\varepsilon_0)$: $\dfrac{B^2}{2\mu_0} = \dfrac{E^2}{2\mu_0c^2} = \dfrac{\varepsilon_0E^2}{2}$, בכל נקודה ובכל רגע.'
+        correct: true
+        feedback: >-
+          זה הנימוק. האנרגיה מתחלקת שווה בשווה בין השדות, ולכן $u = \varepsilon_0E^2$, ובממוצע על מחזור
+          $\langle u\rangle = \tfrac12\varepsilon_0E_0^2$.
+      - text: 'השדות באותו מופע, ולכן גם צפיפויות האנרגיה שלהם שוות.'
+        feedback: >-
+          המופע המשותף אומר שהן עולות ויורדות יחד, אבל לא שהן שוות בגודל. השוויון נובע מהיחס $B = E/c$ יחד עם
+          $c^2 = 1/(\mu_0\varepsilon_0)$.
+      - text: 'האנרגיה עוברת הלוך ושוב בין השדות, ולכן בממוצע הן שוות.'
+        feedback: >-
+          בגל מתקדם האנרגיה לא עוברת בין השדות: הם בשיא יחד, והאנרגיה זורמת קדימה. השוויון מתקיים בכל רגע, לא רק בממוצע.
+        misconception: MC-13-e-b-quarter-period
+    hints:
+      - 'הציבו $B = E/c$ ב-$B^2/(2\mu_0)$, והשתמשו ב-$c^2 = 1/(\mu_0\varepsilon_0)$.'
+
+  - id: Q-13.5-theorem-budget
+    type: numeric
+    objectives: [OBJ-13.5-1]
+    level: mid
+    prompt: >-
+      משפט פוינטינג לנפח $V$ התחום במשטח סגור $\partial V$ (נורמל חיצוני) הוא
+      $$-\frac{dU}{dt} = \int_V \vec J\cdot\vec E\,dV + \oint_{\partial V}\vec S\cdot d\vec A,$$
+      כאשר $U$ האנרגיה האלקטרומגנטית בנפח. ברגע מסוים האנרגיה בנפח קטנה בקצב של $5.0\,\text{W}$, והשדות עושים עבודה על
+      המטענים שבנפח בקצב של $3.0\,\text{W}$. מה השטף של וקטור פוינטינג החוצה דרך המשטח?
+    answer: 2.0
+    unit: W
+    correctFeedback: >-
+      נכון. $-dU/dt = 5.0\,\text{W}$ ו-$\int\vec J\cdot\vec E\,dV = 3.0\,\text{W}$, ולכן $\oint\vec S\cdot d\vec A = 5.0 - 3.0 = 2.0\,\text{W}$
+      החוצה. מהאנרגיה שהשדות איבדו, $3.0\,\text{W}$ עברו למטענים (למשל חום בנגד) ו-$2.0\,\text{W}$ יצאו מהנפח. זה
+      שימור אנרגיה מקומי.
+    wrongFeedback: 'האנרגיה שהשדות מאבדים הולכת לשני מקומות: למטענים שבפנים, והחוצה דרך המשטח.'
+    commonWrong:
+      - value: 8.0
+        feedback: 'חיברתם. העבודה על המטענים והשטף החוצה הם שני חלקים של אותו הפסד, $5.0\,\text{W}$; הם לא מתווספים אליו.'
+      - value: -2.0
+        feedback: 'הסימן הפוך. אנרגיה ש"יוצאת" מהשדות ולא נשארת במטענים עוזבת את הנפח, ולכן השטף החוצה חיובי.'
+    hints:
+      - 'הציבו: $-dU/dt = +5.0\,\text{W}$.'
+
+  # ---------------------------------------------------------------- OBJ-13.5-2 intensity, radiation pressure, a wire and a capacitor
+  - id: Q-13.5-intensity
+    type: numeric
+    objectives: [OBJ-13.5-2]
+    level: basic
+    prompt: >-
+      המשרעת של השדה החשמלי בגל מישורי בריק היא $E_0 = 50\,\text{V/m}$. מה העוצמה של הגל, כלומר הממוצע בזמן של גודל
+      וקטור פוינטינג? ($\mu_0 = 4\pi\cdot10^{-7}\,\text{T}\cdot\text{m/A}$, $c = 3.0\cdot10^{8}\,\text{m/s}$)
+    answer: 3.32
+    unit: W/m²
+    correctFeedback: >-
+      נכון. $S = EB/\mu_0 = E^2/(\mu_0c)$, ו-$\langle\cos^2\rangle = \tfrac12$, ולכן
+      $I = \dfrac{E_0^2}{2\mu_0c} = \dfrac{50^2}{2\cdot4\pi\cdot10^{-7}\cdot3.0\cdot10^{8}} = 3.32\,\text{W/m}^2$. באותה מידה
+      $I = \tfrac12c\varepsilon_0E_0^2$, או $E_{\text{rms}}^2/(\mu_0c)$ עם $E_{\text{rms}} = E_0/\sqrt2$.
+    wrongFeedback: '$S = E^2/(\mu_0c)$ ברגע נתון. מה הממוצע של $\cos^2(kx - \omega t)$ על מחזור?'
+    commonWrong:
+      - value: 6.63
+        feedback: 'זה $E_0^2/(\mu_0c)$, הערך של $S$ ברגע השיא. העוצמה היא ממוצע בזמן, ו-$\langle\cos^2\rangle = \tfrac12$.'
+        misconception: MC-13-intensity-without-average
+      - value: 1.66
+        feedback: 'חילקתם ב-4. הממוצע של $\cos^2$ הוא $\tfrac12$, ושני השדות כבר נמצאים במכפלה $EB$: אין עוד חצי.'
+    hints:
+      - '$B = E/c$, ולכן $S = E^2/(\mu_0c)$.'
+
+  - id: Q-13.5-sun-field
+    type: numeric
+    objectives: [OBJ-13.5-2]
+    level: mid
+    prompt: >-
+      העוצמה של אור השמש מחוץ לאטמוספירה היא כ-$1.36\cdot10^{3}\,\text{W/m}^2$. נניח שזה גל מישורי מונוכרומטי. מה
+      **המשרעת** של השדה החשמלי שלו? ($\mu_0 = 4\pi\cdot10^{-7}\,\text{T}\cdot\text{m/A}$, $c = 3.0\cdot10^{8}\,\text{m/s}$)
+    answer: 1.01e3
+    unit: V/m
+    correctFeedback: >-
+      נכון. $I = \dfrac{E_0^2}{2\mu_0c}$, ולכן $E_0 = \sqrt{2\mu_0cI} = 1.01\cdot10^{3}\,\text{V/m}$, כקילו־וולט למטר. הערך
+      האפקטיבי הוא $E_0/\sqrt2 = 716\,\text{V/m}$, והמשרעת המגנטית $E_0/c = 3.4\cdot10^{-6}\,\text{T}$, עשירית מהשדה
+      המגנטי של כדור הארץ.
+    wrongFeedback: 'הפכו את $I = E_0^2/(2\mu_0c)$ לביטוי עבור $E_0$.'
+    commonWrong:
+      - value: 716
+        feedback: >-
+          זה $\sqrt{\mu_0cI}$, הערך האפקטיבי $E_{\text{rms}} = E_0/\sqrt2$. השאלה שואלת על המשרעת: חסר לכם החצי של
+          הממוצע בזמן.
+        misconception: MC-13-intensity-without-average
+      - value: 1.43e3
+        feedback: 'הכפלתם ב-4 בתוך השורש במקום ב-2: $E_0 = \sqrt{2\mu_0cI}$.'
+    hints:
+      - '$E_0 = \sqrt{2\mu_0 c I}$.'
+
+  - id: Q-13.5-pressure-rank
+    type: rank
+    objectives: [OBJ-13.5-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      אור נופל בניצב על לוחות שונים. חלק מהלוחות בולעים את כל האור, וחלק מחזירים את כולו כמו מראה. דרגו את הכוח שהאור
+      מפעיל על כל לוח, מהגדול לקטן. ($I$ עוצמה, $A$ שטח.)
+    items:
+      - { id: a, label: 'מראה בשטח $A$, עוצמה $I$' }
+      - { id: b, label: 'לוח בולע בשטח $A$, עוצמה $I$' }
+      - { id: c, label: 'לוח בולע בשטח $A$, עוצמה $2I$' }
+      - { id: d, label: 'מראה בשטח $A$, עוצמה $I/2$' }
+      - { id: e, label: 'מראה בשטח $2A$, עוצמה $I$' }
+    order: [e, [a, c], [b, d]]
+    correctFeedback: >-
+      נכון. לגל יש תנע בצפיפות $u/c$, ולכן לוח בולע מקבל לחץ $I/c$, ומראה, שהופכת את כיוון התנע, $2I/c$. בכוח
+      $F = PA$, ביחידות $IA/c$: מראה בשטח $2A$ מקבלת 4, מראה בשטח $A$ ולוח בולע בעוצמה $2I$ מקבלים 2, ולוח בולע בעוצמה
+      $I$ ומראה בעוצמה $I/2$ מקבלים 1.
+    wrongFeedback: >-
+      לחץ הקרינה על לוח בולע הוא $I/c$ ועל מראה $2I/c$: המראה הופכת את התנע, כמו כדור שקופץ מקיר לעומת כדור שנדבק בו.
+      כפלו בשטח.
+    hints:
+      - 'כדור שנדבק בקיר מעביר לו תנע $p$; כדור שקופץ חזרה מעביר $2p$.'
+
+  - id: Q-13.5-sail-force
+    type: numeric
+    objectives: [OBJ-13.5-2]
+    level: mid
+    prompt: >-
+      מפרש סולארי בשטח $100\,\text{m}^2$ מחזיר את כל האור שנופל עליו, ואור השמש פוגע בו בניצב בעוצמה
+      $1.36\cdot10^{3}\,\text{W/m}^2$. מה הכוח שהאור מפעיל על המפרש? ($c = 3.0\cdot10^{8}\,\text{m/s}$)
+    answer: 9.07e-4
+    unit: N
+    correctFeedback: >-
+      נכון. לחץ הקרינה על משטח מחזיר הוא $2I/c$, ולכן $F = 2IA/c = 2\cdot1.36\cdot10^{3}\cdot100/(3.0\cdot10^{8}) = 9.07\cdot10^{-4}\,\text{N}$.
+      כוח קטן, אבל הוא פועל כל הזמן ובלי דלק.
+    wrongFeedback: 'לחץ הקרינה על גוף בולע הוא $I/c$. מה משתנה כשהגוף מחזיר את האור?'
+    commonWrong:
+      - value: 4.53e-4
+        feedback: 'זה $IA/c$, הכוח על מפרש בולע. מראה הופכת את כיוון התנע של האור, ומקבלת פי 2.'
+        misconception: MC-13-mirror-pressure-same
+      - value: 1.81e-3
+        feedback: 'הכפלתם פעמיים ב-2. ההחזרה מכפילה את התנע שמועבר פעם אחת: $F = 2IA/c$.'
+    hints:
+      - 'כל ג׳אול של אנרגיה בגל נושא תנע של $1/c$ בניוטון־שנייה.'
+
+  - id: Q-13.5-resistor-flow
+    type: twotier
+    objectives: [OBJ-13.5-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נגד גלילי ישר נושא זרם קבוע ומתחמם. מה הכיוון של וקטור פוינטינג על פני השטח של הנגד?
+    choices:
+      - text: 'רדיאלית פנימה, אל תוך הנגד, מכל הצדדים.'
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: 'לאורך הנגד, בכיוון הזרם.'
+        feedback: >-
+          לאורך הנגד מכוון השדה החשמלי, ו-$\vec S$ ניצב ל-$\vec E$. האנרגיה לא זורמת בתוך התיל עם המטענים: היא מגיעה
+          מהשדות שמחוץ לו, דרך פני השטח.
+        misconception: MC-13-resistor-energy-along-wire
+      - text: 'רדיאלית החוצה, כי הנגד מקרין חום.'
+        feedback: >-
+          החום אכן עוזב את הנגד, אבל בהולכה ובקרינה תרמית, אחרי שהאנרגיה האלקטרומגנטית הפכה לחום בתוכו. השדות של
+          המעגל, $\vec E$ לאורך הנגד ו-$\vec B$ סביבו, נותנים $\vec S$ פנימה.
+    reasons:
+      - text: >-
+          $\vec E$ מכוון לאורך הנגד בכיוון הזרם, ו-$\vec B$ מסתובב סביבו לפי כלל יד ימין. המכפלה $\vec E\times\vec B$ מכוונת
+          אל הציר, והשטף הכולל שלה דרך פני השטח שווה ל-$I^2R$.
+        correct: true
+        feedback: >-
+          זה הנימוק. למשל, זרם בכיוון $+z$: $\vec E = E\hat z$, $\vec B = B\hat\varphi$, ו-$\hat z\times\hat\varphi = -\hat r$.
+          והגודל: $S = \dfrac{(IR/L)\cdot\mu_0I/(2\pi a)}{\mu_0}$ על שטח $2\pi aL$ נותן $I^2R$. הסוללה שולחת את האנרגיה
+          דרך המרחב שסביב התילים.
+      - text: 'האלקטרונים נושאים את האנרגיה לאורך התיל ומוסרים אותה לנגד בהתנגשויות.'
+        feedback: >-
+          האלקטרונים נעים במהירות סחיפה של מילימטרים בשנייה, והאנרגיה מגיעה לנגד כמעט מיד עם סגירת המעגל. ההתנגשויות
+          הן המקום שבו האנרגיה הופכת לחום, אבל היא הגיעה לשם מהשדות, דרך פני השטח.
+        misconception: MC-13-resistor-energy-along-wire
+      - text: 'בזרם קבוע השדות לא משתנים, ולכן וקטור פוינטינג אפס.'
+        feedback: >-
+          $\vec S$ תלוי בשדות עצמם, לא בקצב השינוי שלהם. בזרם קבוע $U$ לא משתנה, ולכן לפי משפט פוינטינג האנרגיה שנכנסת
+          דרך פני השטח שווה בדיוק לחום שנוצר.
+    hints:
+      - 'מה הכיוון של $\vec E$ בתוך הנגד ועל פניו? ומה הכיוון של $\vec B$ סביבו?'
+
+  - id: Q-13.5-wire-poynting
+    type: numeric
+    objectives: [OBJ-13.5-2]
+    level: bagrut
+    prompt: >-
+      תיל ישר ברדיוס $a = 1.0\,\text{mm}$ ובאורך $L = 2.0\,\text{m}$ הוא נגד של $R = 0.50\,\Omega$, ועובר בו זרם קבוע
+      $I = 3.0\,\text{A}$. מה גודל וקטור פוינטינג על פני השטח של התיל? ($\mu_0 = 4\pi\cdot10^{-7}\,\text{T}\cdot\text{m/A}$)
+    answer: 358
+    unit: W/m²
+    correctFeedback: >-
+      נכון. $E = V/L = IR/L = 0.75\,\text{V/m}$ לאורך התיל, $B = \mu_0I/(2\pi a) = 6.0\cdot10^{-4}\,\text{T}$ סביבו, ולכן
+      $S = EB/\mu_0 = \dfrac{I^2R}{2\pi aL} = 358\,\text{W/m}^2$, פנימה. בדיקה: כפול שטח המעטפת, $2\pi aL$, מתקבל
+      $I^2R = 4.5\,\text{W}$, חום ג׳אול. בדיקת גבולות: ב-$R \to 0$ (מוליך אידיאלי) $E = 0$ ושום אנרגיה לא נכנסת לתיל.
+    wrongFeedback: 'חשבו את $E$ בתוך התיל (מתח חלקי אורך) ואת $B$ על פני השטח (חוק אמפר), ואז $S = EB/\mu_0$.'
+    commonWrong:
+      - value: 4.5
+        feedback: 'זה $I^2R$, ההספק הכולל בוואט. השאלה שואלת על הספק ליחידת שטח: חלקו בשטח המעטפת $2\pi aL$.'
+      - value: 1.43e6
+        feedback: >-
+          חילקתם את $I^2R$ בשטח החתך $\pi a^2$, כאילו האנרגיה זורמת לאורך התיל. היא נכנסת דרך המעטפת, ששטחה $2\pi aL$.
+        misconception: MC-13-resistor-energy-along-wire
+      - value: 716
+        feedback: 'חילקתם ב-$\pi aL$ במקום ב-$2\pi aL$. היקף המעטפת הוא $2\pi a$.'
+    hints:
+      - 'בתוך התיל $E = IR/L$; על פני השטח $B = \mu_0I/(2\pi a)$.'
+
+  - id: Q-13.5-capacitor-inflow
+    type: mc
+    objectives: [OBJ-13.5-2]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      קבל לוחות עגולים ברדיוס $R$ ובמרווח $d$ נטען בזרם קבוע. השדה החשמלי בין הלוחות אחיד וגדל, ובשפת הלוחות, ב-$r = R$,
+      השדה המגנטי הוא $B = \mu_0\varepsilon_0\dfrac{R}{2}\dfrac{dE}{dt}$. מה נכון לגבי וקטור פוינטינג על המעטפת הגלילית
+      שבין שפות הלוחות?
+    choices:
+      - text: >-
+          הוא מכוון רדיאלית פנימה, וההספק שנכנס דרך המעטפת, $S\cdot2\pi Rd = \varepsilon_0E\,\dfrac{dE}{dt}\,\pi R^2d$, שווה
+          בדיוק לקצב הגידול של האנרגיה החשמלית בין הלוחות.
+        correct: true
+        feedback: >-
+          נכון. $S = EB/\mu_0 = \tfrac12\varepsilon_0RE\,dE/dt$, וכפול $2\pi Rd$ מתקבל $\dfrac{d}{dt}\left(\tfrac12\varepsilon_0E^2\cdot\pi R^2d\right)$.
+          האנרגיה נכנסת לקבל מהצד, דרך הרווח שבין השפות, ולא דרך התילים. בדיקת גבולות: כש-$dE/dt \to 0$ גם $B \to 0$,
+          ושום אנרגיה לא נכנסת, כמו שצריך בקבל שהטעינה שלו נגמרה.
+      - text: 'הוא אפס, כי בין הלוחות אין זרם ולכן אין שדה מגנטי.'
+        feedback: >-
+          בין הלוחות יש זרם העתקה, והשדה המגנטי נתון בשאלה. בלי $\vec S$ לא היה הסבר לגידול האנרגיה בין הלוחות.
+        misconception: MC-13-no-b-between-plates
+      - text: 'האנרגיה נכנסת דרך התילים ומשם ללוחות, ועל המעטפת $\vec S$ מכוון לאורך הציר, מלוח ללוח.'
+        feedback: >-
+          $\vec E$ מכוון לאורך הציר ו-$\vec B$ מסתובב סביבו, ולכן $\vec E\times\vec B$ ניצב לציר: רדיאלי. האנרגיה לא
+          זורמת לאורך התיל אל הלוחות, אלא נכנסת מהצד.
+        misconception: MC-13-resistor-energy-along-wire
+      - text: 'הוא מכוון רדיאלית החוצה, כי הקבל צובר אנרגיה ומקרין חלק ממנה.'
+        feedback: >-
+          אם האנרגיה בין הלוחות גדלה ואין שם מטענים שהשדה עושה עליהם עבודה, משפט פוינטינג מחייב שטף **פנימה**. קבעו
+          את הכיוון גם מהמכפלה $\vec E\times\vec B$.
+    hints:
+      - 'קבעו את הכיוון מ-$\vec E\times\vec B$, ואז השוו את $S\cdot2\pi Rd$ ל-$\frac{d}{dt}\left(\frac12\varepsilon_0E^2\cdot\pi R^2d\right)$.'

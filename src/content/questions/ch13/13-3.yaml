@@ -1,0 +1,282 @@
+# Lesson 13.3 question bank: the comprehension ladder of "משוואת הגלים".
+# Objectives: OBJ-13.3-1 (derive the wave equation for the fields in vacuum from Maxwell's equations; the speed),
+# OBJ-13.3-2 (1D solutions f(x ∓ vt) as a shape that moves without changing).
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed with src/physics/constants.ts (MU0 = 4π·10⁻⁷, EPS0 = 1/(4πK), C_LIGHT = 3.0e8) by
+# .scratch/ch13/numbers.ts:
+#   speed-number: 1/√(μ0·8.85e-12) = 2.999e8 → 3.00e8 m/s (1/√(MU0·EPS0) = 2.998e8, C_LIGHT = 3.0e8, all within
+#     0.06%); no square root: 8.99e16; √(μ0ε0): 3.34e-9; 1/√ε0: 3.36e5;
+#   dielectric-speed: ε = 2.25ε0, μ0: v = c/√2.25 = 2.00e8 m/s with C_LIGHT (1.999e8 with 1/√(MU0·EPS0));
+#     c/2.25: 1.33e8; 1.5c: 4.5e8;
+#   pulse-time: the peak of f(x − ct) moves from 1.5 m to 7.5 m: t = 6.0/c = 2.00e-8 s (7.5/c: 2.50e-8; 1.5/c:
+#     5.0e-9; 9.0/c: 3.0e-8). A central-difference check confirms f_xx = f_tt/v² for a Gaussian f(x − vt).
+
+chapter: 13
+questions:
+  # ---------------------------------------------------------------- OBJ-13.3-1 the wave equation from Maxwell, and its speed
+  - id: Q-13.3-medium
+    type: mc
+    objectives: [OBJ-13.3-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      גל קול הוא תנודה של לחץ האוויר, וגל במיתר הוא תנודה של המיתר. מה מתנודד בגל אלקטרומגנטי שעובר בריק, ומה מקיים
+      אותו?
+    choices:
+      - text: >-
+          השדה החשמלי והשדה המגנטי עצמם. שדה מגנטי משתנה יוצר שדה חשמלי (חוק פאראדיי), ושדה חשמלי משתנה יוצר שדה מגנטי
+          (חוק אמפר־מקסוול), ולכן הגל מקיים את עצמו בלי שום חומר.
+        correct: true
+        feedback: >-
+          נכון. משוואת הגלים לשדות נגזרת ממשוואות מקסוול בריק, שבהן $\rho = 0$ ו-$\vec J = 0$. אין בה שום תכונה של
+          חומר: רק $\mu_0$ ו-$\varepsilon_0$, שהם תכונות של הריק עצמו. כך מגיע אלינו אור מהשמש דרך החלל.
+      - text: 'האוויר, או חומר דק אחר שממלא את החלל: בלי תווך הגל לא יכול להתקדם.'
+        feedback: >-
+          אור מהשמש ומכוכבים רחוקים מגיע אלינו דרך חלל כמעט ריק, ואור עובר גם דרך משאבה שרוקנה מאוויר. בגל אלקטרומגנטי
+          השדות עצמם הם מה שמתנודד.
+        misconception: MC-13-wave-needs-medium
+      - text: 'האלקטרונים שבדרך, שמעבירים את התנודה מאחד לשני.'
+        feedback: >-
+          בריק אין אלקטרונים, ובכל זאת הגל עובר. כשגל עובר דרך חומר הוא אכן מניע את המטענים שבו, אבל הם אינם התווך
+          שנושא אותו.
+        misconception: MC-13-wave-needs-medium
+      - text: 'רק השדה החשמלי; השדה המגנטי הוא תוצאת לוואי חלשה שאינה חלק מהגל.'
+        feedback: >-
+          בלי השדה המגנטי אין גל: חוק אמפר־מקסוול וחוק פאראדיי צריכים זה את זה כדי לסגור את המעגל. השדה המגנטי קטן
+          במספר, $B = E/c$, אבל הוא נושא חצי מהאנרגיה של הגל.
+        misconception: MC-13-b-weaker-less-energy
+    hints:
+      - 'אילו שתי משוואות מקסוול מקשרות שינוי של שדה אחד לשדה השני?'
+
+  - id: Q-13.3-speed-number
+    type: numeric
+    objectives: [OBJ-13.3-1]
+    level: basic
+    prompt: >-
+      משוואת הגלים לשדה החשמלי בריק היא $\nabla^2\vec E = \mu_0\varepsilon_0\,\partial^2\vec E/\partial t^2$. חשבו את
+      מהירות הגלים לפיה, עם $\mu_0 = 4\pi\cdot10^{-7}\,\text{T}\cdot\text{m/A}$ ו-$\varepsilon_0 = 8.85\cdot10^{-12}\,\text{C}^2/(\text{N}\cdot\text{m}^2)$.
+    answer: 3.00e8
+    unit: m/s
+    correctFeedback: >-
+      נכון. בהשוואה ל-$\partial^2 f/\partial x^2 = \dfrac{1}{v^2}\dfrac{\partial^2 f}{\partial t^2}$ מקבלים
+      $v = 1/\sqrt{\mu_0\varepsilon_0} = 3.00\cdot10^{8}\,\text{m/s}$ (ליתר דיוק $2.998\cdot10^{8}$). מקסוול הבחין
+      שזו בדיוק מהירות האור שנמדדה, והסיק שאור הוא גל אלקטרומגנטי. בשאלות של הקורס מציבים $c = 3.0\cdot10^{8}\,\text{m/s}$.
+    wrongFeedback: 'בצורה הכללית $\partial^2 f/\partial x^2 = \frac{1}{v^2}\partial^2 f/\partial t^2$. מה תפקיד $\mu_0\varepsilon_0$?'
+    commonWrong:
+      - value: 8.99e16
+        feedback: 'זה $1/(\mu_0\varepsilon_0) = v^2$. המהירות היא השורש שלו.'
+      - value: 3.34e-9
+        feedback: 'זה $\sqrt{\mu_0\varepsilon_0} = 1/v$, הזמן (בשניות) שלוקח לגל לעבור מטר אחד. המהירות היא ההופכי.'
+      - value: 3.36e5
+        feedback: 'שכחתם את $\mu_0$: הצבתם $1/\sqrt{\varepsilon_0}$ בלבד.'
+    hints:
+      - 'המקדם של $\partial^2/\partial t^2$ במשוואת הגלים הוא $1/v^2$.'
+
+  - id: Q-13.3-needed-equations
+    type: multi
+    objectives: [OBJ-13.3-1]
+    level: mid
+    prompt: >-
+      גוזרים את משוואת הגלים לשדה **החשמלי** בריק: לוקחים רוטור של אחת המשוואות, משתמשים בזהות
+      $\nabla\times(\nabla\times\vec E) = \nabla(\nabla\cdot\vec E) - \nabla^2\vec E$ ומציבים. באילו ממשוואות מקסוול
+      (בריק, $\rho = 0$, $\vec J = 0$) משתמשים בגזירה הזאת? סמנו את כל הנכונות.
+    choices:
+      - text: '$\nabla\times\vec E = -\partial\vec B/\partial t$'
+        correct: true
+        feedback: 'נכון. ממנה מתחילים: $\nabla\times(\nabla\times\vec E) = -\partial(\nabla\times\vec B)/\partial t$.'
+      - text: '$\nabla\times\vec B = \mu_0\varepsilon_0\,\partial\vec E/\partial t$'
+        correct: true
+        feedback: 'נכון. מציבים אותה במקום $\nabla\times\vec B$, ומקבלים $-\mu_0\varepsilon_0\,\partial^2\vec E/\partial t^2$.'
+      - text: '$\nabla\cdot\vec E = 0$'
+        correct: true
+        feedback: 'נכון. היא מאפסת את האיבר $\nabla(\nabla\cdot\vec E)$ בזהות, ונשאר $-\nabla^2\vec E = -\mu_0\varepsilon_0\,\partial^2\vec E/\partial t^2$.'
+      - text: '$\nabla\cdot\vec B = 0$'
+        feedback: >-
+          בגזירה של המשוואה ל-$\vec E$ לא צריך אותה. היא נכנסת כשגוזרים את משוואת הגלים ל-$\vec B$, באותה דרך עם תפקידי
+          השדות מוחלפים.
+      - text: '$\nabla\times\vec B = 0$ (חוק אמפר בלי זרם העתקה)'
+        feedback: >-
+          עם המשוואה הזאת הייתם מקבלים $\nabla^2\vec E = 0$, משוואה בלי זמן: שום גל. דווקא זרם ההעתקה מוסיף את
+          הנגזרת השנייה בזמן.
+        misconception: MC-13-no-b-between-plates
+    hints:
+      - 'כתבו את הרוטור של חוק פאראדיי. במה מציבים את $\nabla\times\vec B$, ומה מאפס את $\nabla(\nabla\cdot\vec E)$?'
+
+  - id: Q-13.3-no-maxwell-term
+    type: twotier
+    objectives: [OBJ-13.3-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נניח שמקסוול לא היה מוסיף את זרם ההעתקה, וחוק אמפר בריק היה $\nabla\times\vec B = 0$ גם כשהשדות משתנים. האם היו
+      קיימים גלים אלקטרומגנטיים בריק?
+    choices:
+      - text: 'לא.'
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: 'כן, במהירות אחרת.'
+        feedback: >-
+          המהירות $1/\sqrt{\mu_0\varepsilon_0}$ מגיעה כולה מזרם ההעתקה: בלעדיו $\varepsilon_0$ לא מופיע ליד נגזרת בזמן,
+          ובמשוואה לא נשאר שום זמן אופייני ושום מהירות.
+      - text: 'כן, באותה מהירות, כי חוק פאראדיי לבדו מספיק.'
+        feedback: >-
+          חוק פאראדיי נותן שדה חשמלי משינוי של השדה המגנטי, אבל בלי זרם ההעתקה שום שדה מגנטי לא נוצר משינוי של השדה
+          החשמלי. השרשרת נקטעת אחרי צעד אחד.
+        misconception: MC-13-no-b-between-plates
+    reasons:
+      - text: >-
+          הגל הוא שרשרת: $\vec B$ משתנה יוצר $\vec E$, ו-$\vec E$ משתנה יוצר $\vec B$. בלי האיבר
+          $\mu_0\varepsilon_0\,\partial\vec E/\partial t$ החוליה השנייה חסרה, ובגזירה מתקבל $\nabla^2\vec E = 0$, משוואה
+          בלי זמן.
+        correct: true
+        feedback: >-
+          זה הנימוק. בדיקת גבולות: כש-$\mu_0\varepsilon_0 \to 0$ המהירות $1/\sqrt{\mu_0\varepsilon_0}$ שואפת לאינסוף,
+          והשדה בכל רגע הוא השדה הסטטי של המקורות באותו רגע. כלומר, בלי זרם ההעתקה שינוי במקור היה מורגש מיד בכל
+          המרחב, ולא היה גל שמתקדם.
+      - text: 'בלי זרם העתקה אין שימור אנרגיה, ולכן הגל דועך מיד.'
+        feedback: >-
+          הבעיה אינה דעיכה. בלי זרם העתקה המשוואות לא מכילות פתרון שמתקדם בכלל: $\nabla^2\vec E = 0$ אינה משוואת גלים.
+      - text: 'גלים זקוקים לתווך, וזרם ההעתקה הוא התווך שלהם.'
+        feedback: >-
+          זרם ההעתקה אינו תווך ואינו חומר: הוא קצב השינוי של השדה החשמלי. התפקיד שלו הוא לסגור את השרשרת בין שני
+          השדות.
+        misconception: MC-13-wave-needs-medium
+    hints:
+      - 'חזרו על הגזירה של משוואת הגלים עם $\nabla\times\vec B = 0$. מה נשאר בצד הימני?'
+
+  - id: Q-13.3-dielectric-speed
+    type: numeric
+    objectives: [OBJ-13.3-1]
+    level: bagrut
+    prompt: >-
+      בתווך שקוף מסוים משוואות מקסוול נראות כמו בריק, אבל עם $\varepsilon = 2.25\,\varepsilon_0$ במקום $\varepsilon_0$
+      ($\mu_0$ בלי שינוי). חזרו על הגזירה של משוואת הגלים והסיקו את מהירות הגלים בתווך. ($c = 3.0\cdot10^{8}\,\text{m/s}$)
+    answer: 2.00e8
+    unit: m/s
+    correctFeedback: >-
+      נכון. הגזירה זהה, עם $\varepsilon$ במקום $\varepsilon_0$: $\nabla^2\vec E = \mu_0\varepsilon\,\partial^2\vec E/\partial t^2$,
+      ולכן $v = 1/\sqrt{\mu_0\varepsilon} = c/\sqrt{2.25} = c/1.5 = 2.00\cdot10^{8}\,\text{m/s}$. בדיקת גבולות: כש-$\varepsilon \to \varepsilon_0$
+      חוזרים ל-$c$. היחס $c/v = 1.5$ הוא מקדם השבירה של זכוכית.
+    wrongFeedback: 'המהירות היא $1/\sqrt{\mu_0\varepsilon}$. איך היא משתנה כש-$\varepsilon$ גדל פי 2.25?'
+    commonWrong:
+      - value: 1.33e8
+        feedback: 'חילקתם ב-2.25. המהירות תלויה בשורש: $v \propto 1/\sqrt\varepsilon$.'
+      - value: 4.5e8
+        feedback: 'הכפלתם ב-1.5. כש-$\varepsilon$ גדל, $\mu_0\varepsilon$ גדל, והמהירות $1/\sqrt{\mu_0\varepsilon}$ **קטנה**.'
+    hints:
+      - '$c = 1/\sqrt{\mu_0\varepsilon_0}$. מה קורה לביטוי כשמחליפים את $\varepsilon_0$ ב-$2.25\,\varepsilon_0$?'
+
+  # ---------------------------------------------------------------- OBJ-13.3-2 solutions f(x ∓ vt)
+  - id: Q-13.3-pulse-direction
+    type: mc
+    objectives: [OBJ-13.3-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      פולס של שדה חשמלי נתון על ידי $E_y(x, t) = E_0\,e^{-(x + vt)^2/a^2}$, עם $v > 0$. מה קורה לפולס עם הזמן?
+    choices:
+      - text: 'הוא נע בכיוון $-x$ במהירות $v$, והצורה שלו לא משתנה.'
+        correct: true
+        feedback: >-
+          נכון. השיא נמצא איפה ש-$x + vt = 0$, כלומר ב-$x = -vt$: הוא זז שמאלה במהירות $v$. כל נקודה על הפולס זזה
+          באותה מהירות, כי השדה תלוי רק בצירוף $x + vt$.
+      - text: 'הוא נע בכיוון $+x$ במהירות $v$, כי $v$ חיובי.'
+        feedback: >-
+          עקבו אחרי השיא: $x + vt = 0$ נותן $x = -vt$, שהולך ונעשה שלילי. צירוף $x - vt$ נע ימינה, וצירוף $x + vt$ נע
+          שמאלה.
+      - text: 'הוא נע בכיוון $-x$, ובדרך הוא מתרחב ונחלש.'
+        feedback: >-
+          פונקציה של $x + vt$ בלבד שומרת על הצורה: בכל רגע היא אותה פונקציה, מוזזת. בריק אין שום דבר שמרחיב את הפולס,
+          כי כל המרכיבים שלו נעים באותה מהירות.
+        misconception: MC-13-speed-depends-on-frequency
+      - text: 'הוא נשאר במקום, ורק הגובה שלו משתנה בזמן.'
+        feedback: 'זה היה גל של $f(x)\,g(t)$. כאן $x$ ו-$t$ מופיעים יחד בצירוף אחד, וזה סימן של תנועה.'
+    hints:
+      - 'איפה נמצא השיא של הפולס ברגע $t$?'
+
+  - id: Q-13.3-pulse-time
+    type: numeric
+    objectives: [OBJ-13.3-2]
+    level: mid
+    prompt: >-
+      פולס אלקטרומגנטי בריק מתואר על ידי $E_y(x, t) = f(x - ct)$. ברגע $t = 0$ השיא שלו נמצא ב-$x = 1.5\,\text{m}$. באיזה
+      רגע השיא נמצא ב-$x = 7.5\,\text{m}$? ($c = 3.0\cdot10^{8}\,\text{m/s}$)
+    answer: 2.00e-8
+    unit: s
+    correctFeedback: >-
+      נכון. השיא נמצא איפה ש-$x - ct$ שווה לערך שלו ב-$t = 0$, כלומר $x - ct = 1.5\,\text{m}$. ב-$x = 7.5\,\text{m}$:
+      $t = (7.5 - 1.5)/c = 2.00\cdot10^{-8}\,\text{s}$, כלומר $20\,\text{ns}$.
+    wrongFeedback: 'הצורה זזה כולה במהירות $c$. כמה מטרים עבר השיא?'
+    commonWrong:
+      - value: 2.50e-8
+        feedback: 'חילקתם את $7.5\,\text{m}$ ב-$c$, כאילו השיא התחיל בראשית. הוא התחיל ב-$1.5\,\text{m}$.'
+      - value: 5.0e-9
+        feedback: 'זה הזמן שהשיא היה צריך כדי להגיע מהראשית אל $1.5\,\text{m}$. השאלה שואלת על המרחק מ-$1.5$ אל $7.5\,\text{m}$.'
+      - value: 3.0e-8
+        feedback: 'חיברתם את המרחקים, $7.5 + 1.5$. הפולס נע בכיוון $+x$, והמרחק שעבר הוא ההפרש.'
+    hints:
+      - 'הערך של $x - ct$ בשיא לא משתנה. מה הוא ב-$t = 0$?'
+
+  - id: Q-13.3-which-solve
+    type: multi
+    objectives: [OBJ-13.3-2]
+    level: mid
+    prompt: >-
+      אילו מהפונקציות הבאות פותרות את משוואת הגלים בממד אחד, $\dfrac{\partial^2 f}{\partial x^2} = \dfrac{1}{v^2}\dfrac{\partial^2 f}{\partial t^2}$?
+      ($A$, $a$, $k$ קבועים חיוביים.) סמנו את כל הנכונות.
+    choices:
+      - text: '$f = A\,e^{-(x - vt)^2/a^2}$'
+        correct: true
+        feedback: 'נכון. כל פונקציה גזירה פעמיים של $x - vt$ פותרת: כל גזירה לפי $t$ מוסיפה $-v$, ולכן $f_{tt} = v^2f_{xx}$.'
+      - text: '$f = A\sin(kx + \omega t)$ עם $\omega = vk$'
+        correct: true
+        feedback: 'נכון. זו פונקציה של $x + vt$, גל שנע בכיוון $-x$.'
+      - text: '$f = A\sin(kx)\cos(\omega t)$ עם $\omega = vk$'
+        correct: true
+        feedback: >-
+          נכון: $f_{xx} = -k^2f$ ו-$f_{tt} = -\omega^2f$, ושני הצדדים שווים כש-$\omega = vk$. זה גל עומד: סכום של שני גלים
+          מתקדמים, אחד בכל כיוון, ולכן גם הוא פתרון.
+      - text: '$f = A\sin(kx - \omega t)$ עם $\omega = 2vk$'
+        feedback: 'כאן $f_{tt} = -4v^2k^2f$ ו-$v^2f_{xx} = -v^2k^2f$: זה גל שנע במהירות $2v$, לא פתרון של המשוואה הזאת.'
+        misconception: MC-13-speed-depends-on-frequency
+      - text: '$f = A\,e^{-x^2/a^2}\cos(\omega t)$'
+        feedback: >-
+          פעמון שעומד במקום ומתנדנד: $f_{tt} = -\omega^2f$, אבל $f_{xx}$ אינו פרופורציוני ל-$f$ עם מקדם קבוע. אין
+          $\omega$ שמתאים בכל $x$.
+    hints:
+      - 'פונקציה של $x \mp vt$ פותרת תמיד. לפונקציות האחרות גזרו פעמיים והשוו.'
+
+  - id: Q-13.3-supernova
+    type: mc
+    objectives: [OBJ-13.3-2]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      פיצוץ בגלקסיה רחוקה פולט באותו רגע פולס של גלי רדיו (אורך גל של מטרים) ופולס של קרני גמא (אורך גל קטן פי
+      $10^{12}$ ויותר), שניהם חזקים מאוד. נניח שבדרך יש ריק מוחלט. מה מנבאת משוואת הגלים בריק לגבי זמני ההגעה לכדור
+      הארץ?
+    choices:
+      - text: >-
+          שני הפולסים מגיעים יחד, וכל אחד מהם שומר על צורתו, כי במשוואת הגלים בריק יש מהירות אחת, $c$, שלא תלויה
+          בתדירות ולא במשרעת.
+        correct: true
+        feedback: >-
+          נכון. כל פונקציה של $x - ct$ פותרת את המשוואה, ולכן כל רכיב בכל תדירות נע ב-$c$. המשוואה גם ליניארית, ולכן
+          משרעת גדולה לא משנה מהירות. תצפיות על פיצוצים רחוקים מאשרות זאת בדיוק רב. (בגז שבין הכוכבים גלי הרדיו
+          דווקא מתעכבים מעט, אבל זה אפקט של חומר, לא של ריק.)
+      - text: 'קרני הגמא מגיעות קודם, כי לפוטונים שלהן יש יותר אנרגיה.'
+        feedback: >-
+          אנרגיה גדולה יותר לא פירושה מהירות גדולה יותר: בריק כל רכיב של הגל נע ב-$c$. במשוואת הגלים התדירות לא מופיעה
+          במהירות בכלל.
+        misconception: MC-13-speed-depends-on-frequency
+      - text: 'גלי הרדיו מגיעים קודם, כי אורך הגל שלהם ארוך יותר וכל מחזור מכסה יותר מרחק.'
+        feedback: >-
+          מחזור של גל רדיו אכן מכסה יותר מרחק, אבל הוא גם ארוך יותר בזמן באותו יחס: $\lambda f = c$ לכל תדירות. המהירות
+          זהה.
+        misconception: MC-13-speed-depends-on-frequency
+      - text: 'הפולס החזק יותר מגיע קודם, כי שדה חזק יותר מתקדם מהר יותר.'
+        feedback: >-
+          משוואת הגלים ליניארית: אם $f$ פתרון, גם $10f$ פתרון, באותה מהירות. המשרעת לא משפיעה על מהירות הגל בריק.
+    hints:
+      - 'האם המהירות שיוצאת ממשוואת הגלים תלויה בתדירות או במשרעת?'

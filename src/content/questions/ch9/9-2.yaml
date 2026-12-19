@@ -1,0 +1,306 @@
+# Lesson 9.2 question bank: the comprehension ladder of "מטען בשדה מגנטי אחיד".
+# Every objective has ≥ 3 questions, one of them qualitative, and the lesson climbs basic → mid → bagrut (exam level).
+# Axes where a prompt needs them: x to the right, y up the page, z out of the page (⊙); B along a stated axis.
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed by .scratch/ch9/numbers.ts with src/physics/constants.ts (E_CHARGE = 1.6e-19,
+# M_PROTON = 1.67e-27, M_ELECTRON = 9.11e-31); orbits were integrated with rk4Step (motion.ts) under q v×B as a check:
+#   radius: proton v = 3.0·10⁶ m/s ⊥ B = 0.50 T: r = mv/(eB) = 0.0626 m (RK4 diameter 0.1253 m, speed drift 10⁻¹⁴;
+#     electron mass: 3.42·10⁻⁵; inverse: 16.0; diameter: 0.125), T = 1.31·10⁻⁷ s;
+#   cyclotron-frequency: electron, B = 0.10 T: f = eB/(2πm) = 2.80·10⁹ Hz (ω: 1.76·10¹⁰; proton: 1.53·10⁶; T: 3.58·10⁻¹⁰);
+#   rotation-sense: m_p/m_e = 1833;
+#   alpha-radius: from rest through V = 5.0 kV into B = 0.20 T: proton v = 9.79·10⁵ m/s, r = 0.0511 m; alpha (2e, 4m_p)
+#     v = 6.92·10⁵ m/s, r = √(2mV/q)/B = 0.0722 m (same speed as the proton: 0.102; r_p/√2: 0.0361);
+#   pitch: electron 4.0·10⁶ m/s at 60° to B = 2.0 mT: T = 1.79·10⁻⁸ s, p = v cos60° T = 0.0358 m (RK4 0.035775),
+#     r = 9.86·10⁻³ m (total speed: 0.0716; v sin60°: 0.0620; no 2π: 5.69·10⁻³);
+#   focusing: electrons through 400 V: v = 1.19·10⁷ m/s; L = vT = 0.20 m → B = 2πmv/(eL) = 2.12·10⁻³ T
+#     (no 2π: 3.38·10⁻⁴; two turns: 1.06·10⁻³).
+
+chapter: 9
+questions:
+  # ---------------------------------------------------------------- OBJ-9.2-1 radius and cyclotron frequency
+  - id: Q-9.2-radius
+    type: numeric
+    objectives: [OBJ-9.2-1]
+    level: basic
+    prompt: >-
+      פרוטון נע במהירות $3.0\cdot10^6\,\text{m/s}$ בניצב לשדה מגנטי אחיד של $0.50\,\text{T}$. מה הרדיוס של המסלול
+      המעגלי שלו?
+    answer: 0.0626
+    unit: m
+    correctFeedback: >-
+      נכון. הכוח המגנטי הוא הכוח הצנטריפטלי: $qvB = \dfrac{mv^2}{r}$, ולכן
+      $r = \dfrac{mv}{qB} = \dfrac{1.67\cdot10^{-27}\cdot3.0\cdot10^6}{1.6\cdot10^{-19}\cdot0.50} = 0.0626\,\text{m}$, כ-$6\,\text{cm}$.
+    wrongFeedback: 'השוו את הכוח המגנטי, $qvB$, לכוח הצנטריפטלי $mv^2/r$, ובודדו את $r$.'
+    commonWrong:
+      - value: 3.42e-5
+        feedback: 'הצבתם את מסת האלקטרון. לפרוטון $m = 1.67\cdot10^{-27}\,\text{kg}$, פי 1833 יותר, והרדיוס גדול באותו יחס.'
+      - value: 15.97
+        feedback: 'זה $qB/(mv)$, ההפוך של הרדיוס, ביחידות $1/\text{m}$. מ-$qvB = mv^2/r$ יוצא $r = mv/(qB)$.'
+      - value: 0.125
+        feedback: 'זה הקוטר של המעגל, $2r$. השאלה שואלת על הרדיוס.'
+    hints:
+      - 'בתנועה מעגלית קצובה הכוח השקול הוא $mv^2/r$, ומכוון למרכז.'
+
+  - id: Q-9.2-double-speed
+    type: mc
+    objectives: [OBJ-9.2-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      פרוטון נע במעגל בשדה מגנטי אחיד, במהירות ניצבת לשדה. מכפילים את המהירות שלו, והשדה לא משתנה. מה קורה לרדיוס
+      המסלול ולזמן המחזור?
+    choices:
+      - text: הרדיוס גדל פי 2, וזמן המחזור לא משתנה.
+        correct: true
+        feedback: >-
+          נכון. $r = \dfrac{mv}{qB}$ ביחס ישר ל-$v$, וזמן המחזור $T = \dfrac{2\pi r}{v} = \dfrac{2\pi m}{qB}$ לא תלוי
+          במהירות: מעגל גדול פי 2 במהירות גדולה פי 2 נגמר באותו זמן.
+      - text: הרדיוס גדל פי 2, וזמן המחזור גדל פי 2.
+        feedback: 'הדרך אכן ארוכה פי 2, אבל הפרוטון גם מהיר פי 2. $T = 2\pi r/v$ לא משתנה.'
+        misconception: MC-9-period-depends-on-speed
+      - text: הרדיוס לא משתנה, וזמן המחזור קטן פי 2.
+        feedback: >-
+          זה מה שקורה כשהרדיוס קבוע, כמו באבן קשורה לחוט באורך קבוע. כאן הרדיוס לא קבוע: הכוח $qvB$ גדל עם המהירות
+          פחות מהר מ-$mv^2/r$, והמעגל גדל.
+        misconception: MC-9-period-depends-on-speed
+      - text: הרדיוס גדל פי 4, כמו האנרגיה הקינטית, וזמן המחזור גדל פי 2.
+        feedback: 'הרדיוס ביחס ישר לתנע, $r = p/(qB)$, לא לאנרגיה. מהירות פי 2 נותנת רדיוס פי 2, וזמן מחזור זהה.'
+        misconception: MC-9-period-depends-on-speed
+    hints:
+      - 'כתבו את $r$ ואת $T = 2\pi r/v$ כביטויים ב-$m$, $q$, $B$ ו-$v$.'
+
+  - id: Q-9.2-cyclotron-frequency
+    type: numeric
+    objectives: [OBJ-9.2-1]
+    level: mid
+    prompt: >-
+      אלקטרון נע במעגל בשדה מגנטי אחיד של $0.10\,\text{T}$. מה תדירות הציקלוטרון שלו, $f$, במחזורים לשנייה? (המהירות
+      שלו קטנה בהרבה ממהירות האור.)
+    answer: 2.80e9
+    unit: Hz
+    correctFeedback: >-
+      נכון. $\omega_c = \dfrac{qB}{m}$, ו-$f = \dfrac{\omega_c}{2\pi} = \dfrac{1.6\cdot10^{-19}\cdot0.10}{2\pi\cdot9.11\cdot10^{-31}} = 2.80\cdot10^9\,\text{Hz}$,
+      תדירות של גלי מיקרו. לא צריך את המהירות: התדירות לא תלויה בה.
+    wrongFeedback: 'ממשוואת התנועה המעגלית, $\omega = v/r = qB/m$. שימו לב להבדל בין $\omega$ ב-$\text{rad/s}$ לבין $f$ ב-$\text{Hz}$.'
+    commonWrong:
+      - value: 1.76e10
+        feedback: 'זו התדירות הזוויתית $\omega_c = qB/m$ ב-$\text{rad/s}$. במחזורים לשנייה מחלקים ב-$2\pi$.'
+      - value: 1.53e6
+        feedback: 'הצבתם את מסת הפרוטון. לאלקטרון, קל פי 1833, התדירות גבוהה באותו יחס.'
+      - value: 3.58e-10
+        feedback: 'זה זמן המחזור $T = 2\pi m/(qB)$, בשניות. התדירות היא ההפכי שלו.'
+    hints:
+      - 'הציבו $r = mv/(qB)$ ב-$\omega = v/r$. מה נשאר?'
+
+  - id: Q-9.2-rotation-sense
+    type: mc
+    objectives: [OBJ-9.2-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      פרוטון ואלקטרון נכנסים לשדה מגנטי אחיד שיוצא מהדף, $\odot$, שניהם באותה מהירות, ימינה. מסתכלים על הדף מלמעלה
+      (מכיוון $\odot$). מה נכון לגבי המסלולים שלהם?
+    choices:
+      - text: הפרוטון מסתובב עם כיוון השעון והאלקטרון נגדו, והרדיוס של הפרוטון גדול פי 1833.
+        correct: true
+        feedback: >-
+          נכון. על הפרוטון, $q\vec v\times\vec B \propto \hat x\times\hat z = -\hat y$: הוא נע ימינה ונדחף למטה, כלומר פונה
+          ימינה, עם כיוון השעון. על האלקטרון הכוח הפוך, והוא מסתובב נגד כיוון השעון. $r = mv/(|q|B)$, ובאותה מהירות
+          ובאותו $|q|$ היחס בין הרדיוסים הוא יחס המסות, $m_p/m_e = 1833$.
+      - text: שניהם מסתובבים עם כיוון השעון, והרדיוס של הפרוטון גדול פי 1833.
+        feedback: 'הכוח המגנטי $q\vec v\times\vec B$ מחליף סימן עם $q$. לכן האלקטרון והפרוטון מסתובבים בכיוונים הפוכים.'
+        misconception: MC-9-negative-charge-same-direction
+      - text: הם מסתובבים בכיוונים הפוכים, באותו רדיוס, כי הם נושאים מטען שווה בגודלו.
+        feedback: >-
+          הכוח שווה בגודלו, אבל המסה שונה. הרדיוס הוא $mv/(|q|B)$: אותו כוח מכופף את החלקיק הכבד הרבה פחות.
+      - text: 'הם מסתובבים בכיוונים הפוכים, והרדיוס של האלקטרון גדול יותר, כי הוא קל יותר ו"עף" רחוק יותר.'
+        feedback: 'חלקיק קל קל יותר גם לכופף. $r = mv/(|q|B)$: באותה מהירות, המסה הקטנה נותנת רדיוס קטן.'
+    hints:
+      - 'קבעו את כיוון הכוח על הפרוטון ברגע הכניסה, $\hat x\times\hat z$. לאן הוא פונה?'
+
+  - id: Q-9.2-alpha-radius
+    type: numeric
+    objectives: [OBJ-9.2-1]
+    level: bagrut
+    prompt: >-
+      פרוטון וחלקיק אלפא (מטען $2e$, מסה $4m_p$, עם $m_p = 1.67\cdot10^{-27}\,\text{kg}$) מואצים ממנוחה באותו הפרש פוטנציאל,
+      $V = 5.0\,\text{kV}$, ונכנסים בניצב לשדה מגנטי אחיד של $0.20\,\text{T}$. רדיוס המסלול של הפרוטון יוצא
+      $5.11\,\text{cm}$. מה רדיוס המסלול של חלקיק האלפא?
+    answer: 0.0722
+    unit: m
+    correctFeedback: >-
+      נכון. מהאצה: $qV = \tfrac12mv^2$, ולכן $v = \sqrt{2qV/m}$. בשדה: $r = \dfrac{mv}{qB} = \dfrac1B\sqrt{\dfrac{2mV}{q}}$.
+      לאלפא $m/q$ גדול פי 2, ולכן $r_\alpha = \sqrt2\,r_p = 0.0722\,\text{m}$. במספרים:
+      $v_\alpha = 6.92\cdot10^5\,\text{m/s}$, ו-$r_\alpha = \dfrac{4\cdot1.67\cdot10^{-27}\cdot6.92\cdot10^5}{2\cdot1.6\cdot10^{-19}\cdot0.20} = 0.0722\,\text{m}$.
+      **בדיקת גבולות:** $r \propto \sqrt{mV/q}/B$. כש-$V \to 0$ החלקיק לא נע והרדיוס אפס, וכש-$B \to \infty$ המסלול
+      מתכווץ לנקודה. בשדה נתון, $r^2 \propto m/q$: זה העיקרון של ספקטרומטר המסות.
+    wrongFeedback: >-
+      שני שלבים: קודם המהירות מהאצה, $qV = \tfrac12mv^2$, ואז הרדיוס, $r = mv/(qB)$. בטאו את $r$ ב-$m$, $q$, $V$ ו-$B$
+      לפני שאתם מציבים.
+    commonWrong:
+      - value: 0.0511
+        feedback: >-
+          זה הרדיוס של הפרוטון. נדמה שהמטען הכפול "מבטל" את המסה הכפולה, אבל $r \propto \sqrt{m/q}$, ו-$m/q$ של אלפא
+          גדול פי 2.
+      - value: 0.102
+        feedback: >-
+          הנחתם שלאלפא אותה מהירות כמו לפרוטון, ואז $r \propto m/q$ גדל פי 2. אבל אלפא מואץ באותו מתח, ומהירותו קטנה
+          פי $\sqrt2$.
+      - value: 0.0361
+        feedback: 'הפכתם את היחס. $r \propto \sqrt{m/q}$, ולאלפא $m/q$ **גדול** פי 2, ולכן גם הרדיוס גדול.'
+    hints:
+      - 'הציבו $v = \sqrt{2qV/m}$ ב-$r = mv/(qB)$, ופשטו.'
+
+  - id: Q-9.2-relativistic-cyclotron
+    type: twotier
+    objectives: [OBJ-9.2-1]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      ציקלוטרון מאיץ פרוטונים בעזרת מתח חילופין בתדירות קבועה, השווה לתדירות הציקלוטרון שלהם. באנרגיות נמוכות זה
+      עובד בכל רדיוס. כשהפרוטונים מגיעים למהירות של עשרות אחוזים ממהירות האור, הם מפסיקים להגיע לרווח בזמן. למה?
+    choices:
+      - text: 'התדירות שבה הם מסתובבים קטנה כשהמהירות מתקרבת ל-$c$.'
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: התדירות שבה הם מסתובבים גדלה, כי הם מהירים יותר.
+        feedback: >-
+          במכניקה הלא יחסותית התדירות לא תלויה במהירות בכלל: מעגל גדול יותר מפצה בדיוק על המהירות. הסטייה מופיעה רק
+          ליד $c$, ואז היא בכיוון ההפוך.
+        misconception: MC-9-period-depends-on-speed
+      - text: השדה המגנטי מאט אותם ברדיוסים גדולים.
+        feedback: 'השדה המגנטי לא עושה עבודה בשום מהירות, גם לא ליד מהירות האור: $\vec F\cdot\vec v = 0$ גם ביחסות.'
+        misconception: MC-9-magnetic-force-does-work
+    reasons:
+      - text: >-
+          ביחסות $\vec F = d\vec p/dt$ עם $\vec p = \gamma m\vec v$. הכוח המגנטי לא משנה את $|\vec v|$, ולכן $\gamma$ קבוע
+          בכל סיבוב, ו-$\gamma m v^2/r = qvB$ נותן $\omega = \dfrac{qB}{\gamma m}$. כשהאנרגיה עולה, $\gamma$ גדל והסיבוב מאט.
+        correct: true
+        feedback: >-
+          זה הנימוק. **בדיקת גבולות:** כש-$v \ll c$, $\gamma \to 1$ וחוזרים ל-$\omega_c = qB/m$. כדי להמשיך להאיץ מורידים את
+          תדירות המתח בזמן ההאצה (סינכרו־ציקלוטרון), או מגדילים את $B$ עם הרדיוס.
+      - text: הרדיוס של המסלול לא יכול לגדול יותר מגודל המגנט.
+        feedback: 'זו מגבלה על האנרגיה הסופית, לא על התזמון. הבעיה כאן היא שהפרוטונים מגיעים לרווח באיחור עוד לפני שפת המגנט.'
+      - text: 'בתנועה מעגלית מהירה, זמן המחזור $2\pi r/v$ גדל עם הרדיוס.'
+        feedback: >-
+          גם הרדיוס וגם המהירות גדלים, וכל עוד $p = mv$, היחס $r/v = m/(qB)$ קבוע. התזמון מתקלקל רק כשהתנע מפסיק להיות
+          $mv$, כלומר ליד $c$.
+        misconception: MC-9-period-depends-on-speed
+    hints:
+      - 'כתבו את החוק השני עם התנע היחסותי $\gamma m\vec v$, והניחו ש-$|\vec v|$ קבוע בכל סיבוב.'
+
+  # ---------------------------------------------------------------- OBJ-9.2-2 helical motion and pitch
+  - id: Q-9.2-helix-shape
+    type: mc
+    objectives: [OBJ-9.2-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      אלקטרון נכנס לשדה מגנטי אחיד, ומהירותו יוצרת זווית של $45^\circ$ עם כיוון השדה. אין שדה חשמלי. מה צורת המסלול שלו?
+    choices:
+      - text: מסלול סלילי (הליקס) שהציר שלו מקביל לשדה.
+        correct: true
+        feedback: >-
+          נכון. מפרקים את המהירות: הרכיב $v_\parallel$ לאורך $\vec B$ לא מרגיש כוח ונשאר קבוע, והרכיב $v_\perp$ מסתובב
+          במעגל ברדיוס $mv_\perp/(qB)$. הסכום הוא תנועה סלילית סביב קו שדה.
+      - text: קו ישר לאורך קו השדה, כי מטענים נעים לאורך קווי שדה.
+        feedback: >-
+          קו שדה הוא לא מסלול. כאן רכיב המהירות הניצב לשדה מסתובב סביב קו השדה, ורק המרכז של הסיבוב נע לאורכו.
+        misconception: MC-1-field-line-is-trajectory
+      - text: מעגל במישור שניצב לשדה.
+        feedback: 'זה המסלול כש-$v_\parallel = 0$. כאן יש רכיב לאורך השדה, והכוח המגנטי לא משנה אותו.'
+      - text: ספירלה שהולכת ונסגרת, כי השדה מאט את האלקטרון.
+        feedback: 'הכוח המגנטי לא עושה עבודה, ולכן גודל המהירות, וגם $v_\perp$ ו-$v_\parallel$ בנפרד, קבועים. הרדיוס לא קטן.'
+        misconception: MC-9-magnetic-force-does-work
+    hints:
+      - 'פרקו את $\vec v$ לרכיב לאורך $\vec B$ ולרכיב ניצב לו. על איזה מהם פועל כוח?'
+
+  - id: Q-9.2-pitch
+    type: numeric
+    objectives: [OBJ-9.2-2]
+    level: mid
+    prompt: >-
+      אלקטרון נע במהירות $4.0\cdot10^6\,\text{m/s}$ בזווית של $60^\circ$ לשדה מגנטי אחיד של $2.0\,\text{mT}$. מה הפסיעה של
+      המסלול הסלילי, כלומר המרחק שהאלקטרון מתקדם לאורך השדה בסיבוב אחד?
+    answer: 0.0358
+    unit: m
+    correctFeedback: >-
+      נכון. זמן המחזור $T = \dfrac{2\pi m}{qB} = \dfrac{2\pi\cdot9.11\cdot10^{-31}}{1.6\cdot10^{-19}\cdot2.0\cdot10^{-3}} = 1.79\cdot10^{-8}\,\text{s}$,
+      והפסיעה $p = v_\parallel T = v\cos60^\circ\cdot T = 2.0\cdot10^6\cdot1.79\cdot10^{-8} = 0.0358\,\text{m}$. רדיוס המסלול הסלילי,
+      $mv\sin60^\circ/(qB) = 9.9\,\text{mm}$, קטן מהפסיעה.
+    wrongFeedback: 'הפסיעה היא רכיב המהירות **לאורך** השדה כפול זמן המחזור. זמן המחזור לא תלוי במהירות: $T = 2\pi m/(qB)$.'
+    commonWrong:
+      - value: 0.0716
+        feedback: 'הכפלתם את המהירות כולה ב-$T$. לאורך השדה מתקדמים רק ברכיב $v_\parallel = v\cos60^\circ$.'
+        misconception: MC-9-pitch-uses-total-speed
+      - value: 0.0620
+        feedback: 'לקחתם $v\sin60^\circ$, הרכיב הניצב לשדה. הוא קובע את רדיוס המסלול הסלילי; הפסיעה נקבעת על ידי הרכיב המקביל.'
+      - value: 0.00986
+        feedback: 'זה רדיוס המסלול הסלילי, $mv_\perp/(qB)$. הפסיעה היא התקדמות לאורך הציר בסיבוב שלם.'
+      - value: 0.00569
+        feedback: 'שכחתם את $2\pi$ בזמן המחזור: $T = 2\pi/\omega_c$, ו-$\omega_c = qB/m$.'
+    hints:
+      - '$p = v_\parallel T$, עם $T = 2\pi m/(qB)$.'
+
+  - id: Q-9.2-angle-change
+    type: twotier
+    objectives: [OBJ-9.2-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      פרוטון נע במסלול סלילי בשדה מגנטי אחיד, ומהירותו יוצרת זווית $\theta = 30^\circ$ עם השדה. משגרים פרוטון נוסף באותה
+      מהירות בגודלה, אבל בזווית $\theta = 60^\circ$. מה קורה לרדיוס המסלול הסלילי ולפסיעה שלו?
+    choices:
+      - text: הרדיוס גדל והפסיעה קטנה.
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: הרדיוס גדל וגם הפסיעה גדלה.
+        feedback: 'הפסיעה היא $v\cos\theta\cdot T$. כש-$\theta$ גדלה, $\cos\theta$ קטן, והתקדמות לאורך השדה בכל סיבוב קטנה.'
+        misconception: MC-9-pitch-uses-total-speed
+      - text: הרדיוס והפסיעה לא משתנים, כי גודל המהירות זהה.
+        feedback: 'גודל המהירות זהה, אבל החלוקה שלה בין הרכיב הניצב (רדיוס) לרכיב המקביל (פסיעה) השתנתה.'
+        misconception: MC-9-pitch-uses-total-speed
+      - text: הרדיוס קטן והפסיעה גדלה.
+        feedback: 'זה הפוך: $v_\perp = v\sin\theta$ גדל עם $\theta$, ואיתו הרדיוס.'
+    reasons:
+      - text: '$r = mv\sin\theta/(qB)$ גדל עם $\theta$, ו-$p = v\cos\theta\cdot 2\pi m/(qB)$ קטן, כי זמן המחזור לא תלוי בזווית.'
+        correct: true
+        feedback: >-
+          זה הנימוק. **בדיקת גבולות:** ב-$\theta = 90^\circ$ הפסיעה אפס והמסלול מעגל; ב-$\theta = 0$ הרדיוס אפס והמסלול
+          קו ישר לאורך השדה.
+      - text: זמן המחזור גדל עם הזווית, ולכן כל סיבוב לוקח יותר זמן.
+        feedback: 'זמן המחזור $2\pi m/(qB)$ לא תלוי לא במהירות ולא בזווית שלה.'
+        misconception: MC-9-period-depends-on-speed
+      - text: הפסיעה תלויה בגודל המהירות בלבד, $p = vT$.
+        feedback: 'במשך מחזור אחד הפרוטון מתקדם לאורך השדה רק במהירות $v_\parallel$. $vT$ הוא אורך הדרך לאורך המסלול הסלילי.'
+        misconception: MC-9-pitch-uses-total-speed
+    hints:
+      - 'כתבו $v_\perp = v\sin\theta$ ו-$v_\parallel = v\cos\theta$. איזה מהם קובע את הרדיוס, ואיזה את הפסיעה?'
+
+  - id: Q-9.2-magnetic-focusing
+    type: numeric
+    objectives: [OBJ-9.2-2, OBJ-9.2-1]
+    level: bagrut
+    prompt: >-
+      בשפופרת ארוכה, אלקטרונים מואצים ממנוחה בהפרש פוטנציאל של $400\,\text{V}$ ויוצאים מנקודה $O$ על ציר השפופרת, בזוויות
+      קטנות ושונות לציר. לאורך הציר יש שדה מגנטי אחיד. מה צריך להיות גודל השדה כדי שכל האלקטרונים ייפגשו שוב על
+      הציר, בפעם הראשונה, במרחק $L = 0.20\,\text{m}$ מ-$O$?
+    answer: 2.12e-3
+    unit: T
+    correctFeedback: >-
+      נכון. כל אלקטרון נע במסלול סלילי שעובר דרך הציר, וחוזר אליו אחרי מחזור אחד, $T = 2\pi m/(eB)$, **באותו זמן לכל הזוויות**.
+      בזמן הזה הוא מתקדם $v\cos\alpha\cdot T \approx vT$ לאורך הציר. מהאצה $v = \sqrt{2eV/m} = 1.19\cdot10^7\,\text{m/s}$, ומ-$vT = L$:
+      $$B = \frac{2\pi mv}{eL} = \frac{2\pi\cdot9.11\cdot10^{-31}\cdot1.19\cdot10^7}{1.6\cdot10^{-19}\cdot0.20} = 2.12\cdot10^{-3}\,\text{T}$$
+      **בדיקת גבולות:** $\cos\alpha \approx 1 - \alpha^2/2$, ולכן ההבדל בנקודת המפגש בין זוויות שונות הוא מסדר שני ב-$\alpha$; ב-$\alpha \to 0$
+      הפסיעה היא בדיוק $vT$. ואם $B$ גדל, $T$ קטן והמוקד מתקרב ל-$O$.
+    wrongFeedback: >-
+      כל אלקטרון חוזר לציר אחרי מחזור שלם. כמה זמן נמשך מחזור, וכמה מתקדמים לאורך הציר בזמן הזה כשהזווית קטנה?
+    commonWrong:
+      - value: 3.38e-4
+        feedback: 'שכחתם את $2\pi$: $T = 2\pi m/(eB)$, לא $m/(eB)$.'
+      - value: 1.06e-3
+        feedback: 'זה השדה שבו המפגש הראשון הוא ב-$L/2$, ו-$L$ הוא המפגש השני. בשדה הזה כל אלקטרון משלים שני סיבובים עד $L$.'
+    hints:
+      - 'מהירות מהאצה: $eV = \tfrac12mv^2$.'
+      - 'אחרי זמן מחזור אחד, כל אלקטרון חוזר לציר. כמה רחוק מ-$O$?'

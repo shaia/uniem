@@ -1,0 +1,499 @@
+# Chapter 7 review problems (שאלות חזרה): a scenario with lettered parts (א, ב, ג…), 25 points each, climbing
+# basic → mid → bagrut (exam level). Each problem joins objectives from at least two lessons, and the four together
+# touch every lesson: 1 (7.1, 7.2, 7.4), 2 (7.2, 7.3, 7.4, 7.5), 3 (7.3, 7.4, 7.5), 4 (7.4, 7.5). Open parts carry
+# ≥ 13 of the 25 points, the first part is auto-graded, and the last part is a symbolic result with a limit check.
+# Open parts follow the course format: law → manipulation → limit → units → substitution → result.
+#   1: numeric 4, numeric 4, open 8, open 9: open 17
+#   2: mc 4, numeric 4, open 8, open 9: open 17
+#   3: numeric 4, numeric 4, open 8, open 9: open 17
+#   4: mc 4, numeric 4, open 9, open 8: open 17
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed with src/physics/constants.ts (K = 8.99e9, EPS0 = 1/(4πK), G = 9.8) by
+# .scratch/ch7/review.ts (key() flags any two values within the 3% tolerance):
+#   1: argon α/(4πε₀) = 1.64e-30 m³; E = 1.0e5 V/m: p = 1.82e-35 C·m (no 4πε₀: 1.64e-25; ε₀ only: 1.45e-36);
+#      gas N = 2.69e25 m⁻³: χe = 4πNα′ = 5.54e-4 (no 4π: 4.41e-5; /3: 1.85e-4); liquid N = 2.1e28 m⁻³:
+#      x = Nα/ε₀ = 0.433, x/3 = 0.144, Clausius–Mossotti χe = x/(1 − x/3) = 0.506 (a self-consistent iteration
+#      of P = Nα(E + P/3ε₀) gives the same), εr = 1.506; dilute εr = 1.433; (εr − 1)/(εr + 2) = 0.144 = x/3;
+#   2: a = 5.0 cm, b = 10 cm, Q = 8.0 nC, lower half oil εr = 3.0: E(r) = Q/(2πε₀(1 + εr)r²), 6393 N/C at 7.5 cm;
+#      free charge on the lower half of the inner sphere Qεr/(1 + εr) = 6.0 nC (upper 2.0; uniform 4.0);
+#      C = 2πε₀(1 + εr)ab/(b − a) = 22.2 pF (empty 11.1), V = Q/C = 360 V (a numerical integral of E agrees);
+#      bound charge on the oil at r = a: −Q(εr − 1)/(1 + εr) = −4.0 nC, at r = b: +4.0 nC; at r = a, σ_f lower
+#      3.82e-7 + σ_b −2.55e-7 = 1.27e-7 = σ_f upper (C/m²);
+#   3: A = 0.020 m², 1.0 mm of εr = 5.0 and 1.0 mm of air, V = 600 V: C = ε₀A/(d₁/εr + d₂) = 148 pF (empty 88.5;
+#      mean εr: 266; all dielectric: 443; d₁εr: 29.5); E_air = 5.0e5 V/m, E_d = 1.0e5 V/m (V/d = 3.0e5; all on the
+#      air 6.0e5); σ_f = D = 4.43e-6 C/m², Q = 88.5 nC = CV; P = σ_b = 3.54e-6 C/m² = ε₀(E_air − E_d);
+#      U = ½CV² = 2.66e-5 J (empty 1.59e-5), in the air 2.21e-5, in the dielectric 4.43e-6, fraction 5/6 = 0.833;
+#   4: w = 5.0 cm, H = 10 cm, d = 1.0 mm, εr = 2.5, ρ = 900 kg/m³, V = 3.0 kV: at y = 2.0 cm
+#      C = ε₀w(H + χe y)/d = 57.5 pF (empty 44.3; full 111; H + εr y: 66.4); F = ε₀χe wV²/(2d) = 2.99e-3 N
+#      (½V² dC/dy numerically agrees); h = ε₀χe V²/(2ρgd²) = 6.77e-3 m, ε₀χe E²/2 = ρgh = 59.7 Pa.
+
+chapter: 7
+questions:
+  # ------------------------------------------------------------ 1: from the atom to the dielectric (argon, gas and liquid)
+  - id: Q-7-bagrut-1
+    type: bagrut
+    title: מהאטום אל החומר, ארגון כגז וכנוזל
+    prompt: >-
+      הקיטוביות של אטום ארגון היא $\alpha$, עם $\alpha/(4\pi\varepsilon_0) = 1.64\cdot10^{-30}\,\text{m}^3$. בגז ארגון
+      בתנאים רגילים יש $N_g = 2.69\cdot10^{25}$ אטומים במטר מעוקב, ובארגון נוזלי $N_\ell = 2.1\cdot10^{28}$. החומר ליניארי
+      ואיזוטרופי. ($k = 1/(4\pi\varepsilon_0) = 8.99\cdot10^{9}\,\text{N}\cdot\text{m}^2/\text{C}^2$)
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        level: basic
+        objectives: [OBJ-7.1-1]
+        prompt: 'מה גודל מומנט הדיפול המושרה באטום ארגון בודד בשדה $E = 1.0\cdot10^{5}\,\text{V/m}$?'
+        answer: 1.82e-35
+        unit: C·m
+        correctFeedback: >-
+          נכון. $p = \alpha E = \dfrac{1.64\cdot10^{-30}\cdot1.0\cdot10^{5}}{8.99\cdot10^{9}} = 1.82\cdot10^{-35}\,\text{C}\cdot\text{m}$,
+          בכיוון השדה.
+        wrongFeedback: '$p = \alpha E$, ו-$\alpha = 4\pi\varepsilon_0\cdot(\alpha/4\pi\varepsilon_0) = (\alpha/4\pi\varepsilon_0)/k$.'
+        commonWrong:
+          - value: 1.64e-25
+            feedback: 'כפלתם את $\alpha/(4\pi\varepsilon_0)$ ב-$E$ ושכחתם להחזיר את $4\pi\varepsilon_0$: התוצאה ביחידות $\text{m}^3\cdot\text{V/m}$, לא $\text{C}\cdot\text{m}$.'
+          - value: 1.45e-36
+            feedback: 'כפלתם ב-$\varepsilon_0$ במקום ב-$4\pi\varepsilon_0$.'
+        hints:
+          - 'הנתון הוא $\alpha/(4\pi\varepsilon_0)$. כפלו אותו ב-$4\pi\varepsilon_0 = 1/k$.'
+
+      - label: ב
+        type: numeric
+        points: 4
+        level: mid
+        objectives: [OBJ-7.4-1, OBJ-7.1-1]
+        prompt: >-
+          בגז, האטומים רחוקים זה מזה, וכל אטום מרגיש את השדה המקרוסקופי $E$. מה הסוספטיביליות החשמלית של גז הארגון?
+        answer: 5.54e-4
+        unit: ''
+        correctFeedback: >-
+          נכון. $P = N_g\alpha E = \varepsilon_0\chi_eE$, ולכן
+          $\chi_e = \dfrac{N_g\alpha}{\varepsilon_0} = 4\pi N_g\dfrac{\alpha}{4\pi\varepsilon_0} = 5.54\cdot10^{-4}$, ו-$\varepsilon_r = 1.00055$.
+        wrongFeedback: 'השוו $P = N\alpha E$ להגדרה $P = \varepsilon_0\chi_eE$.'
+        commonWrong:
+          - value: 4.41e-5
+            feedback: 'שכחתם את ה-$4\pi$: $\alpha/\varepsilon_0 = 4\pi\cdot\alpha/(4\pi\varepsilon_0)$.'
+          - value: 1.85e-4
+            feedback: 'חילקתם ב-3. הגורם $1/3$ שייך לתיקון של השדה המקומי, שבגז זניח.'
+        hints:
+          - 'מומנט דיפול של אטום כפול מספר האטומים ליחידת נפח הוא הקיטוב.'
+
+      - label: ג
+        type: open
+        points: 8
+        level: bagrut
+        objectives: [OBJ-7.2-2, OBJ-7.4-1]
+        prompt: >-
+          בנוזל האטומים צפופים, והשדה שפועל על אטום אחד, $E_{\text{loc}}$, שונה מהשדה המקרוסקופי $E$. מודל: מוציאים
+          מהחומר כדור קטן סביב האטום. השדה המקרוסקופי $E$ הוא סכום של השדה של הכדור הקטן, שמקוטב אחיד בקיטוב $P$, ושל
+          השדה של כל השאר; ההנחה היא שהאטומים השכנים שבתוך הכדור הקטן לא תורמים למרכזו בממוצע.
+
+          (1) הראו ש-$E_{\text{loc}} = E + \dfrac{P}{3\varepsilon_0}$.
+
+          (2) עם $p = \alpha E_{\text{loc}}$ ו-$P = Np$, הראו ש-$\chi_e = \dfrac{N\alpha/\varepsilon_0}{1 - N\alpha/(3\varepsilon_0)}$.
+
+          (3) בדקו את התוצאה בגבול של גז דליל, ובדקו יחידות.
+        hints:
+          - 'מה השדה בתוך כדור מקוטב אחיד? השדה בחלל הוא השדה המקרוסקופי פחות השדה של הכדור שהוצא.'
+          - 'הציבו $E_{\text{loc}}$ ב-$P = N\alpha E_{\text{loc}}$ ובודדו את $P$.'
+        solution:
+          - { kind: law, text: 'השדה בתוך כדור מקוטב אחיד הוא $-\vec P/(3\varepsilon_0)$, והגדרת הסוספטיביליות $P = \varepsilon_0\chi_eE$, עם $E$ השדה המקרוסקופי.' }
+          - { kind: manipulation, text: '$E = E_{\text{sphere}} + E_{\text{rest}}$, ו-$E_{\text{sphere}} = -P/(3\varepsilon_0)$. האטום שבמרכז החלל מרגיש רק את $E_{\text{rest}}$ (השכנים שבחלל תורמים אפס בממוצע), ולכן $E_{\text{loc}} = E - E_{\text{sphere}} = E + \dfrac{P}{3\varepsilon_0}$.' }
+          - { kind: manipulation, text: '$P = N\alpha\left(E + \dfrac{P}{3\varepsilon_0}\right)$, ולכן $P\left(1 - \dfrac{N\alpha}{3\varepsilon_0}\right) = N\alpha E$ ו-$$\chi_e = \frac{P}{\varepsilon_0E} = \frac{N\alpha/\varepsilon_0}{1 - N\alpha/(3\varepsilon_0)}$$' }
+          - { kind: limit, text: 'גז דליל: $N\alpha/(3\varepsilon_0) \ll 1$, המכנה $\to 1$, ו-$\chi_e \to N\alpha/\varepsilon_0$, התוצאה של חלק ב. בגז הארגון $N\alpha/(3\varepsilon_0) = 1.8\cdot10^{-4}$, ולכן התיקון שם זניח באמת.' }
+          - { kind: units, text: '$N\alpha/\varepsilon_0$: $\text{m}^{-3}\cdot\text{m}^3$ אחרי שמחלקים את $\alpha$ ב-$4\pi\varepsilon_0$, כלומר חסר יחידות, כמו $\chi_e$. גם $P/(3\varepsilon_0)$ ביחידות $(\text{C/m}^2)/(\text{C}^2/(\text{N}\cdot\text{m}^2)) = \text{N/C}$, יחידות של שדה.' }
+          - { kind: result, text: '$E_{\text{loc}} = E + \dfrac{P}{3\varepsilon_0}$ ו-$\chi_e = \dfrac{N\alpha/\varepsilon_0}{1 - N\alpha/(3\varepsilon_0)}$: בחומר צפוף הסוספטיביליות גדולה מ-$N\alpha/\varepsilon_0$, כי השכנים המקוטבים מחזקים את השדה שכל אטום מרגיש.' }
+        rubric:
+          - text: 'השתמשתי בשדה $-P/(3\varepsilon_0)$ בתוך כדור מקוטב אחיד והגעתי ל-$E_{\text{loc}} = E + P/(3\varepsilon_0)$.'
+          - text: 'הצבתי ב-$P = N\alpha E_{\text{loc}}$, בודדתי את $P$ וקיבלתי את $\chi_e$.'
+          - text: 'בדקתי שבגז דליל התוצאה חוזרת ל-$N\alpha/\varepsilon_0$.'
+          - text: בדקתי שהביטויים חסרי יחידות או ביחידות של שדה, כמו שצריך.
+
+      - label: ד
+        type: open
+        points: 9
+        level: bagrut
+        standalone: false
+        objectives: [OBJ-7.4-1]
+        prompt: >-
+          נסמן $x = N\alpha/\varepsilon_0$.
+
+          (1) כתבו את $\varepsilon_r$ במונחי $x$, והראו שהתוצאה של חלק ג שקולה ל-$\dfrac{\varepsilon_r - 1}{\varepsilon_r + 2} = \dfrac{x}{3}$.
+
+          (2) בדקו את הביטוי בגבולות $x \to 0$ ו-$x \to 3$, והסבירו מה קורה בגבול השני.
+
+          (3) חשבו את $\varepsilon_r$ של ארגון נוזלי בנוסחה של חלק ג ובנוסחה של גז דליל, $\varepsilon_r = 1 + x$.
+        hints:
+          - '$\varepsilon_r = 1 + \chi_e$. כתבו את $\varepsilon_r - 1$ ואת $\varepsilon_r + 2$ עם מכנה משותף $1 - x/3$.'
+        solution:
+          - { kind: law, text: '$\varepsilon_r = 1 + \chi_e$, עם $\chi_e = \dfrac{x}{1 - x/3}$ מחלק ג.' }
+          - { kind: manipulation, text: '$\varepsilon_r = 1 + \dfrac{x}{1 - x/3} = \dfrac{1 + 2x/3}{1 - x/3}$. מכאן $\varepsilon_r - 1 = \dfrac{x}{1 - x/3}$ ו-$\varepsilon_r + 2 = \dfrac{3}{1 - x/3}$, והיחס $\dfrac{\varepsilon_r - 1}{\varepsilon_r + 2} = \dfrac{x}{3}$.' }
+          - { kind: limit, text: '$x \to 0$: $\varepsilon_r \to 1 + x$, הגז הדליל, ובגבול עצמו $\varepsilon_r = 1$, הריק. $x \to 3$: המכנה מתאפס ו-$\varepsilon_r \to \infty$. השדה המקומי של השכנים מספיק אז כדי לקיים קיטוב גם בלי שדה חיצוני: המודל חוזה קיטוב ספונטני. בחומרים מסוימים זה קורה באמת, ובאחרים המודל פשוט מפסיק להיות תקף.' }
+          - { kind: units, text: '$x$ ו-$\varepsilon_r$ חסרי יחידות, וגם היחס $(\varepsilon_r - 1)/(\varepsilon_r + 2)$.' }
+          - { kind: substitution, text: 'ארגון נוזלי: $x = 4\pi\cdot2.1\cdot10^{28}\cdot1.64\cdot10^{-30} = 0.433$, $x/3 = 0.144$. מהנוסחה של חלק ג: $\chi_e = \dfrac{0.433}{1 - 0.144} = 0.506$, כלומר $\varepsilon_r = 1.51$. מהנוסחה של גז דליל: $\varepsilon_r = 1.43$, נמוך ב-5%.' }
+          - { kind: result, text: '$\varepsilon_r = \dfrac{1 + 2x/3}{1 - x/3}$, ו-$\dfrac{\varepsilon_r - 1}{\varepsilon_r + 2} = \dfrac{N\alpha}{3\varepsilon_0}$. בארגון נוזלי $\varepsilon_r = 1.51$; התיקון של השדה המקומי משנה את $\chi_e$ ב-14%, ולכן בנוזל ובמוצק אי אפשר להזניח אותו.' }
+        rubric:
+          - text: 'כתבתי $\varepsilon_r = (1 + 2x/3)/(1 - x/3)$ והראיתי ש-$(\varepsilon_r - 1)/(\varepsilon_r + 2) = x/3$.'
+          - text: 'בדקתי את הגבול $x \to 0$ והסברתי את ההתבדרות ב-$x \to 3$.'
+          - text: 'חישבתי $x = 0.433$ ו-$\varepsilon_r = 1.51$, לעומת $1.43$ בנוסחה של גז דליל.'
+
+  # ------------------------------------------------------------ 2: a spherical capacitor half filled with oil
+  - id: Q-7-bagrut-2
+    type: bagrut
+    title: קבל כדורי שחציו התחתון מלא שמן
+    prompt: >-
+      קבל כדורי: כדור מוליך פנימי ברדיוס $a = 5.0\,\text{cm}$ וקליפה מוליכה דקה ברדיוס $b = 10\,\text{cm}$, באותו מרכז.
+      החצי התחתון של המרווח ביניהם, מתחת למישור אופקי שעובר במרכז, מלא שמן שבו $\varepsilon_r = 3.0$, והחצי העליון
+      אוויר. על הכדור הפנימי מטען חופשי $Q = 8.0\,\text{nC}$, ועל הקליפה $-Q$.
+      ($\varepsilon_0 = 8.85\cdot10^{-12}\,\text{C}^2/(\text{N}\cdot\text{m}^2)$)
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        level: basic
+        qualitative: true
+        objectives: [OBJ-7.3-2, OBJ-7.4-2]
+        prompt: >-
+          משווים שתי נקודות באותו מרחק $r$ מהמרכז, $a \lt r \lt b$: אחת בשמן ואחת באוויר. מה נכון?
+        choices:
+          - text: 'גודל השדה $\vec E$ שווה בשתיהן, וגודל $\vec D$ בשמן גדול פי 3.'
+            correct: true
+            feedback: >-
+              נכון. שדה רדיאלי $E(r)$, זהה בשני החצאים, מקיים את כל התנאים: הוא ניצב למוליכים, ועל פני השמן השטוחים הוא
+              **מקביל** למשטח, ושם הרכיב המקביל של $\vec E$ רציף. לפי משפט היחידות זה הפתרון. $D = \varepsilon E$ קופץ
+              פי $\varepsilon_r$ בין החצאים.
+          - text: 'גודל $\vec D$ שווה בשתיהן, כי $\vec D$ נקבע רק על ידי המטען החופשי $Q$, וגודל $\vec E$ בשמן קטן פי 3.'
+            feedback: >-
+              אילו כך, על פני השמן, שם השדה מקביל למשטח, הרכיב המקביל של $\vec E$ היה קופץ פי 3, וזה בלתי אפשרי בשדה
+              אלקטרוסטטי. $\vec D$ לא נקבע רק מהמטען החופשי כשהחומר לא סימטרי כדורית.
+            misconception: MC-7-d-from-free-charge-only
+          - text: 'גם $\vec E$ וגם $\vec D$ שווים בשתיהן, כי הבעיה כמעט סימטרית כדורית.'
+            feedback: '$\vec E$ אכן שווה, אבל $D = \varepsilon_r\varepsilon_0E$ בשמן ו-$\varepsilon_0E$ באוויר. הם לא יכולים להיות שווים יחד.'
+          - text: 'גודל $\vec E$ שווה בשתיהן, והמטען החופשי מתפזר באחידות על הכדור הפנימי.'
+            feedback: >-
+              השדה שווה, אבל המטען החופשי על פני המוליך הוא $\sigma_f = D$ ממש מחוץ לו, ו-$D$ בצד השמן גדול פי 3. רוב המטען
+              החופשי יושב על החצי התחתון.
+            misconception: MC-5-uniform-surface-charge
+        hints:
+          - 'על פני השמן השטוחים, שדה רדיאלי מקביל למשטח. איזה רכיב רציף שם?'
+
+      - label: ב
+        type: numeric
+        points: 4
+        level: mid
+        objectives: [OBJ-7.3-2, OBJ-7.4-1]
+        prompt: >-
+          השדה במרווח רדיאלי, וגודלו בכל $r$ זהה בשמן ובאוויר. כמה מטען חופשי יושב על החצי **התחתון** של הכדור הפנימי,
+          זה שבשמן?
+        answer: 6.0e-9
+        unit: C
+        correctFeedback: >-
+          נכון. על פני המוליך $\sigma_f = D_\perp$: $\varepsilon_r\varepsilon_0E(a)$ למטה ו-$\varepsilon_0E(a)$ למעלה. לשני
+          החצאים אותו שטח, ולכן המטען מתחלק ביחס $\varepsilon_r : 1 = 3 : 1$, כלומר
+          $Q_{\text{low}} = \dfrac{\varepsilon_r}{1 + \varepsilon_r}Q = 6.0\,\text{nC}$, ו-$2.0\,\text{nC}$ למעלה.
+        wrongFeedback: 'המטען החופשי על פני מוליך שווה ל-$D_\perp$ ממש מחוצה לו. מה היחס בין $D$ בשמן ל-$D$ באוויר?'
+        commonWrong:
+          - value: 4.0e-9
+            feedback: >-
+              חילקתם את המטען שווה בשווה. על מוליך המטען מתפזר כך שהפוטנציאל אחיד, ולא כך שהצפיפות אחידה. כאן
+              $\sigma_f = D$, ו-$D$ בשמן גדול פי 3.
+            misconception: MC-5-uniform-surface-charge
+          - value: 2.0e-9
+            feedback: 'זה המטען על החצי העליון, באוויר. בשמן $D$ גדול יותר, ולכן גם המטען החופשי.'
+          - value: 8.0e-9
+            feedback: 'גם על החצי העליון יש מטען: שם $\sigma_f = \varepsilon_0E(a) \ne 0$.'
+        hints:
+          - '$\sigma_f = D_\perp$ על פני המוליך, ו-$D = \varepsilon E$ בכל חצי.'
+
+      - label: ג
+        type: open
+        points: 8
+        level: bagrut
+        objectives: [OBJ-7.5-1, OBJ-7.3-2]
+        prompt: >-
+          (1) מצאו את $E(r)$ במרווח מחוק גאוס לשדה ההעתקה.
+
+          (2) מצאו את הפרש הפוטנציאל בין הכדורים ואת הקיבול, והראו שהוא סכום של שני קיבולים במקביל.
+
+          (3) בדקו את התוצאה בגבולות $\varepsilon_r \to 1$ ו-$b \to \infty$, ובדקו יחידות. חשבו את הקיבול ואת המתח.
+        hints:
+          - 'השטף של $\vec D$ דרך כדור ברדיוס $r$ הוא סכום של שני חצאים, עם $D$ שונה בכל אחד.'
+        solution:
+          - { kind: law, text: 'חוק גאוס לשדה ההעתקה, $\oint\vec D\cdot d\vec A = Q_{f,\text{enc}}$, עם $D = \varepsilon_r\varepsilon_0E$ בשמן ו-$\varepsilon_0E$ באוויר, ו-$E(r)$ רדיאלי ושווה בשני החצאים (חלק א). $V = \int_a^bE\,dr$ ו-$C = Q/V$.' }
+          - { kind: manipulation, text: 'כדור ברדיוס $r$: $2\pi r^2\varepsilon_0E + 2\pi r^2\varepsilon_r\varepsilon_0E = Q$, ולכן $E(r) = \dfrac{Q}{2\pi\varepsilon_0(1 + \varepsilon_r)r^2}$.' }
+          - { kind: manipulation, text: '$V = \dfrac{Q}{2\pi\varepsilon_0(1 + \varepsilon_r)}\left(\dfrac1a - \dfrac1b\right)$, ו-$$C = \frac{2\pi\varepsilon_0(1 + \varepsilon_r)ab}{b - a} = \frac{2\pi\varepsilon_0ab}{b - a} + \frac{2\pi\varepsilon_r\varepsilon_0ab}{b - a}$$ אלה הקיבולים של חצי קבל כדורי עם אוויר ושל חצי עם שמן, במקביל: לשני החצאים אותו מתח, כי הכדור והקליפה מוליכים.' }
+          - { kind: limit, text: '$\varepsilon_r \to 1$: $C \to \dfrac{4\pi\varepsilon_0ab}{b - a}$, הקבל הכדורי הריק. $b \to \infty$: $C \to 2\pi\varepsilon_0(1 + \varepsilon_r)a$, כדור בודד חציו בשמן, שעבור $\varepsilon_r = 1$ נותן $4\pi\varepsilon_0a$.' }
+          - { kind: units, text: '$\varepsilon_0\cdot ab/(b - a)$ ביחידות $\dfrac{\text{C}^2}{\text{N}\cdot\text{m}^2}\cdot\text{m} = \dfrac{\text{C}^2}{\text{N}\cdot\text{m}} = \dfrac{\text{C}}{\text{V}} = \text{F}$.' }
+          - { kind: substitution, text: '$C = \dfrac{2\pi\cdot8.85\cdot10^{-12}\cdot4.0\cdot0.05\cdot0.10}{0.05} = 22.2\,\text{pF}$, כפול מהקבל הריק, $11.1\,\text{pF}$. $V = Q/C = 360\,\text{V}$.' }
+          - { kind: result, text: '$E(r) = \dfrac{Q}{2\pi\varepsilon_0(1 + \varepsilon_r)r^2}$ ו-$C = \dfrac{2\pi\varepsilon_0(1 + \varepsilon_r)ab}{b - a} = 22.2\,\text{pF}$, $V = 360\,\text{V}$.' }
+        rubric:
+          - text: 'כתבתי את חוק גאוס לשדה ההעתקה עם שני החצאים וקיבלתי את $E(r)$.'
+          - text: 'מצאתי את $V$ ואת $C$, וזיהיתי שני חצאי קבל במקביל.'
+          - text: 'בדקתי את הגבולות $\varepsilon_r \to 1$ ו-$b \to \infty$ ואת היחידות.'
+          - text: 'חישבתי $C = 22.2\,\text{pF}$ ו-$V = 360\,\text{V}$.'
+
+      - label: ד
+        type: open
+        points: 9
+        level: bagrut
+        standalone: false
+        objectives: [OBJ-7.2-1, OBJ-7.4-2]
+        prompt: >-
+          (1) מצאו את המטען הקשור בשמן: על פני השמן שצמודים לכדור הפנימי, על פני השמן שצמודים לקליפה, ועל פני השמן
+          השטוחים. בדקו שהמטען הקשור הכולל אפס.
+
+          (2) הראו שעל הכדור הפנימי המטען **הכולל** ליחידת שטח, חופשי וקשור יחד, שווה בשני החצאים. הסבירו מדוע זה מתאים
+          לשדה שמצאתם.
+
+          (3) בדקו את התוצאות בגבולות $\varepsilon_r \to 1$ ו-$\varepsilon_r \to \infty$, וחשבו את המטענים הקשורים.
+        hints:
+          - 'בשמן $\vec P = \varepsilon_0\chi_e\vec E$, רדיאלי. מה הנורמל החיצוני של השמן על כל אחד מפני השטח שלו?'
+        solution:
+          - { kind: law, text: 'בשמן $\vec P = \varepsilon_0\chi_e\vec E = \varepsilon_0(\varepsilon_r - 1)E(r)\hat r$, ו-$\sigma_b = \vec P\cdot\hat n$ עם הנורמל החיצוני של השמן. בנפח $\rho_b = -\nabla\cdot\vec P = 0$, כי $P \propto 1/r^2$ רדיאלי.' }
+          - { kind: manipulation, text: 'ב-$r = a$ הנורמל החיצוני של השמן פונה פנימה: $\sigma_b = -\varepsilon_0(\varepsilon_r - 1)E(a)$, ועל חצי הכדור $Q_b(a) = -2\pi a^2\varepsilon_0(\varepsilon_r - 1)E(a) = -\dfrac{\varepsilon_r - 1}{\varepsilon_r + 1}Q$. ב-$r = b$ הנורמל החוצה: $Q_b(b) = +\dfrac{\varepsilon_r - 1}{\varepsilon_r + 1}Q$. על פני השמן השטוחים $\vec P$ רדיאלי, כלומר מקביל למשטח, ו-$\sigma_b = 0$. הסכום אפס.' }
+          - { kind: manipulation, text: 'על הכדור הפנימי, בחצי התחתון: $\sigma_f + \sigma_b = \varepsilon_r\varepsilon_0E(a) - (\varepsilon_r - 1)\varepsilon_0E(a) = \varepsilon_0E(a)$, בדיוק $\sigma_f$ של החצי העליון. המטען הכולל סביב המרכז מתפזר באחידות, ולכן השדה שהוא יוצר, לפי חוק גאוס לשדה החשמלי, רדיאלי וסימטרי כדורית, כמו שמצאנו.' }
+          - { kind: limit, text: '$\varepsilon_r \to 1$: אין מטען קשור, והמטען החופשי מתחלק חצי־חצי. $\varepsilon_r \to \infty$: $Q_b(a) \to -Q$ והמטען החופשי כולו עובר לחצי התחתון; השמן מתנהג כמו מוליך, והמטען נטו בכל חצי, $\varepsilon_0E(a)\cdot2\pi a^2 = Q/(1 + \varepsilon_r)$, שואף לאפס.' }
+          - { kind: units, text: '$\varepsilon_0E$ ביחידות $\text{C}^2/(\text{N}\cdot\text{m}^2)\cdot\text{N/C} = \text{C/m}^2$, צפיפות מטען משטחית.' }
+          - { kind: substitution, text: '$Q_b(a) = -\dfrac{3.0 - 1}{3.0 + 1}\cdot8.0\,\text{nC} = -4.0\,\text{nC}$, ו-$Q_b(b) = +4.0\,\text{nC}$. בדיקה: $6.0 - 4.0 = 2.0\,\text{nC}$ נטו על החצי התחתון, כמו המטען החופשי על החצי העליון.' }
+          - { kind: result, text: '$Q_b(a) = -\dfrac{\varepsilon_r - 1}{\varepsilon_r + 1}Q = -4.0\,\text{nC}$, $Q_b(b) = +4.0\,\text{nC}$, ואפס על פני השמן השטוחים. המטען הכולל, חופשי וקשור, מפוזר באחידות על כל משטח כדורי, ולכן השדה רדיאלי ושווה בשמן ובאוויר.' }
+        rubric:
+          - text: 'מצאתי $\sigma_b$ על כל אחד משלושת פני השמן, עם הנורמל החיצוני הנכון, ואפס על פני השמן השטוחים.'
+          - text: בדקתי שהמטען הקשור הכולל אפס.
+          - text: הראיתי שהמטען הכולל ליחידת שטח על הכדור הפנימי שווה בשני החצאים, וקשרתי את זה לשדה הרדיאלי.
+          - text: 'בדקתי את הגבולות $\varepsilon_r \to 1$ ו-$\varepsilon_r \to \infty$ וחישבתי $\mp4.0\,\text{nC}$.'
+
+  # ------------------------------------------------------------ 3: a dielectric layer and an air gap at fixed voltage
+  - id: Q-7-bagrut-3
+    type: bagrut
+    title: שכבת חומר ושכבת אוויר בקבל המחובר לסוללה
+    prompt: >-
+      שטח הלוחות של קבל לוחות הוא $A = 0.020\,\text{m}^2$, והמרווח ביניהם $2.0\,\text{mm}$. צמודה ללוח החיובי שכבת חומר
+      דיאלקטרי בעובי $d_1 = 1.0\,\text{mm}$ שבו $\varepsilon_r = 5.0$, ושאר המרווח, $d_2 = 1.0\,\text{mm}$, אוויר. הקבל
+      מחובר לסוללה של $V = 600\,\text{V}$. הזניחו את השוליים.
+      ($\varepsilon_0 = 8.85\cdot10^{-12}\,\text{C}^2/(\text{N}\cdot\text{m}^2)$)
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        level: basic
+        objectives: [OBJ-7.5-1]
+        prompt: מה הקיבול של הקבל?
+        answer: 148
+        unit: pF
+        correctFeedback: >-
+          נכון. שתי השכבות בטור: $C = \dfrac{\varepsilon_0A}{d_1/\varepsilon_r + d_2} = \dfrac{8.85\cdot10^{-12}\cdot0.020}{0.20\cdot10^{-3} + 1.0\cdot10^{-3}} = 148\,\text{pF}$.
+          בלי החומר: $88.5\,\text{pF}$.
+        wrongFeedback: 'שכבות שמקבילות ללוחות הן קבלים בטור. כתבו את המתח כסכום של שדה כפול עובי בכל שכבה.'
+        commonWrong:
+          - value: 88.5
+            feedback: 'זה הקבל הריק, $\varepsilon_0A/(2.0\,\text{mm})$. שכבת החומר מגדילה את הקיבול.'
+          - value: 266
+            feedback: >-
+              לקחתם ממוצע של $\varepsilon_r$ בין השכבות, $(5 + 1)/2 = 3$. זה הכלל לחומרים **זה לצד זה**. בשכבות מחברים את
+              ההפכים.
+            misconception: MC-7-layers-are-parallel
+          - value: 443
+            feedback: 'זה קבל מלא כולו בחומר. כאן רק חצי מהמרווח מלא.'
+          - value: 29.5
+            feedback: 'כפלתם את העובי ב-$\varepsilon_r$ במקום לחלק. בחומר השדה קטן, ולכן שכבת החומר "שווה" לשכבת אוויר דקה יותר.'
+            misconception: MC-7-dielectric-increases-field
+        hints:
+          - 'שכבת חומר בעובי $d_1$ שקולה לשכבת אוויר בעובי $d_1/\varepsilon_r$.'
+
+      - label: ב
+        type: numeric
+        points: 4
+        level: mid
+        objectives: [OBJ-7.4-2, OBJ-7.3-2]
+        prompt: מה גודל השדה החשמלי בשכבת האוויר?
+        answer: 5.0e5
+        unit: V/m
+        correctFeedback: >-
+          נכון. $D$ זהה בשתי השכבות (אין מטען חופשי על המשטח ביניהן), ולכן $E_d = E_{\text{air}}/\varepsilon_r$. מ-
+          $V = E_dd_1 + E_{\text{air}}d_2$: $E_{\text{air}} = \dfrac{V}{d_1/\varepsilon_r + d_2} = \dfrac{600}{1.2\cdot10^{-3}} = 5.0\cdot10^{5}\,\text{V/m}$,
+          ובחומר $1.0\cdot10^{5}\,\text{V/m}$. שימו לב: בלי החומר השדה היה $3.0\cdot10^{5}\,\text{V/m}$. השכבה **מגדילה**
+          את השדה באוויר שנשאר.
+        wrongFeedback: 'מה משותף לשתי השכבות, $E$ או $D$? כתבו את המתח כסכום ובודדו את השדה באוויר.'
+        commonWrong:
+          - value: 3.0e5
+            feedback: >-
+              זה $V/d$, כאילו השדה אחיד בכל המרווח. השדה קופץ על פני החומר: $D_\perp$ רציף, ולכן $E$ בחומר קטן פי 5 מבאוויר.
+            misconception: MC-7-e-normal-continuous
+          - value: 1.0e5
+            feedback: 'זה השדה בשכבת החומר. באוויר הוא גדול פי $\varepsilon_r$.'
+          - value: 6.0e5
+            feedback: 'הנחתם שכל המתח נופל על שכבת האוויר. גם על שכבת החומר יש מתח, $E_dd_1 = 100\,\text{V}$.'
+        hints:
+          - '$D = \varepsilon_r\varepsilon_0E_d = \varepsilon_0E_{\text{air}}$.'
+
+      - label: ג
+        type: open
+        points: 8
+        level: bagrut
+        objectives: [OBJ-7.3-2, OBJ-7.4-2, OBJ-7.4-1]
+        prompt: >-
+          (1) מצאו את צפיפות המטען החופשי על הלוחות ואת צפיפות המטען הקשור על שני פני שכבת החומר, עם הסימנים.
+
+          (2) בדקו את המטען הקשור בדרך שנייה, מהקפיצה של השדה על המשטח שבין החומר לאוויר.
+
+          (3) בדקו יחידות, וחשבו את המטען החופשי על הלוח החיובי.
+        hints:
+          - 'על פני מוליך $\sigma_f = D$. בחומר $P = \varepsilon_0\chi_eE_d$, ו-$\sigma_b = \vec P\cdot\hat n$.'
+        solution:
+          - { kind: law, text: 'ציר חיובי מהלוח החיובי אל השלילי. על הלוח החיובי $\sigma_f = D$, בחומר $\vec P = \varepsilon_0\chi_e\vec E$ ו-$\sigma_b = \vec P\cdot\hat n$; ובדרך השנייה חוק גאוס לשדה החשמלי על קופסה שטוחה, $\sigma_{\text{tot}} = \varepsilon_0(E_{\text{after}} - E_{\text{before}})$.' }
+          - { kind: manipulation, text: '$\sigma_f = D = \varepsilon_0E_{\text{air}} = \dfrac{\varepsilon_0V}{d_1/\varepsilon_r + d_2}$. בחומר $P = \varepsilon_0(\varepsilon_r - 1)E_d = \left(1 - \dfrac{1}{\varepsilon_r}\right)\sigma_f$, בכיוון הציר. על הפאה שצמודה ללוח החיובי הנורמל החיצוני נגד הציר: $\sigma_b = -P$; על הפאה שפונה לאוויר: $\sigma_b = +P$.' }
+          - { kind: manipulation, text: 'בדרך שנייה: על המשטח שבין החומר לאוויר אין מטען חופשי, והשדה קופץ מ-$E_d$ ל-$E_{\text{air}}$, ולכן המטען שם $\varepsilon_0(E_{\text{air}} - E_d) = \varepsilon_0(\varepsilon_r - 1)E_d = +P$. אותה תוצאה.' }
+          - { kind: limit, text: '$\varepsilon_r \to 1$: $P \to 0$ ואין מטען קשור. $\varepsilon_r \to \infty$: $P \to \sigma_f$, המטען הקשור מבטל את המטען החופשי והשדה בחומר מתאפס, כמו במוליך.' }
+          - { kind: units, text: '$\varepsilon_0E$ ביחידות $\text{C/m}^2$, ו-$\sigma A$ בקולון.' }
+          - { kind: substitution, text: '$\sigma_f = 8.85\cdot10^{-12}\cdot5.0\cdot10^{5} = 4.43\cdot10^{-6}\,\text{C/m}^2$, $Q_f = \sigma_fA = 88.5\,\text{nC}$, וזה $CV = 148\,\text{pF}\cdot600\,\text{V}$. $P = 8.85\cdot10^{-12}\cdot4.0\cdot1.0\cdot10^{5} = 3.54\cdot10^{-6}\,\text{C/m}^2$.' }
+          - { kind: result, text: '$\sigma_f = \pm4.43\cdot10^{-6}\,\text{C/m}^2$ על הלוחות; $\sigma_b = -3.54\cdot10^{-6}\,\text{C/m}^2$ על פני החומר שליד הלוח החיובי ו-$+3.54\cdot10^{-6}\,\text{C/m}^2$ על הפאה שפונה לאוויר. המטען החופשי על הלוח החיובי $88.5\,\text{nC}$.' }
+        rubric:
+          - text: 'מצאתי $\sigma_f = D$ ואת $P$, וקבעתי את הסימן של $\sigma_b$ על כל פאה לפי הנורמל החיצוני.'
+          - text: בדקתי את המטען הקשור שעל המשטח שבין החומר לאוויר מהקפיצה בשדה.
+          - text: 'חישבתי $\sigma_f$, $P$ ו-$Q_f = 88.5\,\text{nC}$, ובדקתי מול $CV$.'
+
+      - label: ד
+        type: open
+        points: 9
+        level: bagrut
+        standalone: false
+        objectives: [OBJ-7.5-2, OBJ-7.5-1]
+        prompt: >-
+          (1) מצאו ביטוי לאנרגיה האגורה בכל שכבה ולחלק שלה שאגור באוויר, במונחי $d_1$, $d_2$ ו-$\varepsilon_r$.
+
+          (2) בדקו את הביטוי בגבולות $\varepsilon_r \to 1$ ו-$\varepsilon_r \to \infty$.
+
+          (3) חשבו את האנרגיה הכוללת ואת החלק שבאוויר, והשוו לקבל בלי החומר.
+        hints:
+          - 'צפיפות האנרגיה היא $\tfrac12\vec D\cdot\vec E$. $D$ משותף לשתי השכבות.'
+        solution:
+          - { kind: law, text: 'צפיפות האנרגיה בחומר ליניארי $u = \tfrac12DE$, ו-$U = \tfrac12CV^2$ לכל הקבל.' }
+          - { kind: manipulation, text: '$D$ משותף, ו-$E = D/\varepsilon$ בכל שכבה, ולכן $U_1 = \dfrac{D^2}{2\varepsilon_r\varepsilon_0}Ad_1$ ו-$U_2 = \dfrac{D^2}{2\varepsilon_0}Ad_2$. החלק שבאוויר: $$f = \frac{U_2}{U_1 + U_2} = \frac{d_2}{d_1/\varepsilon_r + d_2}$$ והסכום $U_1 + U_2 = \dfrac{D^2A}{2\varepsilon_0}\left(\dfrac{d_1}{\varepsilon_r} + d_2\right) = \tfrac12CV^2$, כמו שצריך.' }
+          - { kind: limit, text: '$\varepsilon_r \to 1$: $f \to d_2/(d_1 + d_2) = 1/2$, השדה אחיד והאנרגיה מתחלקת לפי עובי. $\varepsilon_r \to \infty$: $f \to 1$, השדה בחומר מתאפס וכל האנרגיה באוויר, כמו בקבל שמרווחו $d_2$ בלבד.' }
+          - { kind: units, text: '$D^2Ad/\varepsilon_0$ ביחידות $(\text{C/m}^2)^2\cdot\text{m}^3/(\text{C}^2/(\text{N}\cdot\text{m}^2)) = \text{N}\cdot\text{m} = \text{J}$.' }
+          - { kind: substitution, text: '$U = \tfrac12\cdot148\cdot10^{-12}\cdot600^2 = 2.66\cdot10^{-5}\,\text{J}$; $f = \dfrac{1.0}{0.20 + 1.0} = 0.833$, כלומר $2.21\cdot10^{-5}\,\text{J}$ באוויר ו-$4.43\cdot10^{-6}\,\text{J}$ בחומר. בלי החומר: $1.59\cdot10^{-5}\,\text{J}$.' }
+          - { kind: result, text: '$f = \dfrac{d_2}{d_1/\varepsilon_r + d_2} = 0.833$: חמש שישיות מהאנרגיה, $2.21\cdot10^{-5}$ מתוך $2.66\cdot10^{-5}\,\text{J}$, באוויר. האנרגיה הכוללת גדולה מבקבל הריק, כי במתח קבוע הסוללה הוסיפה מטען.' }
+        rubric:
+          - text: 'כתבתי את האנרגיה בכל שכבה עם $D$ משותף, וקיבלתי $f = d_2/(d_1/\varepsilon_r + d_2)$.'
+          - text: 'בדקתי שהסכום שווה ל-$\tfrac12CV^2$.'
+          - text: 'בדקתי את הגבולות $\varepsilon_r \to 1$ ו-$\varepsilon_r \to \infty$.'
+          - text: 'חישבתי $U = 2.66\cdot10^{-5}\,\text{J}$ ו-$f = 0.833$, והשוויתי לקבל הריק.'
+
+  # ------------------------------------------------------------ 4: oil rising between vertical plates at fixed voltage
+  - id: Q-7-bagrut-4
+    type: bagrut
+    title: שמן שעולה בין לוחות קבל
+    prompt: >-
+      שני לוחות מתכת אנכיים, ברוחב $w = 5.0\,\text{cm}$ ובגובה $H = 10\,\text{cm}$, עומדים במרחק $d = 1.0\,\text{mm}$ זה
+      מזה, והקצוות התחתונים שלהם טבולים במיכל רחב של שמן שבו $\varepsilon_r = 2.5$ וצפיפותו $\rho = 900\,\text{kg/m}^3$.
+      הלוחות מחוברים לסוללה של $V = 3.0\,\text{kV}$. $y$ הוא גובה השמן בין הלוחות מעל פני השמן במיכל. הזניחו את השוליים
+      ואת הנימיות. ($\varepsilon_0 = 8.85\cdot10^{-12}\,\text{C}^2/(\text{N}\cdot\text{m}^2)$, $g = 9.8\,\text{m/s}^2$)
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        level: basic
+        qualitative: true
+        objectives: [OBJ-7.5-2]
+        prompt: מחברים את הסוללה. מה קורה לשמן שבין הלוחות?
+        choices:
+          - text: הוא עולה עד גובה מסוים, ואותו דבר קורה אם הופכים את הקוטביות של הסוללה.
+            correct: true
+            feedback: >-
+              נכון. החומר נמשך אל האזור שבו השדה חזק, בלי תלות בסימן: הקיטוב מתהפך יחד עם השדה. השמן עולה עד שמשקל
+              העמודה מאזן את הכוח החשמלי.
+          - text: 'לא קורה כלום: השדה בין הלוחות אופקי, ואין לו רכיב שיכול להרים את השמן.'
+            feedback: >-
+              בין הלוחות השדה אכן אופקי, אבל ליד פני השמן, בשולי האזור המלא, הוא לא אחיד. הוא פועל על המטען הקשור שבפני
+              השמן ומושך אותו למעלה. את הגודל נותן חשבון אנרגיה.
+            misconception: MC-7-no-force-uniform-field
+          - text: 'השמן יורד, כי במתח קבוע האנרגיה $\tfrac12CV^2$ גדלה כשהוא עולה.'
+            feedback: >-
+              המערכת לא מבודדת: כשהשמן עולה, הסוללה נותנת אנרגיה כפולה מהגידול באנרגיה האגורה, והכוח פועל כלפי מעלה.
+            misconception: MC-7-slab-pushed-out-at-fixed-v
+          - text: השמן עולה רק אם הלוח החיובי הוא זה שקרוב יותר לשמן.
+            feedback: 'שני הלוחות טבולים באותה צורה, והכוח תלוי ב-$V^2$: הוא לא תלוי בקוטביות.'
+        hints:
+          - 'האם הכוח תלוי בסימן של $V$ או ב-$V^2$?'
+
+      - label: ב
+        type: numeric
+        points: 4
+        level: mid
+        objectives: [OBJ-7.5-1]
+        prompt: 'מה הקיבול של הלוחות כשהשמן בין הלוחות בגובה $y = 2.0\,\text{cm}$?'
+        answer: 57.5
+        unit: pF
+        correctFeedback: >-
+          נכון. החלק המלא והחלק הריק במקביל:
+          $C = \dfrac{\varepsilon_0w}{d}\left[\varepsilon_ry + (H - y)\right] = \dfrac{\varepsilon_0w}{d}\left(H + \chi_ey\right) = \dfrac{8.85\cdot10^{-12}\cdot0.050\cdot0.13}{1.0\cdot10^{-3}} = 57.5\,\text{pF}$.
+        wrongFeedback: 'החלק שבשמן והחלק שבאוויר הם שני קבלים במקביל. מה הגובה של כל אחד?'
+        commonWrong:
+          - value: 44.3
+            feedback: 'זה הקיבול בלי שמן. החלק המלא שמן תורם פי $\varepsilon_r$ מאותו חלק באוויר.'
+          - value: 111
+            feedback: 'זה הקיבול כשכל הלוחות בשמן. השמן ממלא רק $2.0\,\text{cm}$ מתוך $10\,\text{cm}$.'
+          - value: 66.4
+            feedback: >-
+              הוספתם $\varepsilon_ry$ לכל הגובה $H$. השמן **מחליף** אוויר: החלק באוויר הוא רק $H - y$, והתוספת היא
+              $\chi_ey = (\varepsilon_r - 1)y$.
+            misconception: MC-7-chi-equals-epsr
+        hints:
+          - 'קבל לוחות שגובהו $y$ מלא שמן, במקביל לקבל שגובהו $H - y$ באוויר.'
+
+      - label: ג
+        type: open
+        points: 9
+        level: bagrut
+        objectives: [OBJ-7.5-2, OBJ-7.4-1]
+        prompt: >-
+          (1) בעזרת מאזן אנרגיה שכולל את הסוללה, מצאו את הכוח החשמלי $F$ שמושך את השמן כלפי מעלה, במונחי $\varepsilon_0$,
+          $\chi_e$, $w$, $V$ ו-$d$.
+
+          (2) הסבירו מדוע $F = -dU/dy$ עם $U = \tfrac12CV^2$ נותן סימן שגוי.
+
+          (3) בדקו את הביטוי בגבול $\chi_e \to 0$ ובדקו יחידות. חשבו את $F$.
+        hints:
+          - 'בהזזה $dy$ הסוללה מעבירה מטען $dQ = V\,dC$ ועושה עבודה $V\,dQ$.'
+        solution:
+          - { kind: law, text: 'שימור אנרגיה בהזזה קטנה $dy$ כלפי מעלה: העבודה של הסוללה $V\,dQ$ שווה לשינוי באנרגיה האגורה $dU$ ועוד העבודה של הכוח החשמלי על השמן, $F\,dy$.' }
+          - { kind: manipulation, text: '$C(y) = \dfrac{\varepsilon_0w}{d}(H + \chi_ey)$, ולכן $\dfrac{dC}{dy} = \dfrac{\varepsilon_0\chi_ew}{d}$. במתח קבוע $dQ = V\,dC$ ו-$dU = \tfrac12V^2dC$, ולכן $F\,dy = V^2dC - \tfrac12V^2dC = \tfrac12V^2dC$: $$F = \frac12V^2\frac{dC}{dy} = \frac{\varepsilon_0\chi_ewV^2}{2d}$$ כלפי מעלה, ולא תלוי ב-$y$.' }
+          - { kind: manipulation, text: '$F = -dU/dy$ מניח שהאנרגיה האגורה היא המקור היחיד לעבודה, כמו במערכת מבודדת. כאן הסוללה נותנת $V^2dC$, פי 2 מ-$dU$, והסימן מתהפך: $F = +dU/dy$ במתח קבוע. בדיקה: במטען קבוע $F = -\dfrac{d}{dy}\dfrac{Q^2}{2C} = \dfrac{Q^2}{2C^2}\dfrac{dC}{dy}$, אותו ביטוי עם $V = Q/C$.' }
+          - { kind: limit, text: '$\chi_e \to 0$ (אין חומר, או "שמן" עם $\varepsilon_r = 1$): $F \to 0$, כמו שצריך: אוויר שמחליף אוויר לא משנה את הקיבול.' }
+          - { kind: units, text: '$\varepsilon_0V^2$ ביחידות $\dfrac{\text{C}^2}{\text{N}\cdot\text{m}^2}\cdot\text{V}^2 = \dfrac{\text{J}^2}{\text{N}\cdot\text{m}^2} = \text{N}$, ו-$w/d$ חסר יחידות.' }
+          - { kind: substitution, text: '$F = \dfrac{8.85\cdot10^{-12}\cdot1.5\cdot0.050\cdot(3.0\cdot10^{3})^2}{2\cdot1.0\cdot10^{-3}} = 2.99\cdot10^{-3}\,\text{N}$.' }
+          - { kind: result, text: '$F = \dfrac{\varepsilon_0\chi_ewV^2}{2d} = 2.99\cdot10^{-3}\,\text{N}$ כלפי מעלה, לכל גובה של השמן.' }
+        rubric:
+          - text: כתבתי מאזן אנרגיה שכולל את העבודה של הסוללה.
+          - text: 'מצאתי $dC/dy = \varepsilon_0\chi_ew/d$ (עם $\chi_e$, לא $\varepsilon_r$) וקיבלתי $F = \varepsilon_0\chi_ewV^2/(2d)$.'
+          - text: 'הסברתי מדוע $-dU/dy$ במתח קבוע נותן סימן הפוך.'
+          - text: 'בדקתי את הגבול $\chi_e \to 0$ ואת היחידות, וחישבתי $2.99\cdot10^{-3}\,\text{N}$.'
+
+      - label: ד
+        type: open
+        points: 8
+        level: bagrut
+        standalone: false
+        objectives: [OBJ-7.5-2]
+        prompt: >-
+          (1) מצאו את הגובה $h$ שאליו עולה השמן בשיווי משקל, במונחי $\varepsilon_0$, $\chi_e$, $V$, $\rho$, $g$ ו-$d$.
+
+          (2) הראו שהתוצאה לא תלויה ב-$w$ ולא ב-$H$ (כל עוד $h \lt H$), ופרשו אותה כשוויון בין לחץ חשמלי ללחץ הידרוסטטי.
+
+          (3) בדקו את הביטוי בגבולות $\chi_e \to 0$ ו-$d \to \infty$, בדקו יחידות, וחשבו את $h$.
+        hints:
+          - 'המשקל של עמודת השמן שבין הלוחות, בגובה $h$, הוא $\rho g\,h\,w\,d$.'
+        solution:
+          - { kind: law, text: 'שיווי משקל של עמודת השמן שמעל פני השמן במיכל: הכוח החשמלי $F$ מחלק ג שווה למשקל העמודה, $\rho g\,hwd$.' }
+          - { kind: manipulation, text: '$\dfrac{\varepsilon_0\chi_ewV^2}{2d} = \rho ghwd$, ולכן $$h = \frac{\varepsilon_0\chi_eV^2}{2\rho gd^2}$$ $w$ מתבטל, ו-$H$ לא מופיע כי הכוח לא תלוי בגובה השמן. עם $E = V/d$ בשמן: $\tfrac12\varepsilon_0\chi_eE^2 = \rho gh$, לחץ חשמלי שמאזן את הלחץ ההידרוסטטי של העמודה.' }
+          - { kind: limit, text: '$\chi_e \to 0$: $h \to 0$, השמן לא עולה. $d \to \infty$ במתח קבוע: השדה $V/d$ נחלש ו-$h \propto 1/d^2 \to 0$. ובגבול שבו $h$ יוצא גדול מ-$H$, השמן ממלא את הלוחות עד הסוף.' }
+          - { kind: units, text: '$\varepsilon_0V^2/d^2 = \varepsilon_0E^2$ ביחידות $\text{N/m}^2$, ו-$\rho g$ ביחידות $\text{N/m}^3$; היחס במטרים.' }
+          - { kind: substitution, text: '$h = \dfrac{8.85\cdot10^{-12}\cdot1.5\cdot(3.0\cdot10^{3})^2}{2\cdot900\cdot9.8\cdot(1.0\cdot10^{-3})^2} = 6.8\cdot10^{-3}\,\text{m}$. הלחץ החשמלי $\tfrac12\varepsilon_0\chi_eE^2 = 59.7\,\text{Pa}$.' }
+          - { kind: result, text: '$h = \dfrac{\varepsilon_0\chi_eV^2}{2\rho gd^2} = 6.8\,\text{mm}$, בלי תלות ברוחב ובגובה של הלוחות.' }
+        rubric:
+          - text: השוויתי את הכוח החשמלי למשקל העמודה ובודדתי את $h$.
+          - text: 'הראיתי ש-$w$ מתבטל ופירשתי את התוצאה כשוויון לחצים.'
+          - text: 'בדקתי את הגבולות $\chi_e \to 0$ ו-$d \to \infty$ ואת היחידות.'
+          - text: 'חישבתי $h = 6.8\,\text{mm}$.'

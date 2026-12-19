@@ -1,0 +1,14 @@
+# Misconceptions first detected in lesson 10.5. Each is detected by at least one distractor (its
+# `misconception:` tag) and has a remedy: the lesson that refutes it. Anchors are added once the lesson is written.
+
+- id: MC-10-a-zero-where-b-zero
+  title: איפה שהשדה המגנטי אפס, גם הפוטנציאל הווקטורי אפס
+  belief: באזור שבו B = 0, למשל מחוץ לסליל ארוך, גם A חייב להיות אפס (או קבוע).
+  truth: B = ∇ × A, ורוטור אפס לא מחייב A אפס. ∮A·dl שווה לשטף המגנטי שהמסלול חוסם, ולכן סביב סליל A = Φ/(2πs), שונה מאפס, גם כשהשדה בחוץ אפס.
+  remedy: { lesson: '10.5', label: 'שיעור 10.5: הפוטנציאל הווקטורי מחוץ לסליל' }
+
+- id: MC-10-a-unique
+  title: לשדה מגנטי נתון יש פוטנציאל וקטורי אחד
+  belief: לכל שדה מגנטי יש פוטנציאל וקטורי יחיד, או שכיול קולון קובע אותו באופן יחיד.
+  truth: הוספת גרדיאנט, A → A + ∇λ, לא משנה את B, כי הרוטור של גרדיאנט אפס. כיול קולון, ∇·A = 0, מצמצם את החופש לפונקציות λ הרמוניות; רק עם תנאי באינסוף A נקבע באופן יחיד.
+  remedy: { lesson: '10.5', label: 'שיעור 10.5: החופש בבחירת הכיול' }

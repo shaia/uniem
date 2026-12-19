@@ -1,0 +1,378 @@
+# Lesson 7.5 question bank: the comprehension ladder of "קבל עם חומר דיאלקטרי".
+# Model: src/content/questions/ch2/2-2.yaml (structure, feedback density, YAML style).
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed with src/physics/constants.ts (K = 8.99e9, EPS0 = 1/(4πK)) by .scratch/ch7/ladder.ts
+# (key() flags any two values within the 3% tolerance):
+#   full-fill: A = 200 cm², d = 2.0 mm, εr = 4.5: C₀ = 88.5 pF, C = 398 pF (C₀/εr = 19.7; χeC₀ = 310);
+#   rank-fillings: εr = 3: full 3C₀, half the area 2C₀ = C₀(1 + εr)/2, half the gap C₀·2εr/(1 + εr) = 1.5C₀, empty C₀;
+#   series-layers: A = 0.010 m², 1.0 mm of εr = 5.0 and 2.0 mm of air: C = ε₀A/(d₁/εr + d₂) = 40.2 pF (empty 29.5;
+#     thickness-weighted εr = 7/3: 68.9; d₁εr: 12.6);
+#   bound-at-plate: C₀ = 50 pF, V = 12 V, εr = 4.0, battery connected: Q_f = 2.4 nC, Q_b = −Q_f(1 − 1/εr) =
+#     −1.80 nC (Q fixed at 0.60 nC: −0.45 nC; −Q_f: −2.4 nC; −Q_f/εr: −0.60 nC); net charge on the face 0.60 nC =
+#     C₀V, so E = V/d as before;
+#   energy-isolated: U₀ = ½·50 pF·(12 V)² = 3.6e-9 J, after the slab U₀/εr = 9.0e-10 J (V fixed: 1.44e-8; QV/εr:
+#     1.8e-9); the slab does work on the hand U₀ − U = 2.7e-9 J;
+#   force-fixed-v: L = 10 cm (square plates), d = 1.0 mm, V = 500 V, εr = 3.0: F = ε₀χeLV²/(2d) = 2.21e-4 N (εr:
+#     3.32e-4; no ½: 4.43e-4; L²: 2.21e-5);
+#   force-fixed-q: charged to 500 V and isolated, slab halfway: Q = 4.43e-8 C, C = 2C₀, V = 250 V, F = 5.53e-5 N
+#     (numerical −dU/dx of Q²/(2C(x)) gives 5.532e-5; initial V: 2.21e-4; half: 1.11e-4; εr: 8.30e-5).
+
+chapter: 7
+questions:
+  # ---------------------------------------------------------------- OBJ-7.5-1 capacitance with full and partial fillings
+  - id: Q-7.5-full-fill
+    type: numeric
+    objectives: [OBJ-7.5-1]
+    level: basic
+    prompt: >-
+      קבל לוחות שטח כל לוח $200\,\text{cm}^2$ והמרחק בין הלוחות $2.0\,\text{mm}$ מלא כולו בחומר דיאלקטרי שבו
+      $\varepsilon_r = 4.5$. מה הקיבול שלו? ($\varepsilon_0 = 8.85\cdot10^{-12}\,\text{C}^2/(\text{N}\cdot\text{m}^2)$)
+    answer: 398
+    unit: pF
+    correctFeedback: >-
+      נכון. $C = \dfrac{\varepsilon_r\varepsilon_0A}{d} = \dfrac{4.5\cdot8.85\cdot10^{-12}\cdot0.020}{0.0020} = 398\,\text{pF}$,
+      פי $\varepsilon_r$ מהקיבול בלי החומר, $88.5\,\text{pF}$. באותו מטען חופשי השדה בחומר קטן פי $\varepsilon_r$, וגם
+      המתח, ולכן $C = Q/V$ גדל פי $\varepsilon_r$.
+    wrongFeedback: 'בקבל מלא כולו בחומר מחליפים את $\varepsilon_0$ ב-$\varepsilon = \varepsilon_r\varepsilon_0$. המירו את השטח ל-$\text{m}^2$.'
+    commonWrong:
+      - value: 88.5
+        feedback: 'זה הקיבול בלי החומר, $\varepsilon_0A/d$. החומר מגדיל את הקיבול פי $\varepsilon_r$.'
+      - value: 19.7
+        feedback: >-
+          חילקתם ב-$\varepsilon_r$. החומר מחליש את השדה ואת המתח באותו מטען, ולכן הקיבול $Q/V$ **גדל**.
+        misconception: MC-7-dielectric-increases-field
+      - value: 310
+        feedback: >-
+          כפלתם ב-$\chi_e = \varepsilon_r - 1 = 3.5$. הקיבול גדל פי $\varepsilon_r$, כי $D = \varepsilon_r\varepsilon_0E$.
+        misconception: MC-7-chi-equals-epsr
+    hints:
+      - '$200\,\text{cm}^2 = 0.020\,\text{m}^2$. איך משתנה $C = \varepsilon_0A/d$ כשהמרווח מלא חומר?'
+
+  - id: Q-7.5-slab-position
+    type: mc
+    objectives: [OBJ-7.5-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      בין הלוחות של קבל לוחות, במרחק $d$ זה מזה, מכניסים לוח של חומר דיאלקטרי בעובי $t \lt d$, שמכסה את כל שטח הלוחות
+      ומקביל להם. מזיזים את הלוח הדיאלקטרי בתוך המרווח, מצמוד ללוח העליון עד צמוד ללוח התחתון. מה קורה לקיבול?
+    choices:
+      - text: 'לא משתנה: $C = \dfrac{\varepsilon_0A}{d - t + t/\varepsilon_r}$ בכל מקום של הלוח הדיאלקטרי.'
+        correct: true
+        feedback: >-
+          נכון. $D = \sigma_f$ בכל המרווח, והשדה $\sigma_f/\varepsilon_0$ באוויר ו-$\sigma_f/(\varepsilon_r\varepsilon_0)$ בחומר.
+          המתח הוא סכום של שדה כפול עובי, והוא תלוי רק בכמה אוויר ובכמה חומר יש, לא בסדר שלהם.
+      - text: גדול ביותר כשהלוח הדיאלקטרי באמצע המרווח.
+        feedback: >-
+          המתח $V = E_{\text{air}}(d - t) + E_{\text{slab}}t$ לא תלוי במקום של הלוח הדיאלקטרי: השדה בכל שכבה תלוי רק
+          במטען החופשי שעל הלוחות.
+      - text: גדול ביותר כשהלוח הדיאלקטרי צמוד לאחד הלוחות, כי אז הוא "מוסיף" ללוח.
+        feedback: >-
+          חומר דיאלקטרי הוא לא מוליך: הוא לא מקצר את המרחק בין הלוחות. רק לוח **מתכת** בעובי $t$ היה מקטין את המרווח
+          האפקטיבי ל-$d - t$, וגם אז בלי תלות במקום.
+    hints:
+      - 'שתי השכבות, אוויר וחומר, הן קבלים בטור. האם הסדר של קבלים בטור משנה?'
+
+  - id: Q-7.5-rank-fillings
+    type: rank
+    objectives: [OBJ-7.5-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      ארבעה קבלי לוחות זהים, עם קיבול $C_0$ כשהם ריקים. בחלקם יש חומר דיאלקטרי שבו $\varepsilon_r = 3$. דרגו את הקיבולים
+      מהגדול לקטן.
+    items:
+      - id: a
+        label: 'A: ריק.'
+      - id: b
+        label: 'B: שכבת חומר שמכסה את כל שטח הלוחות וממלאת חצי מהמרווח ביניהם.'
+      - id: c
+        label: 'C: גוש חומר שממלא את כל המרווח, אבל רק מעל חצי משטח הלוחות.'
+      - id: d
+        label: 'D: מלא חומר כולו.'
+    order: [d, c, b, a]
+    correctFeedback: >-
+      נכון. D: $3C_0$. C הוא שני קבלים **במקביל**, כל אחד בחצי השטח: $\tfrac12C_0 + \tfrac32C_0 = 2C_0$. B הוא שני קבלים
+      **בטור**, כל אחד בחצי העובי: $2C_0$ באוויר ו-$6C_0$ בחומר, ו-$\dfrac{1}{C} = \dfrac{1}{2C_0} + \dfrac{1}{6C_0}$, כלומר
+      $1.5C_0$. A: $C_0$. ב-B וב-C יש אותה כמות חומר, אבל במקביל הוא תורם יותר: ממוצע חשבוני של הקבועים תמיד גדול מהממוצע
+      ההרמוני.
+    wrongFeedback: >-
+      זהו בכל מילוי חלקי אם החלקים בטור (המטען משותף והמתחים מתחברים) או במקביל (המתח משותף והמטענים מתחברים). אותה כמות
+      חומר לא נותנת אותו קיבול.
+    hints:
+      - 'שכבה שמקבילה ללוחות: טור. גוש שממלא את המרווח בחלק מהשטח: במקביל.'
+
+  - id: Q-7.5-series-layers
+    type: numeric
+    objectives: [OBJ-7.5-1]
+    level: mid
+    prompt: >-
+      שטח הלוחות של קבל לוחות הוא $0.010\,\text{m}^2$, והמרווח ביניהם $3.0\,\text{mm}$. צמודה ללוח אחד שכבת חומר
+      דיאלקטרי בעובי $1.0\,\text{mm}$ שבו $\varepsilon_r = 5.0$, ושאר המרווח, $2.0\,\text{mm}$, אוויר. מה הקיבול?
+      ($\varepsilon_0 = 8.85\cdot10^{-12}\,\text{C}^2/(\text{N}\cdot\text{m}^2)$)
+    answer: 40.2
+    unit: pF
+    correctFeedback: >-
+      נכון. שדה ההעתקה $D = \sigma_f$ זהה בשתי השכבות, ולכן
+      $V = \dfrac{\sigma_f}{\varepsilon_0}\left(\dfrac{d_1}{\varepsilon_r} + d_2\right)$ ו-
+      $$C = \frac{\varepsilon_0A}{d_1/\varepsilon_r + d_2} = \frac{8.85\cdot10^{-12}\cdot0.010}{0.20\cdot10^{-3} + 2.0\cdot10^{-3}} = 40.2\,\text{pF}$$
+      שכבת החומר "שווה" לשכבת אוויר דקה פי 5, וכל הקבל מתנהג כמו קבל ריק במרווח $2.2\,\text{mm}$. בלי החומר:
+      $29.5\,\text{pF}$.
+    wrongFeedback: 'שתי השכבות הן קבלים בטור. מה משותף להן, המטען או המתח?'
+    commonWrong:
+      - value: 68.9
+        feedback: >-
+          לקחתם ממוצע של $\varepsilon_r$ משוקלל בעובי, $(5\cdot1 + 1\cdot2)/3$. זה מתאים לחומרים **זה לצד זה**. שכבות
+          שמקבילות ללוחות הן בטור: מחברים את ההפכים, $d_i/\varepsilon_i$.
+        misconception: MC-7-layers-are-parallel
+      - value: 29.5
+        feedback: 'זה הקיבול בלי החומר, $\varepsilon_0A/(3.0\,\text{mm})$. השכבה מגדילה אותו.'
+      - value: 12.6
+        feedback: >-
+          כפלתם את עובי השכבה ב-$\varepsilon_r$ במקום לחלק. בחומר השדה **קטן** פי $\varepsilon_r$, ולכן המתח על השכבה קטן,
+          כאילו היא דקה יותר.
+        misconception: MC-7-dielectric-increases-field
+    hints:
+      - 'חשבו את השדה בכל שכבה מאותו $D = \sigma_f$, וחברו את המתחים.'
+
+  - id: Q-7.5-battery-insert
+    type: twotier
+    objectives: [OBJ-7.5-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      קבל לוחות מחובר כל הזמן לסוללה. מכניסים למרווח שבין הלוחות לוח של חומר דיאלקטרי שממלא אותו כולו, עם
+      $\varepsilon_r = 4$. מה קורה לשדה החשמלי בין הלוחות ולמטען החופשי עליהם?
+    choices:
+      - text: השדה לא משתנה, והמטען החופשי גדל פי 4.
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: השדה קטן פי 4, והמטען החופשי לא משתנה.
+        feedback: >-
+          זה מה שקורה בקבל **מנותק**, שהמטען שלו לא יכול להשתנות. כאן הסוללה מחוברת, והיא מחזירה את המתח לערכו על ידי
+          הוספת מטען.
+        misconception: MC-7-battery-keeps-charge
+      - text: השדה גדל פי 4, והמטען החופשי גדל פי 4.
+        feedback: >-
+          המטען גדל פי 4, אבל השדה בחומר הוא $D/(\varepsilon_r\varepsilon_0)$: המטען הקשור על פני החומר מבטל שלושה רבעים
+          מהשדה של המטען החופשי, והשדה חוזר בדיוק לערכו.
+        misconception: MC-7-dielectric-increases-field
+    reasons:
+      - text: >-
+          הסוללה קובעת את המתח, ולכן $E = V/d$ נשאר. כדי שבחומר יהיה אותו שדה, $D = \varepsilon_r\varepsilon_0E$ חייב לגדול
+          פי 4, ו-$D = \sigma_f$.
+        correct: true
+        feedback: >-
+          זה הנימוק. הסוללה מעבירה מטען עד שהמתח חוזר ל-$V$: $Q = CV$ עם $C$ גדול פי 4. המטען הקשור על פני החומר,
+          $-\tfrac34\sigma_f$, מבטל את התוספת, והמטען נטו ליד כל לוח נשאר כמו לפני ההכנסה.
+      - text: המטען על הלוחות לא יכול להשתנות, כי שימור מטען.
+        feedback: >-
+          שימור מטען חל על מערכת מבודדת. הקבל מחובר לסוללה, ומטען זורם דרך התילים מלוח ללוח.
+        misconception: MC-7-battery-keeps-charge
+      - text: החומר מוסיף את השדה של הדיפולים שלו לשדה שבין הלוחות.
+        feedback: >-
+          השדה של המטען הקשור בתוך החומר הפוך לשדה של הלוחות, לא באותו כיוון. החומר מחליש, והסוללה מפצה.
+        misconception: MC-7-dielectric-increases-field
+    hints:
+      - 'מה הסוללה שומרת קבוע? מה הקשר בין המתח לשדה בקבל לוחות מלא?'
+
+  - id: Q-7.5-bound-at-plate
+    type: numeric
+    objectives: [OBJ-7.5-1]
+    level: bagrut
+    prompt: >-
+      קבל לוחות שהקיבול שלו בלי חומר הוא $C_0 = 50\,\text{pF}$ מחובר לסוללה של $12\,\text{V}$. בלי לנתק את הסוללה
+      ממלאים את כל המרווח בחומר דיאלקטרי שבו $\varepsilon_r = 4.0$. מה המטען הקשור הכולל על פני החומר שצמודים ללוח
+      החיובי?
+    answer: -1.8e-9
+    unit: C
+    correctFeedback: >-
+      נכון. הקיבול גדל ל-$4C_0 = 200\,\text{pF}$, והמטען החופשי על הלוח החיובי ל-$Q_f = 200\cdot10^{-12}\cdot12 = 2.4\,\text{nC}$.
+      בחומר $P = \varepsilon_0\chi_eE = \left(1 - \dfrac{1}{\varepsilon_r}\right)D$, מהלוח החיובי אל השלילי. על פני החומר
+      שליד הלוח החיובי הנורמל החיצוני פונה אל הלוח, נגד $\vec P$, ולכן
+      $$Q_b = -\left(1 - \frac{1}{\varepsilon_r}\right)Q_f = -1.8\,\text{nC}$$
+      **בדיקה בדרך שנייה:** המטען נטו ליד הלוח, $2.4 - 1.8 = 0.6\,\text{nC}$, שווה ל-$C_0V$: בדיוק המטען שהיה בלי החומר,
+      כמו שצריך כדי שהשדה $V/d$ לא ישתנה. **בדיקת גבולות:** $\varepsilon_r \to 1$ נותן $Q_b \to 0$.
+    wrongFeedback: >-
+      הסוללה מחוברת: מצאו קודם את המטען החופשי החדש. אחר כך: איזה חלק ממנו מבטל המטען הקשור?
+    commonWrong:
+      - value: -4.5e-10
+        feedback: >-
+          השתמשתם במטען שהיה לפני ההכנסה, $C_0V = 0.6\,\text{nC}$. הסוללה מחוברת, ולכן המטען החופשי גדל פי 4 ל-$2.4\,\text{nC}$.
+        misconception: MC-7-battery-keeps-charge
+      - value: -2.4e-9
+        feedback: >-
+          המטען הקשור מבטל רק חלק מהמטען החופשי, $1 - 1/\varepsilon_r$. ביטול מלא היה מאפס את השדה בחומר, כמו במוליך.
+      - value: 1.8e-9
+        feedback: >-
+          הגודל נכון, הסימן לא. הקיטוב פונה מהלוח החיובי, ולכן ליד הלוח החיובי נחשפים הקצוות **השליליים** של הדיפולים.
+      - value: -6.0e-10
+        feedback: >-
+          זה $Q_f/\varepsilon_r$ עם סימן מינוס. $Q_f/\varepsilon_r$ הוא המטען **נטו** ליד הלוח, חופשי וקשור יחד; המטען
+          הקשור לבדו הוא $Q_f/\varepsilon_r - Q_f$.
+    hints:
+      - 'המטען החופשי: $Q_f = \varepsilon_rC_0V$. המטען הקשור הוא $-(1 - 1/\varepsilon_r)$ ממנו.'
+
+  # ---------------------------------------------------------------- OBJ-7.5-2 energy and the force on a dielectric, fixed Q and fixed V
+  - id: Q-7.5-energy-with-battery
+    type: mc
+    objectives: [OBJ-7.5-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      קבל לוחות מחובר לסוללה, ומכניסים למרווח שבין הלוחות לוח דיאלקטרי שממלא אותו כולו, עם $\varepsilon_r$. מה קורה
+      לאנרגיה האגורה בקבל?
+    choices:
+      - text: 'גדלה פי $\varepsilon_r$.'
+        correct: true
+        feedback: >-
+          נכון. $U = \tfrac12CV^2$, הסוללה שומרת את $V$, ו-$C$ גדל פי $\varepsilon_r$. השדה לא השתנה, אבל צפיפות האנרגיה
+          בחומר, $\tfrac12\vec D\cdot\vec E = \tfrac12\varepsilon_r\varepsilon_0E^2$, גדולה פי $\varepsilon_r$.
+      - text: 'קטנה פי $\varepsilon_r$, כי החומר מחליש את השדה.'
+        feedback: >-
+          זה נכון בקבל **מנותק**, במטען קבוע: $U = Q^2/(2C)$. כאן הסוללה מחוברת, השדה לא נחלש, והסוללה מוסיפה מטען.
+        misconception: MC-7-energy-always-drops
+      - text: לא משתנה, כי המתח והשדה לא משתנים.
+        feedback: >-
+          השדה אכן לא משתנה, אבל המטען גדל פי $\varepsilon_r$, וגם האנרגיה, $\tfrac12QV$. חלק מהאנרגיה אגור עכשיו בקיטוב
+          של החומר.
+    hints:
+      - 'איזה ביטוי לאנרגיה נוח כשהמתח קבוע: $\tfrac12CV^2$ או $Q^2/(2C)$?'
+
+  - id: Q-7.5-energy-isolated
+    type: numeric
+    objectives: [OBJ-7.5-2]
+    level: mid
+    prompt: >-
+      קבל לוחות שהקיבול שלו בלי חומר הוא $C_0 = 50\,\text{pF}$ נטען ל-$12\,\text{V}$ ומנותק מהסוללה. אחר כך ממלאים את כל
+      המרווח בחומר דיאלקטרי שבו $\varepsilon_r = 4.0$. מה האנרגיה האגורה בקבל בסוף?
+    answer: 9.0e-10
+    unit: J
+    correctFeedback: >-
+      נכון. המטען נשמר, $Q = C_0V_0 = 0.60\,\text{nC}$, והקיבול גדל פי 4, ולכן
+      $U = \dfrac{Q^2}{2\varepsilon_rC_0} = \dfrac{U_0}{\varepsilon_r} = \dfrac{3.6\cdot10^{-9}}{4} = 9.0\cdot10^{-10}\,\text{J}$.
+      לאן הלכו $2.7\cdot10^{-9}\,\text{J}$? הקבל משך את החומר פנימה, ועשה עבודה על היד שהחזיקה אותו (או נתן לו אנרגיה
+      קינטית). המתח ירד ל-$3.0\,\text{V}$.
+    wrongFeedback: 'מה נשמר כשהקבל מנותק? כתבו את האנרגיה במונחי הגודל הזה.'
+    commonWrong:
+      - value: 1.44e-8
+        feedback: >-
+          כפלתם את האנרגיה ב-$\varepsilon_r$, כאילו המתח נשאר $12\,\text{V}$. קבל מנותק שומר על המטען שלו, והמתח יורד
+          פי $\varepsilon_r$.
+        misconception: MC-5-isolated-voltage-fixed
+      - value: 3.6e-9
+        feedback: 'זו האנרגיה לפני ההכנסה, $\tfrac12C_0V_0^2$. הקיבול גדל במטען קבוע, והאנרגיה $Q^2/(2C)$ קטנה.'
+      - value: 1.8e-9
+        feedback: 'חישבתם $QV$ עם המתח החדש. האנרגיה בקבל היא $\tfrac12QV$.'
+        misconception: MC-5-energy-qv
+    hints:
+      - 'קבל מנותק: $Q$ קבוע. $U = Q^2/(2C)$.'
+
+  - id: Q-7.5-force-direction
+    type: twotier
+    objectives: [OBJ-7.5-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      לוח דיאלקטרי מוכנס חלקית בין הלוחות של קבל לוחות שמחובר לסוללה, ויכול להחליק במקביל ללוחות בלי חיכוך. משחררים
+      אותו ממנוחה. לאן פועל עליו הכוח החשמלי?
+    choices:
+      - text: פנימה, לתוך הקבל.
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: החוצה, כי האנרגיה האגורה גדלה כשהלוח נכנס.
+        feedback: >-
+          האנרגיה האגורה אכן גדלה, אבל המערכת לא מבודדת: הסוללה מכניסה אנרגיה. מאזן אנרגיה מלא נותן כוח פנימה.
+        misconception: MC-7-slab-pushed-out-at-fixed-v
+      - text: אין כוח, כי השדה בין הלוחות ניצב לכיוון התנועה.
+        feedback: >-
+          בפנים השדה אכן ניצב ללוחות, אבל בשוליים הוא מתעקל ויש לו רכיב לאורך הלוחות. הוא פועל על המטען הקשור שבקצה הלוח
+          הדיאלקטרי ומושך אותו פנימה.
+        misconception: MC-7-no-force-uniform-field
+    reasons:
+      - text: >-
+          בהזזה $dx$ פנימה הסוללה נותנת $V\,dQ = V^2dC$, והאנרגיה האגורה גדלה רק ב-$\tfrac12V^2dC$. ההפרש הוא העבודה של
+          הכוח, $F\,dx = \tfrac12V^2dC$, וכיוון ש-$dC/dx \gt 0$, הכוח פנימה.
+        correct: true
+        feedback: >-
+          זה הנימוק. אותו כוח בדיוק מתקבל במטען קבוע, $F = -\dfrac{d}{dx}\dfrac{Q^2}{2C} = \dfrac{Q^2}{2C^2}\dfrac{dC}{dx}$:
+          הכוח תלוי רק במצב הרגעי, לא במה שמחובר לקבל. מקורו הפיזיקלי הוא שדה השוליים.
+      - text: '$F = -dU/dx$ עם $U = \tfrac12CV^2$, ו-$C$ גדל כשהלוח נכנס.'
+        feedback: >-
+          $F = -dU/dx$ נכון רק כשאין מקור אנרגיה חיצוני. במתח קבוע הסוללה נותנת פי שניים מהגידול באנרגיה האגורה, והסימן
+          מתהפך: $F = +dU/dx$ במתח קבוע.
+        misconception: MC-7-slab-pushed-out-at-fixed-v
+      - text: 'השדה $\vec E$ ניצב ללוחות בכל מקום, ולכן $q\vec E$ על המטען הקשור ניצב לתנועה.'
+        feedback: >-
+          השדה ניצב ללוחות רק רחוק מהשוליים. בדיוק בשוליים, איפה שנמצא הקצה של הלוח הדיאלקטרי, יש לו רכיב לאורך הלוחות.
+        misconception: MC-7-no-force-uniform-field
+    hints:
+      - 'כתבו מאזן אנרגיה להזזה קטנה $dx$: העבודה של הסוללה, השינוי באנרגיה האגורה, והעבודה של הכוח.'
+
+  - id: Q-7.5-force-fixed-v
+    type: numeric
+    objectives: [OBJ-7.5-2]
+    level: bagrut
+    prompt: >-
+      הלוחות של קבל הם ריבועים שצלעם $L = 10\,\text{cm}$, והמרחק ביניהם $d = 1.0\,\text{mm}$. הקבל מחובר לסוללה של
+      $500\,\text{V}$. לוח דיאלקטרי, $\varepsilon_r = 3.0$, בעובי $d$ וברוחב $L$, מוכנס חלקית למרווח. מה גודל הכוח שמושך
+      אותו פנימה? ($\varepsilon_0 = 8.85\cdot10^{-12}\,\text{C}^2/(\text{N}\cdot\text{m}^2)$)
+    answer: 2.21e-4
+    unit: N
+    correctFeedback: >-
+      נכון. כשהלוח נכנס לעומק $x$, החלק המלא והחלק הריק במקביל:
+      $C(x) = \dfrac{\varepsilon_0L}{d}\left[(L - x) + \varepsilon_rx\right]$, ו-$\dfrac{dC}{dx} = \dfrac{\varepsilon_0\chi_eL}{d}$. במתח קבוע
+      $$F = \frac12V^2\frac{dC}{dx} = \frac{\varepsilon_0\chi_eLV^2}{2d} = \frac{8.85\cdot10^{-12}\cdot2.0\cdot0.10\cdot500^2}{2\cdot1.0\cdot10^{-3}} = 2.21\cdot10^{-4}\,\text{N}$$
+      הכוח לא תלוי ב-$x$, כל עוד הלוח לא נכנס עד הסוף.
+      **בדיקת גבולות:** $\chi_e \to 0$ (אין חומר) נותן $F \to 0$; ובדיקת יחידות: $L/d$ חסר יחידות, ו-$\varepsilon_0V^2$ ביחידות
+      $\text{C}^2\text{V}^2/(\text{N}\cdot\text{m}^2) = \text{N}$, כי $\text{C}\cdot\text{V} = \text{J} = \text{N}\cdot\text{m}$.
+    wrongFeedback: 'כתבו את $C(x)$ כשני קבלים במקביל, גזרו לפי $x$, והשתמשו ב-$F = +\tfrac12V^2\,dC/dx$.'
+    commonWrong:
+      - value: 3.32e-4
+        feedback: >-
+          השתמשתם ב-$\varepsilon_r$ במקום ב-$\chi_e = \varepsilon_r - 1$. כשהלוח נכנס, חומר מחליף **אוויר**, והקיבול גדל
+          רק בהפרש, $(\varepsilon_r - 1)\varepsilon_0L\,dx/d$.
+        misconception: MC-7-chi-equals-epsr
+      - value: 4.43e-4
+        feedback: >-
+          השמטתם את ה-$\tfrac12$. הסוללה נותנת $V^2dC$, אבל חצי ממנו נאגר בקבל, ורק החצי השני הוא עבודה על הלוח.
+      - value: 2.21e-5
+        feedback: 'כפלתם ב-$L^2$. הקיבול גדל לפי **הרוחב** של החזית שנכנסת, $L$, כפול העומק $dx$.'
+    hints:
+      - 'איזה חלק של הקבל מלא בחומר כשהלוח נכנס לעומק $x$? כתבו את הקיבול כסכום של שני קבלים במקביל.'
+
+  - id: Q-7.5-force-fixed-q
+    type: numeric
+    objectives: [OBJ-7.5-2, OBJ-7.5-1]
+    level: bagrut
+    prompt: >-
+      הלוחות של קבל הם ריבועים שצלעם $L = 10\,\text{cm}$, והמרחק ביניהם $d = 1.0\,\text{mm}$. הקבל, ריק, נטען ל-$500\,\text{V}$
+      ונותק מהסוללה. אחר כך מכניסים לוח דיאלקטרי, $\varepsilon_r = 3.0$, בעובי $d$ וברוחב $L$, עד חצי הדרך, $x = L/2$. מה
+      גודל הכוח שמושך אותו פנימה ברגע זה? ($\varepsilon_0 = 8.85\cdot10^{-12}\,\text{C}^2/(\text{N}\cdot\text{m}^2)$)
+    answer: 5.53e-5
+    unit: N
+    correctFeedback: >-
+      נכון. המטען נשמר, $Q = C_0V_0 = 4.43\cdot10^{-8}\,\text{C}$. ב-$x = L/2$,
+      $C = C_0\left(1 + \chi_e\tfrac{x}{L}\right) = 2C_0$, והמתח ירד ל-$250\,\text{V}$. במטען קבוע
+      $$F = -\frac{d}{dx}\frac{Q^2}{2C} = \frac{Q^2}{2C^2}\frac{dC}{dx} = \frac12V^2\frac{\varepsilon_0\chi_eL}{d} = 5.53\cdot10^{-5}\,\text{N}$$
+      אותה נוסחה כמו במתח קבוע, עם המתח **הרגעי**: הכוח הוא תכונה של המצב, לא של מה שמחובר לקבל. כאן המתח יורד ככל
+      שהלוח נכנס, ולכן הכוח נחלש.
+      **בדיקת גבולות:** ב-$x = 0$ מקבלים $2.21\cdot10^{-4}\,\text{N}$, הכוח במתח $500\,\text{V}$; וכש-$\chi_e \to 0$,
+      $F \to 0$.
+    wrongFeedback: 'הקבל מנותק: $Q$ קבוע. מצאו את $C$ ואת $V$ ב-$x = L/2$, ואז את הכוח.'
+    commonWrong:
+      - value: 2.21e-4
+        feedback: >-
+          השתמשתם במתח ההתחלתי, $500\,\text{V}$. הקבל מנותק, ולכן כשהקיבול גדל פי 2 המתח יורד ל-$250\,\text{V}$, והכוח
+          קטן פי 4.
+        misconception: MC-5-isolated-voltage-fixed
+      - value: 1.11e-4
+        feedback: >-
+          חילקתם את הכוח ב-2, כאילו הוא פרופורציוני למתח. הכוח פרופורציוני ל-$V^2$, והמתח ירד פי 2: הכוח קטן פי 4.
+      - value: 8.30e-5
+        feedback: >-
+          השתמשתם ב-$\varepsilon_r$ במקום ב-$\chi_e$ בנגזרת של הקיבול. החומר מחליף אוויר, והקיבול גדל רק ב-$\chi_e$.
+        misconception: MC-7-chi-equals-epsr
+    hints:
+      - 'במטען קבוע $F = -dU/dx$ עם $U = Q^2/(2C)$. מה $C(x)$?'

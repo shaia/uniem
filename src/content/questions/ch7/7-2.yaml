@@ -1,0 +1,306 @@
+# Lesson 7.2 question bank: the comprehension ladder of "קיטוב ומטענים קשורים".
+# Model: src/content/questions/ch2/2-2.yaml (structure, feedback density, YAML style).
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed with src/physics/constants.ts (K = 8.99e9, EPS0 = 1/(4πK)) by .scratch/ch7/ladder.ts
+# (key() flags any two values within the 3% tolerance):
+#   dipoles-per-volume: N = 3.0e22 cm⁻³ = 3.0e28 m⁻³, p = 4.0e-35 C·m: P = 1.20e-6 C/m² (no cm³ → m³: 1.20e-12;
+#     ×10² only: 1.20e-10);
+#   radial-density: P = c r r̂, c = 2.0e-6 C/m³: ρ_b = −(1/r²)d(r²cr)/dr = −3c = −6.0e-6 C/m³ (+6.0e-6; dP/dr only:
+#     −2.0e-6; 2P/r only: −4.0e-6);
+#   radial-surface-total: R = 5.0 cm: σ_b = cR = 1.0e-7 C/m², Q_s = 4πcR³ = 3.14e-9 C; volume −3c·(4/3)πR³ =
+#     −3.14e-9 C, sum 0 (wrongs: (4/3)πcR³ = 1.05e-9, πR²·cR = 7.85e-10, −3.14e-9);
+#   radial-field: r = R/2 = 2.5 cm: Q_enc = −4πcr³, E = cr/ε₀ = 5649 N/C inward (Gauss on ρ_b gives 5648.6);
+#     uniform-sphere formula cr/(3ε₀) = 1883; whole volume charge kQ_v/r² = 4.52e4;
+#   sphere-inside: P = 3.0e-7 C/m²: P/(3ε₀) = 1.13e4 N/C;
+#   slab-inside: P = 2.0e-7 C/m²: P/ε₀ = 2.26e4 N/C (one sheet 1.13e4; sphere 7531; doubled 4.52e4);
+#   sphere-outside: R = 2.0 cm, P = 3.0e-7: p = (4/3)πR³P = 1.005e-11 C·m, on the axis at 10 cm 2kp/z³ = 181 N/C
+#     (equatorial kp/z³ = 90.4; no (4/3)π: 43.2); at the pole 2kp/R³ = 2P/(3ε₀) = 2.26e4, inside −P/(3ε₀), jump
+#     3.39e4 = P/ε₀ = σ_b/ε₀.
+
+chapter: 7
+questions:
+  # ---------------------------------------------------------------- OBJ-7.2-1 P as dipole moment per volume; bound charge densities
+  - id: Q-7.2-dipoles-per-volume
+    type: numeric
+    objectives: [OBJ-7.2-1]
+    level: basic
+    prompt: >-
+      בגביש יש $3.0\cdot10^{22}$ אטומים בכל $\text{cm}^3$. שדה חשמלי אחיד משרה בכל אטום מומנט דיפול
+      $p = 4.0\cdot10^{-35}\,\text{C}\cdot\text{m}$, וכל המומנטים באותו כיוון. מה גודל הקיטוב $P$ של הגביש?
+    answer: 1.2e-6
+    unit: C/m²
+    correctFeedback: >-
+      נכון. הקיטוב הוא מומנט הדיפול ליחידת נפח: $N = 3.0\cdot10^{22}\,\text{cm}^{-3} = 3.0\cdot10^{28}\,\text{m}^{-3}$,
+      ו-$P = Np = 3.0\cdot10^{28}\cdot4.0\cdot10^{-35} = 1.2\cdot10^{-6}\,\text{C/m}^2$. היחידות של קיטוב,
+      $\text{C}\cdot\text{m}/\text{m}^3 = \text{C/m}^2$, הן היחידות של צפיפות מטען משטחית, ולא במקרה: זה בדיוק המטען
+      הקשור שיופיע על פאה שניצבת לקיטוב.
+    wrongFeedback: '$P = Np$, עם $N$ מספר הדיפולים ב**מטר** מעוקב.'
+    commonWrong:
+      - value: 1.2e-12
+        feedback: >-
+          לא המרתם את הצפיפות ליחידות SI. ב-$1\,\text{m}^3$ יש $10^{6}$ סנטימטרים מעוקבים, ולכן
+          $N = 3.0\cdot10^{28}\,\text{m}^{-3}$.
+      - value: 1.2e-10
+        feedback: >-
+          המרתם באורך ולא בנפח: $1\,\text{m} = 100\,\text{cm}$, אבל $1\,\text{m}^3 = 10^{6}\,\text{cm}^3$.
+    hints:
+      - 'כמה סנטימטרים מעוקבים יש במטר מעוקב?'
+
+  - id: Q-7.2-sphere-surface-charge
+    type: mc
+    objectives: [OBJ-7.2-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      כדור מבודד מקוטב באופן אחיד, $\vec P = P\hat z$. איך מתפזר המטען הקשור של הכדור? ($\theta$ היא הזווית מציר $z$,
+      והנורמל של פני הכדור פונה החוצה.)
+    choices:
+      - text: 'רק על פני השטח, $\sigma_b = P\cos\theta$: חיובי בחצי העליון, שלילי בתחתון, ואפס בקו המשווה.'
+        correct: true
+        feedback: >-
+          נכון. $\sigma_b = \vec P\cdot\hat n = P\cos\theta$, והקיטוב האחיד נותן $\rho_b = -\nabla\cdot\vec P = 0$. המטען
+          הכולל, $\int P\cos\theta\,dA$, הוא אפס, כמו שצריך בגוף נייטרלי.
+      - text: 'רק על פני השטח, $\sigma_b = P$ בכל נקודה.'
+        feedback: >-
+          המטען הקשור המשטחי הוא הרכיב של $\vec P$ בכיוון הנורמל, $\vec P\cdot\hat n$, ולא הגודל של $\vec P$. אילו
+          $\sigma_b = P$ בכל מקום, לכדור הנייטרלי היה מטען כולל $4\pi R^2P$.
+        misconception: MC-7-sigma-b-ignores-normal
+      - text: '$+P$ באחידות על החצי העליון ו-$-P$ על החצי התחתון.'
+        feedback: >-
+          הסימנים נכונים, אבל לא הגודל. ליד קו המשווה $\vec P$ כמעט מקביל לפני השטח, והרכיב הניצב שלו, $P\cos\theta$,
+          כמעט אפס.
+        misconception: MC-7-sigma-b-ignores-normal
+      - text: בכל הנפח, בצפיפות אחידה, כי כל הכדור מקוטב.
+        feedback: >-
+          בתוך הכדור הקצה החיובי של כל דיפול צמוד לקצה השלילי של הדיפול הבא, והמטענים מתבטלים: $\rho_b = -\nabla\cdot\vec P = 0$
+          כשהקיטוב אחיד. רק על פני השטח נשארים קצוות בלי שכנים.
+        misconception: MC-7-uniform-p-volume-charge
+    hints:
+      - '$\sigma_b = \vec P\cdot\hat n$. מה הזווית בין $\vec P$ ל-$\hat n$ בקוטב העליון ($\theta = 0$), בקו המשווה ובקוטב התחתון?'
+
+  - id: Q-7.2-uniform-cube
+    type: twotier
+    objectives: [OBJ-7.2-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      קובייה מבודדת מקוטבת באופן אחיד, $\vec P = P\hat x$, ושתיים מהפאות שלה ניצבות לציר $x$. איפה נמצא המטען הקשור של
+      הקובייה?
+    choices:
+      - text: 'רק על שתי הפאות שניצבות ל-$x$: $+P$ על הפאה שבצד $+x$ ו-$-P$ על הפאה שמולה.'
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: 'על כל שש הפאות, $\pm P$ על כל אחת.'
+        feedback: >-
+          על ארבע הפאות הצדדיות הקיטוב מקביל לפני השטח: הדיפולים "שוכבים" לאורך הפאה, ואין קצה חשוף. שם
+          $\sigma_b = \vec P\cdot\hat n = 0$.
+        misconception: MC-7-sigma-b-ignores-normal
+      - text: בכל הנפח, ועוד על שתי הפאות שניצבות ל-$x$.
+        feedback: 'בקיטוב אחיד $\rho_b = -\nabla\cdot\vec P = 0$: בפנים כל מטען של דיפול מתבטל עם מטען הפוך של שכנו.'
+        misconception: MC-7-uniform-p-volume-charge
+      - text: 'רק על הפאה שבצד $+x$, כי לשם מצביע הקיטוב.'
+        feedback: >-
+          קיטוב מזיז מטענים, הוא לא יוצר אותם. אם הקצוות החיוביים של הדיפולים נחשפים בצד אחד, הקצוות השליליים נחשפים בצד
+          השני, והמטען הקשור הכולל אפס.
+        misconception: MC-7-net-bound-charge
+    reasons:
+      - text: >-
+          בנפח $\rho_b = -\nabla\cdot\vec P = 0$, כי $\vec P$ קבוע. על פני השטח $\sigma_b = \vec P\cdot\hat n$, והוא שונה
+          מאפס רק בפאות שהנורמל שלהן מקביל ל-$\vec P$: $+P$ כש-$\hat n = +\hat x$ ו-$-P$ כש-$\hat n = -\hat x$.
+        correct: true
+        feedback: >-
+          זה הנימוק, ושימו לב שהוא נותן גם את הסימנים וגם את הגודל בלי לצייר אף דיפול. התמונה המיקרוסקופית מסכימה: בפנים
+          הקצוות מתבטלים, ובפאות הניצבות נשארת שכבה דקה של קצוות לא מאוזנים.
+      - text: 'לכל פאה יש נורמל, ולכן על כל פאה $|\sigma_b| = P$.'
+        feedback: >-
+          $\sigma_b$ הוא **מכפלה סקלרית**, $\vec P\cdot\hat n = P\cos\theta$. בפאה שהנורמל שלה ניצב ל-$\vec P$, היא אפס.
+        misconception: MC-7-sigma-b-ignores-normal
+      - text: מטען קשור יש בכל מקום שבו יש דיפולים, כי כל דיפול נושא מטענים.
+        feedback: >-
+          כל דיפול נושא $+q$ ו-$-q$, ובנפח קטן שמכיל הרבה דיפולים שלמים המטען נטו אפס. מטען קשור נשאר רק היכן שהקיטוב
+          משתנה, או בקצה החומר.
+        misconception: MC-7-uniform-p-volume-charge
+    hints:
+      - 'חשבו את $\nabla\cdot\vec P$ ואת $\vec P\cdot\hat n$ על כל פאה.'
+
+  - id: Q-7.2-radial-density
+    type: numeric
+    objectives: [OBJ-7.2-1]
+    level: mid
+    prompt: >-
+      בכדור מבודד ברדיוס $R$ הקיטוב רדיאלי ותלוי במרחק מהמרכז: $\vec P = c\,r\,\hat r$, עם
+      $c = 2.0\cdot10^{-6}\,\text{C/m}^3$. מה צפיפות המטען הקשור $\rho_b$ בתוך הכדור?
+    answer: -6.0e-6
+    unit: C/m³
+    correctFeedback: >-
+      נכון. בקואורדינטות כדוריות, לשדה רדיאלי:
+      $$\rho_b = -\nabla\cdot\vec P = -\frac{1}{r^2}\frac{d}{dr}\left(r^2\cdot cr\right) = -\frac{3cr^2}{r^2} = -3c = -6.0\cdot10^{-6}\,\text{C/m}^3$$
+      הצפיפות אחידה ושלילית: הקיטוב "מוציא" מטען חיובי מכל נפח קטן החוצה, אל פני הכדור. בדיקה: בקואורדינטות קרטזיות
+      $\vec P = c(x, y, z)$, ו-$\nabla\cdot\vec P = 3c$.
+    wrongFeedback: 'השתמשו בדיברגנץ בקואורדינטות כדוריות, $\dfrac{1}{r^2}\dfrac{d}{dr}\left(r^2P_r\right)$, וזכרו את סימן המינוס.'
+    commonWrong:
+      - value: 6.0e-6
+        feedback: >-
+          שכחתם את המינוס: $\rho_b = -\nabla\cdot\vec P$. כשהקיטוב יוצא מנפח קטן, הקצוות החיוביים של הדיפולים עוזבים
+          אותו, ונשאר בו מטען שלילי.
+      - value: -2.0e-6
+        feedback: >-
+          חישבתם רק $dP_r/dr = c$. בקואורדינטות כדוריות לדיברגנץ יש גם איבר $2P_r/r$, כי השטח שדרכו הקיטוב יוצא גדל עם $r$.
+      - value: -4.0e-6
+        feedback: 'חישבתם רק $2P_r/r = 2c$ ושכחתם את $dP_r/dr = c$. שני האיברים יחד נותנים $3c$.'
+    hints:
+      - 'הצפיפות היא $-\nabla\cdot\vec P$. כתבו את $r^2P_r$ וגזרו לפי $r$.'
+
+  - id: Q-7.2-radial-surface-total
+    type: numeric
+    objectives: [OBJ-7.2-1]
+    level: bagrut
+    prompt: >-
+      בכדור מבודד ברדיוס $R = 5.0\,\text{cm}$ הקיטוב $\vec P = c\,r\,\hat r$, עם $c = 2.0\cdot10^{-6}\,\text{C/m}^3$.
+      מה המטען הקשור הכולל שעל **פני** הכדור?
+    answer: 3.14e-9
+    unit: C
+    correctFeedback: >-
+      נכון. על פני הכדור $\hat n = \hat r$, ולכן $\sigma_b = \vec P\cdot\hat n = cR = 1.0\cdot10^{-7}\,\text{C/m}^2$, אחיד,
+      ו-$Q_s = 4\pi R^2\cdot cR = 4\pi cR^3 = 3.14\cdot10^{-9}\,\text{C}$.
+      **בדיקה:** המטען הקשור בנפח הוא $\rho_b\cdot\tfrac43\pi R^3 = -3c\cdot\tfrac43\pi R^3 = -4\pi cR^3$, בדיוק המינוס של
+      מטען פני השטח, והמטען הקשור הכולל אפס, כמו שחייב להיות בגוף נייטרלי. זו בדיקה שכדאי לעשות בכל בעיה של מטען קשור.
+    wrongFeedback: 'מצאו את $\sigma_b = \vec P\cdot\hat n$ על פני הכדור, ב-$r = R$, וכפלו בשטח הכדור.'
+    commonWrong:
+      - value: 1.05e-9
+        feedback: >-
+          כפלתם את $\sigma_b = cR$ ב-$\tfrac43\pi R^2$, צירוף של נוסחת הנפח. שטח הפנים של כדור הוא $4\pi R^2$.
+      - value: -3.14e-9
+        feedback: >-
+          זה המטען הקשור **בנפח**, $-3c\cdot\tfrac43\pi R^3$. על פני השטח $\sigma_b = \vec P\cdot\hat n = cR \gt 0$, והמטען
+          שם חיובי ושווה לו בגודלו.
+      - value: 7.85e-10
+        feedback: 'כפלתם ב-$\pi R^2$, שטח החתך. המטען יושב על כל פני הכדור, $4\pi R^2$.'
+      - value: 0
+        feedback: >-
+          אפס הוא המטען הקשור **הכולל**, בנפח ועל פני השטח יחד. השאלה שואלת רק על פני השטח, ושם יש מטען חיובי שמאזן את
+          המטען השלילי שבנפח.
+    hints:
+      - 'מה $\vec P$ על פני הכדור, ומה הנורמל שם?'
+
+  # ---------------------------------------------------------------- OBJ-7.2-2 the field of a given polarization: sphere and slab
+  - id: Q-7.2-sphere-inside-direction
+    type: vector
+    objectives: [OBJ-7.2-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      כדור שהקיטוב שלו "קפוא" בתוכו מקוטב באופן אחיד, $\vec P$ פונה למעלה. אין שדה חיצוני ואין מטען חופשי.
+      מה הכיוון של השדה החשמלי במרכז הכדור?
+    answer: s
+    correctFeedback: >-
+      נכון. המטען הקשור $\sigma_b = P\cos\theta$ חיובי בחצי העליון ושלילי בתחתון, והשדה שלו בתוך הכדור פונה מהחיובי אל
+      השלילי, כלומר למטה. זו תוצאה כללית: בתוך כדור מקוטב אחיד השדה אחיד,
+      $\vec E = -\dfrac{\vec P}{3\varepsilon_0}$, הפוך לקיטוב.
+    wrongFeedback: 'איפה המטען הקשור החיובי ואיפה השלילי? השדה בפנים פונה מהמטען החיובי אל השלילי.'
+    wrong:
+      - dir: n
+        feedback: >-
+          הקיטוב פונה למעלה, אבל השדה של המטען הקשור בתוך הכדור פונה מהקוטב העליון, החיובי, אל התחתון, השלילי: למטה.
+          השדה בתוך חומר מקוטב הפוך לקיטוב, ולא מחזק אותו.
+        misconception: MC-7-dielectric-increases-field
+      - dir: zero
+        feedback: >-
+          המטען הקשור הכולל אפס, אבל הוא מחולק: חיובי למעלה, שלילי למטה. זה מטען אמיתי, והשדה שלו בתוך הכדור הוא
+          $P/(3\varepsilon_0)$, לא אפס.
+        misconception: MC-7-bound-charge-no-field
+    hints:
+      - '$\sigma_b = \vec P\cdot\hat n$ על פני הכדור. מה הסימן שלו בקוטב העליון ובתחתון?'
+
+  - id: Q-7.2-slab-inside
+    type: numeric
+    objectives: [OBJ-7.2-2]
+    level: mid
+    prompt: >-
+      לוח מבודד רחב מאוד מקוטב באופן אחיד, והקיטוב ניצב לפאות שלו, $P = 2.0\cdot10^{-7}\,\text{C/m}^2$. אין שדה חיצוני
+      ואין מטען חופשי. מה גודל השדה החשמלי בתוך הלוח, רחוק מהשוליים?
+      ($\varepsilon_0 = 8.85\cdot10^{-12}\,\text{C}^2/(\text{N}\cdot\text{m}^2)$)
+    answer: 2.26e4
+    unit: N/C
+    correctFeedback: >-
+      נכון. על שתי הפאות יש מטען קשור $\sigma_b = \pm P$, כמו בקבל לוחות. בין שני משטחים טעונים הפוכים השדות שלהם
+      מתחברים, $E = \dfrac{P}{\varepsilon_0} = \dfrac{2.0\cdot10^{-7}}{8.85\cdot10^{-12}} = 2.26\cdot10^{4}\,\text{N/C}$,
+      בכיוון הפוך לקיטוב. מחוץ ללוח השדות מתבטלים, והשדה אפס.
+    wrongFeedback: 'מצאו את המטען הקשור על כל פאה. איזו מערכת מוכרת קיבלתם?'
+    commonWrong:
+      - value: 1.13e4
+        feedback: >-
+          זה השדה של משטח טעון אחד, $\sigma/(2\varepsilon_0)$. יש שני משטחים, $+P$ ו-$-P$, ובתוך הלוח השדות שלהם באותו כיוון
+          ומתחברים.
+      - value: 7.53e3
+        feedback: >-
+          זה $P/(3\varepsilon_0)$, השדה בתוך **כדור** מקוטב אחיד. בכדור המטען הקשור מתפזר לפי $\cos\theta$ ורובו רחוק
+          מהמרכז; בלוח הוא יושב כולו על שתי הפאות.
+      - value: 4.52e4
+        feedback: >-
+          חיברתם $P/\varepsilon_0$ מכל פאה. כל משטח טעון אינסופי תורם רק $\sigma/(2\varepsilon_0)$.
+    hints:
+      - '$\sigma_b = \vec P\cdot\hat n$ על כל פאה. מה השדה בין שני משטחים טעונים אינסופיים עם $\pm\sigma$?'
+
+  - id: Q-7.2-sphere-outside
+    type: numeric
+    objectives: [OBJ-7.2-2]
+    level: bagrut
+    prompt: >-
+      כדור ברדיוס $R = 2.0\,\text{cm}$, שהקיטוב שלו "קפוא" בתוכו, מקוטב באופן אחיד, $P = 3.0\cdot10^{-7}\,\text{C/m}^2$,
+      בכיוון ציר $z$. מחוץ לכדור השדה שלו הוא בדיוק השדה של דיפול נקודתי במרכזו. מה גודל השדה על ציר $z$, במרחק
+      $10\,\text{cm}$ ממרכז הכדור? ($k = 8.99\cdot10^{9}\,\text{N}\cdot\text{m}^2/\text{C}^2$)
+    answer: 181
+    unit: N/C
+    correctFeedback: >-
+      נכון. מומנט הדיפול הכולל הוא הקיטוב כפול הנפח, $p = \tfrac43\pi R^3P = 1.005\cdot10^{-11}\,\text{C}\cdot\text{m}$, ועל
+      ציר הדיפול $E = \dfrac{2kp}{z^3} = \dfrac{2\cdot8.99\cdot10^{9}\cdot1.005\cdot10^{-11}}{0.10^3} = 181\,\text{N/C}$.
+      **בדיקת גבולות:** בקוטב, $z = R$, השדה מבחוץ הוא $\dfrac{2kp}{R^3} = \dfrac{2P}{3\varepsilon_0}$, בכיוון $+z$,
+      ובפנים $-\dfrac{P}{3\varepsilon_0}$. הקפיצה, $\dfrac{P}{\varepsilon_0}$, שווה ל-$\sigma_b/\varepsilon_0$ עם
+      $\sigma_b = P$ בקוטב, בדיוק כמו שחוק גאוס דורש מעל משטח טעון.
+    wrongFeedback: 'מצאו את מומנט הדיפול הכולל של הכדור, ואז השתמשו בשדה של דיפול על הציר שלו.'
+    commonWrong:
+      - value: 90.4
+        feedback: >-
+          זה $kp/z^3$, השדה בקו המשווה של הדיפול. על הציר שלו השדה כפול, $2kp/z^3$.
+      - value: 43.2
+        feedback: >-
+          לקחתם $p = PR^3$. הקיטוב הוא מומנט דיפול ליחידת **נפח**, ולכן $p = P\cdot\tfrac43\pi R^3$.
+    hints:
+      - 'הקיטוב הוא מומנט דיפול ליחידת נפח. מה מומנט הדיפול של כל הכדור?'
+
+  - id: Q-7.2-radial-field
+    type: numeric
+    objectives: [OBJ-7.2-2, OBJ-7.2-1]
+    level: bagrut
+    prompt: >-
+      בכדור מבודד ברדיוס $R = 5.0\,\text{cm}$ הקיטוב $\vec P = c\,r\,\hat r$, עם $c = 2.0\cdot10^{-6}\,\text{C/m}^3$,
+      ואין מטען חופשי. מה גודל השדה החשמלי במרחק $r = 2.5\,\text{cm}$ מהמרכז?
+      ($\varepsilon_0 = 8.85\cdot10^{-12}\,\text{C}^2/(\text{N}\cdot\text{m}^2)$)
+    answer: 5650
+    unit: N/C
+    correctFeedback: >-
+      נכון. המטען הקשור בנפח אחיד, $\rho_b = -3c$, וההתפלגות סימטרית כדורית, ולכן חוק גאוס על כדור ברדיוס $r$:
+      $Q_{\text{enc}} = -3c\cdot\tfrac43\pi r^3 = -4\pi cr^3$, ו-
+      $$E = \frac{Q_{\text{enc}}}{4\pi\varepsilon_0r^2} = -\frac{cr}{\varepsilon_0} = -\frac{P}{\varepsilon_0}$$
+      כלומר $5650\,\text{N/C}$ פנימה. מחוץ לכדור המטען הקשור הכולל אפס, והשדה אפס.
+      **בדיקת גבולות:** ב-$r \to 0$ השדה מתאפס, כמו בכל התפלגות כדורית רציפה; וב-$r = R^-$ הוא $-cR/\varepsilon_0$, ומחוץ
+      לכדור אפס: קפיצה של $cR/\varepsilon_0 = \sigma_b/\varepsilon_0$, בדיוק המטען המשטחי.
+    wrongFeedback: 'מצאו את $\rho_b$, ואז את המטען הקשור הכלוא בכדור ברדיוס $r$. הסימטריה כדורית.'
+    commonWrong:
+      - value: 1883
+        feedback: >-
+          זה $P/(3\varepsilon_0)$, הנוסחה של כדור מקוטב **אחיד**. כאן הקיטוב רדיאלי, ההתפלגות שונה לגמרי: יש מטען בנפח,
+          והמטען המשטחי אחיד.
+      - value: 4.52e4
+        feedback: >-
+          הכנסתם לחוק גאוס את כל המטען הקשור שבנפח הכדור. המטען הכלוא הוא רק מה שבתוך הכדור ברדיוס $r$, וגם המטען שעל פני
+          הכדור הגדול נמצא בחוץ.
+      - value: 0
+        feedback: >-
+          המטען הקשור **הכולל** אפס, ולכן השדה מחוץ לכדור אפס. אבל בתוך הכדור משטח גאוס כולא רק את המטען השלילי שבנפח,
+          והשדה שם שונה מאפס.
+        misconception: MC-7-bound-charge-no-field
+    hints:
+      - 'הצפיפות $\rho_b = -\nabla\cdot\vec P$ אחידה. כמה ממנה כלוא בכדור ברדיוס $r$?'

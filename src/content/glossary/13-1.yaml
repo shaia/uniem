@@ -1,0 +1,18 @@
+# Terms first defined in lesson 13.1. One spelling per concept, course-wide; `reject` lists spellings that must not
+# appear in course text (lint-content enforces it).
+
+- id: displacement-current
+  term: זרם העתקה
+  en: displacement current
+  symbol: 'I_d = \varepsilon_0\,d\Phi_E/dt'
+  unit: A
+  definition: ε₀ כפול קצב השינוי של השטף החשמלי דרך משטח. הוא נכנס לחוק אמפר־מקסוול לצד זרם ההולכה ויוצר שדה מגנטי כמוהו, אבל אינו תנועה של מטען. בין לוחות קבל נטען הוא שווה לזרם בתיל.
+  reject: [זרם תזוזה]
+  lesson: '13.1'
+
+- id: ampere-maxwell-law
+  term: חוק אמפר־מקסוול
+  en: Ampère–Maxwell law
+  symbol: '\oint \vec B\cdot d\vec l = \mu_0 I_{\text{enc}} + \mu_0\varepsilon_0\,d\Phi_E/dt'
+  definition: הסירקולציה של השדה המגנטי על מסלול סגור שווה ל-μ₀ כפול סכום זרם ההולכה וזרם ההעתקה דרך משטח שנשען על המסלול, כשהמסלול מכוון לפי כלל יד ימין עם הנורמל של המשטח. התיקון של מקסוול הופך את החוק לבלתי תלוי בבחירת המשטח ומתאים אותו לשימור מטען.
+  lesson: '13.1'

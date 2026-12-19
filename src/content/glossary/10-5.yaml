@@ -1,0 +1,23 @@
+# Terms first defined in lesson 10.5. One spelling per concept, course-wide; `reject` lists spellings that must not
+# appear in course text (lint-content enforces it).
+
+- id: vector-potential
+  term: פוטנציאל וקטורי
+  en: vector potential
+  symbol: '\vec B = \nabla\times\vec A'
+  unit: T·m
+  definition: >-
+    שדה וקטורי A שהרוטור שלו הוא השדה המגנטי. הוא קיים כי ∇·B = 0. האינטגרל של A על מסלול סגור שווה לשטף המגנטי
+    שהמסלול חוסם, ולכן A שונה מאפס גם במקומות שבהם B = 0, למשל מחוץ לסליל. לזרמים בתחום סופי, בכיול קולון,
+    A = (μ₀/4π)∫J/r dV, כלומר A נוטה להיות מקביל לזרם.
+  lesson: '10.5'
+
+- id: gauge
+  term: כיול
+  en: gauge
+  definition: >-
+    הבחירה של פוטנציאל מתוך כל הפוטנציאלים שנותנים את אותו שדה. החלפה A → A + ∇λ לא משנה את B, כי הרוטור של גרדיאנט
+    אפס. כיול קולון דורש ∇·A = 0; הוא עדיין משאיר חופש של גרדיאנטים של פונקציות הרמוניות, ותנאי באינסוף קובע את A
+    באופן יחיד.
+  reject: [גייג׳]
+  lesson: '10.5'

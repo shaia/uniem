@@ -1,0 +1,16 @@
+# Terms first defined in lesson 9.5. One spelling per concept, course-wide; `reject` lists spellings that must not
+# appear in course text (lint-content enforces it).
+
+- id: hall-effect
+  term: אפקט הול
+  en: Hall effect
+  definition: הופעה של מתח רוחבי במוליך נושא זרם שנמצא בשדה מגנטי ניצב לזרם. הכוח המגנטי דוחף את נשאי המטען לאחת השפות, עד שהמטען שמצטבר שם יוצר שדה חשמלי רוחבי שמאזן אותו. סימן המתח מגלה את סימן הנשאים, וגודלו את הצפיפות שלהם.
+  lesson: '9.5'
+
+- id: hall-voltage
+  term: מתח הול
+  en: Hall voltage
+  symbol: 'V_H = IB/(nqt)'
+  unit: V
+  definition: הפרש הפוטנציאל בין שתי השפות של פס מוליך באפקט הול, IB/(nqt), כאשר n צפיפות הנשאים, q המטען של כל נשא ו-t עובי הפס לאורך השדה. בשיווי משקל השדה הרוחבי הוא v_d B, כאשר v_d מהירות הסחיפה.
+  lesson: '9.5'

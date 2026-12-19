@@ -1,0 +1,14 @@
+# Misconceptions first detected in lesson 9.5. Each is detected by at least one distractor (its `misconception:`
+# tag) and has a remedy: the lesson that refutes it. No anchors until the lesson is written.
+
+- id: MC-9-hall-sign-fixed-by-current
+  title: סימן מתח הול נקבע רק על ידי כיוון הזרם והשדה
+  belief: לכל מוליך, באותו זרם ובאותו שדה, אותה שפה של הפס נמצאת בפוטנציאל הגבוה, ולכן מתח הול לא מגלה דבר על הנשאים.
+  truth: נשאים חיוביים ושליליים נדחפים לאותה שפה, כי גם המהירות וגם המטען שלהם הפוכים. אבל המטען שמצטבר שם הוא בסימן של הנשאים, ולכן סימן מתח הול מגלה אם הם חיוביים או שליליים.
+  remedy: { lesson: '9.5', label: 'שיעור 9.5: סימן הנשאים ממתח הול' }
+
+- id: MC-9-more-carriers-larger-hall
+  title: יותר נשאי מטען נותנים מתח הול גדול יותר
+  belief: מוליך עם הרבה נשאים, כמו נחושת, נותן מתח הול גדול יותר ממוליך־למחצה, כי יש יותר מטען שיכול להצטבר.
+  truth: מתח הול הוא IB/(nqt), הפוך לצפיפות הנשאים. באותו זרם, נשאים מעטים נעים מהר יותר ומרגישים כוח מגנטי גדול יותר, ולכן במוליך־למחצה המתח גדול פי עשרות מיליונים מאשר בנחושת.
+  remedy: { lesson: '9.5', label: 'שיעור 9.5: מתח הול וצפיפות הנשאים' }

@@ -1,0 +1,24 @@
+# Terms first defined in lesson 9.2. One spelling per concept, course-wide; `reject` lists spellings that must not
+# appear in course text (lint-content enforces it).
+
+- id: cyclotron-frequency
+  term: תדירות ציקלוטרון
+  en: cyclotron frequency
+  symbol: '\omega_c = |q|B/m'
+  unit: rad/s
+  definition: התדירות הזוויתית שבה מטען מסתובב בשדה מגנטי אחיד, |q|B/m. היא לא תלויה במהירות ולא ברדיוס, כל עוד המהירות קטנה בהרבה ממהירות האור; ליד מהירות האור היא קטנה פי γ.
+  lesson: '9.2'
+
+- id: helical-motion
+  term: תנועה סלילית
+  en: helical motion
+  definition: התנועה של מטען בשדה מגנטי אחיד כשמהירותו אינה ניצבת לשדה. רכיב המהירות המקביל לשדה קבוע, והרכיב הניצב מסתובב במעגל ברדיוס m v⊥/(|q|B); יחד המסלול הוא הליקס שהציר שלו מקביל לשדה.
+  lesson: '9.2'
+
+- id: pitch
+  term: פסיעה
+  en: pitch (of a helix)
+  symbol: 'p = v_\parallel T'
+  unit: m
+  definition: המרחק שמטען בתנועה סלילית מתקדם לאורך השדה בזמן מחזור אחד, רכיב המהירות המקביל לשדה כפול 2πm/(|q|B).
+  lesson: '9.2'

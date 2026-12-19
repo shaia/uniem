@@ -1,0 +1,14 @@
+# Misconceptions first detected in lesson 13.6. Each is detected by at least one distractor (its `misconception:`
+# tag) and has a remedy: the lesson that refutes it. No anchors until the lesson is written.
+
+- id: MC-13-standing-nodes-coincide
+  title: בגל עומד לשדה החשמלי ולשדה המגנטי אותם צמתים ואותם רגעי שיא
+  belief: כמו בגל מתקדם, גם בגל עומד השדה החשמלי והמגנטי מתאפסים באותם מקומות ומגיעים לשיא באותם רגעים.
+  truth: בגל עומד ליד מוליך E ∝ sin(kx) sin(ωt) ו-B ∝ cos(kx) cos(ωt). הצמתים של E הם השיאים של B, במרחק רבע אורך גל, ובזמן השדות מוסטים ברבע מחזור. על קיר מוליך השדה החשמלי אפס והשדה המגנטי בשיא.
+  remedy: { lesson: '13.6', label: 'שיעור 13.6: הצמתים של E ושל B' }
+
+- id: MC-13-standing-wave-transports-energy
+  title: גל עומד מעביר אנרגיה
+  belief: גל עומד בין שתי מראות מעביר אנרגיה ממראה אחת לשנייה, כמו כל גל.
+  truth: גל עומד הוא סכום של שני גלים שווים שנעים בכיוונים מנוגדים, והממוצע בזמן של וקטור פוינטינג בו אפס בכל נקודה. האנרגיה רק מתנדנדת בתוך תאים ברוחב רבע אורך גל, בין האזורים שבהם השדה החשמלי בשיא לאלה שבהם השדה המגנטי בשיא.
+  remedy: { lesson: '13.6', label: 'שיעור 13.6: זרימת האנרגיה בגל עומד' }

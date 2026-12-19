@@ -1,0 +1,248 @@
+# Lesson 10.2 question bank: the comprehension ladder of "תיל, טבעת וסליל".
+# Every objective has ≥ 3 questions, one of them qualitative, and the lesson climbs basic → mid → bagrut (exam level).
+# Axes: the loop or solenoid axis is z; "counterclockwise seen from +z" gives a field along +z (right-hand rule).
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed with src/physics/constants.ts (MU0 = 4π·10⁻⁷) by .scratch/ch10/l102.ts, each closed form
+# checked by a Biot–Savart sum over a circle cut into 720 arcs, or over a stack of such circles (.scratch/ch10/bs.ts):
+#   loop-centre: R = 5.0 cm, I = 2.0 A: μ0I/(2R) = 2.513e-5 T (sum 2.513e-5; μ0I/(2πR) 8.00e-6, μ0I/R 5.03e-5,
+#     μ0I/(4πR) 4.00e-6);
+#   loop-axis-number: N = 50, R = 5.0 cm, I = 2.0 A, z = 10 cm: Nμ0IR²/(2(R²+z²)^{3/2}) = 1.124e-4 T (sum 1.124e-4;
+#     without N 2.25e-6, the centre value 1.26e-3, the far-field form 1.57e-4, exponent 1 instead of 3/2 1.26e-5);
+#   loop-far: B(2z)/B(z) = 0.125 for z ≫ R (z = 20R: 0.1254): 1/z³;
+#   solenoid-long: N = 600, L = 0.40 m, I = 1.5 A: μ0nI = 2.827e-3 T (μ0NI 1.13e-3, half 1.41e-3); a stack of 600
+#     loops with R = 1.0 cm gives 2.824e-3 at the centre and 0.4998 μ0nI at the end; R = 2.0 cm: 0.995 μ0nI;
+#   finite-solenoid: L = 10 cm, R = 5.0 cm, N = 200, I = 1.0 A: μ0nI(L/2)/√((L/2)²+R²) = 1.777e-3 T (sum of the 200
+#     loops 1.777e-3; long-solenoid 2.51e-3, end formula 1.26e-3, L instead of L/2 2.25e-3).
+
+chapter: 10
+questions:
+  # ---------------------------------------------------------------- OBJ-10.2-1 the field on the axis of a loop
+  - id: Q-10.2-loop-centre
+    type: numeric
+    objectives: [OBJ-10.2-1]
+    level: basic
+    prompt: >-
+      טבעת דקה ברדיוס $R = 5.0\,\text{cm}$ נושאת זרם $I = 2.0\,\text{A}$. מה גודל השדה המגנטי במרכז הטבעת?
+      ($\mu_0 = 4\pi\cdot10^{-7}\,\text{T}\cdot\text{m}/\text{A}$)
+    answer: 2.513e-5
+    unit: T
+    correctFeedback: >-
+      נכון. כל אלמנט של הטבעת נמצא במרחק $R$ מהמרכז ובניצב לקו אליו, וכל התרומות באותו כיוון, לאורך הציר:
+      $B = \dfrac{\mu_0}{4\pi}\dfrac{I\cdot2\pi R}{R^2} = \dfrac{\mu_0I}{2R} = \dfrac{4\pi\cdot10^{-7}\cdot2.0}{0.10} = 2.51\cdot10^{-5}\,\text{T}$.
+    wrongFeedback: 'סכמו את חוק ביו־סבר על הטבעת: כל האלמנטים במרחק $R$, וכולם ניצבים לקו אל המרכז.'
+    commonWrong:
+      - value: 8.0e-6
+        feedback: 'זה $\mu_0I/(2\pi R)$, השדה במרחק $R$ מ**תיל ישר** אינסופי. בטבעת כל האלמנטים קרובים למרכז באותה מידה, והשדה גדול פי $\pi$.'
+      - value: 5.027e-5
+        feedback: 'איבדתם גורם 2: $\dfrac{\mu_0}{4\pi}\cdot\dfrac{2\pi R\,I}{R^2} = \dfrac{\mu_0I}{2R}$.'
+      - value: 4.0e-6
+        feedback: 'זה $\dfrac{\mu_0}{4\pi}\dfrac{I}{R}$, בלי האורך של הטבעת. האינטגרל על הטבעת מוסיף את ההיקף, $2\pi R$.'
+    hints:
+      - 'מה המרחק מכל אלמנט אל המרכז, ומה הזווית בין האלמנט לקו אל המרכז?'
+
+  - id: Q-10.2-loop-axis-direction
+    type: vector
+    objectives: [OBJ-10.2-1]
+    qualitative: true
+    level: basic
+    allowOutIn: true
+    prompt: >-
+      טבעת זרם מונחת במישור הדף, והזרם בה זורם **עם** כיוון השעון כשמסתכלים עליה מול הדף. הנקודה $P$ נמצאת על ציר
+      הטבעת, מאחורי הדף, במרחק $z$ ממרכזה. מה הכיוון של השדה המגנטי ב-$P$?
+    answer: in
+    correctFeedback: >-
+      נכון. כלל יד ימין: כשהאצבעות מתקפלות עם כיוון הזרם (כאן עם כיוון השעון, כשמסתכלים מול הדף), האגודל מצביע אל
+      תוך הדף. על הציר השדה פונה בכיוון הזה **בשני הצדדים** של הטבעת: הרכיבים הניצבים לציר מתבטלים בזוגות, והרכיבים
+      לאורך הציר מכל האלמנטים מצטרפים.
+    wrongFeedback: 'סובבו את אצבעות יד ימין עם הזרם. לאן מצביע האגודל?'
+    wrong:
+      - dir: out
+        feedback: 'זה הכיוון לזרם **נגד** כיוון השעון. עם כיוון השעון, האגודל של יד ימין מצביע אל תוך הדף.'
+      - dir: e
+        feedback: >-
+          השדה לא פונה לאורך הזרם. בכל נקודה של הטבעת הזרם בכיוון אחר, והתרומות הניצבות לציר מתבטלות בזוגות: נשאר
+          רק רכיב לאורך הציר.
+        misconception: MC-10-b-along-current
+      - dir: zero
+        feedback: 'רק הרכיבים הניצבים לציר מתבטלים בזוגות. הרכיבים לאורך הציר מכל האלמנטים באותו כיוון, ומצטרפים.'
+    hints:
+      - 'כלל יד ימין לטבעת: האצבעות עם הזרם, האגודל לאורך הציר.'
+
+  - id: Q-10.2-loop-axis-number
+    type: numeric
+    objectives: [OBJ-10.2-1]
+    level: mid
+    prompt: >-
+      סליל שטוח (קצר מאוד) עשוי $N = 50$ ליפופים ברדיוס $R = 5.0\,\text{cm}$, ונושא זרם $I = 2.0\,\text{A}$. מה גודל
+      השדה המגנטי על ציר הסליל, במרחק $z = 10\,\text{cm}$ ממרכזו?
+    answer: 1.124e-4
+    unit: T
+    correctFeedback: >-
+      נכון. על ציר הטבעת
+      $$B = N\frac{\mu_0IR^2}{2\left(R^2 + z^2\right)^{3/2}} = 50\cdot\frac{4\pi\cdot10^{-7}\cdot2.0\cdot0.0025}{2\cdot(0.0125)^{3/2}} = 1.12\cdot10^{-4}\,\text{T},$$
+      כ-9% מהשדה במרכז, $1.26\cdot10^{-3}\,\text{T}$. הצורה $R^2/(R^2 + z^2)^{3/2}$ באה מהמרחק $\sqrt{R^2 + z^2}$
+      בריבוע ומהרכיב לאורך הציר, $\sin\alpha = R/\sqrt{R^2 + z^2}$.
+    wrongFeedback: 'השתמשו בשדה על ציר הטבעת, $\dfrac{\mu_0IR^2}{2(R^2 + z^2)^{3/2}}$, והכפילו במספר הליפופים.'
+    commonWrong:
+      - value: 2.248e-6
+        feedback: 'זה השדה של ליפוף אחד. $N$ ליפופים צמודים תורמים כל אחד אותו שדה, והשדה גדל פי $N$.'
+      - value: 1.257e-3
+        feedback: 'זה השדה במרכז, $N\mu_0I/(2R)$. הנקודה נמצאת על הציר במרחק $z = 2R$, שם השדה חלש בהרבה.'
+      - value: 1.571e-4
+        feedback: 'השתמשתם בקירוב של מרחק גדול, $N\mu_0IR^2/(2z^3)$. כאן $z = 2R$, לא $z \gg R$, והקירוב טועה ב-40%.'
+      - value: 1.257e-5
+        feedback: 'במכנה יש $(R^2 + z^2)^{3/2}$, לא $(R^2 + z^2)$: מרחק בריבוע מחוק ביו־סבר, ועוד גורם $1/\sqrt{R^2 + z^2}$ מהרכיב לאורך הציר.'
+    hints:
+      - 'מה המרחק מכל אלמנט של הטבעת אל הנקודה? ואיזה חלק מהתרומה שלו פונה לאורך הציר?'
+
+  - id: Q-10.2-loop-limits
+    type: multi
+    objectives: [OBJ-10.2-1]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      השדה על ציר טבעת ברדיוס $R$ שנושאת זרם $I$, במרחק $z$ ממרכזה, הוא
+      $$B(z) = \frac{\mu_0IR^2}{2\left(R^2 + z^2\right)^{3/2}}.$$
+      אילו מהטענות נכונות? סמנו את כל הנכונות.
+    choices:
+      - text: 'ב-$z = 0$ התוצאה חוזרת לשדה במרכז, $\mu_0I/(2R)$.'
+        correct: true
+        feedback: 'נכון. $R^2/(R^2)^{3/2} = 1/R$. זו בדיקת הגבול הראשונה של כל חישוב על הציר.'
+      - text: 'כש-$z \gg R$ השדה דועך כמו $1/z^3$: $B \approx \dfrac{\mu_0IR^2}{2z^3}$.'
+        correct: true
+        feedback: >-
+          נכון. מרחוק הטבעת היא דיפול מגנטי, והשדה שלו על הציר הוא $\dfrac{\mu_0}{2\pi}\dfrac{m}{z^3}$ עם $m = I\pi R^2$.
+          בדקו: $\dfrac{\mu_0}{2\pi}\dfrac{I\pi R^2}{z^3} = \dfrac{\mu_0IR^2}{2z^3}$.
+      - text: 'כש-$z \gg R$ השדה דועך כמו $1/z^2$, כי השדה של כל אלמנט דועך כמו $1/r^2$.'
+        feedback: >-
+          כל אלמנט אכן תורם $\propto 1/z^2$, אבל רק הרכיב שלו לאורך הציר שורד, והוא קטן בגורם $R/z$. תרומות של אלמנטים
+          מנוגדים בטבעת כמעט מבטלות זו את זו, כמו המטענים של דיפול חשמלי, והשדה דועך מהר יותר.
+        misconception: MC-6-dipole-decays-as-inverse-square
+      - text: 'השדה על הציר פונה בכיוונים הפוכים בשני הצדדים של הטבעת.'
+        feedback: >-
+          $B(z)$ זוגית ב-$z$ ופונה באותו כיוון בשני הצדדים. זה ההבדל מהשדה החשמלי של דיסקה טעונה, שהופך כיוון כשעוברים
+          דרכה: קווי השדה המגנטי עוברים **דרך** הטבעת וממשיכים.
+      - text: 'השדה על הציר מרבי במרכז הטבעת.'
+        correct: true
+        feedback: 'נכון. המכנה $(R^2 + z^2)^{3/2}$ מינימלי ב-$z = 0$, והשדה דועך בהתמדה משני הצדדים.'
+    hints:
+      - 'הציבו $z = 0$, ואחר כך הזניחו את $R^2$ לעומת $z^2$.'
+
+  # ---------------------------------------------------------------- OBJ-10.2-2 the solenoid as a stack of loops
+  - id: Q-10.2-solenoid-long
+    type: numeric
+    objectives: [OBJ-10.2-2]
+    level: basic
+    prompt: >-
+      סליל ארוך באורך $L = 40\,\text{cm}$ עשוי $N = 600$ ליפופים, ורדיוסו $1.0\,\text{cm}$. בסליל זורם זרם
+      $I = 1.5\,\text{A}$. מה גודל השדה המגנטי על הציר, באמצע הסליל?
+    answer: 2.827e-3
+    unit: T
+    correctFeedback: >-
+      נכון. הסליל ארוך פי 40 מרדיוסו, ובאמצעו $B = \mu_0nI$ עם $n = N/L = 1500\,\text{m}^{-1}$:
+      $B = 4\pi\cdot10^{-7}\cdot1500\cdot1.5 = 2.83\cdot10^{-3}\,\text{T}$. סכום של 600 טבעות על הציר נותן ערך זהה עד
+      פחות מאחוז.
+    wrongFeedback: 'בסליל ארוך $B = \mu_0nI$, ו-$n$ הוא מספר הליפופים **ליחידת אורך**.'
+    commonWrong:
+      - value: 1.131e-3
+        feedback: 'הצבתם את $N$ במקום $n = N/L$. בדקו יחידות: $\mu_0nI$ נותן טסלה רק כש-$n$ ביחידות $\text{m}^{-1}$.'
+      - value: 1.414e-3
+        feedback: 'זה $\mu_0nI/2$, השדה על הציר **בקצה** של סליל ארוך. באמצע השדה מלא.'
+        misconception: MC-10-solenoid-end-field-full
+    hints:
+      - 'כמה ליפופים יש במטר אחד של הסליל?'
+
+  - id: Q-10.2-solenoid-radius
+    type: twotier
+    objectives: [OBJ-10.2-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      שני סלילים ארוכים מאוד מלופפים באותה צפיפות, $n$ ליפופים למטר, ונושאים אותו זרם $I$. הרדיוס של סליל B כפול
+      מהרדיוס של סליל A. איך משווים השדות על הציר באמצע הסלילים?
+    choices:
+      - text: 'השדות שווים: $\mu_0nI$ בשניהם.'
+        correct: true
+        feedback: 'נכון. בחרו את הנימוק.'
+      - text: 'השדה בסליל B חלש פי 2, כי השדה במרכז טבעת הוא $\mu_0I/(2R)$.'
+        feedback: >-
+          לטבעת בודדת זה נכון. אבל בסליל, כל טבעת רחבה יותר תורמת פחות במרכז שלה, ובאותה מידה טבעות רחוקות יותר
+          על הציר עדיין "קרובות" ביחס לרדיוס שלה ותורמות יותר. שתי ההשפעות מתקזזות בדיוק.
+        misconception: MC-10-solenoid-field-depends-on-radius
+      - text: השדה בסליל B חזק פי 4, כי שטח החתך שלו גדול פי 4.
+        feedback: >-
+          שטח החתך הגדול משפיע על השטף המגנטי דרך הסליל, לא על השדה בתוכו. השדה תלוי רק בזרם ליחידת אורך, $nI$.
+        misconception: MC-10-solenoid-field-depends-on-radius
+    reasons:
+      - text: >-
+          טבעת במרחק $z$ על הציר תורמת $\dfrac{\mu_0nI\,dz\,R^2}{2(R^2 + z^2)^{3/2}}$. עם המשתנה $z = R\cot\alpha$, האינטגרל
+          על כל הטבעות הוא $\dfrac{\mu_0nI}{2}\int_0^\pi\sin\alpha\,d\alpha = \mu_0nI$, בלי $R$: הרדיוס קובע רק את קנה
+          המידה של $z$.
+        correct: true
+        feedback: >-
+          זה הנימוק. בסליל רחב פי 2 כל טבעת תורמת פחות, אבל הטבעות "נראות" מהמרכז באותן זוויות אם מותחים את $z$ פי 2,
+          והאינטגרל על הזווית לא משתנה.
+      - text: 'השדה בסליל לא תלוי ברדיוס כי הוא אחיד, ושדה אחיד לא תלוי בגיאומטריה.'
+        feedback: >-
+          האחידות היא תוצאה, לא נימוק: גם שדה אחיד יכול להיות תלוי ברדיוס. מה שקובע הוא האינטגרל על הטבעות, שבו $R$
+          מתבטל.
+      - text: 'השדה תלוי רק בזרם הכולל $NI$ שזורם בסליל.'
+        feedback: >-
+          אם כך, סליל ארוך פי 2 עם אותם ליפופים היה נותן אותו שדה. בפועל הוא נותן חצי, כי $n = N/L$ קטן פי 2. מה שקובע
+          הוא הזרם **ליחידת אורך**, $nI$.
+    hints:
+      - 'כתבו את התרומה של טבעת דקה ברוחב $dz$, שנושאת זרם $nI\,dz$, והחליפו משתנה לזווית שבה רואים אותה מהמרכז.'
+
+  - id: Q-10.2-solenoid-end
+    type: mc
+    objectives: [OBJ-10.2-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בתוך סליל ארוך מאוד, רחוק מהקצוות, השדה על הציר הוא $B_0 = \mu_0nI$. מה השדה על הציר בדיוק בפתח של הסליל, בקצה
+      שלו?
+    choices:
+      - text: '$B_0/2$'
+        correct: true
+        feedback: >-
+          נכון. הצמידו לסליל עוד סליל ארוך זהה בהמשך, מאותו פתח: יחד הם סליל אינסופי, שהשדה בו $B_0$ בכל מקום, גם
+          בנקודת המפגש. לפי סימטריה כל חצי תורם שם אותו דבר, $B_0/2$. בחישוב:
+          $\dfrac{\mu_0nI}{2}\left(\cos0^\circ - \cos90^\circ\right) = \dfrac{\mu_0nI}{2}$.
+      - text: '$B_0$, כי הסליל ארוך מאוד והשדה בתוכו אחיד.'
+        feedback: >-
+          השדה אחיד רחוק מהקצוות. בפתח חסרות כל הטבעות שהיו "בצד השני", והן היו תורמות חצי מהשדה.
+        misconception: MC-10-solenoid-end-field-full
+      - text: אפס, כי מחוץ לסליל ארוך אין שדה.
+        feedback: >-
+          השדה כמעט אפס **מחוץ למעטפת** של סליל ארוך, לצדדים. הנקודה כאן על הציר, בפתח, וקווי השדה יוצאים דרכו ומתפזרים.
+      - text: '$B_0/4$'
+        feedback: 'אין סיבה לגורם 4. סליל אינסופי הוא שני סלילים חצי־אינסופיים, וכל אחד תורם חצי.'
+    hints:
+      - 'הצמידו לסליל עותק זהה בהמשך הפתח. מה השדה בנקודת המפגש?'
+
+  - id: Q-10.2-finite-solenoid
+    type: numeric
+    objectives: [OBJ-10.2-2]
+    level: bagrut
+    prompt: >-
+      סליל קצר באורך $L = 10\,\text{cm}$ וברדיוס $R = 5.0\,\text{cm}$ עשוי $N = 200$ ליפופים צפופים, ונושא זרם
+      $I = 1.0\,\text{A}$. מה גודל השדה המגנטי על הציר, במרכז הסליל?
+    answer: 1.777e-3
+    unit: T
+    correctFeedback: >-
+      נכון. סכום הטבעות על הציר נותן $B = \dfrac{\mu_0nI}{2}\left(\cos\alpha_1 - \cos\alpha_2\right)$, כאשר $\alpha$ הזווית
+      שבה רואים כל קצה. במרכז:
+      $$B = \mu_0nI\,\frac{L/2}{\sqrt{(L/2)^2 + R^2}} = 4\pi\cdot10^{-7}\cdot2000\cdot1.0\cdot\frac{0.05}{0.0707} = 1.78\cdot10^{-3}\,\text{T}.$$
+      **בדיקת גבולות:** כש-$L \gg R$ השבר שואף ל-1 ומקבלים $\mu_0nI$ של סליל ארוך. כש-$L \ll R$ הוא שואף ל-$L/(2R)$,
+      ו-$\mu_0nI\cdot L/(2R) = N\mu_0I/(2R)$: השדה במרכז של $N$ טבעות צמודות.
+    wrongFeedback: 'הסליל אינו ארוך: $L = 2R$. סכמו את השדות של הטבעות על הציר, או השתמשו ב-$\dfrac{\mu_0nI}{2}(\cos\alpha_1 - \cos\alpha_2)$.'
+    commonWrong:
+      - value: 2.513e-3
+        feedback: 'זה $\mu_0nI$ של סליל ארוך. כאן האורך שווה לקוטר, והטבעות הרחוקות "חסרות": השדה במרכז קטן בגורם $0.707$.'
+      - value: 1.257e-3
+        feedback: 'זה $\mu_0nI/2$, השדה בקצה של סליל **ארוך**. כאן הנקודה במרכז של סליל קצר.'
+      - value: 2.248e-3
+        feedback: 'הצבתם $L$ במקום $L/2$: מהמרכז כל קצה נמצא במרחק $L/2$ לאורך הציר.'
+    hints:
+      - 'מהמרכז, באיזו זווית רואים כל קצה של הסליל? מה ה-$\cos$ שלה?'

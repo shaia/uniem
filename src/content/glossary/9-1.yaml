@@ -1,0 +1,26 @@
+# Terms first defined in lesson 9.1. One spelling per concept, course-wide; `reject` lists spellings that must not
+# appear in course text (lint-content enforces it).
+
+- id: magnetic-field
+  term: שדה מגנטי
+  en: magnetic field
+  symbol: '\vec B'
+  unit: T
+  definition: השדה הווקטורי שקובע את הכוח על מטען נע, כוח שתלוי במהירות המטען, F = q v×B. מקורותיו הם זרמים, מטענים נעים ומגנטים קבועים. על מטען במנוחה הוא לא מפעיל כוח.
+  lesson: '9.1'
+
+- id: lorentz-force
+  term: כוח לורנץ
+  en: Lorentz force
+  symbol: '\vec F = q\left(\vec E + \vec v\times\vec B\right)'
+  unit: N
+  definition: הכוח הכולל של שדה חשמלי ושל שדה מגנטי על מטען נקודתי q שנע במהירות v. החלק החשמלי לא תלוי במהירות; החלק המגנטי ניצב למהירות ולשדה, ולכן אינו עושה עבודה.
+  reject: [כוח לורנס]
+  lesson: '9.1'
+
+- id: tesla
+  term: טסלה
+  en: tesla
+  symbol: '\text{T}'
+  definition: יחידת השדה המגנטי במערכת SI. שדה של טסלה אחת מפעיל כוח של ניוטון אחד על מטען של קולון אחד שנע במהירות מטר לשנייה בניצב לשדה, כלומר T = N·s/(C·m) = N/(A·m). השדה של כדור הארץ הוא כחמישים מיקרוטסלה.
+  lesson: '9.1'

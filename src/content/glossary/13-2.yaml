@@ -1,0 +1,8 @@
+# Terms first defined in lesson 13.2. One spelling per concept, course-wide; `reject` lists spellings that must not
+# appear in course text (lint-content enforces it).
+
+- id: maxwell-equations
+  term: משוואות מקסוול
+  en: Maxwell's equations
+  definition: ארבע המשוואות שקובעות את השדה החשמלי והמגנטי מתוך המטענים והזרמים - חוק גאוס, חוק גאוס למגנטיות (אין מונופולים), חוק פאראדיי וחוק אמפר־מקסוול. בצורה האינטגרלית הן עוסקות בשטפים ובסירקולציות, ובצורה הדיפרנציאלית בדיברגנץ וברוטור בכל נקודה; משפט הדיברגנץ ומשפט סטוקס מעבירים ביניהן. שימור מטען נובע מהן.
+  lesson: '13.2'

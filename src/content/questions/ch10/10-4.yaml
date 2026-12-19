@@ -1,0 +1,269 @@
+# Lesson 10.4 question bank: the comprehension ladder of "הדיברגנץ והרוטור של השדה המגנטי".
+# Every objective has ≥ 3 questions, one of them qualitative, and the lesson climbs basic → mid → bagrut (exam level).
+# Axes: Cartesian x, y, z, right-handed; a sheet's normal n̂ is stated, and the jump is B_above − B_below = μ0 K × n̂.
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed with src/physics/constants.ts (MU0 = 4π·10⁻⁷) by .scratch/ch10/l104.ts, with central
+# finite differences of div and curl, and a superposition of thin current sheets, as independent checks:
+#   which-fields (k = 1, at (0.3, 0.4, 0.5)): −y x̂ + x ŷ div 0 curl 2ẑ; x x̂ + y ŷ div 2; x ŷ div 0 curl ẑ;
+#     r̂/r² div 0 off the origin (a point source); y x̂ div 0 curl −ẑ; x x̂ div 1;
+#   j-inside-wire: B = C s φ̂, C = 0.50 T/m: J = (1/μ0)(1/s)d(sBφ)/ds = 2C/μ0 = 7.96e5 A/m² (finite-difference curl
+#     7.958e5; dBφ/ds alone 3.98e5);
+#   j-cartesian: B = B0 (y/a) x̂, B0 = 2.0 mT, a = 5.0 cm: div B = 0, Jz = −B0/(μ0 a) = −3.18e4 A/m² (finite difference
+#     −31831; sign flipped +3.18e4; multiplied by μ0 −5.0e-8);
+#   jump: 3.0 mT along +x above, 1.0 mT along −x below a sheet z = 0: K = ΔB/μ0 = 4.0e-3/μ0 = 3183 A/m along +y
+#     (ŷ × ẑ = x̂); the sheet alone gives μ0K/2 = 2.0 mT, plus a uniform 1.0 mT along +x; magnitudes subtracted 1592,
+#     μ0K/2 = ΔB 6366;
+#   slab: −d < z < d, J = J0 ŷ, J0 = 5.0e4 A/m², d = 1.0 cm: B = μ0J0z x̂ inside, μ0J0d = 6.28e-4 T outside (10 000
+#     thin sheets superposed give 6.2832e-4 at z = 2 cm; doubled 1.26e-3, halved 3.14e-4).
+
+chapter: 10
+questions:
+  # ---------------------------------------------------------------- OBJ-10.4-1 ∇·B = 0 and ∇×B = μ0 J, and what each means
+  - id: Q-10.4-div-b-meaning
+    type: mc
+    objectives: [OBJ-10.4-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      אחת ממשוואות השדה המגנטי הסטטי היא $\nabla\cdot\vec B = 0$ בכל מקום. מה המשמעות הפיזיקלית שלה?
+    choices:
+      - text: 'אין "מטען מגנטי": השטף המגנטי דרך כל משטח סגור הוא אפס, וקווי השדה המגנטי לא מתחילים ולא נגמרים.'
+        correct: true
+        feedback: >-
+          נכון. לפי משפט הדיברגנץ, $\oint\vec B\cdot d\vec A = \int\nabla\cdot\vec B\,dV = 0$ לכל משטח סגור. כל קו שדה שנכנס
+          למשטח יוצא ממנו. קווי השדה סגורים, או נמשכים לאינסוף, אבל אין להם נקודת התחלה.
+      - text: קווי השדה יוצאים מהקוטב הצפוני של מגנט ונגמרים בקוטב הדרומי, ולכן בסך הכול השטף מתאפס.
+        feedback: >-
+          מחוץ למגנט הקווים אכן הולכים מהצפון לדרום, אבל הם לא נגמרים שם: הם ממשיכים **בתוך** המגנט מהדרום חזרה לצפון,
+          וסוגרים לולאה. אין נקודה שממנה קו מתחיל.
+        misconception: MC-10-field-lines-start-end
+      - text: השדה המגנטי אחיד בכל מקום.
+        feedback: >-
+          דיברגנץ אפס לא אומר ששדה אחיד. השדה של תיל, $\mu_0I/(2\pi s)$, משתנה מאוד, והדיברגנץ שלו אפס.
+        misconception: MC-2-zero-divergence-zero-field
+      - text: אין זרמים במרחב.
+        feedback: 'זרמים מופיעים במשוואה האחרת, $\nabla\times\vec B = \mu_0\vec J$. הדיברגנץ של $\vec B$ אפס גם בתוך תיל נושא זרם.'
+    hints:
+      - 'השתמשו במשפט הדיברגנץ: מה השטף של $\vec B$ דרך משטח סגור?'
+
+  - id: Q-10.4-curl-outside-wire
+    type: twotier
+    objectives: [OBJ-10.4-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מחוץ לתיל ישר ארוך השדה הוא $\vec B = \dfrac{\mu_0I}{2\pi s}\,\hat\phi$, וקווי השדה הם מעגלים סביב התיל. מה
+      $\nabla\times\vec B$ בנקודה מחוץ לתיל?
+    choices:
+      - text: 'אפס.'
+        correct: true
+        feedback: 'נכון. בחרו את הנימוק, ושימו לב איך הוא מתיישב עם העובדה ש-$\oint\vec B\cdot d\vec l = \mu_0I$ סביב התיל.'
+      - text: 'שונה מאפס, כי קווי השדה מעגליים.'
+        feedback: >-
+          רוטור לא מודד אם הקווים מתעקלים. הוא מודד סירקולציה ליחידת שטח סביב לולאה **קטנה** בנקודה. כאן השדה חלש
+          יותר רחוק מהתיל בדיוק במידה שמבטלת את הסירקולציה של לולאה קטנה שלא מקיפה את התיל.
+        misconception: MC-3-curl-means-curved-lines
+      - text: '$\mu_0I/(\pi s^2)\,\hat z$, הזרם הכולל מחולק בשטח העיגול ברדיוס $s$.'
+        feedback: 'זו צפיפות הזרם הממוצעת בתוך המעגל. הרוטור נקודתי: הוא שווה ל-$\mu_0\vec J$ **במקום** עצמו, ומחוץ לתיל $\vec J = 0$.'
+    reasons:
+      - text: >-
+          $\nabla\times\vec B = \mu_0\vec J$ בכל נקודה, ומחוץ לתיל $\vec J = 0$. בחישוב: $(\nabla\times\vec B)_z = \dfrac1s\dfrac{\partial(sB_\phi)}{\partial s} = 0$,
+          כי $sB_\phi$ קבוע. הסירקולציה $\mu_0I$ סביב התיל "יושבת" כולה על הציר, שם עובר הזרם.
+        correct: true
+        feedback: >-
+          זה הנימוק. משפט סטוקס מקשר את השניים: כל משטח שמעגל סביב התיל חוסם חוצה את התיל, ושם הרוטור שונה מאפס. מעגל
+          קטן שלא מקיף את התיל נותן סירקולציה אפס.
+      - text: 'הסירקולציה סביב התיל היא $\mu_0I$, ולכן הרוטור שונה מאפס בכל נקודה על המעגל.'
+        feedback: >-
+          הסירקולציה שווה לשטף של הרוטור דרך משטח שהמעגל חוסם, לא לרוטור על המעגל עצמו. כאן כל השטף של הרוטור עובר
+          דרך התיל.
+        misconception: MC-3-curl-zero-on-path-enough
+      - text: 'השדה דועך כמו $1/s$, ולכן כל הנגזרות שלו שונות מאפס, וגם הרוטור.'
+        feedback: >-
+          נגזרות שונות מאפס לא מבטיחות רוטור שונה מאפס: הרוטור הוא צירוף מסוים שלהן. ב-$\dfrac1s\dfrac{\partial(sB_\phi)}{\partial s}$
+          הדעיכה $1/s$ בדיוק מבטלת את הגורם $s$.
+    hints:
+      - 'בקואורדינטות גליליות, לשדה $B_\phi(s)\,\hat\phi$: $(\nabla\times\vec B)_z = \dfrac1s\dfrac{d(sB_\phi)}{ds}$.'
+
+  - id: Q-10.4-which-fields
+    type: multi
+    objectives: [OBJ-10.4-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      אילו מהשדות הבאים יכולים להיות שדה מגנטי סטטי באזור כלשהו של המרחב (מותר שיזרמו שם זרמים)? $k$ הוא קבוע, ו-$r$
+      המרחק מהראשית. סמנו את כל האפשריים.
+    choices:
+      - text: '$k\left(-y\,\hat x + x\,\hat y\right)$'
+        correct: true
+        feedback: 'אפשרי. $\nabla\cdot\vec B = 0$, ו-$\nabla\times\vec B = 2k\,\hat z$: זה השדה בתוך תיל עבה עם צפיפות זרם אחידה $2k/\mu_0$ בכיוון $\hat z$.'
+      - text: '$k\,x\,\hat y$'
+        correct: true
+        feedback: 'אפשרי. $\nabla\cdot\vec B = \partial(kx)/\partial y = 0$, ו-$\nabla\times\vec B = k\,\hat z$: זרם אחיד בכיוון $\hat z$.'
+      - text: '$k\,y\,\hat x$'
+        correct: true
+        feedback: 'אפשרי. $\nabla\cdot\vec B = 0$ ו-$\nabla\times\vec B = -k\,\hat z$. קווי השדה ישרים, ובכל זאת יש רוטור, כלומר זרם.'
+      - text: '$k\left(x\,\hat x + y\,\hat y\right)$'
+        feedback: '$\nabla\cdot\vec B = 2k \ne 0$. לשדה הזה יש "מקור" בכל נקודה, ושדה מגנטי לא יכול להיות כזה.'
+      - text: '$k\,\hat r/r^2$'
+        feedback: >-
+          זה השדה של "מטען מגנטי" נקודתי בראשית: הדיברגנץ שלו אפס בכל מקום חוץ מהראשית, אבל השטף דרך כל כדור סביבה הוא
+          $4\pi k \ne 0$. אין מקורות כאלה לשדה המגנטי, וקווי שדה מגנטי לא מתחילים בנקודה.
+        misconception: MC-10-field-lines-start-end
+    hints:
+      - 'לכל שדה בדקו את $\nabla\cdot\vec B$. הרוטור יכול להיות כל דבר: הוא רק אומר איפה זורם זרם.'
+
+  - id: Q-10.4-curl-not-enough
+    type: twotier
+    objectives: [OBJ-10.4-1]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      סטודנט מציע את השדה $\vec B = B_0\,\dfrac{x}{a}\,\hat x$ כשדה מגנטי באזור שאין בו זרמים. הוא בודק ש-$\nabla\times\vec B = 0$
+      ומסיק שהשדה מתאים. האם השדה הזה יכול להיות שדה מגנטי?
+    choices:
+      - text: לא.
+        correct: true
+        feedback: 'נכון. בחרו את הנימוק.'
+      - text: כן, כי הרוטור אפס, כמו שצריך באזור בלי זרמים.
+        feedback: >-
+          הרוטור אפס הוא תנאי הכרחי באזור בלי זרמים, אבל לא מספיק. שדה מגנטי חייב לקיים **גם** $\nabla\cdot\vec B = 0$,
+          בכל מקום ובכל מצב.
+      - text: 'כן, אבל רק אם זורם באזור זרם בכיוון $\hat x$.'
+        feedback: 'זרם בכיוון $\hat x$ היה מופיע ברוטור, והרוטור כאן אפס. וזרם לא יכול לתקן דיברגנץ: $\nabla\cdot\vec B = 0$ תמיד.'
+    reasons:
+      - text: '$\nabla\cdot\vec B = B_0/a \ne 0$: לשדה יש "מקור" אחיד בכל נקודה, והשטף שלו דרך קופסה סגורה שונה מאפס.'
+        correct: true
+        feedback: >-
+          זה הנימוק. קופסה עם פאות ניצבות ל-$x$ ב-$x_1$ וב-$x_2$ מקבלת שטף נטו $B_0(x_2 - x_1)A/a$. לשדה מגנטי השטף דרך
+          כל משטח סגור אפס. שתי המשוואות, $\nabla\cdot\vec B = 0$ ו-$\nabla\times\vec B = \mu_0\vec J$, נבדקות תמיד יחד.
+      - text: 'השדה לא דועך באינסוף, ושדה מגנטי חייב לדעוך.'
+        feedback: 'גם השדה בתוך סליל לא דועך, באזור שלו. הבעיה כאן מקומית: בכל נקודה הדיברגנץ שונה מאפס.'
+      - text: 'השדה ישר, ולשדה מגנטי קווים תמיד סגורים ומעוקלים.'
+        feedback: 'השדה בתוך סליל ארוך ישר ואחיד, והוא שדה מגנטי תקין. מה שאסור הוא דיברגנץ שונה מאפס, לא קווים ישרים.'
+        misconception: MC-3-curl-means-curved-lines
+    hints:
+      - 'יש שתי משוואות לשדה המגנטי הסטטי. הסטודנט בדק רק אחת.'
+
+  # ---------------------------------------------------------------- OBJ-10.4-2 current density from a given field; the jump at a surface current
+  - id: Q-10.4-which-jumps
+    type: mc
+    objectives: [OBJ-10.4-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      משטח שזורם בו זרם משטחי $\vec K$ מפריד בין שני אזורים. מה קורה לשדה המגנטי כשחוצים את המשטח?
+    choices:
+      - text: 'הרכיב הניצב למשטח רציף; הרכיב המקביל למשטח וניצב ל-$\vec K$ קופץ ב-$\mu_0K$.'
+        correct: true
+        feedback: >-
+          נכון. קופסה דקה שחוצה את המשטח ו-$\nabla\cdot\vec B = 0$ נותנות רכיב ניצב רציף. מסלול אמפר מלבני דק שחוצה את
+          המשטח, בניצב ל-$\vec K$, חוסם זרם $K\ell$, ונותן קפיצה $\mu_0K$ ברכיב המקביל. בקיצור:
+          $\vec B_{\text{above}} - \vec B_{\text{below}} = \mu_0\vec K\times\hat n$.
+      - text: 'הרכיב הניצב למשטח קופץ ב-$\mu_0K$, והרכיב המקביל רציף, כמו בשדה החשמלי ליד משטח טעון.'
+        feedback: >-
+          בשדה החשמלי הרכיב הניצב קופץ, כי למשטח טעון יש מטען שהוא מקור. לשדה המגנטי אין מקורות, $\nabla\cdot\vec B = 0$,
+          ולכן הרכיב הניצב שלו רציף. הזרם, שמופיע ברוטור, גורם לקפיצה ברכיב המקביל.
+        misconception: MC-10-b-jump-normal
+      - text: 'שני הרכיבים רציפים, כי זרם משטחי דק מדי כדי לשנות את השדה.'
+        feedback: 'משטח זרם אינסופי לבדו יוצר $\mu_0K/2$ בכל צד בכיוונים הפוכים: זו קפיצה של $\mu_0K$, לא שינוי זניח.'
+      - text: 'הרכיב שמקביל ל-$\vec K$ קופץ.'
+        feedback: 'השדה של זרם ניצב לזרם. הרכיב שקופץ מקביל למשטח אבל **ניצב** ל-$\vec K$; הרכיב לאורך $\vec K$ רציף.'
+        misconception: MC-10-b-along-current
+    hints:
+      - 'מה כל אחת משתי המשוואות, $\nabla\cdot\vec B = 0$ ו-$\nabla\times\vec B = \mu_0\vec J$, אומרת על רכיב אחר של השדה?'
+
+  - id: Q-10.4-j-inside-wire
+    type: numeric
+    objectives: [OBJ-10.4-2]
+    level: mid
+    prompt: >-
+      בתוך תיל גלילי ארוך שצירו ציר $z$, השדה המגנטי הוא $\vec B = Cs\,\hat\phi$ עם $C = 0.50\,\text{T/m}$, כאשר $s$ המרחק
+      מהציר. מה גודל צפיפות הזרם בתיל?
+    answer: 7.958e5
+    unit: A/m²
+    correctFeedback: >-
+      נכון. $\mu_0\vec J = \nabla\times\vec B$, ובקואורדינטות גליליות
+      $$(\nabla\times\vec B)_z = \frac1s\frac{\partial(sB_\phi)}{\partial s} = \frac1s\frac{\partial(Cs^2)}{\partial s} = 2C,$$
+      ולכן $J = 2C/\mu_0 = 7.96\cdot10^{5}\,\text{A/m}^2$, אחידה, בכיוון $+\hat z$. בדיקה בחוק אמפר האינטגרלי:
+      $B\cdot2\pi s = \mu_0J\pi s^2$ נותן $B = \mu_0Js/2 = Cs$.
+    wrongFeedback: 'בקואורדינטות גליליות הרוטור של $B_\phi(s)\,\hat\phi$ הוא $\dfrac1s\dfrac{d(sB_\phi)}{ds}\,\hat z$, לא $\dfrac{dB_\phi}{ds}$.'
+    commonWrong:
+      - value: 3.979e5
+        feedback: 'גזרתם רק את $B_\phi$, $dB_\phi/ds = C$. ברוטור בקואורדינטות גליליות יש $\dfrac1s\dfrac{d(sB_\phi)}{ds}$, שנותן $2C$.'
+        misconception: MC-0-curvilinear-basis-fixed
+    hints:
+      - 'כתבו את הרכיב $z$ של הרוטור בקואורדינטות גליליות, או עברו לקרטזיות: $Cs\,\hat\phi = C(-y\,\hat x + x\,\hat y)$.'
+
+  - id: Q-10.4-j-cartesian
+    type: numeric
+    objectives: [OBJ-10.4-2]
+    level: mid
+    prompt: >-
+      באזור מסוים השדה המגנטי הוא $\vec B = B_0\,\dfrac{y}{a}\,\hat x$, עם $B_0 = 2.0\,\text{mT}$ ו-$a = 5.0\,\text{cm}$ (מערכת
+      צירים ימנית). מה הרכיב $J_z$ של צפיפות הזרם שם, עם הסימן?
+    answer: -3.183e4
+    unit: A/m²
+    correctFeedback: >-
+      נכון. $\nabla\cdot\vec B = \partial B_x/\partial x = 0$, ולכן זה שדה מגנטי אפשרי.
+      $\mu_0J_z = \dfrac{\partial B_y}{\partial x} - \dfrac{\partial B_x}{\partial y} = 0 - \dfrac{B_0}{a}$, ולכן
+      $J_z = -\dfrac{B_0}{\mu_0a} = -3.18\cdot10^{4}\,\text{A/m}^2$: הזרם זורם בכיוון $-\hat z$. בדיקה בכלל יד ימין: מעל
+      $y = 0$ השדה בכיוון $+x$ ומתחת בכיוון $-x$, כמו מעל ומתחת לזרם שנכנס לכיוון $-z$.
+    wrongFeedback: '$\mu_0J_z = \partial B_y/\partial x - \partial B_x/\partial y$. שימו לב לסדר ולסימן.'
+    commonWrong:
+      - value: 3.183e4
+        feedback: 'הסימן הפוך. $(\nabla\times\vec B)_z = \partial_xB_y - \partial_yB_x$, וכאן רק האיבר השני שונה מאפס, עם מינוס.'
+      - value: -5.027e-8
+        feedback: 'כפלתם ב-$\mu_0$ במקום לחלק. $\nabla\times\vec B = \mu_0\vec J$, ולכן $\vec J = (\nabla\times\vec B)/\mu_0$.'
+    hints:
+      - 'רק רכיב אחד של השדה שונה מאפס, והוא תלוי רק ב-$y$. איזו נגזרת חלקית שורדת?'
+
+  - id: Q-10.4-jump
+    type: numeric
+    objectives: [OBJ-10.4-2]
+    level: mid
+    prompt: >-
+      במישור $z = 0$ זורם זרם משטחי אחיד. ממש מעליו ($z > 0$) השדה המגנטי הוא $3.0\,\text{mT}$ בכיוון $+x$, וממש מתחתיו
+      ($z < 0$) הוא $1.0\,\text{mT}$ בכיוון $-x$. מה גודל צפיפות הזרם המשטחי $K$?
+    answer: 3183
+    unit: A/m
+    correctFeedback: >-
+      נכון. עם $\hat n = +\hat z$ מלמטה למעלה, $\vec B_{\text{above}} - \vec B_{\text{below}} = \mu_0\vec K\times\hat n$. ההפרש
+      הוא $3.0 - (-1.0) = 4.0\,\text{mT}$ בכיוון $+x$, ולכן $K = 4.0\cdot10^{-3}/\mu_0 = 3.18\cdot10^{3}\,\text{A/m}$, ומכיוון
+      ש-$\hat y\times\hat z = \hat x$, הזרם בכיוון $+y$. המשטח לבדו יוצר $\mu_0K/2 = 2.0\,\text{mT}$ בכל צד; ה-$1.0\,\text{mT}$
+      הנוסף בכיוון $+x$ הוא שדה חיצוני אחיד.
+    wrongFeedback: 'הקפיצה היא ההפרש בין הווקטורים, עם הסימנים: $B_x$ מעל פחות $B_x$ מתחת.'
+    commonWrong:
+      - value: 1592
+        feedback: 'חיסרתם גדלים, $3.0 - 1.0$. השדות בכיוונים הפוכים: $B_x$ מתחת הוא $-1.0\,\text{mT}$, וההפרש $4.0\,\text{mT}$.'
+      - value: 6366
+        feedback: 'השוויתם את הקפיצה ל-$\mu_0K/2$. זה השדה שהמשטח יוצר בכל צד; הקפיצה, מצד לצד, כפולה: $\mu_0K$.'
+        misconception: MC-2-sheet-field-vs-jump
+    hints:
+      - 'כתבו את $B_x$ בשני הצדדים עם הסימנים, וחסרו.'
+
+  - id: Q-10.4-slab
+    type: numeric
+    objectives: [OBJ-10.4-1, OBJ-10.4-2]
+    level: bagrut
+    prompt: >-
+      לוח עבה ואינסופי ממלא את האזור $-d < z < d$, עם $d = 1.0\,\text{cm}$, ונושא צפיפות זרם אחידה $\vec J = J_0\,\hat y$,
+      $J_0 = 5.0\cdot10^{4}\,\text{A/m}^2$. מהסימטריה $\vec B = B_x(z)\,\hat x$, ו-$B_x(-z) = -B_x(z)$. מה גודל השדה מחוץ
+      ללוח?
+    answer: 6.283e-4
+    unit: T
+    correctFeedback: >-
+      נכון. בתוך הלוח $(\nabla\times\vec B)_y = \partial B_x/\partial z = \mu_0J_0$, ועם $B_x(0) = 0$ מהסימטריה:
+      $B_x = \mu_0J_0z$. מחוץ ללוח $\vec J = 0$ ולכן $B_x$ קבוע, ורציפות ב-$z = d$ נותנת
+      $$|B| = \mu_0J_0d = 4\pi\cdot10^{-7}\cdot5.0\cdot10^{4}\cdot0.010 = 6.28\cdot10^{-4}\,\text{T}.$$
+      **בדיקת גבולות:** לוח דק הוא משטח זרם עם $K = J_0\cdot2d$, והתוצאה היא $\mu_0K/2$, השדה של משטח זרם.
+    wrongFeedback: 'השתמשו ב-$\nabla\times\vec B = \mu_0\vec J$ בתוך הלוח, עם $B_x(0) = 0$, ואז ברציפות של $B_x$ על פני הלוח.'
+    commonWrong:
+      - value: 1.257e-3
+        feedback: 'זה $\mu_0K$ עם $K = 2J_0d$: הקפיצה מצד לצד. השדה בכל צד הוא חצי מהקפיצה, כי מהסימטריה $B_x(-z) = -B_x(z)$.'
+        misconception: MC-2-sheet-field-vs-jump
+      - value: 3.142e-4
+        feedback: 'לקחתם את עובי הלוח כ-$d$ ולא כ-$2d$. הלוח נמשך מ-$-d$ עד $d$, ו-$B_x$ גדל מאפס במרכז עד $\mu_0J_0d$ בפני הלוח.'
+    hints:
+      - 'כתבו את הרכיב $y$ של $\nabla\times\vec B$ כש-$\vec B = B_x(z)\,\hat x$.'

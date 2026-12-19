@@ -1,0 +1,12 @@
+# Terms first defined in lesson 10.2. One spelling per concept, course-wide; `reject` lists spellings that must not
+# appear in course text (lint-content enforces it).
+
+- id: solenoid
+  term: סליל
+  en: solenoid
+  symbol: 'B = \mu_0 nI'
+  definition: >-
+    תיל שמלופף בצפיפות על גליל, n ליפופים ליחידת אורך. כשהסליל ארוך בהרבה מרדיוסו, השדה בתוכו, רחוק מהקצוות, אחיד
+    ושווה ל-μ₀nI, בלי תלות ברדיוס, ומחוצה לו, לצדדים, הוא כמעט אפס. על הציר בפתח של סליל ארוך השדה הוא חצי מזה.
+  reject: [סולנואיד]
+  lesson: '10.2'

@@ -1,0 +1,21 @@
+# Terms first defined in lesson 13.4. One spelling per concept, course-wide; `reject` lists spellings that must not
+# appear in course text (lint-content enforces it).
+
+- id: plane-wave
+  term: גל מישורי
+  en: plane wave
+  symbol: '\vec E = \vec E_0\cos(\vec k\cdot\vec r - \omega t)'
+  definition: גל שבו השדות זהים בכל נקודה של כל מישור שניצב לכיוון ההתקדמות, ומשתנים רק לאורך הכיוון הזה. בגל מישורי מונוכרומטי בריק השדות הם קוסינוס של kx − ωt עם ω = ck, ניצבים זה לזה ולכיוון ההתקדמות, באותו מופע, ו-B₀ = E₀/c. הוא קירוב טוב לגל הרחק מהמקור שלו.
+  lesson: '13.4'
+
+- id: transverse-wave
+  term: גל רוחבי
+  en: transverse wave
+  definition: גל שבו הגודל המתנודד ניצב לכיוון ההתקדמות. גל אלקטרומגנטי מישורי בריק הוא רוחבי, כי הדיברגנץ של השדה החשמלי ושל השדה המגנטי בריק הוא אפס. גל קול באוויר, לעומתו, הוא גל אורכי.
+  lesson: '13.4'
+
+- id: wave-polarization
+  term: קיטוב של גל
+  en: polarization (of a wave)
+  definition: הכיוון שלאורכו מתנודד השדה החשמלי של גל. בקיטוב קווי השדה מתנודד לאורך קו קבוע; בקיטוב מעגלי שני רכיבים ניצבים שווים במשרעת ומוסטים ברבע מחזור, והשדה מסתובב בגודל קבוע; במקרה הכללי הקיטוב אליפטי. אין לבלבל עם קיטוב של חומר דיאלקטרי.
+  lesson: '13.4'

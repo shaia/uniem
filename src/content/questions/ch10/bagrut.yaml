@@ -1,0 +1,478 @@
+# Chapter 10 review problems (שאלות חזרה): a scenario with lettered parts (א, ב, ג…), 25 points each, climbing
+# basic → mid → bagrut (exam level). Each problem joins objectives from at least two lessons, and the four together
+# touch every lesson: 1 (10.1, 10.2, 10.6), 2 (10.3, 10.4), 3 (10.2, 10.3, 10.5), 4 (10.2, 10.6). Open parts carry
+# ≥ 13 of the 25 points, the first part is auto-graded, and the last part is a symbolic result with a limit check.
+# Open parts follow the course format: law → manipulation → limit → units → substitution → result.
+#   1: vector 4, numeric 4, open 9, open 8: open 17
+#   2: mc 4, numeric 4, open 8, open 9: open 17
+#   3: numeric 4, mc 4, open 8, open 9: open 17
+#   4: numeric 4, numeric 5, open 8, open 8: open 16
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed with src/physics/constants.ts (MU0 = 4π·10⁻⁷) by .scratch/ch10/review.ts, each closed form
+# checked by a Biot–Savart sum (.scratch/ch10/bs.ts):
+#   1: square a = 10 cm, I = 2.0 A: m = Ia² = 0.0200 A·m² (perimeter 0.80, πa² 0.0628, (a/2)² 0.0050);
+#      Bz(z) = μ0Ia²/(2π(z²+a²/4)√(z²+a²/2)): z = 0 2.263e-5 (= 2√2μ0I/(πa)), z = 10 cm 2.613e-6, z = 50 cm 3.137e-8 T
+#      (the sum over the four sides agrees at all three to 5 figures); dipole μ0m/(2πz³): 4.00e-6 at 10 cm (+53%),
+#      3.20e-8 at 50 cm (+2.0%); a circle of the same area at 50 cm 3.140e-8;
+#   2: coax a = 1.0 mm, b = 4.0 mm, I = 5.0 A: B(2 mm) = μ0I/(2πs) = 5.00e-4 T (inner formula 2.0e-3, doubled 1.0e-3);
+#      B(a) = 1.0e-3 T, B(b⁻) = 2.5e-4 T = μ0K with K = I/(2πb) = 199 A/m; J = I/(πa²) = 1.59e6 A/m², μ0J = 2.00 T/m;
+#   3: solenoid R = 2.0 cm, n = 2000 /m, I = 0.50 A: B = μ0nI = 1.257e-3 T (end 6.28e-4, one loop μ0I/(2R) 1.57e-5);
+#      Φ = BπR² = 1.58e-6 T·m², Aφ(R) = BR/2 = 1.26e-5 T·m, Aφ(4 cm) = 6.28e-6; finite L = 20 cm: centre
+#      μ0nIL/√(L²+4R²) = 1.232e-3 T (sum of the 400 loops 1.2322e-3), 0.981 of μ0nI;
+#   4: coil R = 10 cm, N = 100, I = 2.0 A, at z = 20 cm: B = 1.124e-4 T (loop sum 1.1240e-4; centre 1.26e-3, without N
+#      1.12e-6, far form 1.57e-4); small coil r = 1.0 cm, 50 turns, 0.40 A: m₂ = 6.28e-3 A·m²; τ = m₂B = 7.06e-7 N·m
+#      (without the 50 turns 1.41e-8, diameter as radius 2.82e-6, centre field 7.90e-6); F = m₂dB/dz =
+#      −3μ0NIR²m₂z/(2(R²+z²)^{5/2}) = −8.47e-6 N (finite difference agrees), U = −7.06e-7 J; m₁ = NIπR² = 6.28 A·m²,
+#      dipole–dipole −3μ0m₁m₂/(2πz⁴) = −1.48e-5 N at 20 cm (exact/dipole 0.572), 0.975 at 1 m; |F| is largest at z = R/2.
+
+chapter: 10
+questions:
+  # ------------------------------------------------------------ 1: a square loop, from its sides to its dipole field
+  - id: Q-10-bagrut-1
+    type: bagrut
+    title: לולאה ריבועית, מהצלעות שלה אל השדה הרחוק
+    prompt: >-
+      לולאה ריבועית שאורך צלעה $a = 10\,\text{cm}$ מונחת במישור $xy$, ומרכזה בראשית. בלולאה זורם זרם $I = 2.0\,\text{A}$,
+      נגד כיוון השעון כשמסתכלים עליה מצד $z > 0$. $P$ היא נקודה על ציר $z$, בגובה $z$ מעל מרכז הלולאה.
+    parts:
+      - label: א
+        type: vector
+        points: 4
+        level: basic
+        qualitative: true
+        allowOutIn: true
+        objectives: [OBJ-10.2-1]
+        prompt: >-
+          מסתכלים על הלולאה מצד $z > 0$, כך שהיא במישור הדף וציר $z$ יוצא מהדף (⊙). מה הכיוון של השדה המגנטי בנקודה $P$
+          שעל הציר, מול הדף?
+        answer: out
+        correctFeedback: >-
+          נכון. כלל יד ימין: האצבעות עם הזרם, נגד כיוון השעון, והאגודל יוצא מהדף, בכיוון $+z$. הרכיבים של השדות של
+          צלעות נגדיות שמקבילים למישור הלולאה מתבטלים בזוגות, והרכיבים לאורך הציר מצטרפים.
+        wrongFeedback: 'סובבו את אצבעות יד ימין עם הזרם. לאן מצביע האגודל?'
+        wrong:
+          - dir: in
+            feedback: 'זה הכיוון לזרם עם כיוון השעון. נגד כיוון השעון, האגודל של יד ימין יוצא מהדף.'
+          - dir: zero
+            feedback: 'רק הרכיבים המקבילים למישור הלולאה מתבטלים בזוגות. הרכיבים לאורך הציר מכל ארבע הצלעות באותו כיוון.'
+          - dir: e
+            feedback: 'השדה לא פונה בכיוון הזרם באחת הצלעות. מהסימטריה של הריבוע, על הציר נשאר רק רכיב לאורך הציר.'
+            misconception: MC-10-b-along-current
+        hints:
+          - 'כלל יד ימין ללולאה: האצבעות עם הזרם, האגודל לאורך הציר.'
+
+      - label: ב
+        type: numeric
+        points: 4
+        level: mid
+        objectives: [OBJ-10.6-1]
+        prompt: 'מה גודל המומנט המגנטי של הלולאה?'
+        answer: 0.02
+        unit: A·m²
+        correctFeedback: >-
+          נכון. $m = IA = Ia^2 = 2.0\cdot(0.10)^2 = 2.0\cdot10^{-2}\,\text{A}\cdot\text{m}^2$, בכיוון $+z$, כיוון השדה
+          שמצאתם בחלק א.
+        wrongFeedback: 'המומנט המגנטי של לולאה שטוחה הוא הזרם כפול השטח שהיא חוסמת.'
+        commonWrong:
+          - value: 0.8
+            feedback: 'כפלתם בהיקף, $4a$. המומנט המגנטי הוא זרם כפול **שטח**.'
+          - value: 0.06283
+            feedback: 'השתמשתם ב-$\pi a^2$, השטח של עיגול ברדיוס $a$. השטח של ריבוע הוא $a^2$.'
+            misconception: MC-10-moment-depends-on-shape
+          - value: 0.005
+            feedback: 'השתמשתם ב-$(a/2)^2$. השטח של ריבוע שצלעו $a$ הוא $a^2$.'
+        hints:
+          - 'מה השטח של הריבוע?'
+
+      - label: ג
+        type: open
+        points: 9
+        level: bagrut
+        objectives: [OBJ-10.1-2, OBJ-10.2-1]
+        prompt: >-
+          (1) בעזרת השדה של קטע תיל ישר, $B = \dfrac{\mu_0I}{4\pi d}\left(\sin\theta_2 - \sin\theta_1\right)$, הראו שהשדה ב-$P$ הוא
+          $$B_z(z) = \frac{\mu_0Ia^2}{2\pi\left(z^2 + a^2/4\right)\sqrt{z^2 + a^2/2}}.$$
+          נמקו למה נשאר רק רכיב $z$.
+
+          (2) בדקו את התוצאה ב-$z = 0$ ובדקו יחידות.
+
+          (3) חשבו את $B_z$ ב-$z = 10\,\text{cm}$.
+        hints:
+          - 'המרחק מ-$P$ אל הקו של כל צלע הוא $d = \sqrt{z^2 + a^2/4}$, והמרחק אל כל פינה הוא $\sqrt{z^2 + a^2/2}$.'
+          - 'השדה של כל צלע ניצב לצלע ולקו $d$. איזה חלק ממנו פונה לאורך $z$?'
+        solution:
+          - { kind: law, text: 'השדה של קטע ישר בנקודה במרחק $d$ מהקו שלו: $B = \dfrac{\mu_0I}{4\pi d}\left(\sin\theta_2 - \sin\theta_1\right)$, עם $\theta$ נמדדת מהניצב מהנקודה אל הקו; הכיוון $d\vec l\times\hat d$. ציר $z$ בכיוון $\vec m$ (נגד כיוון השעון מלמעלה).' }
+          - { kind: manipulation, text: '$P$ נמצאת על האנך האמצעי של כל צלע, במרחק $d = \sqrt{z^2 + a^2/4}$. כל קצה נמצא במרחק $\sqrt{z^2 + a^2/2}$ מ-$P$, ולכן $\sin\theta_2 = -\sin\theta_1 = \dfrac{a/2}{\sqrt{z^2 + a^2/2}}$, וכל צלע תורמת $B_1 = \dfrac{\mu_0I}{4\pi d}\cdot\dfrac{a}{\sqrt{z^2 + a^2/2}}$.' }
+          - { kind: manipulation, text: 'השדה של צלע ניצב לה ולקו $d$, ולכן נטוי מציר $z$. הרכיבים המקבילים למישור של צלעות נגדיות שווים והפוכים ומתבטלים; הרכיב לאורך $z$ הוא $B_1\cdot\dfrac{a/2}{d}$. ארבע צלעות: $$B_z = 4\cdot\frac{\mu_0Ia}{4\pi d\sqrt{z^2 + a^2/2}}\cdot\frac{a}{2d} = \frac{\mu_0Ia^2}{2\pi\left(z^2 + a^2/4\right)\sqrt{z^2 + a^2/2}}.$$' }
+          - { kind: limit, text: 'ב-$z = 0$: $B_z = \dfrac{\mu_0Ia^2}{2\pi(a^2/4)(a/\sqrt2)} = \dfrac{2\sqrt2\,\mu_0I}{\pi a}$, השדה במרכז ריבוע (ארבע צלעות במרחק $a/2$, זוויות $\pm45^\circ$). הוא בין $\mu_0I/a$ של המעגל החסום ל-$\mu_0I/(\sqrt2a)$ של המעגל החוסם.' }
+          - { kind: units, text: '$\mu_0Ia^2/\text{m}^3$ הוא $\mu_0I/\text{m}$, כלומר $\text{T}$.' }
+          - { kind: substitution, text: 'ב-$z = 0.10\,\text{m}$: $z^2 + a^2/4 = 0.0125\,\text{m}^2$, $\sqrt{z^2 + a^2/2} = 0.1225\,\text{m}$, ו-$B_z = \dfrac{4\pi\cdot10^{-7}\cdot2.0\cdot0.010}{2\pi\cdot0.0125\cdot0.1225} = 2.61\cdot10^{-6}\,\text{T}$.' }
+          - { kind: result, text: '$B_z(z) = \dfrac{\mu_0Ia^2}{2\pi\left(z^2 + a^2/4\right)\sqrt{z^2 + a^2/2}}$, בכיוון $+z$; ב-$z = 0$ הוא $2.26\cdot10^{-5}\,\text{T}$ וב-$z = 10\,\text{cm}$ הוא $2.61\cdot10^{-6}\,\text{T}$.' }
+        rubric:
+          - text: 'כתבתי את התרומה של צלע אחת בנוסחה של קטע ישר, עם $d = \sqrt{z^2 + a^2/4}$ והזוויות אל הפינות.'
+          - text: 'נימקתי בסימטריה שהרכיבים המקבילים למישור מתבטלים, ולקחתי רק את הרכיב לאורך $z$, עם הגורם $(a/2)/d$.'
+          - text: 'בדקתי ש-$z = 0$ נותן $2\sqrt2\,\mu_0I/(\pi a)$, ובדקתי יחידות.'
+          - text: 'חישבתי $2.61\cdot10^{-6}\,\text{T}$ ב-$z = 10\,\text{cm}$.'
+
+      - label: ד
+        type: open
+        points: 8
+        level: bagrut
+        standalone: false
+        objectives: [OBJ-10.6-1, OBJ-10.2-1]
+        prompt: >-
+          (1) מצאו את הגבול של התוצאה של חלק ג כש-$z \gg a$, וכתבו אותו בעזרת $m$. השוו לשדה על הציר של טבעת מעגלית עם
+          אותו מומנט מגנטי.
+
+          (2) חשבו את השדה המדויק ואת קירוב הדיפול ב-$z = 50\,\text{cm}$ וב-$z = 10\,\text{cm}$. מאיזה מרחק הקירוב סביר?
+        hints:
+          - 'כש-$z \gg a$, הזניחו את $a^2$ לעומת $z^2$ בשני הגורמים של המכנה.'
+          - 'בטבעת: $\dfrac{\mu_0IR^2}{2z^3}$ עם $m = I\pi R^2$.'
+        solution:
+          - { kind: law, text: 'רחוק מלולאה קטנה, השדה הוא שדה דיפול, שתלוי רק ב-$\vec m = IA\,\hat n$. על הציר: $B = \dfrac{\mu_0}{4\pi}\dfrac{2m}{z^3}$.' }
+          - { kind: manipulation, text: 'כש-$z \gg a$: $\left(z^2 + a^2/4\right)\sqrt{z^2 + a^2/2} \to z^3$, ולכן $B_z \to \dfrac{\mu_0Ia^2}{2\pi z^3} = \dfrac{\mu_0m}{2\pi z^3}$ עם $m = Ia^2$. לטבעת: $\dfrac{\mu_0IR^2}{2z^3} = \dfrac{\mu_0(I\pi R^2)}{2\pi z^3} = \dfrac{\mu_0m}{2\pi z^3}$: אותה תוצאה, כי מרחוק הצורה לא משנה.' }
+          - { kind: limit, text: 'הקירוב הוא האיבר המוביל בפיתוח ב-$a/z$. ב-$z = 5a$ ההבדל 2%, וב-$z = a$ כבר 53%: הקירוב תקף רק כש-$z \gg a$, כמו בדיפול החשמלי.' }
+          - { kind: units, text: '$\mu_0m/z^3$: $\text{T}\cdot\text{m}/\text{A}\cdot\text{A}\cdot\text{m}^2/\text{m}^3 = \text{T}$.' }
+          - { kind: substitution, text: 'ב-$z = 0.50\,\text{m}$: מדויק $3.14\cdot10^{-8}\,\text{T}$, דיפול $\dfrac{2\cdot10^{-7}\cdot0.020}{0.125} = 3.20\cdot10^{-8}\,\text{T}$. ב-$z = 0.10\,\text{m}$: מדויק $2.61\cdot10^{-6}$, דיפול $4.00\cdot10^{-6}\,\text{T}$.' }
+          - { kind: result, text: '$B_z \to \dfrac{\mu_0m}{2\pi z^3}$, כמו לטבעת עם אותו $m$. הקירוב טוב ל-2% ב-$z = 5a$, וגרוע (53%) ב-$z = a$.' }
+        rubric:
+          - text: 'מצאתי את הגבול $\mu_0Ia^2/(2\pi z^3)$ וזיהיתי אותו כ-$\mu_0m/(2\pi z^3)$.'
+          - text: 'הראיתי שטבעת עם אותו $m$ נותנת אותו גבול.'
+          - text: 'חישבתי את שני הערכים בשני המרחקים והסקתי שהקירוב טוב רק כש-$z \gg a$.'
+          - text: 'בדקתי יחידות.'
+
+  # ------------------------------------------------------------ 2: a coaxial cable, by Ampère's law and by the curl
+  - id: Q-10-bagrut-2
+    type: bagrut
+    title: כבל קואקסיאלי בחוק אמפר וברוטור
+    prompt: >-
+      כבל קואקסיאלי ארוך מאוד, לאורך ציר $z$: מוליך פנימי מלא ברדיוס $a = 1.0\,\text{mm}$ נושא זרם $I = 5.0\,\text{A}$ בכיוון
+      $+z$, מפוזר באופן אחיד על החתך שלו; קליפה גלילית דקה ברדיוס $b = 4.0\,\text{mm}$, מסביבו, מחזירה את אותו זרם בכיוון
+      $-z$. $s$ הוא המרחק מהציר.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        level: basic
+        qualitative: true
+        objectives: [OBJ-10.3-1]
+        prompt: 'איזה מסלול אמפר מתאים כדי למצוא את השדה בין המוליכים, $a < s < b$?'
+        choices:
+          - text: 'מעגל ברדיוס $s$ שמרכזו על הציר, במישור הניצב לציר.'
+            correct: true
+            feedback: >-
+              נכון. מהסימטריה (ומחוק ביו־סבר) השדה משיק למעגלים כאלה וגודלו תלוי רק ב-$s$, ולכן
+              $\oint\vec B\cdot d\vec l = B\cdot2\pi s$ ואפשר לחלץ את $B$.
+          - text: 'מלבן במישור שמכיל את הציר, עם צלע אחת בין המוליכים וצלע אחת מחוץ לכבל.'
+            feedback: >-
+              מלבן כזה לא חוצה זרם (הזרמים לאורך $z$ מקבילים למישור שלו), והשדה ניצב לו. מתקבל $0 = 0$: נכון, אבל לא נותן
+              את $B$.
+          - text: 'מעגל ברדיוס $s$ שמרכזו לא על הציר, כדי שיחצה את שני המוליכים.'
+            feedback: 'על מעגל כזה השדה לא קבוע ולא משיק, ולכן אי אפשר להוציא את $B$ מהאינטגרל.'
+            misconception: MC-10-ampere-always-gives-field
+          - text: 'כל מסלול סגור מתאים, כי חוק אמפר נכון לכל מסלול.'
+            feedback: 'החוק נכון לכל מסלול, אבל הוא נותן רק את האינטגרל. את $B$ אפשר לחלץ רק ממסלול שבו הסימטריה קובעת את הכיוון ואת הגודל.'
+            misconception: MC-10-ampere-always-gives-field
+        hints:
+          - 'על איזה מסלול השדה משיק וקבוע בגודלו?'
+
+      - label: ב
+        type: numeric
+        points: 4
+        level: mid
+        objectives: [OBJ-10.3-2]
+        prompt: 'מה גודל השדה המגנטי ב-$s = 2.0\,\text{mm}$, בין המוליכים?'
+        answer: 5.0e-4
+        unit: T
+        correctFeedback: >-
+          נכון. מעגל ברדיוס $s$, מוקף נגד כיוון השעון כשמסתכלים מצד $+z$ (נורמל $+\hat z$), חוצה את כל המוליך הפנימי:
+          $I_{\text{enc}} = I$, ו-$B = \dfrac{\mu_0I}{2\pi s} = \dfrac{2\cdot10^{-7}\cdot5.0}{0.0020} = 5.0\cdot10^{-4}\,\text{T}$, בכיוון $+\hat\phi$.
+        wrongFeedback: 'מה הזרם שחוצה עיגול ברדיוס $s$, כש-$a < s < b$?'
+        commonWrong:
+          - value: 2.0e-3
+            feedback: 'השתמשתם בביטוי שבתוך המוליך, $\mu_0Is/(2\pi a^2)$. ב-$s > a$ כל הזרם הפנימי כלוא, והשדה $\mu_0I/(2\pi s)$.'
+          - value: 1.0e-3
+            feedback: 'השמטתם את ה-2 שב-$2\pi s$, אורך המסלול.'
+        hints:
+          - 'ב-$a < s < b$ כל המוליך הפנימי בתוך המסלול, והקליפה מחוצה לו.'
+
+      - label: ג
+        type: open
+        points: 8
+        level: bagrut
+        objectives: [OBJ-10.3-2, OBJ-10.4-2]
+        prompt: >-
+          (1) מצאו את $\vec B(s)$ בשלושת האזורים: $s < a$, $a < s < b$, $s > b$. נמקו למה השדה מחוץ לכבל הוא אפס.
+
+          (2) הקליפה החיצונית היא משטח זרם. חשבו את צפיפות הזרם המשטחי $K$ שלה, והראו שהקפיצה של $B$ ב-$s = b$ שווה ל-$\mu_0K$.
+
+          (3) בדקו את הרציפות ב-$s = a$ ובדקו יחידות.
+        hints:
+          - 'בתוך המוליך הפנימי הזרם הכלוא הוא החלק היחסי של השטח.'
+          - 'זרם $I$ על היקף $2\pi b$ נותן $K = I/(2\pi b)$.'
+        solution:
+          - { kind: law, text: 'חוק אמפר על מעגל ברדיוס $s$ סביב הציר, מוקף נגד כיוון השעון מצד $+z$ (נורמל $+\hat z$): $B_\phi\cdot2\pi s = \mu_0I_{\text{enc}}$. מהסימטריה $\vec B = B_\phi(s)\,\hat\phi$.' }
+          - { kind: manipulation, text: '$s < a$: $I_{\text{enc}} = Is^2/a^2$, $B_\phi = \dfrac{\mu_0Is}{2\pi a^2}$. $a < s < b$: $I_{\text{enc}} = I$, $B_\phi = \dfrac{\mu_0I}{2\pi s}$. $s > b$: $I_{\text{enc}} = I - I = 0$, ולכן $B_\phi\cdot2\pi s = 0$; מהסימטריה $B_\phi$ קבוע על המעגל, ולכן $B_\phi = 0$.' }
+          - { kind: manipulation, text: 'הקליפה: $\vec K = -\dfrac{I}{2\pi b}\,\hat z$, $K = 199\,\text{A/m}$. ב-$s = b$ השדה קופץ מ-$\dfrac{\mu_0I}{2\pi b} = 2.5\cdot10^{-4}\,\text{T}$ לאפס. עם $\hat n = \hat s$ (מבפנים החוצה): $\vec B_{\text{out}} - \vec B_{\text{in}} = \mu_0\vec K\times\hat s = -\mu_0K\,\hat\phi$, כלומר $B_{\text{in}} = \mu_0K = 2.5\cdot10^{-4}\,\text{T}$: מתאים.' }
+          - { kind: limit, text: 'ב-$s = a$ שני הביטויים נותנים $\mu_0I/(2\pi a) = 1.0\cdot10^{-3}\,\text{T}$: השדה רציף על פני מוליך עם זרם נפחי. בציר, $s \to 0$, השדה מתאפס. כש-$b \to \infty$ חוזרים לשדה של תיל עבה בודד.' }
+          - { kind: units, text: '$\mu_0K$: $\text{T}\cdot\text{m}/\text{A}\cdot\text{A}/\text{m} = \text{T}$.' }
+          - { kind: result, text: '$B_\phi = \dfrac{\mu_0Is}{2\pi a^2}$ ($s < a$), $\dfrac{\mu_0I}{2\pi s}$ ($a < s < b$), $0$ ($s > b$). הקפיצה ב-$s = b$ היא $2.5\cdot10^{-4}\,\text{T} = \mu_0K$ עם $K = 199\,\text{A/m}$.' }
+        rubric:
+          - text: 'כתבתי את $I_{\text{enc}}$ בכל אזור, עם החלק היחסי $s^2/a^2$ בפנים ועם $I - I = 0$ בחוץ.'
+          - text: 'נימקתי שהשדה בחוץ אפס בעזרת הסימטריה, לא רק מ-$I_{\text{enc}} = 0$.'
+          - text: 'חישבתי $K = I/(2\pi b)$ והראיתי שהקפיצה ב-$s = b$ היא $\mu_0K$.'
+          - text: 'בדקתי רציפות ב-$s = a$ ויחידות.'
+
+      - label: ד
+        type: open
+        points: 9
+        level: bagrut
+        standalone: false
+        objectives: [OBJ-10.4-1, OBJ-10.4-2]
+        prompt: >-
+          (1) חשבו את $\nabla\times\vec B$ ואת $\nabla\cdot\vec B$ בכל אחד משלושת האזורים, והראו שמתקיים $\nabla\times\vec B = \mu_0\vec J$.
+          מה $J$ במוליך הפנימי?
+
+          (2) בין המוליכים השדה שונה מאפס, אבל הרוטור אפס. הסבירו איך זה מתיישב עם $\oint\vec B\cdot d\vec l = \mu_0I$ על מעגל שם.
+
+          (3) מה קורה לרוטור בגבול $a \to 0$, עם $I$ קבוע?
+        hints:
+          - 'לשדה $B_\phi(s)\,\hat\phi$: $(\nabla\times\vec B)_z = \dfrac1s\dfrac{d(sB_\phi)}{ds}$, ו-$\nabla\cdot\vec B = \dfrac1s\dfrac{\partial B_\phi}{\partial\phi}$.'
+        solution:
+          - { kind: law, text: '$\nabla\times\vec B = \mu_0\vec J$ ו-$\nabla\cdot\vec B = 0$ בכל נקודה. לשדה $B_\phi(s)\,\hat\phi$: $(\nabla\times\vec B)_z = \dfrac1s\dfrac{d(sB_\phi)}{ds}$, ו-$\nabla\cdot\vec B = 0$ כי $B_\phi$ לא תלוי ב-$\phi$.' }
+          - { kind: manipulation, text: '$s < a$: $sB_\phi = \dfrac{\mu_0Is^2}{2\pi a^2}$, ו-$\dfrac1s\dfrac{d}{ds}\left(sB_\phi\right) = \dfrac{\mu_0I}{\pi a^2} = \mu_0J$ עם $J = \dfrac{I}{\pi a^2} = 1.59\cdot10^{6}\,\text{A/m}^2$, בכיוון $+z$. $a < s < b$: $sB_\phi = \mu_0I/(2\pi)$ קבוע, הרוטור אפס, ושם אכן $J = 0$. $s > b$: $\vec B = 0$, הרוטור אפס.' }
+          - { kind: manipulation, text: 'משפט סטוקס: $\oint\vec B\cdot d\vec l = \int(\nabla\times\vec B)\cdot d\vec a$ על משטח שהמעגל חוסם. המשטח חוצה את המוליך הפנימי, ושם $\nabla\times\vec B = \mu_0\vec J$ שונה מאפס; האינטגרל עליו נותן $\mu_0I$. הסירקולציה "יושבת" במוליך, לא על המעגל.' }
+          - { kind: limit, text: 'כש-$a \to 0$ עם $I$ קבוע, $J = I/(\pi a^2) \to \infty$ על שטח שואף לאפס, והשטף של הרוטור נשאר $\mu_0I$: הרוטור מתרכז בציר, כמו בתיל דק, והשדה בחוץ $\mu_0I/(2\pi s)$ לא משתנה.' }
+          - { kind: units, text: '$\dfrac1s\dfrac{d(sB)}{ds}$ ביחידות $\text{T/m}$, ו-$\mu_0J$: $\text{T}\cdot\text{m}/\text{A}\cdot\text{A}/\text{m}^2 = \text{T/m}$. כאן $\mu_0J = 2.0\,\text{T/m}$.' }
+          - { kind: result, text: '$\nabla\cdot\vec B = 0$ בכל מקום; $\nabla\times\vec B = \dfrac{\mu_0I}{\pi a^2}\,\hat z = \mu_0\vec J$ במוליך הפנימי, ואפס בשאר האזורים. $J = 1.59\cdot10^{6}\,\text{A/m}^2$.' }
+        rubric:
+          - text: 'חישבתי את הרוטור בשלושת האזורים בנוסחה הגלילית, וקיבלתי $\mu_0I/(\pi a^2)$ בפנים ואפס בשאר.'
+          - text: 'בדקתי ש-$\nabla\cdot\vec B = 0$.'
+          - text: 'הסברתי במשפט סטוקס למה רוטור אפס על המעגל מתיישב עם סירקולציה $\mu_0I$.'
+          - text: 'בדקתי את הגבול $a \to 0$ ואת היחידות.'
+
+  # ------------------------------------------------------------ 3: a long solenoid: its field, its vector potential, its ends
+  - id: Q-10-bagrut-3
+    type: bagrut
+    title: סליל ארוך, הפוטנציאל הווקטורי שלו והשדה של סליל סופי
+    prompt: >-
+      סליל ארוך ברדיוס $R = 2.0\,\text{cm}$ מלופף בצפיפות של $n = 2000$ ליפופים למטר, ונושא זרם $I = 0.50\,\text{A}$. ציר
+      הסליל הוא ציר $z$, והזרם בליפופים זורם נגד כיוון השעון כשמסתכלים מצד $+z$. $s$ הוא המרחק מהציר.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        level: basic
+        objectives: [OBJ-10.2-2]
+        prompt: 'מה גודל השדה המגנטי בתוך הסליל, רחוק מהקצוות?'
+        answer: 1.257e-3
+        unit: T
+        correctFeedback: >-
+          נכון. $B = \mu_0nI = 4\pi\cdot10^{-7}\cdot2000\cdot0.50 = 1.26\cdot10^{-3}\,\text{T}$, בכיוון $+z$ (כלל יד ימין עם
+          הזרם בליפופים).
+        wrongFeedback: 'בסליל ארוך $B = \mu_0nI$, עם $n$ ליפופים ליחידת אורך.'
+        commonWrong:
+          - value: 6.283e-4
+            feedback: 'זה $\mu_0nI/2$, השדה בפתח של הסליל. רחוק מהקצוות השדה מלא.'
+            misconception: MC-10-solenoid-end-field-full
+          - value: 1.571e-5
+            feedback: 'זה $\mu_0I/(2R)$, השדה במרכז של טבעת אחת. בסליל כל הטבעות תורמות, והשדה תלוי ב-$n$, לא ב-$R$.'
+            misconception: MC-10-solenoid-field-depends-on-radius
+        hints:
+          - 'מה הנוסחה של השדה בסליל ארוך?'
+
+      - label: ב
+        type: mc
+        points: 4
+        level: mid
+        qualitative: true
+        objectives: [OBJ-10.3-1, OBJ-10.3-2]
+        prompt: 'איך משווה השדה בתוך הסליל במרחק $s = R/2$ מהציר לשדה על הציר?'
+        choices:
+          - text: 'הם שווים. מלבן אמפר ששתי צלעותיו הארוכות בתוך הסליל, אחת על הציר ואחת ב-$s = R/2$, לא חוצה זרם, ולכן $B(0)\ell - B(R/2)\ell = 0$.'
+            correct: true
+            feedback: 'נכון. השדה בתוך סליל ארוך אחיד לגמרי, לא רק על הציר. אותו טיעון, עם צלע אחת בחוץ, נותן $\mu_0nI$.'
+          - text: 'השדה ב-$s = R/2$ חזק יותר, כי הוא קרוב יותר לליפופים.'
+            feedback: >-
+              קרוב לליפופים בצד אחד, אבל רחוק יותר מהצד השני. מלבן אמפר בתוך הסליל לא חוצה זרם, ולכן השדה זהה בכל $s < R$.
+            misconception: MC-10-solenoid-field-depends-on-radius
+          - text: 'השדה ב-$s = R/2$ חלש יותר, כי השדה מרוכז סביב הציר.'
+            feedback: 'השדה לא מרוכז בציר. בחרו מלבן אמפר עם שתי צלעות בתוך הסליל: הוא לא חוצה זרם, והשדה זהה בשתיהן.'
+          - text: 'אי אפשר לדעת בלי לסכם את חוק ביו־סבר בנקודה שמחוץ לציר.'
+            feedback: 'בסליל ארוך הסימטריה (שדה לאורך הציר, תלוי רק ב-$s$) מספיקה, וחוק אמפר עם מלבן נותן את התשובה בלי אינטגרל.'
+        hints:
+          - 'בחרו מלבן אמפר ששתי צלעותיו הארוכות מקבילות לציר, בתוך הסליל.'
+
+      - label: ג
+        type: open
+        points: 8
+        level: bagrut
+        objectives: [OBJ-10.5-1, OBJ-10.5-2]
+        prompt: >-
+          בכיול קולון $\vec A = A_\phi(s)\,\hat\phi$.
+
+          (1) בעזרת $\oint\vec A\cdot d\vec l = \Phi_B$ מצאו את $A_\phi(s)$ בתוך הסליל ומחוצה לו.
+
+          (2) בדקו ש-$\nabla\times\vec A$ נותן את השדה הנכון בשני האזורים, ושהפוטנציאל רציף ב-$s = R$. איזה פוטנציאל וקטורי
+          של שדה אחיד מתקבל בתוך הסליל?
+
+          (3) חשבו את השטף דרך הסליל ואת $A_\phi$ ב-$s = R$.
+        hints:
+          - 'מעגל ברדיוס $s$ סביב הציר: כמה שטף הוא חוסם כש-$s < R$, וכמה כש-$s > R$?'
+          - 'לשדה $A_\phi(s)\,\hat\phi$: $(\nabla\times\vec A)_z = \dfrac1s\dfrac{d(sA_\phi)}{ds}$.'
+        solution:
+          - { kind: law, text: 'משפט סטוקס: $\oint\vec A\cdot d\vec l = \int(\nabla\times\vec A)\cdot d\vec a = \Phi_B$. על מעגל ברדיוס $s$, מוקף נגד כיוון השעון מצד $+z$ (נורמל $+\hat z$, עם $\vec B$): $A_\phi\cdot2\pi s = \Phi_B(s)$.' }
+          - { kind: manipulation, text: '$s < R$: $\Phi_B = B\pi s^2$, ולכן $A_\phi = \dfrac{Bs}{2}$. $s > R$: $\Phi_B = B\pi R^2$, ולכן $A_\phi = \dfrac{BR^2}{2s}$, עם $B = \mu_0nI$.' }
+          - { kind: manipulation, text: 'בדיקה: בפנים $\dfrac1s\dfrac{d}{ds}\left(\dfrac{Bs^2}{2}\right) = B$; בחוץ $\dfrac1s\dfrac{d}{ds}\left(\dfrac{BR^2}{2}\right) = 0$. בפנים $\vec A = \dfrac{Bs}{2}\,\hat\phi = \dfrac12\vec B\times\vec r$, הפוטנציאל הסימטרי של שדה אחיד.' }
+          - { kind: limit, text: 'ב-$s = R$ שני הביטויים נותנים $BR/2$: $\vec A$ רציף, אף ש-$\vec B$ קופץ מ-$B$ לאפס. ב-$s \to 0$, $A_\phi \to 0$, וב-$s \to \infty$ הוא דועך כמו $1/s$ אך לא מתאפס באף $s$ סופי בחוץ, שם $\vec B = 0$.' }
+          - { kind: units, text: '$Bs$: $\text{T}\cdot\text{m}$, היחידה של $\vec A$; $\Phi_B$: $\text{T}\cdot\text{m}^2$.' }
+          - { kind: substitution, text: '$\Phi_B = B\pi R^2 = 1.257\cdot10^{-3}\cdot\pi\cdot(0.020)^2 = 1.58\cdot10^{-6}\,\text{T}\cdot\text{m}^2$, ו-$A_\phi(R) = BR/2 = 1.26\cdot10^{-5}\,\text{T}\cdot\text{m}$.' }
+          - { kind: result, text: '$A_\phi = \dfrac{\mu_0nIs}{2}$ ($s < R$) ו-$\dfrac{\mu_0nIR^2}{2s}$ ($s > R$); $\Phi_B = 1.58\cdot10^{-6}\,\text{T}\cdot\text{m}^2$, $A_\phi(R) = 1.26\cdot10^{-5}\,\text{T}\cdot\text{m}$.' }
+        rubric:
+          - text: 'השתמשתי ב-$\oint\vec A\cdot d\vec l = \Phi_B$ עם השטף הכלוא הנכון בכל אזור.'
+          - text: 'בדקתי ברוטור שמתקבל $B$ בפנים ואפס בחוץ.'
+          - text: 'בדקתי רציפות ב-$s = R$, וזיהיתי את $\tfrac12\vec B\times\vec r$ בפנים.'
+          - text: 'חישבתי את השטף ואת $A_\phi(R)$ ביחידות הנכונות.'
+
+      - label: ד
+        type: open
+        points: 9
+        level: bagrut
+        objectives: [OBJ-10.2-2]
+        prompt: >-
+          בפועל לסליל יש אורך סופי, $L = 20\,\text{cm}$.
+
+          (1) הראו, בסכום של טבעות על הציר, שהשדה במרכז הסליל הוא
+          $$B_c = \mu_0nI\,\frac{L}{\sqrt{L^2 + 4R^2}}.$$
+
+          (2) בדקו את הגבולות $L \gg R$ ו-$L \ll R$ (עם $N = nL$ קבוע), ובדקו יחידות.
+
+          (3) חשבו את $B_c$ ואת היחס שלו ל-$\mu_0nI$.
+        hints:
+          - 'טבעת ברוחב $dz$ נושאת זרם $nI\,dz$ ותורמת במרכז $\dfrac{\mu_0nI\,dz\,R^2}{2(R^2 + z^2)^{3/2}}$.'
+          - '$\displaystyle\int\frac{dz}{(R^2 + z^2)^{3/2}} = \frac{z}{R^2\sqrt{R^2 + z^2}}$.'
+        solution:
+          - { kind: law, text: 'סופרפוזיציה של טבעות: טבעת במרחק $z$ מהמרכז, ברוחב $dz$, נושאת $nI\,dz$ ותורמת על הציר $dB = \dfrac{\mu_0nI\,R^2\,dz}{2(R^2 + z^2)^{3/2}}$, בכיוון $+z$.' }
+          - { kind: manipulation, text: '$$B_c = \frac{\mu_0nIR^2}{2}\int_{-L/2}^{L/2}\frac{dz}{(R^2 + z^2)^{3/2}} = \frac{\mu_0nIR^2}{2}\cdot\frac{2\cdot L/2}{R^2\sqrt{R^2 + L^2/4}} = \mu_0nI\,\frac{L}{\sqrt{L^2 + 4R^2}}.$$' }
+          - { kind: limit, text: '$L \gg R$: השבר שואף ל-1, ו-$B_c \to \mu_0nI$ של סליל ארוך. $L \ll R$ עם $N = nL$ קבוע: $B_c \to \mu_0nI\,\dfrac{L}{2R} = \dfrac{\mu_0NI}{2R}$, השדה במרכז של $N$ טבעות צמודות.' }
+          - { kind: units, text: '$\mu_0nI$: $\text{T}\cdot\text{m}/\text{A}\cdot\text{m}^{-1}\cdot\text{A} = \text{T}$, והשבר חסר יחידות.' }
+          - { kind: substitution, text: '$\dfrac{L}{\sqrt{L^2 + 4R^2}} = \dfrac{0.20}{\sqrt{0.040 + 0.0016}} = 0.981$, ו-$B_c = 0.981\cdot1.257\cdot10^{-3} = 1.23\cdot10^{-3}\,\text{T}$. סכום של 400 טבעות נותן אותו ערך.' }
+          - { kind: result, text: '$B_c = \mu_0nI\,L/\sqrt{L^2 + 4R^2} = 1.23\cdot10^{-3}\,\text{T}$, 98% מ-$\mu_0nI$: סליל שארוך פי 10 מרדיוסו קרוב מאוד לסליל אינסופי באמצעו.' }
+        rubric:
+          - text: 'כתבתי את התרומה של טבעת ברוחב $dz$ עם הזרם $nI\,dz$ וסכמתי מ-$-L/2$ עד $L/2$.'
+          - text: 'קיבלתי $\mu_0nI\,L/\sqrt{L^2 + 4R^2}$.'
+          - text: 'בדקתי את שני הגבולות, כולל $\mu_0NI/(2R)$ בסליל קצר, ואת היחידות.'
+          - text: 'חישבתי $1.23\cdot10^{-3}\,\text{T}$ ויחס של $0.981$.'
+
+  # ------------------------------------------------------------ 4: a small coil on the axis of a large one
+  - id: Q-10-bagrut-4
+    type: bagrut
+    title: סליל קטן על הציר של סליל גדול
+    prompt: >-
+      סליל שטוח גדול, $N = 100$ ליפופים ברדיוס $R = 10\,\text{cm}$, נושא זרם $I = 2.0\,\text{A}$. צירו ציר $z$, מרכזו בראשית,
+      והשדה שלו על הציר בכיוון $+z$. על הציר, ב-$z = 20\,\text{cm}$, נמצא סליל שטוח קטן: 50 ליפופים ברדיוס $1.0\,\text{cm}$,
+      עם זרם $0.40\,\text{A}$. הסליל הקטן קטן מספיק כדי שהשדה של הגדול יהיה כמעט אחיד עליו.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        level: basic
+        objectives: [OBJ-10.2-1]
+        prompt: 'מה גודל השדה של הסליל הגדול במקום של הסליל הקטן?'
+        answer: 1.124e-4
+        unit: T
+        correctFeedback: >-
+          נכון. $B = \dfrac{N\mu_0IR^2}{2(R^2 + z^2)^{3/2}} = \dfrac{100\cdot4\pi\cdot10^{-7}\cdot2.0\cdot0.010}{2\cdot(0.050)^{3/2}} = 1.12\cdot10^{-4}\,\text{T}$,
+          בכיוון $+z$.
+        wrongFeedback: 'השדה על ציר של $N$ טבעות צמודות: $\dfrac{N\mu_0IR^2}{2(R^2 + z^2)^{3/2}}$.'
+        commonWrong:
+          - value: 1.257e-3
+            feedback: 'זה השדה במרכז הסליל הגדול, $N\mu_0I/(2R)$. הסליל הקטן נמצא על הציר במרחק $2R$, שם השדה חלש פי 11.'
+          - value: 1.124e-6
+            feedback: 'זה השדה של ליפוף אחד. יש 100 ליפופים, וכל אחד תורם אותו שדה.'
+          - value: 1.571e-4
+            feedback: 'השתמשתם בקירוב הדיפול, $N\mu_0IR^2/(2z^3)$. ב-$z = 2R$ הוא טועה ב-40%.'
+        hints:
+          - 'מה המרחק מכל אלמנט של הסליל הגדול אל הנקודה?'
+
+      - label: ב
+        type: numeric
+        points: 5
+        level: mid
+        standalone: false
+        objectives: [OBJ-10.6-1, OBJ-10.6-2]
+        prompt: >-
+          מסובבים את הסליל הקטן כך שהמומנט המגנטי שלו ניצב לציר $z$ (מרכזו נשאר במקומו). מה גודל מומנט הכוח עליו?
+        answer: 7.062e-7
+        unit: N·m
+        correctFeedback: >-
+          נכון. $m_2 = N_2I_2\pi r^2 = 50\cdot0.40\cdot\pi\cdot(0.010)^2 = 6.28\cdot10^{-3}\,\text{A}\cdot\text{m}^2$, ובזווית $90^\circ$:
+          $\tau = m_2B = 6.28\cdot10^{-3}\cdot1.124\cdot10^{-4} = 7.06\cdot10^{-7}\,\text{N}\cdot\text{m}$. מומנט הכוח מסובב את
+          $\vec m_2$ אל כיוון השדה, $+z$.
+        wrongFeedback: 'חשבו את $m_2 = N_2I_2\pi r^2$, ואז $\tau = m_2B\sin90^\circ$.'
+        commonWrong:
+          - value: 1.412e-8
+            feedback: 'זה מומנט הכוח על ליפוף אחד. לסליל הקטן 50 ליפופים, והמומנט המגנטי שלו גדול פי 50.'
+          - value: 2.825e-6
+            feedback: 'השתמשתם בקוטר, $2.0\,\text{cm}$, כרדיוס, והשטח יצא גדול פי 4.'
+          - value: 7.896e-6
+            feedback: 'השתמשתם בשדה שבמרכז הסליל הגדול. הסליל הקטן נמצא ב-$z = 20\,\text{cm}$, ושם השדה מחלק א.'
+        hints:
+          - 'מה המומנט המגנטי של הסליל הקטן?'
+
+      - label: ג
+        type: open
+        points: 8
+        level: bagrut
+        standalone: false
+        objectives: [OBJ-10.6-2, OBJ-10.2-1]
+        prompt: >-
+          עכשיו $\vec m_2$ מיושר עם השדה, בכיוון $+z$.
+
+          (1) כתבו את האנרגיה $U(z)$ של הסליל הקטן ואת הכוח $F_z(z)$ עליו, בסמלים.
+
+          (2) האם הסלילים נמשכים או נדחים? נמקו בעזרת $U(z)$.
+
+          (3) חשבו את $U$ ואת $F_z$ ב-$z = 20\,\text{cm}$.
+        hints:
+          - 'בשדה לא אחיד $\vec F = \nabla(\vec m\cdot\vec B)$, ועל הציר $F_z = m_2\,dB_z/dz$.'
+        solution:
+          - { kind: law, text: 'האנרגיה של דיפול מגנטי בשדה חיצוני $U = -\vec m_2\cdot\vec B$, והכוח $\vec F = -\nabla U = \nabla(\vec m_2\cdot\vec B)$. על הציר, עם $\vec m_2 = m_2\hat z$: $U = -m_2B_z(z)$ ו-$F_z = m_2\,dB_z/dz$.' }
+          - { kind: manipulation, text: '$B_z(z) = \dfrac{N\mu_0IR^2}{2(R^2 + z^2)^{3/2}}$, ולכן $U(z) = -\dfrac{N\mu_0IR^2m_2}{2(R^2 + z^2)^{3/2}}$ ו-$$F_z = m_2\frac{dB_z}{dz} = -\frac{3N\mu_0IR^2m_2\,z}{2\left(R^2 + z^2\right)^{5/2}}.$$' }
+          - { kind: manipulation, text: 'ב-$z > 0$, $F_z < 0$: הכוח פונה אל הסליל הגדול, והסלילים נמשכים. $U$ יורדת ככל שהסליל הקטן מתקרב, כי השדה גדל, והכוח פונה לכיוון שבו $U$ יורדת: אל השדה החזק, כמו שני מגנטים מיושרים.' }
+          - { kind: limit, text: 'ב-$z = 0$ הכוח אפס: שם השדה מרבי ו-$dB_z/dz = 0$. ב-$z \to \infty$ הכוח דועך. $|F_z|$ מרבי ב-$z = R/2$.' }
+          - { kind: units, text: '$m_2\,dB/dz$: $\text{A}\cdot\text{m}^2\cdot\text{T/m} = \text{A}\cdot\text{m}\cdot\text{T} = \text{N}$; $m_2B$: $\text{A}\cdot\text{m}^2\cdot\text{T} = \text{J}$.' }
+          - { kind: substitution, text: 'ב-$z = 0.20\,\text{m}$: $U = -6.28\cdot10^{-3}\cdot1.124\cdot10^{-4} = -7.06\cdot10^{-7}\,\text{J}$, ו-$F_z = -\dfrac{3\cdot100\cdot4\pi\cdot10^{-7}\cdot2.0\cdot0.010\cdot6.28\cdot10^{-3}\cdot0.20}{2\cdot(0.050)^{5/2}} = -8.47\cdot10^{-6}\,\text{N}$.' }
+          - { kind: result, text: '$F_z = -\dfrac{3N\mu_0IR^2m_2z}{2(R^2 + z^2)^{5/2}}$: משיכה. ב-$z = 20\,\text{cm}$, $U = -7.06\cdot10^{-7}\,\text{J}$ ו-$F_z = -8.47\cdot10^{-6}\,\text{N}$.' }
+        rubric:
+          - text: 'כתבתי $U = -m_2B_z(z)$ ו-$F_z = m_2\,dB_z/dz$ וגזרתי נכון את $(R^2 + z^2)^{-3/2}$.'
+          - text: 'קבעתי שהסלילים נמשכים, ונימקתי בכך ש-$U$ יורדת כשהם מתקרבים.'
+          - text: 'בדקתי את $z = 0$ ואת היחידות.'
+          - text: 'חישבתי $-7.06\cdot10^{-7}\,\text{J}$ ו-$-8.47\cdot10^{-6}\,\text{N}$.'
+
+      - label: ד
+        type: open
+        points: 8
+        level: bagrut
+        standalone: false
+        objectives: [OBJ-10.6-2, OBJ-10.6-1]
+        prompt: >-
+          (1) מצאו את הכוח של חלק ג בגבול $z \gg R$, וכתבו אותו בעזרת $m_1 = NI\pi R^2$ ו-$m_2$. השוו לכוח בין שני דיפולים
+          חשמליים על אותו ציר, $F = -\dfrac{6kp_1p_2}{z^4}$ (משיכה).
+
+          (2) חשבו את הכוח בקירוב הזה ב-$z = 20\,\text{cm}$ והשוו לתוצאה המדויקת. מה זה מלמד על תחום התוקף של הקירוב?
+        hints:
+          - 'כש-$z \gg R$: $(R^2 + z^2)^{5/2} \to z^5$.'
+        solution:
+          - { kind: law, text: 'מרחוק הסליל הגדול הוא דיפול מגנטי $m_1 = NI\pi R^2$, והשדה שלו על הציר $\dfrac{\mu_0}{4\pi}\dfrac{2m_1}{z^3}$. הכוח על הדיפול השני: $F_z = m_2\,dB_z/dz$.' }
+          - { kind: manipulation, text: 'מהתוצאה המדויקת, כש-$z \gg R$: $F_z \to -\dfrac{3N\mu_0IR^2m_2}{2z^4} = -\dfrac{3\mu_0m_1m_2}{2\pi z^4}$. ישירות מהשדה של הדיפול: $m_2\dfrac{d}{dz}\left(\dfrac{\mu_0m_1}{2\pi z^3}\right) = -\dfrac{3\mu_0m_1m_2}{2\pi z^4}$: אותה תוצאה.' }
+          - { kind: limit, text: 'במקרה החשמלי $-\dfrac{6kp_1p_2}{z^4}$; עם $k \to \mu_0/(4\pi)$ ו-$p \to m$ מקבלים $-\dfrac{6\mu_0m_1m_2}{4\pi z^4} = -\dfrac{3\mu_0m_1m_2}{2\pi z^4}$: אותו כוח, בשני המקרים משיכה ודעיכה כמו $1/z^4$. ב-$z \to 0$ הקירוב מתבדר, בעוד הכוח המדויק שואף לאפס.' }
+          - { kind: units, text: '$\mu_0m_1m_2/z^4$: $\text{T}\cdot\text{m}/\text{A}\cdot\text{A}^2\text{m}^4/\text{m}^4 = \text{T}\cdot\text{A}\cdot\text{m} = \text{N}$.' }
+          - { kind: substitution, text: '$m_1 = 100\cdot2.0\cdot\pi\cdot0.010 = 6.28\,\text{A}\cdot\text{m}^2$. ב-$z = 0.20\,\text{m}$: $-\dfrac{3\cdot4\pi\cdot10^{-7}\cdot6.28\cdot6.28\cdot10^{-3}}{2\pi\cdot(0.20)^4} = -1.48\cdot10^{-5}\,\text{N}$, לעומת $-8.47\cdot10^{-6}\,\text{N}$ מדויק: הקירוב גדול ב-75%. ב-$z = 1.0\,\text{m}$ היחס כבר $0.975$.' }
+          - { kind: result, text: '$F_z \to -\dfrac{3\mu_0m_1m_2}{2\pi z^4}$, הכוח בין שני דיפולים, כמו בחשמל עם $k \to \mu_0/4\pi$. ב-$z = 2R$ הקירוב גרוע ($-1.48\cdot10^{-5}$ מול $-8.47\cdot10^{-6}\,\text{N}$); הוא תקף רק כש-$z \gg R$.' }
+        rubric:
+          - text: 'מצאתי את הגבול $-3\mu_0m_1m_2/(2\pi z^4)$ וזיהיתי את $m_1 = NI\pi R^2$.'
+          - text: 'השוויתי לכוח בין דיפולים חשמליים עם $k \to \mu_0/(4\pi)$ וקיבלתי אותה צורה.'
+          - text: 'חישבתי את הקירוב ב-$z = 20\,\text{cm}$ והשוויתי לתוצאה המדויקת.'
+          - text: 'הסקתי שהקירוב תקף רק כש-$z \gg R$, ובדקתי יחידות.'

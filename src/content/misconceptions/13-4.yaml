@@ -1,0 +1,14 @@
+# Misconceptions first detected in lesson 13.4. Each is detected by at least one distractor (its `misconception:`
+# tag) and has a remedy: the lesson that refutes it. No anchors until the lesson is written.
+
+- id: MC-13-e-b-quarter-period
+  title: בגל מתקדם השדה החשמלי והמגנטי מוסטים ברבע מחזור
+  belief: כמו במתנד, שבו האנרגיה עוברת הלוך ושוב בין שתי צורות, בגל אלקטרומגנטי השדה המגנטי מגיע לשיא כשהשדה החשמלי אפס.
+  truth: בגל מישורי מתקדם בריק השדות באותו מופע. חוק פאראדיי נותן B_z = (E₀/c) cos(kx − ωt) עבור E_y = E₀ cos(kx − ωt), ושני השדות בשיא ובאפס יחד. הסטה של רבע מחזור מופיעה רק בגל עומד.
+  remedy: { lesson: '13.4', label: 'שיעור 13.4: השדות באותו מופע' }
+
+- id: MC-13-field-along-propagation
+  title: לשדות בגל מישורי יכול להיות רכיב בכיוון ההתקדמות
+  belief: השדה החשמלי או המגנטי של גל מישורי בריק יכולים להצביע גם לאורך הכיוון שבו הגל מתקדם, או שהגל מתקדם בכיוון של אחד השדות.
+  truth: בריק הדיברגנץ של שני השדות אפס, ובגל מישורי שמתקדם לאורך x זה מאפס כל רכיב משתנה לאורך x. הגל רוחבי - E ו-B ניצבים זה לזה ולכיוון ההתקדמות, שהוא הכיוון של E×B.
+  remedy: { lesson: '13.4', label: 'שיעור 13.4: גל מישורי הוא רוחבי' }

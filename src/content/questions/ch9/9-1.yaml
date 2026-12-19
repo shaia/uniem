@@ -1,0 +1,299 @@
+# Lesson 9.1 question bank: the comprehension ladder of "כוח לורנץ".
+# Every objective has ≥ 3 questions, one of them qualitative, and the lesson climbs basic → mid → bagrut (exam level).
+# Axes in every prompt: x to the right, y up the page, z out of the page (⊙), so
+# x̂ × ŷ = ẑ; ⊗ is −ẑ.
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed by .scratch/ch9/numbers.ts with src/physics/constants.ts (E_CHARGE = 1.6e-19) and
+# cross3 (vec.ts):
+#   force-direction: x̂ × ẑ = −ŷ, so a proton moving right in B ⊙ is pushed down the page;
+#   electron-direction: q(ŷ × (−ẑ)) with q < 0 points +x̂ (right);
+#   cross-components: electron, v = 5.0·10⁵ x̂ m/s, B = (0.30, 0.40, 0) T: F = −e v B_y ẑ, F_z = −3.2·10⁻¹⁴ N
+#     (sign flipped +3.2·10⁻¹⁴; |B| = 0.50 T used: −4.0·10⁻¹⁴; B_x used: −2.4·10⁻¹⁴);
+#   energy-gain: proton displaced Δy = 0.20 m along E = 5.0·10³ V/m, path 0.35 m: ΔK = eEΔy = 1000 eV = 1.6·10⁻¹⁶ J
+#     (path length used: 1750 eV);
+#   power: electron, v = (2.0·10⁶, 1.0·10⁶, 0) m/s, E = 3.0·10⁴ ŷ V/m, B = 0.010 ẑ T: v × B = (1.0·10⁴, −2.0·10⁴, 0) V/m,
+#     F = (−1.6, −1.6, 0)·10⁻¹⁵ N, P = F·v = qE·v = −4.8·10⁻⁹ W (sign +4.8·10⁻⁹; |F||v| = 5.06·10⁻⁹; qE|v| = 1.07·10⁻⁸;
+#     |F_B||v| = 8.0·10⁻⁹, |F_B| = 3.58·10⁻¹⁵ N).
+
+chapter: 9
+questions:
+  # ---------------------------------------------------------------- OBJ-9.1-1 the magnetic force: magnitude and direction
+  - id: Q-9.1-force-direction
+    type: vector
+    objectives: [OBJ-9.1-1]
+    level: basic
+    allowOutIn: true
+    prompt: >-
+      פרוטון נע ימינה במישור הדף, בשדה מגנטי אחיד שיוצא מהדף, $\odot$. ציר $x$ ימינה, ציר $y$ למעלה וציר $z$
+      יוצא מהדף. מה כיוון הכוח המגנטי $\vec F = q\vec v\times\vec B$ על הפרוטון ברגע הזה?
+    answer: s
+    correctFeedback: >-
+      נכון. $\vec v \parallel \hat x$ ו-$\vec B \parallel \hat z$, ו-$\hat x\times\hat z = -\hat y$. המטען חיובי, ולכן הכוח
+      פונה למטה בדף. הכוח ניצב גם למהירות וגם לשדה.
+    wrongFeedback: >-
+      כתבו את שני הווקטורים כווקטורי יחידה וחשבו את המכפלה הווקטורית: $\hat x\times\hat y = \hat z$,
+      $\hat y\times\hat z = \hat x$, $\hat z\times\hat x = \hat y$. היפוך הסדר הופך את הסימן.
+    wrong:
+      - dir: n
+        feedback: 'הפכתם את סדר המכפלה: $\hat z\times\hat x = +\hat y$, אבל הכוח הוא $\vec v\times\vec B$, ו-$\hat x\times\hat z = -\hat y$.'
+      - dir: out
+        feedback: 'זה כיוון השדה. הכוח המגנטי ניצב לשדה: מכפלה וקטורית ניצבת לשני הגורמים שלה.'
+        misconception: MC-9-magnetic-force-along-field
+      - dir: e
+        feedback: 'זה כיוון המהירות. הכוח המגנטי ניצב למהירות בכל רגע, ולכן הוא מכופף את המסלול ולא דוחף לאורכו.'
+        misconception: MC-9-magnetic-force-does-work
+    hints:
+      - 'כיוון: $\hat x\times\hat z$. השתמשו בסדר המחזורי $x \to y \to z \to x$.'
+
+  - id: Q-9.1-electron-direction
+    type: vector
+    objectives: [OBJ-9.1-1]
+    qualitative: true
+    level: basic
+    allowOutIn: true
+    prompt: >-
+      אלקטרון נע למעלה בדף, בשדה מגנטי אחיד שנכנס לדף, $\otimes$. ציר $x$ ימינה, ציר $y$ למעלה וציר $z$ יוצא
+      מהדף. מה כיוון הכוח המגנטי על האלקטרון?
+    answer: e
+    correctFeedback: >-
+      נכון. $\vec v\times\vec B \propto \hat y\times(-\hat z) = -\hat x$, שמאלה. אבל מטען האלקטרון שלילי, $q = -e$, והוא
+      הופך את הכיוון: הכוח $q\vec v\times\vec B$ פונה ימינה.
+    wrongFeedback: >-
+      קודם הכיוון של $\vec v\times\vec B$, ורק אחר כך הסימן של $q$. לאלקטרון $q \lt 0$, ולכן הכוח הפוך ל-$\vec v\times\vec B$.
+    wrong:
+      - dir: w
+        feedback: >-
+          זה הכיוון של $\vec v\times\vec B$, הנכון לפרוטון. לאלקטרון $q = -e$, וכוח לורנץ $q\vec v\times\vec B$ פונה
+          הפוך: ימינה.
+        misconception: MC-9-negative-charge-same-direction
+      - dir: in
+        feedback: 'זה כיוון השדה. הכוח המגנטי ניצב לשדה, ולכן הוא במישור הדף כאן.'
+        misconception: MC-9-magnetic-force-along-field
+      - dir: s
+        feedback: 'הכוח לא מנוגד למהירות: הוא ניצב לה. כוח מגנטי לא מאט את האלקטרון, אלא רק מסובב את כיוון התנועה.'
+        misconception: MC-9-magnetic-force-does-work
+    hints:
+      - '$\hat y\times\hat z = \hat x$. מה קורה כשהשדה הוא $-\hat z$, וכשהמטען שלילי?'
+
+  - id: Q-9.1-cross-components
+    type: numeric
+    objectives: [OBJ-9.1-1]
+    level: mid
+    prompt: >-
+      אלקטרון נע במהירות $\vec v = 5.0\cdot10^5\,\hat x\ \text{m/s}$ בשדה מגנטי אחיד
+      $\vec B = \left(0.30\,\hat x + 0.40\,\hat y\right)\,\text{T}$. מטען האלקטרון $q = -1.6\cdot10^{-19}\,\text{C}$.
+      מה הרכיב $F_z$ של הכוח המגנטי עליו? (רכיב חיובי פירושו כוח שיוצא מהדף, כשציר $z$ יוצא מהדף.)
+    answer: -3.2e-14
+    unit: N
+    correctFeedback: >-
+      נכון. $\hat x\times\hat x = 0$, ולכן רק $B_y$ תורם: $\vec v\times\vec B = vB_y\,\hat x\times\hat y = vB_y\,\hat z$,
+      ו-$F_z = qvB_y = -1.6\cdot10^{-19}\cdot5.0\cdot10^5\cdot0.40 = -3.2\cdot10^{-14}\,\text{N}$: הכוח נכנס לדף.
+      הרכיב של השדה שמקביל למהירות לא תורם כלום.
+    wrongFeedback: >-
+      פרקו את $\vec B$ לרכיבים וחשבו $\vec v\times\vec B$ איבר אחר איבר. מה נותן $\hat x\times\hat x$?
+    commonWrong:
+      - value: 3.2e-14
+        feedback: 'הגודל נכון, הסימן לא. מטען האלקטרון שלילי, והוא הופך את הכיוון של $\vec v\times\vec B$: הכוח נכנס לדף.'
+        misconception: MC-9-negative-charge-same-direction
+      - value: -4.0e-14
+        feedback: >-
+          הצבתם את גודל השדה כולו, $0.50\,\text{T}$, כאילו הוא ניצב למהירות. בגודל $qvB\sin\theta$ רק הרכיב הניצב
+          למהירות נכנס, כאן $B_y = 0.40\,\text{T}$.
+      - value: -2.4e-14
+        feedback: 'הצבתם את $B_x$, הרכיב שמקביל למהירות. $\hat x\times\hat x = 0$: הרכיב הזה לא נותן כוח בכלל.'
+    hints:
+      - '$\vec v\times\vec B = v\,\hat x\times\left(B_x\hat x + B_y\hat y\right)$.'
+
+  - id: Q-9.1-at-rest
+    type: twotier
+    objectives: [OBJ-9.1-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      כדור קטן טעון במטען חיובי תלוי בחוט, במנוחה, בין הקטבים של מגנט חזק. השדה המגנטי בין הקטבים אחיד וגדול. אין שדה
+      חשמלי. איזה כוח מפעיל השדה המגנטי על הכדור?
+    choices:
+      - text: אף כוח.
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: כוח לאורך קווי השדה, מהקוטב הצפוני אל הדרומי.
+        feedback: >-
+          כוח מגנטי על מטען הוא $q\vec v\times\vec B$. גם כשהמטען נע, הכוח ניצב לשדה, לא לאורכו. וכאן המטען לא נע בכלל.
+        misconception: MC-9-magnetic-force-along-field
+      - text: כוח שמושך אותו לאחד הקטבים, לפי סימן המטען.
+        feedback: >-
+          מגנט מושך ברזל, אבל מטען חשמלי במנוחה הוא לא קוטב מגנטי. כוח לורנץ על מטען תלוי במהירות שלו, וכשהמהירות אפס
+          החלק המגנטי שלו אפס.
+        misconception: MC-9-charge-at-rest-feels-b
+      - text: כוח ניצב לשדה, שגודלו $qB$.
+        feedback: 'בדקו יחידות: $qB$ ביחידות $\text{C}\cdot\text{T}$, לא ניוטון. בכוח המגנטי חייבת להופיע המהירות, $qvB\sin\theta$.'
+        misconception: MC-9-charge-at-rest-feels-b
+    reasons:
+      - text: 'הכוח המגנטי הוא $q\vec v\times\vec B$, ומטען במנוחה, $\vec v = 0$, לא מרגיש אותו.'
+        correct: true
+        feedback: >-
+          זה הנימוק. "במנוחה" נמדד במערכת שבה השדה הוא $\vec B$. בשיעורים 9.6 ו-9.7 נראה מה קורה כשעוברים למערכת אחרת:
+          שם מופיע גם שדה חשמלי.
+      - text: השדה המגנטי מתאפס ליד מטען חשמלי.
+        feedback: 'המטען לא משנה את השדה של המגנט. השדה שם, אבל הכוח המגנטי עליו מוכפל במהירות, שהיא אפס.'
+      - text: מטען חיובי וקוטב צפוני הם "אותו סוג", ולכן הכוחות מתאזנים.
+        feedback: 'מטען חשמלי וקוטב מגנטי הם לא אותו דבר. מטען במנוחה לא מרגיש שדה מגנטי, בלי קשר לסימן שלו.'
+        misconception: MC-9-charge-at-rest-feels-b
+    hints:
+      - 'מה המהירות של הכדור, ומה הגודל של $q\vec v\times\vec B$ כש-$\vec v = 0$?'
+
+  # ---------------------------------------------------------------- OBJ-9.1-2 the magnetic force does no work
+  - id: Q-9.1-speed-change
+    type: mc
+    objectives: [OBJ-9.1-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      אלקטרון נכנס לאזור שבו יש רק שדה מגנטי אחיד, במהירות $v_0$ ניצבת לשדה. מה קורה לגודל המהירות שלו בתוך האזור?
+    choices:
+      - text: 'הוא נשאר $v_0$; רק כיוון המהירות משתנה.'
+        correct: true
+        feedback: >-
+          נכון. הכוח המגנטי ניצב למהירות בכל רגע, ולכן ההספק שלו $\vec F\cdot\vec v = q(\vec v\times\vec B)\cdot\vec v = 0$.
+          האנרגיה הקינטית קבועה, והמהירות משנה רק כיוון.
+      - text: הוא גדל, כי השדה מפעיל כוח על האלקטרון.
+        feedback: >-
+          כוח משנה את גודל המהירות רק כשיש לו רכיב לאורך המהירות. לכוח מגנטי אין רכיב כזה: הוא תמיד ניצב למהירות.
+        misconception: MC-9-magnetic-force-does-work
+      - text: הוא קטן, כי השדה בולם את האלקטרון.
+        feedback: 'בלימה פירושה כוח מנוגד למהירות. הכוח המגנטי ניצב למהירות, ולכן הוא לא עושה עבודה, לא חיובית ולא שלילית.'
+        misconception: MC-9-magnetic-force-does-work
+      - text: הוא משתנה, אבל הכיוון של המהירות קבוע.
+        feedback: 'זה הפוך. הכוח הניצב משנה דווקא את הכיוון, כמו בתנועה מעגלית, ולא את הגודל.'
+    hints:
+      - 'מה ההספק $\vec F\cdot\vec v$ של כוח שניצב למהירות?'
+
+  - id: Q-9.1-what-changes
+    type: multi
+    objectives: [OBJ-9.1-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      על חלקיק טעון פועל רק כוח מגנטי, בשדה מגנטי קבוע בזמן, אחיד או לא אחיד. אילו מהגדלים הבאים **יכולים** להשתנות
+      בזמן? סמנו את כל הנכונים.
+    choices:
+      - text: כיוון המהירות
+        correct: true
+        feedback: נכון. הכוח הניצב מסובב את המהירות.
+      - text: וקטור התנע $\vec p$
+        correct: true
+        feedback: 'נכון. $d\vec p/dt = \vec F \ne 0$, ולכן וקטור התנע משתנה, אבל רק בכיוונו.'
+      - text: גודל המהירות
+        feedback: 'לא. $\dfrac{d}{dt}\left(\tfrac12mv^2\right) = \vec F\cdot\vec v = 0$, ולכן גודל המהירות קבוע.'
+        misconception: MC-9-magnetic-force-does-work
+      - text: האנרגיה הקינטית
+        feedback: 'לא. הכוח המגנטי לא עושה עבודה, ולפי משפט העבודה-אנרגיה האנרגיה הקינטית קבועה.'
+        misconception: MC-9-magnetic-force-does-work
+      - text: גודל התנע $|\vec p|$
+        feedback: 'לא. $|\vec p| = mv$, והמהירות קבועה בגודלה. משתנה רק הכיוון של $\vec p$.'
+    hints:
+      - 'הפרידו בין גודל לכיוון: מה עושה כוח שניצב תמיד למהירות לכל אחד מהם?'
+
+  - id: Q-9.1-energy-gain
+    type: numeric
+    objectives: [OBJ-9.1-2]
+    level: mid
+    prompt: >-
+      באזור יש שדה חשמלי אחיד $\vec E = 5.0\cdot10^3\,\hat y\ \text{V/m}$ ושדה מגנטי אחיד $\vec B = 0.80\,\hat z\ \text{T}$.
+      פרוטון עובר מנקודה $A$ לנקודה $C$ במסלול מעוקל שאורכו $0.35\,\text{m}$. הנקודה $C$ נמצאת $0.20\,\text{m}$ מעל $A$,
+      בכיוון $+y$. בכמה גדלה האנרגיה הקינטית של הפרוטון? תנו את התשובה באלקטרון־וולט.
+    answer: 1000
+    unit: eV
+    correctFeedback: >-
+      נכון. הכוח המגנטי לא עושה עבודה, ולכן רק השדה החשמלי משנה את האנרגיה הקינטית, והוא שדה משמר:
+      $\Delta K = qE\,\Delta y = e\cdot5.0\cdot10^3\cdot0.20 = 1000\,\text{eV} = 1.6\cdot10^{-16}\,\text{J}$.
+      לא צריך לדעת את צורת המסלול, וגם לא את $B$.
+    wrongFeedback: >-
+      איזה משני הכוחות עושה עבודה? לכוח החשמלי העבודה היא $q\vec E\cdot\Delta\vec r$, ורק התזוזה לאורך $\vec E$ נכנסת.
+    commonWrong:
+      - value: 1750
+        feedback: >-
+          הכפלתם באורך המסלול. העבודה של שדה חשמלי אחיד תלויה רק בתזוזה לאורך השדה, $\Delta y = 0.20\,\text{m}$, לא
+          באורך הדרך.
+        misconception: MC-3-work-depends-on-path
+      - value: 1.6e-16
+        feedback: 'זה הערך בג׳אול. השאלה מבקשת אלקטרון־וולט: לחלקיק עם מטען $e$, הערך ב-$\text{eV}$ הוא פשוט $E\,\Delta y$ בוולט.'
+    hints:
+      - 'הכוח המגנטי ניצב למהירות בכל רגע. מה העבודה שלו לאורך כל מסלול?'
+
+  - id: Q-9.1-cyclotron-energy
+    type: twotier
+    objectives: [OBJ-9.1-2]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      בציקלוטרון, פרוטונים נעים בחצאי מעגלים בתוך שתי "קופסאות" חלולות בצורת האות D, בשדה מגנטי אחיד וחזק. בין
+      הקופסאות יש רווח צר, ובו מתח חילופין שמתהפך בכל חצי סיבוב. בכל מעבר ברווח הפרוטון מגיע למסלול ברדיוס גדול
+      יותר, עד שהוא יוצא באנרגיה של כמה מגה־אלקטרון־וולט. מאיפה מגיעה האנרגיה הזו?
+    choices:
+      - text: מהשדה החשמלי ברווח שבין הקופסאות.
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: מהשדה המגנטי, שגדל כל פעם שהפרוטון עובר ברווח.
+        feedback: >-
+          השדה המגנטי בציקלוטרון קבוע. וגם שדה מגנטי חזק יותר לא היה נותן אנרגיה: הכוח שלו ניצב למהירות ולא עושה עבודה.
+        misconception: MC-9-magnetic-force-does-work
+      - text: מהשדה המגנטי, שמאיץ את הפרוטון לאורך חצי המעגל.
+        feedback: 'בתוך הקופסה הפרוטון נע בחצי מעגל במהירות קבועה בגודלה. הכוח המגנטי רק מחזיר אותו אל הרווח.'
+        misconception: MC-9-magnetic-force-does-work
+      - text: משני השדות, חצי חצי.
+        feedback: 'לשדה המגנטי אין חלק באנרגיה, כי העבודה שלו אפס לאורך כל מסלול. כל האנרגיה מגיעה מהשדה החשמלי.'
+        misconception: MC-9-magnetic-force-does-work
+    reasons:
+      - text: >-
+          העבודה של כוח לורנץ היא $\int q\left(\vec E + \vec v\times\vec B\right)\cdot\vec v\,dt = \int q\vec E\cdot\vec v\,dt$,
+          כי $(\vec v\times\vec B)\cdot\vec v = 0$. השדה המגנטי רק מכופף את המסלול כך שהפרוטון חוזר לרווח שוב ושוב.
+        correct: true
+        feedback: >-
+          זה הנימוק. החלוקה לתפקידים היא כל הרעיון של הציקלוטרון: $\vec E$ נותן אנרגיה, ו-$\vec B$ מחזיר את החלקיק אל
+          $\vec E$. בשיעור 9.2 נראה למה מתח חילופין בתדירות אחת מספיק לכל הרדיוסים.
+      - text: הכוח המגנטי גדול בהרבה מהחשמלי, ולכן הוא שולט באנרגיה.
+        feedback: 'גודל הכוח לא קובע עבודה; הכיוון שלו ביחס למהירות קובע. כוח ניצב, גדול ככל שיהיה, עושה עבודה אפס.'
+        misconception: MC-9-magnetic-force-does-work
+      - text: ברדיוס גדול יותר השדה המגנטי עושה יותר עבודה, כי הדרך ארוכה יותר.
+        feedback: 'אורך הדרך לא משנה: בכל קטע שלה העבודה המגנטית אפס, כי הכוח ניצב לתזוזה.'
+        misconception: MC-9-magnetic-force-does-work
+    hints:
+      - 'כתבו את ההספק של כוח לורנץ, $\vec F\cdot\vec v$. איזה איבר נעלם?'
+
+  - id: Q-9.1-power
+    type: numeric
+    objectives: [OBJ-9.1-2, OBJ-9.1-1]
+    level: bagrut
+    prompt: >-
+      אלקטרון ($q = -1.6\cdot10^{-19}\,\text{C}$) נע ברגע מסוים במהירות
+      $\vec v = \left(2.0\,\hat x + 1.0\,\hat y\right)\cdot10^6\ \text{m/s}$, בשדות אחידים
+      $\vec E = 3.0\cdot10^4\,\hat y\ \text{V/m}$ ו-$\vec B = 0.010\,\hat z\ \text{T}$. מה קצב השינוי של האנרגיה הקינטית
+      שלו, $dK/dt$, ברגע הזה?
+    answer: -4.8e-9
+    unit: W
+    correctFeedback: >-
+      נכון. $\dfrac{dK}{dt} = \vec F\cdot\vec v = q\left(\vec E + \vec v\times\vec B\right)\cdot\vec v = q\vec E\cdot\vec v$, כי
+      $(\vec v\times\vec B)\cdot\vec v = 0$. לכן $\dfrac{dK}{dt} = qE v_y = -1.6\cdot10^{-19}\cdot3.0\cdot10^4\cdot1.0\cdot10^6 = -4.8\cdot10^{-9}\,\text{W}$:
+      האלקטרון מאט. בדיקה בחישוב מלא: $\vec v\times\vec B = \left(1.0\cdot10^4,\ -2.0\cdot10^4,\ 0\right)\,\text{V/m}$,
+      $\vec F = \left(-1.6,\ -1.6,\ 0\right)\cdot10^{-15}\,\text{N}$, ו-$\vec F\cdot\vec v$ נותן אותו מספר.
+      **בדיקת גבולות:** כש-$E \to 0$ קצב השינוי מתאפס לכל $B$, וכש-$\vec v \perp \vec E$ הוא מתאפס לכל $B$ ולכל $E$.
+    wrongFeedback: >-
+      $dK/dt$ הוא ההספק $\vec F\cdot\vec v$, מכפלה סקלרית ולא מכפלת גדלים. הציבו את כוח לורנץ המלא, ובדקו איזה איבר
+      מתאפס.
+    commonWrong:
+      - value: 4.8e-9
+        feedback: 'שכחתם שמטען האלקטרון שלילי. הכוח החשמלי עליו פונה ל-$-\hat y$, נגד רכיב המהירות $v_y \gt 0$, ולכן האנרגיה יורדת.'
+        misconception: MC-9-negative-charge-same-direction
+      - value: -5.06e-9
+        feedback: 'זה $|\vec F||\vec v|$. ההספק הוא מכפלה **סקלרית**: רק רכיב הכוח לאורך המהירות עושה עבודה.'
+      - value: -1.07e-8
+        feedback: 'הכפלתם $qE$ בגודל המהירות כולה. רק הרכיב של המהירות לאורך $\vec E$, כאן $v_y$, נכנס ל-$q\vec E\cdot\vec v$.'
+      - value: -8.0e-9
+        feedback: >-
+          חישבתם הספק של הכוח המגנטי, $|q\vec v\times\vec B||\vec v|$. אבל הכוח המגנטי ניצב למהירות, וההספק שלו אפס
+          בדיוק.
+        misconception: MC-9-magnetic-force-does-work
+    hints:
+      - 'מה ערכו של $(\vec v\times\vec B)\cdot\vec v$ לכל $\vec v$ ו-$\vec B$?'

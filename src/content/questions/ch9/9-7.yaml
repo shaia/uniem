@@ -1,0 +1,274 @@
+# Lesson 9.7 question bank: the comprehension ladder of "טרנספורמציית השדות".
+# Every objective has ≥ 3 questions, one of them qualitative, and the lesson climbs basic → mid → bagrut (exam level).
+# Conventions: S′ moves at +v along x relative to S; β = v/c, γ = 1/√(1 − β²);
+#   E′∥ = E∥, B′∥ = B∥, E′⊥ = γ(E + v×B)⊥, B′⊥ = γ(B − v×E/c²)⊥;  at v ≪ c: E′ ≈ E + v×B, B′ ≈ B − v×E/c².
+# Axes: x to the right, y up the page, z out of the page (⊙).
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed by .scratch/ch9/numbers.ts with src/physics/constants.ts (K = 8.99e9, C_LIGHT = 3.0e8,
+# E_CHARGE = 1.6e-19) and gammaOf (relativity.ts):
+#   pure-b: E′ = γ v×B with v = +x̂, B = +ẑ: −ŷ (down the page);
+#   low-speed-e: B = 0.50 T, v = 2.0·10³ m/s: E′ = vB = 1.0·10³ V/m (v/B: 4.0·10³; vB/c²: 1.1·10⁻¹⁴);
+#   pure-e-b: E = 1.0·10⁵ V/m ŷ, v = 3.0·10⁶ m/s, γ = 1.00005: B′ = γvE/c² = 3.33·10⁻⁶ T, into the page
+#     (vE/c: 1.0·10³; E/c: 3.33·10⁻⁴);
+#   crossed-general: B = 0.40 T ẑ, E = 6.0·10⁷ V/m ŷ: frame with E′ = 0 at v = E/B = 1.5·10⁸ m/s, γ = 1.1547,
+#     B′ = γ(B − vE/c²) = B/γ = 0.346 T = √(B² − E²/c²) (unchanged 0.40; γB 0.462; B(1 − β²) 0.30);
+#   transverse-field: proton, β = 0.80, γ = 5/3, r = 1.0 nm: kq/r² = 1.44·10⁹ V/m, E⊥ = γkq/r² = 2.40·10⁹ V/m
+#     (γ²: 4.00·10⁹; ÷γ: 8.63·10⁸; along the motion kq/(γ²r²): 5.18·10⁸);
+#   field-ratio: β = 0.60, γ = 1.25: E⊥/E∥ at equal distance = γ³ = 1.95 (γ 1.25; γ² 1.56; γ⁻³ 0.512).
+
+chapter: 9
+questions:
+  # ---------------------------------------------------------------- OBJ-9.7-1 transforming E and B
+  - id: Q-9.7-pure-b
+    type: vector
+    objectives: [OBJ-9.7-1]
+    qualitative: true
+    level: basic
+    allowOutIn: true
+    prompt: >-
+      במערכת $S$ יש רק שדה מגנטי אחיד שיוצא מהדף, $\odot$, ואין שדה חשמלי. מערכת $S'$ נעה ימינה (בכיוון $+x$) ביחס ל-$S$.
+      מה הכיוון של השדה החשמלי $\vec E'$ שנמדד ב-$S'$?
+    answer: s
+    correctFeedback: >-
+      נכון. $\vec E' = \gamma\,\vec v\times\vec B \propto \hat x\times\hat z = -\hat y$: למטה. בדיקה: מטען חיובי שנח ב-$S'$ נע
+      ימינה ב-$S$, ושם הוא מרגיש כוח מגנטי $q\vec v\times\vec B$ למטה. ב-$S'$ הוא במנוחה, ולכן אותו כוח חייב להיות שם
+      חשמלי, וגם הוא למטה.
+    wrongFeedback: 'הציבו $\vec E = 0$ בטרנספורמציה: $\vec E''_\perp = \gamma\left(\vec E + \vec v\times\vec B\right)_\perp$. מה הכיוון של $\hat x\times\hat z$?'
+    wrong:
+      - dir: zero
+        feedback: >-
+          שדה חשמלי שאפס במערכת אחת לא חייב להיות אפס באחרת. מטען שנח ב-$S'$ נע ב-$S$ ומרגיש כוח; ב-$S'$ הכוח הזה
+          חשמלי, ולכן $\vec E' \ne 0$.
+        misconception: MC-9-fields-invariant
+      - dir: n
+        feedback: 'הפכתם את סדר המכפלה: $\hat x\times\hat z = -\hat y$. בדקו בכוח על מטען שנח ב-$S''$: ב-$S$ הוא $q\vec v\times\vec B$, למטה.'
+      - dir: out
+        feedback: 'זה כיוון השדה המגנטי. השדה החשמלי שנוצר הוא $\vec v\times\vec B$, ניצב גם ל-$\vec v$ וגם ל-$\vec B$.'
+    hints:
+      - 'איזה כוח מרגיש ב-$S$ מטען שנח ב-$S''$?'
+
+  - id: Q-9.7-low-speed-e
+    type: numeric
+    objectives: [OBJ-9.7-1]
+    level: basic
+    prompt: >-
+      במערכת המעבדה יש שדה מגנטי אחיד של $0.50\,\text{T}$ ואין שדה חשמלי. צופה נע במהירות $2.0\cdot10^3\,\text{m/s}$ בניצב
+      לשדה. מה גודל השדה החשמלי שהוא מודד?
+    answer: 1.0e3
+    unit: V/m
+    correctFeedback: >-
+      נכון. במהירות קטנה $\vec E' \approx \vec E + \vec v\times\vec B = \vec v\times\vec B$, וגודלו
+      $vB = 2.0\cdot10^3\cdot0.50 = 1.0\cdot10^3\,\text{V/m}$. $\gamma - 1 \sim 10^{-11}$, ולכן הקירוב מצוין.
+    wrongFeedback: 'במהירויות קטנות, $\vec E'' \approx \vec E + \vec v\times\vec B$. בדקו יחידות: $\text{m/s}\cdot\text{T} = \text{V/m}$.'
+    commonWrong:
+      - value: 4.0e3
+        feedback: 'זה $v/B$. השדה החשמלי במערכת הנעה הוא $vB$, כמו הכוח המגנטי ליחידת מטען $|\vec v\times\vec B|$.'
+      - value: 1.11e-14
+        feedback: 'זה $vB/c^2$. ה-$c^2$ מופיע בטרנספורמציה של $\vec B$, לא של $\vec E$: $\vec E'' \approx \vec E + \vec v\times\vec B$.'
+    hints:
+      - 'מה הכוח ליחידת מטען שמרגיש ב-$S$ מטען שנח במערכת של הצופה?'
+
+  - id: Q-9.7-parallel
+    type: mc
+    objectives: [OBJ-9.7-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      במערכת $S$ יש רק שדה חשמלי אחיד $\vec E = E\,\hat x$, בכיוון התנועה של $S'$, ואין שדה מגנטי. $S'$ נעה במהירות
+      $\beta = 0.60$. מה השדות ב-$S'$?
+    choices:
+      - text: '$\vec E'' = E\,\hat x$ ו-$\vec B'' = 0$.'
+        correct: true
+        feedback: >-
+          נכון. הרכיבים שמקבילים למהירות היחסית לא משתנים: $E'_\parallel = E_\parallel$. ו-$\vec v\times\vec E = 0$ כשהם
+          מקבילים, ולכן לא נוצר שדה מגנטי. דוגמה: קבל לוחות שהלוחות שלו ניצבים לכיוון התנועה. הלוחות מתקרבים זה לזה
+          (התקצרות אורך), אבל הצפיפות המשטחית שלהם לא משתנה, וגם לא השדה.
+      - text: '$\vec E'' = \gamma E\,\hat x = 1.25E\,\hat x$ ו-$\vec B'' = 0$.'
+        feedback: 'הפקטור $\gamma$ מופיע רק ברכיבים **הניצבים** למהירות. הרכיב המקביל לא משתנה.'
+        misconception: MC-9-parallel-component-transforms
+      - text: '$\vec E'' = E/\gamma\,\hat x$, כי המרחק בין המטענים שיוצרים אותו מתקצר.'
+        feedback: >-
+          המרחק **לאורך** התנועה מתקצר, אבל השדה של משטח טעון לא תלוי במרחק ממנו, רק בצפיפות המשטחית, והיא לא משתנה
+          כשהמשטח ניצב לתנועה.
+        misconception: MC-9-parallel-component-transforms
+      - text: '$\vec E'' = E\,\hat x$, ויש גם שדה מגנטי, כי המטענים שיוצרים את השדה נעים ב-$S''$.'
+        feedback: '$\vec B''_\perp = \gamma\left(\vec B - \vec v\times\vec E/c^2\right)_\perp$, ו-$\vec v\times\vec E = 0$ כש-$\vec E \parallel \vec v$. אין שדה מגנטי.'
+    hints:
+      - 'אילו רכיבים של השדות מקבלים פקטור $\gamma$, ואילו לא?'
+
+  - id: Q-9.7-pure-e-b
+    type: numeric
+    objectives: [OBJ-9.7-1]
+    level: mid
+    prompt: >-
+      במערכת $S$ יש רק שדה חשמלי אחיד $\vec E = 1.0\cdot10^5\,\hat y\ \text{V/m}$, ואין שדה מגנטי. מערכת $S'$ נעה במהירות
+      $3.0\cdot10^6\,\text{m/s}$ בכיוון $+x$. מה גודל השדה המגנטי $\vec B'$ ב-$S'$?
+    answer: 3.33e-6
+    unit: T
+    correctFeedback: >-
+      נכון. $\vec B' = -\gamma\,\vec v\times\vec E/c^2$, וגודלו $\gamma vE/c^2 = \dfrac{3.0\cdot10^6\cdot1.0\cdot10^5}{(3.0\cdot10^8)^2} = 3.33\cdot10^{-6}\,\text{T}$
+      ($\gamma = 1.00005$). הכיוון: $-\hat x\times\hat y = -\hat z$, נכנס לדף. ב-$S'$ המטענים שיוצרים את $\vec E$ נעים בכיוון
+      $-x$, ומטענים נעים יוצרים שדה מגנטי.
+    wrongFeedback: '$\vec B''_\perp = \gamma\left(\vec B - \vec v\times\vec E/c^2\right)_\perp$, עם $\vec B = 0$. שימו לב ל-$c^2$.'
+    commonWrong:
+      - value: 1.0e3
+        feedback: 'זה $vE/c$, עם $c$ בחזקה ראשונה. בדקו יחידות: $\text{V/m}$ חלקי $\text{m/s}$ הם טסלה, ולכן צריך $vE/c^2$.'
+      - value: 3.33e-4
+        feedback: 'זה $E/c$, בלי המהירות של $S''$. כש-$v \to 0$ השדה המגנטי חייב להתאפס.'
+    hints:
+      - 'יחידות: $\text{V/m}$ חלקי $\text{m/s}$ הן $\text{T}$.'
+
+  - id: Q-9.7-selector-frame
+    type: twotier
+    objectives: [OBJ-9.7-1]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      בבורר מהירויות, $\vec E = E\,\hat y$ ו-$\vec B = B\,\hat z$, ופרוטונים במהירות $v = E/B$ בכיוון $+x$ עוברים בקו ישר. מה
+      השדות במערכת $S'$ שנעה יחד עם הפרוטונים האלה?
+    choices:
+      - text: '$\vec E'' = 0$ ו-$\vec B'' = (B/\gamma)\,\hat z$.'
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: '$\vec E'' = E\,\hat y$ ו-$\vec B'' = B\,\hat z$, כי השדות של מכשיר לא תלויים במי שמסתכל.'
+        feedback: >-
+          השדות **כן** תלויים במערכת. אילו ב-$S'$ היה שדה חשמלי $E$, הפרוטון שנח שם היה מואץ, והוא לא היה עובר בקו ישר
+          גם במעבדה.
+        misconception: MC-9-fields-invariant
+      - text: '$\vec E'' = 0$ ו-$\vec B'' = 0$.'
+        feedback: '$\vec E''$ אכן מתאפס, אבל $\vec B''_\perp = \gamma\left(B - vE/c^2\right)\hat z = \gamma B\left(1 - \beta^2\right)\hat z = (B/\gamma)\,\hat z \ne 0$.'
+      - text: '$\vec E'' = 2E\,\hat y$, כי הכוח המגנטי מצטרף לכוח החשמלי.'
+        feedback: 'בדקו את הסימן: $\vec v\times\vec B = vB\,(\hat x\times\hat z) = -vB\,\hat y = -E\,\hat y$. האיבר מבטל את $\vec E$, לא מכפיל אותו.'
+    reasons:
+      - text: >-
+          $\vec E' = \gamma\left(\vec E + \vec v\times\vec B\right) = \gamma\left(E - vB\right)\hat y = 0$, כי בדיוק זה התנאי
+          שבו הכוח על הפרוטון מתאפס. ו-$\vec B' = \gamma\left(B - vE/c^2\right)\hat z = \gamma B\left(1 - \beta^2\right)\hat z$.
+        correct: true
+        feedback: >-
+          זה הנימוק. פרוטון שנח ב-$S'$ לא מרגיש שם שום כוח, והשדה המגנטי לא פועל עליו כי הוא במנוחה: הכל עקבי.
+          **בדיקת גבולות:** כש-$E \to 0$, גם $v \to 0$ ו-$\vec B' \to \vec B$; וכש-$E \to cB$, $v \to c$, ואין מערכת
+          שבה השדה החשמלי מתאפס.
+      - text: הכוח המגנטי על הפרוטון ב-$S'$ מבטל את הכוח החשמלי, כמו במעבדה.
+        feedback: 'ב-$S''$ הפרוטון במנוחה, ולכן אין עליו כוח מגנטי. הכוח מתאפס שם כי $\vec E'' = 0$.'
+        misconception: MC-9-charge-at-rest-feels-b
+      - text: השדות לא משתנים, ורק המהירות של הפרוטון משתנה.
+        feedback: 'השדות משתנים בין מערכות לפי הטרנספורמציה; רק השילוב $q\left(\vec E + \vec v\times\vec B\right)$ נותן תוצאות פיזיקליות עקביות.'
+        misconception: MC-9-fields-invariant
+    hints:
+      - 'הציבו $v = E/B$ בטרנספורמציה של $\vec E$. מה יוצא?'
+
+  - id: Q-9.7-crossed-general
+    type: numeric
+    objectives: [OBJ-9.7-1]
+    level: bagrut
+    prompt: >-
+      במערכת $S$: $\vec E = 6.0\cdot10^7\,\hat y\ \text{V/m}$ ו-$\vec B = 0.40\,\hat z\ \text{T}$. יש מערכת $S'$, שנעה בכיוון $+x$,
+      שבה השדה החשמלי מתאפס. מה גודל השדה המגנטי ב-$S'$?
+    answer: 0.346
+    unit: T
+    correctFeedback: >-
+      נכון. $\vec E' = \gamma\left(E - vB\right)\hat y = 0$ נותן $v = E/B = 1.5\cdot10^8\,\text{m/s}$, כלומר $\beta = 0.50$ ו-$\gamma = 1.155$.
+      אז $B' = \gamma\left(B - vE/c^2\right) = \gamma B\left(1 - \beta^2\right) = B/\gamma = 0.346\,\text{T}$. בדיקה: הגודל
+      $B^2 - E^2/c^2$ זהה בכל המערכות, ו-$\sqrt{0.16 - 0.04} = 0.346\,\text{T}$.
+      **בדיקת גבולות:** כש-$E \to 0$, $\gamma \to 1$ ו-$B' \to B$; וכש-$E \to cB$, $B' \to 0$, ואין מערכת כזו כש-$E \gt cB$.
+    wrongFeedback: 'מצאו קודם את $v$ מהתנאי $\vec E'' = 0$, ואז הציבו בטרנספורמציה של $\vec B$, עם $\gamma$.'
+    commonWrong:
+      - value: 0.40
+        feedback: 'השדה המגנטי משתנה בין מערכות, כמו השדה החשמלי: $B''_\perp = \gamma\left(B - vE/c^2\right)$.'
+        misconception: MC-9-fields-invariant
+      - value: 0.462
+        feedback: 'זה $\gamma B$, בלי האיבר $-vE/c^2$. השדה החשמלי של $S$ תורם ל-$B''$, ובכיוון שמקטין אותו.'
+      - value: 0.30
+        feedback: 'זה $B\left(1 - \beta^2\right)$, בלי הפקטור $\gamma$ שמכפיל את כל הסוגריים: $\gamma B\left(1 - \beta^2\right) = B/\gamma$.'
+    hints:
+      - '$\vec v\times\vec E = vE\,(\hat x\times\hat y) = vE\,\hat z$.'
+      - 'הגודל $B^2 - E^2/c^2$ זהה בכל המערכות.'
+
+  # ---------------------------------------------------------------- OBJ-9.7-2 the field of a uniformly moving charge
+  - id: Q-9.7-pancake
+    type: mc
+    objectives: [OBJ-9.7-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      מטען נקודתי נע במהירות קבועה וקרובה למהירות האור. איך נראים קווי השדה החשמלי שלו, ברגע מסוים, במערכת המעבדה?
+    choices:
+      - text: הם יוצאים בקווים ישרים מהמיקום הנוכחי של המטען, ומרוכזים סביב המישור שניצב לתנועה.
+        correct: true
+        feedback: >-
+          נכון. השדה רדיאלי מהמיקום **הנוכחי** של המטען. בניצב לתנועה הוא חזק פי $\gamma$ מהשדה הסטטי, ולאורך התנועה
+          חלש פי $\gamma^2$. ככל ש-$\gamma$ גדל, הקווים נדחסים ל"דיסקה" דקה סביב המישור הניצב.
+      - text: הם מרוכזים לפני המטען ומאחוריו, לאורך כיוון התנועה, כמו אוויר שנדחס לפני גוף נע.
+        feedback: >-
+          זה הפוך. לאורך התנועה השדה **נחלש** פי $\gamma^2$, ובניצב לה הוא מתחזק פי $\gamma$. הקווים נדחסים אל המישור
+          הניצב לתנועה.
+        misconception: MC-9-moving-field-compressed-along-motion
+      - text: הם זהים לקווי השדה של מטען במנוחה, כי השדה החשמלי לא תלוי במהירות.
+        feedback: 'השדה של מטען נע מתקבל מהשדה במערכת המנוחה שלו בטרנספורמציה, והרכיב הניצב גדל פי $\gamma$.'
+        misconception: MC-9-fields-invariant
+      - text: הם מתעקלים לאחור, כמו שובל של שביט.
+        feedback: >-
+          במהירות קבועה הקווים ישרים ויוצאים מהמיקום הנוכחי. קווים מעוקלים מופיעים רק כשהמטען מאיץ, ושם הם נושאים
+          קרינה.
+    hints:
+      - 'איזה רכיב של השדה מקבל פקטור $\gamma$ בטרנספורמציה, ואיזה לא?'
+
+  - id: Q-9.7-transverse-field
+    type: numeric
+    objectives: [OBJ-9.7-2]
+    level: mid
+    prompt: >-
+      פרוטון נע במהירות $0.80c$. מה גודל השדה החשמלי שלו, במערכת המעבדה, בנקודה שנמצאת $1.0\,\text{nm}$ ממנו בכיוון שניצב
+      לתנועה, ברגע שהפרוטון עובר מולה?
+    answer: 2.40e9
+    unit: V/m
+    correctFeedback: >-
+      נכון. במערכת המנוחה של הפרוטון השדה בנקודה הזו הוא $\dfrac{ke}{r^2} = \dfrac{8.99\cdot10^9\cdot1.6\cdot10^{-19}}{(1.0\cdot10^{-9})^2} = 1.44\cdot10^9\,\text{V/m}$,
+      והמרחק הניצב לא משתנה בין המערכות. הרכיב הניצב גדל פי $\gamma = 1/\sqrt{1 - 0.64} = 5/3$:
+      $E_\perp = \gamma\dfrac{ke}{r^2} = 2.40\cdot10^9\,\text{V/m}$.
+    wrongFeedback: 'חשבו את השדה במערכת המנוחה של הפרוטון, ואז השתמשו ב-$E_\perp = \gamma E''_\perp$ (המעבדה נעה ביחס לפרוטון).'
+    commonWrong:
+      - value: 1.44e9
+        feedback: 'זה השדה הסטטי, $ke/r^2$. בניצב לתנועה השדה של מטען נע חזק פי $\gamma$.'
+        misconception: MC-9-fields-invariant
+      - value: 4.00e9
+        feedback: 'הכפלתם ב-$\gamma^2$. הרכיב הניצב מקבל $\gamma$ אחד; ה-$\gamma^2$ מופיע, במכנה, ברכיב שלאורך התנועה.'
+      - value: 8.63e8
+        feedback: 'חילקתם ב-$\gamma$. בניצב לתנועה השדה **מתחזק**: הקווים נדחסים אל המישור הניצב.'
+        misconception: MC-9-moving-field-compressed-along-motion
+      - value: 5.18e8
+        feedback: 'זה השדה באותו מרחק לאורך כיוון התנועה, $ke/(\gamma^2r^2)$. הנקודה כאן בניצב לתנועה.'
+        misconception: MC-9-moving-field-compressed-along-motion
+    hints:
+      - '$\gamma = 1/\sqrt{1 - 0.80^2}$.'
+
+  - id: Q-9.7-field-ratio
+    type: numeric
+    objectives: [OBJ-9.7-2]
+    level: bagrut
+    prompt: >-
+      מטען $q$ נע במהירות $0.60c$ לאורך ציר $x$, וברגע $t = 0$ הוא בראשית. בנקודה $A = (d, 0, 0)$, לפניו, ובנקודה
+      $C = (0, d, 0)$, בצד, מודדים את השדה החשמלי באותו רגע. מה היחס $E(C)/E(A)$?
+    answer: 1.95
+    unit: ''
+    correctFeedback: >-
+      נכון. במערכת המנוחה של המטען האירוע ב-$A$ נמצא ב-$x' = \gamma(d - vt) = \gamma d$, ושם $E'_x = \dfrac{kq}{\gamma^2d^2}$;
+      הרכיב המקביל לא משתנה, ולכן $E(A) = \dfrac{kq}{\gamma^2d^2}$. ב-$C$ המרחק הניצב לא משתנה, $E'_y = \dfrac{kq}{d^2}$, והרכיב
+      הניצב גדל: $E(C) = \gamma\dfrac{kq}{d^2}$. היחס $\gamma^3 = 1.25^3 = 1.95$.
+      **בדיקת גבולות:** כש-$v \to 0$, $\gamma \to 1$ והיחס 1, שדה קולון סימטרי; כש-$v \to c$ היחס שואף לאינסוף, והשדה
+      כולו במישור הניצב.
+    wrongFeedback: >-
+      עבדו במערכת המנוחה של המטען. איפה נמצאות הנקודות $A$ ו-$C$ שם (שימו לב להתקצרות האורך לאורך $x$)? אחר כך החזירו
+      כל רכיב למעבדה: המקביל לא משתנה, והניצב מוכפל ב-$\gamma$.
+    commonWrong:
+      - value: 1.25
+        feedback: 'זה רק הפקטור של הרכיב הניצב. גם השדה לפני המטען משתנה: הנקודה $A$ רחוקה פי $\gamma$ במערכת המנוחה, והשדה שם חלש פי $\gamma^2$.'
+      - value: 1.5625
+        feedback: 'קיבלתם $\gamma^2$: טיפלתם במרחק של $A$, אבל שכחתם שהרכיב הניצב ב-$C$ גדל פי $\gamma$.'
+      - value: 0.512
+        feedback: 'זה $1/\gamma^3$, היחס ההפוך. השדה בצד חזק מהשדה לפני המטען.'
+        misconception: MC-9-moving-field-compressed-along-motion
+    hints:
+      - 'במערכת המנוחה, $x'' = \gamma(x - vt)$ ו-$y'' = y$.'
+      - '$E_\parallel = E''_\parallel$, $E_\perp = \gamma E''_\perp$.'

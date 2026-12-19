@@ -1,0 +1,280 @@
+# Lesson 9.4 question bank: the comprehension ladder of "כוח על תיל וכוח בין תילים".
+# Every objective has ≥ 3 questions, one of them qualitative, and the lesson climbs basic → mid → bagrut (exam level).
+# Axes in every prompt: x to the right, y up the page, z out of the page (⊙).
+# The field of a long straight wire, B = μ₀I/(2πd), is chapter 10 material (10.2); every prompt that needs it gives
+# it as a known result, with its direction by the right-hand rule.
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed by .scratch/ch9/numbers.ts with src/physics/constants.ts (MU0 = 4π·10⁻⁷):
+#   wire-direction: ŷ × ẑ = x̂ (right);
+#   wire-force: L = 0.50 m, I = 4.0 A, B = 0.25 T at 30°: F = ILB sin30° = 0.25 N (cos: 0.433; no angle: 0.50);
+#   bent-wire: two leads of 0.20 m on the x axis and a semicircle R = 0.10 m between them, I = 3.0 A, B = 0.40 T ⊙:
+#     F = I(0.60 m)B = 0.72 N toward −y; the segment sum Σ I dL × B over 2400 pieces gives (0, −0.7200, 0) N
+#     (arc length 0.714 m: 0.857; arc chord only: 0.24; arc length only: 0.377);
+#   force-per-length: 10 A, 20 A, d = 5.0 cm: μ₀I₁I₂/(2πd) = 8.0·10⁻⁴ N/m (no 2π: 5.03·10⁻³; 4π: 4.0·10⁻⁴;
+#     d in cm: 8.0·10⁻⁶);
+#   newton-third: 2.0 A and 8.0 A at 1.0 cm: 3.2·10⁻⁴ N/m on each;
+#   three-wires: A at x = 0 (10 A ⊙), B at x = 4.0 cm (5.0 A ⊙), C at x = 10 cm (12 A ⊗): on B from A 2.5·10⁻⁴ N/m
+#     toward −x (attraction), from C 2.0·10⁻⁴ N/m toward −x (repulsion): F_x = −4.5·10⁻⁴ N/m (all signs flipped:
+#     +4.5·10⁻⁴; C as parallel: −5.0·10⁻⁵; A as repelling: +5.0·10⁻⁵).
+
+chapter: 9
+questions:
+  # ---------------------------------------------------------------- OBJ-9.4-1 force on a straight or curved wire
+  - id: Q-9.4-wire-direction
+    type: vector
+    objectives: [OBJ-9.4-1]
+    level: basic
+    allowOutIn: true
+    prompt: >-
+      תיל ישר במישור הדף נושא זרם למעלה בדף. השדה המגנטי אחיד ויוצא מהדף, $\odot$. מה כיוון הכוח המגנטי על
+      התיל, $\vec F = I\vec L\times\vec B$, כש-$\vec L$ בכיוון הזרם?
+    answer: e
+    correctFeedback: >-
+      נכון. $\vec L \parallel \hat y$ ו-$\vec B \parallel \hat z$, ו-$\hat y\times\hat z = \hat x$: ימינה. זה סכום הכוחות
+      $q\vec v_d\times\vec B$ על כל נשאי המטען בתיל, וכיוון הזרם הוא כיוון התנועה של מטען חיובי.
+    wrongFeedback: 'חשבו $\hat y\times\hat z$ בסדר המחזורי $x \to y \to z \to x$.'
+    wrong:
+      - dir: w
+        feedback: 'הפכתם את סדר המכפלה: $\hat z\times\hat y = -\hat x$. הכוח הוא $I\vec L\times\vec B$, עם $\vec L$ קודם.'
+      - dir: out
+        feedback: 'זה כיוון השדה. הכוח על התיל ניצב לשדה ולתיל, ולכן הוא במישור הדף כאן.'
+        misconception: MC-9-magnetic-force-along-field
+      - dir: n
+        feedback: 'זה כיוון הזרם. הכוח המגנטי ניצב לתיל: הוא מזיז את התיל הצידה, לא דוחף את הזרם לאורכו.'
+    hints:
+      - '$\vec F = I\vec L\times\vec B$, עם $\vec L$ בכיוון הזרם.'
+
+  - id: Q-9.4-wire-force
+    type: numeric
+    objectives: [OBJ-9.4-1]
+    level: basic
+    prompt: >-
+      קטע ישר של תיל באורך $0.50\,\text{m}$ נושא זרם של $4.0\,\text{A}$, בשדה מגנטי אחיד של $0.25\,\text{T}$ שיוצר זווית של
+      $30^\circ$ עם התיל. מה גודל הכוח המגנטי על הקטע?
+    answer: 0.25
+    unit: N
+    correctFeedback: >-
+      נכון. $F = ILB\sin\theta = 4.0\cdot0.50\cdot0.25\cdot\sin30^\circ = 0.25\,\text{N}$. רק רכיב השדה הניצב לתיל נותן
+      כוח.
+    wrongFeedback: '$|\vec L\times\vec B| = LB\sin\theta$, עם $\theta$ הזווית בין התיל לשדה.'
+    commonWrong:
+      - value: 0.433
+        feedback: 'לקחתם $\cos30^\circ$. במכפלה וקטורית מופיע $\sin\theta$: תיל מקביל לשדה, $\theta = 0$, לא מרגיש כוח.'
+      - value: 0.50
+        feedback: 'זה הכוח כשהשדה ניצב לתיל. כאן הזווית $30^\circ$, ורק הרכיב הניצב, $B\sin30^\circ$, תורם.'
+    hints:
+      - 'איזה רכיב של השדה, ביחס לתיל, נותן כוח?'
+
+  - id: Q-9.4-semicircle
+    type: twotier
+    objectives: [OBJ-9.4-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      שני תילים במישור הדף מחברים אותן שתי נקודות, $A$ ו-$C$, שהמרחק ביניהן $2R$: תיל ישר, ותיל בצורת חצי מעגל ברדיוס
+      $R$. בשניהם עובר אותו זרם $I$ מ-$A$ אל $C$, בשדה מגנטי אחיד שניצב לדף. איך משתווים הכוחות המגנטיים הכוללים עליהם?
+    choices:
+      - text: הכוחות שווים, בגודל ובכיוון.
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: 'הכוח על חצי המעגל גדול פי $\pi/2$, כי הוא ארוך יותר.'
+        feedback: >-
+          חצי המעגל אכן ארוך פי $\pi/2$, אבל הכוחות על הקטעים שלו לא מקבילים זה לזה: הרכיבים לאורך $AC$ מתבטלים בין שני
+          החצאים, ורק הרכיבים הניצבים נשארים.
+        misconception: MC-9-curved-wire-length-counts
+      - text: הכוח על חצי המעגל אפס, כי הכוחות על הקטעים שלו מתבטלים בסימטריה.
+        feedback: 'רק הרכיבים לאורך $AC$ מתבטלים. הרכיבים הניצבים ל-$AC$ מצטברים בכל הקטעים, ונותנים כוח כמו של התיל הישר.'
+      - text: הכוחות שווים בגודלם, אבל בכיוונים הפוכים, כי חצי המעגל מתעקם לצד השני.
+        feedback: 'הזרם עובר בשניהם מ-$A$ אל $C$, ולכן $\int d\vec L$ זהה בשניהם, וגם הכוח.'
+    reasons:
+      - text: >-
+          בשדה אחיד $\vec F = I\left(\int d\vec L\right)\times\vec B$, ו-$\int d\vec L$ על כל מסלול מ-$A$ אל $C$ הוא הווקטור
+          מ-$A$ אל $C$, באורך $2R$.
+        correct: true
+        feedback: >-
+          זה הנימוק. הכוח על תיל עקום בשדה אחיד תלוי רק בנקודות הקצה. ובלולאה סגורה $\oint d\vec L = 0$, ולכן הכוח
+          הכולל עליה בשדה אחיד אפס.
+      - text: הכוח על תיל תלוי רק בזרם ובשדה, לא באורך.
+        feedback: 'הכוח על תיל ישר הוא $ILB$, ותלוי באורכו. מה שזהה כאן הוא הווקטור $\int d\vec L$, לא אורך התיל.'
+      - text: הכוח על כל אלמנט הוא $I\,dL\,B$, ולכן הכוח הכולל הוא $ILB$ עם האורך הכולל של התיל.
+        feedback: 'הגודל של כל תרומה אכן $I\,dL\,B$, אבל התרומות הן וקטורים בכיוונים שונים. סוכמים אותן כווקטורים.'
+        misconception: MC-1-scalar-superposition
+    hints:
+      - 'כתבו $d\vec F = I\,d\vec L\times\vec B$ והוציאו את $\vec B$ האחיד מהאינטגרל.'
+
+  - id: Q-9.4-closed-loop
+    type: mc
+    objectives: [OBJ-9.4-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      לולאה סגורה של תיל, בצורה לא סדורה כלשהי, נושאת זרם $I$ ונמצאת בשדה מגנטי **אחיד**. מה הכוח המגנטי הכולל על
+      הלולאה?
+    choices:
+      - text: 'אפס, לכל צורה ולכל כיוון של השדה.'
+        correct: true
+        feedback: >-
+          נכון. $\vec F = I\left(\oint d\vec L\right)\times\vec B$, וסכום כל הקטעים של מסלול סגור הוא אפס. על הלולאה יכול
+          לפעול מומנט כוח, ובשדה **לא** אחיד גם כוח, כמו שנראה בשיעור 10.6.
+      - text: '$IPB$, כשהאורך $P$ הוא ההיקף של הלולאה.'
+        feedback: 'סכמתם גדלים. הכוחות על קטעים בצדדים שונים של הלולאה מנוגדים, ובשדה אחיד הם מתבטלים בדיוק.'
+        misconception: MC-9-curved-wire-length-counts
+      - text: '$IAB$, כשהשטח $A$ הוא השטח של הלולאה.'
+        feedback: 'בדקו יחידות: $\text{A}\cdot\text{m}^2\cdot\text{T}$ הן יחידות של מומנט כוח, לא של כוח. $IAB$ הוא הגודל המרבי של מומנט הכוח על הלולאה.'
+      - text: תלוי בצורה; רק בלולאה סימטרית הכוח אפס.
+        feedback: 'בשדה אחיד הכוח תלוי רק ב-$\oint d\vec L$, שהוא אפס לכל מסלול סגור, סימטרי או לא.'
+    hints:
+      - 'מה הסכום הווקטורי של כל הקטעים של מסלול שחוזר לנקודת ההתחלה?'
+
+  - id: Q-9.4-bent-wire
+    type: numeric
+    objectives: [OBJ-9.4-1]
+    level: bagrut
+    prompt: >-
+      תיל במישור הדף בנוי משלושה חלקים: קטע ישר על ציר $x$ מ-$x = -0.30\,\text{m}$ עד $x = -0.10\,\text{m}$, חצי מעגל ברדיוס
+      $0.10\,\text{m}$ סביב הראשית, בחצי העליון של המישור, עד $x = +0.10\,\text{m}$, וקטע ישר על ציר $x$ עד $x = +0.30\,\text{m}$.
+      בתיל עובר זרם של $3.0\,\text{A}$ בכיוון $x$ העולה, בשדה מגנטי אחיד של $0.40\,\text{T}$ שיוצא מהדף. מה גודל הכוח
+      המגנטי הכולל על התיל?
+    answer: 0.72
+    unit: N
+    correctFeedback: >-
+      נכון. בשדה אחיד $\vec F = I\left(\int d\vec L\right)\times\vec B$, ו-$\int d\vec L$ הוא הווקטור מנקודת ההתחלה לנקודת
+      הסוף: $0.60\,\text{m}\,\hat x$. לכן $\vec F = 3.0\cdot0.60\cdot0.40\,(\hat x\times\hat z) = 0.72\,\text{N}\,(-\hat y)$, למטה
+      בדף. **בדיקת גבולות:** אם מקרבים את שני הקצוות זה לזה עד שהתיל נסגר ללולאה, $\int d\vec L \to 0$ והכוח מתאפס; ואם
+      מיישרים את חצי המעגל, מקבלים תיל ישר באורך $0.60\,\text{m}$ ואותו כוח.
+    wrongFeedback: 'אל תחשבו את חצי המעגל בנפרד: בשדה אחיד מספיק לדעת את הווקטור מקצה התיל לקצהו.'
+    commonWrong:
+      - value: 0.857
+        feedback: >-
+          השתמשתם באורך התיל, $0.40 + \pi\cdot0.10 = 0.714\,\text{m}$. על חצי המעגל הכוחות פונים לכיוונים שונים, ונשאר רק
+          הרכיב שמתאים למיתר שלו, $0.20\,\text{m}$.
+        misconception: MC-9-curved-wire-length-counts
+      - value: 0.24
+        feedback: 'זה הכוח על חצי המעגל לבדו, $I(2R)B$. גם שני הקטעים הישרים ניצבים לשדה ותורמים, $0.24\,\text{N}$ כל אחד.'
+      - value: 0.377
+        feedback: >-
+          זה $I(\pi R)B$, חצי המעגל לבדו ובאורך הקשת. שתי טעויות: הכוח על הקשת נקבע במיתר שלה, והקטעים הישרים חסרים.
+        misconception: MC-9-curved-wire-length-counts
+    hints:
+      - 'מה הווקטור $\int d\vec L$ מתחילת התיל ועד סופו?'
+
+  # ---------------------------------------------------------------- OBJ-9.4-2 force between parallel wires
+  - id: Q-9.4-attract-repel
+    type: mc
+    objectives: [OBJ-9.4-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      שני תילים ארוכים ומקבילים נושאים זרמים **באותו כיוון**. השדה של תיל ארוך במרחק $d$ ממנו הוא $B = \mu_0I/(2\pi d)$, וקווי
+      השדה הם מעגלים סביב התיל, בכיוון שנותן כלל יד ימין (האגודל בכיוון הזרם). מה קורה בין התילים?
+    choices:
+      - text: הם נמשכים זה לזה.
+        correct: true
+        feedback: >-
+          נכון. נניח שהזרמים יוצאים מהדף ותיל 2 מימין לתיל 1. השדה של תיל 1 במקום של תיל 2 פונה למעלה, $+\hat y$ (קווי
+          השדה סובבים נגד כיוון השעון). הכוח על תיל 2: $I\hat z\times\hat y = -I\hat x$, שמאלה, אל תיל 1. זרמים מקבילים
+          נמשכים.
+      - text: הם נדחים זה מזה, כמו שני מטענים באותו סימן.
+        feedback: >-
+          האנלוגיה למטענים מטעה כאן: הכוח המגנטי הוא מכפלה וקטורית, וחישוב $I\vec L\times\vec B$ נותן משיכה לזרמים באותו
+          כיוון ודחייה לזרמים מנוגדים.
+        misconception: MC-9-parallel-currents-repel
+      - text: אין ביניהם כוח, כי התילים נייטרליים.
+        feedback: 'התילים נייטרליים, ולכן אין ביניהם כוח חשמלי. אבל המטענים בהם נעים, וכל תיל נמצא בשדה המגנטי של השני.'
+      - text: הם מסתובבים עד שהזרמים מאונכים זה לזה.
+        feedback: 'בתילים ארוכים ומקבילים הכוח אחיד לאורכם ומכוון מתיל לתיל, ולכן הוא לא יוצר מומנט שמסובב אותם.'
+    hints:
+      - 'קבעו את כיוון השדה של תיל 1 במקום של תיל 2, ואז חשבו $I_2\vec L\times\vec B_1$.'
+
+  - id: Q-9.4-force-per-length
+    type: numeric
+    objectives: [OBJ-9.4-2]
+    level: mid
+    prompt: >-
+      שני תילים ארוכים ומקבילים, במרחק $5.0\,\text{cm}$ זה מזה, נושאים זרמים של $10\,\text{A}$ ושל $20\,\text{A}$. השדה של תיל
+      ארוך במרחק $d$ ממנו הוא $B = \mu_0I/(2\pi d)$, עם $\mu_0 = 4\pi\cdot10^{-7}\,\text{T}\cdot\text{m/A}$. מה גודל הכוח ליחידת
+      אורך שכל תיל מפעיל על השני?
+    answer: 8.0e-4
+    unit: N/m
+    correctFeedback: >-
+      נכון. השדה של תיל 1 ניצב לתיל 2, ולכן $\dfrac FL = I_2B_1 = \dfrac{\mu_0I_1I_2}{2\pi d} = \dfrac{4\pi\cdot10^{-7}\cdot10\cdot20}{2\pi\cdot0.050} = 8.0\cdot10^{-4}\,\text{N/m}$.
+      בשני התילים אותו כוח ליחידת אורך.
+    wrongFeedback: 'חשבו את השדה של תיל אחד במקום של השני, וכפלו בזרם של השני: $F/L = I_2B_1$.'
+    commonWrong:
+      - value: 5.03e-3
+        feedback: 'שכחתם את $2\pi$ במכנה: $B = \mu_0I/(2\pi d)$.'
+      - value: 4.0e-4
+        feedback: 'כתבתם $4\pi$ במקום $2\pi$ במכנה. השדה של תיל ארוך הוא $\mu_0I/(2\pi d)$.'
+      - value: 8.0e-6
+        feedback: 'הצבתם את המרחק בסנטימטרים. ב-SI, $d = 0.050\,\text{m}$.'
+    hints:
+      - '$\mu_0/(2\pi) = 2\cdot10^{-7}\,\text{T}\cdot\text{m/A}$.'
+
+  - id: Q-9.4-newton-third
+    type: twotier
+    objectives: [OBJ-9.4-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      שני תילים ארוכים ומקבילים נושאים זרמים של $2.0\,\text{A}$ ושל $8.0\,\text{A}$. על איזה תיל פועל כוח ליחידת אורך גדול
+      יותר?
+    choices:
+      - text: הכוחות שווים בגודלם.
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: על התיל עם $2.0\,\text{A}$, כי השדה של התיל החזק גדול יותר.
+        feedback: >-
+          השדה של התיל החזק אכן גדול פי 4, אבל הוא פועל על זרם קטן פי 4. המכפלה $I_1I_2$ זהה בשני הכיוונים.
+        misconception: MC-9-larger-current-larger-force
+      - text: על התיל עם $8.0\,\text{A}$, כי הוא נושא יותר זרם.
+        feedback: >-
+          התיל החזק אכן נושא יותר זרם, אבל הוא נמצא בשדה החלש של התיל השני. שוב $I_1I_2$ זהה.
+        misconception: MC-9-larger-current-larger-force
+    reasons:
+      - text: >-
+          $F/L = I_2B_1 = \mu_0I_1I_2/(2\pi d)$ סימטרי ב-$I_1$ וב-$I_2$, כמו שדורש החוק השלישי של ניוטון: הכוחות שווים
+          ומנוגדים.
+        correct: true
+        feedback: >-
+          זה הנימוק. גם בחוק קולון הכוח בין מטען גדול לקטן שווה בשני הכיוונים. כאן במספרים: $3.2\cdot10^{-4}\,\text{N/m}$
+          על כל תיל, במרחק $1.0\,\text{cm}$.
+      - text: התילים רחוקים, ולכן הכוחות קטנים ושווים בקירוב.
+        feedback: 'הכוחות שווים בדיוק, בכל מרחק, כי הנוסחה סימטרית בשני הזרמים.'
+      - text: הכוח תלוי רק בזרם של התיל שמפעיל אותו.
+        feedback: 'הכוח על תיל 2 הוא $I_2\vec L\times\vec B_1$: הוא תלוי גם בזרם של תיל 1, דרך השדה, וגם בזרם שלו עצמו.'
+        misconception: MC-9-larger-current-larger-force
+    hints:
+      - 'כתבו את הכוח על כל תיל: הזרם שלו כפול השדה של השני.'
+
+  - id: Q-9.4-three-wires
+    type: numeric
+    objectives: [OBJ-9.4-2]
+    level: bagrut
+    prompt: >-
+      שלושה תילים ארוכים ניצבים לדף, וכולם על ציר $x$: תיל $A$ ב-$x = 0$ עם $10\,\text{A}$ שיוצאים מהדף, תיל $B$
+      ב-$x = 4.0\,\text{cm}$ עם $5.0\,\text{A}$ שיוצאים מהדף, ותיל $C$ ב-$x = 10\,\text{cm}$ עם $12\,\text{A}$ שנכנסים לדף.
+      השדה של תיל ארוך במרחק $d$ ממנו הוא $B = \mu_0I/(2\pi d)$, בכיוון של כלל יד ימין. מה הרכיב $F_x$ של הכוח ליחידת אורך
+      על תיל $B$? (רכיב חיובי פירושו כוח בכיוון $+x$, אל $C$.)
+    answer: -4.5e-4
+    unit: N/m
+    correctFeedback: >-
+      נכון. $A$ ו-$B$ נושאים זרמים מקבילים ונמשכים: $\dfrac{\mu_0\cdot10\cdot5.0}{2\pi\cdot0.040} = 2.5\cdot10^{-4}\,\text{N/m}$
+      בכיוון $-x$, אל $A$. $C$ ו-$B$ נושאים זרמים מנוגדים ונדחים: $\dfrac{\mu_0\cdot12\cdot5.0}{2\pi\cdot0.060} = 2.0\cdot10^{-4}\,\text{N/m}$
+      בכיוון $-x$, הרחק מ-$C$. שני הכוחות באותו כיוון: $F_x = -4.5\cdot10^{-4}\,\text{N/m}$.
+      **בדיקת גבולות:** אם מבטלים את $C$, נשאר רק $-2.5\cdot10^{-4}$, המשיכה ל-$A$; ואם מזיזים את $C$ למרחק גדול,
+      התרומה שלו דועכת כמו $1/d$ ומתאפסת.
+    wrongFeedback: >-
+      חשבו כל זוג בנפרד: גודל לפי $\mu_0I_1I_2/(2\pi d)$, וכיוון לפי הכלל — זרמים מקבילים נמשכים, מנוגדים נדחים. אחר
+      כך סכמו את הרכיבים עם הסימנים.
+    commonWrong:
+      - value: 4.5e-4
+        feedback: 'הפכתם את שני הכללים: זרמים **מקבילים** נמשכים ומנוגדים נדחים. לכן $A$ מושך את $B$ אליו ו-$C$ דוחה אותו, ושניהם לכיוון $-x$.'
+        misconception: MC-9-parallel-currents-repel
+      - value: -5.0e-5
+        feedback: 'טיפלתם ב-$C$ כאילו הזרם שלו מקביל לזרם של $B$. הזרם ב-$C$ נכנס לדף, מנוגד, ולכן $C$ דוחה את $B$, לכיוון $-x$.'
+      - value: 5.0e-5
+        feedback: 'טיפלתם ב-$A$ כאילו הוא דוחה את $B$. הזרמים ב-$A$ וב-$B$ מקבילים, ולכן $A$ מושך את $B$ אליו.'
+        misconception: MC-9-parallel-currents-repel
+    hints:
+      - 'המרחקים: $B$ נמצא $4.0\,\text{cm}$ מ-$A$ ו-$6.0\,\text{cm}$ מ-$C$.'

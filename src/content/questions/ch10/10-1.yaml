@@ -1,0 +1,267 @@
+# Lesson 10.1 question bank: the comprehension ladder of "חוק ביו־סבר".
+# Every objective has ≥ 3 questions, one of them qualitative, and the lesson climbs basic → mid → bagrut (exam level).
+# Axes: x to the right, y up the page, z out of the page (⊙). Every solution states its axes before a sign.
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed with src/physics/constants.ts (MU0 = 4π·10⁻⁷, μ0/4π = 1e-7) by .scratch/ch10/l101.ts,
+# each closed form checked by a midpoint Biot–Savart sum over the wire (.scratch/ch10/bs.ts):
+#   element-direction: dl along +x at the origin, P on +y: dl × r̂ along +z (sum gives Bz > 0);
+#   element-magnitude: I = 5.0 A, dl = 1.0 mm, r = 2.0 cm, 30° from dl: dB = 1e-7·5·1e-3·0.5/0.02² = 6.25e-7 T
+#     (sum over the 1 mm piece 6.26e-7; cos 1.08e-6, no sin 1.25e-6, 1/r 1.25e-8, μ0 without 4π 7.85e-6);
+#   rank-angles: |dB| ∝ sinφ at equal r: 90° → 1, 45° and 135° → 0.707, 0° → 0;
+#   semi-infinite: the sum over a 10 km leg at s = 5 cm from its end gives 1.0000 × μ0I/(4πs), half the infinite wire;
+#   segment-centre: I = 4.0 A, L = 20 cm, s = 4.0 cm on the bisector: sinθ = 0.10/0.1077 = 0.9285, B = 1.857e-5 T
+#     (sum 1.857e-5; infinite 2.00e-5, one side 9.28e-6, cosines 7.43e-6); the limits L ≫ s and s ≫ L return
+#     μ0I/(2πs) and μ0IL/(4πs²) to 1e-4;
+#   square-centre: a = 10 cm, I = 2.0 A: 2√2μ0I/(πa) = 2.263e-5 T (sum 2.263e-5; inscribed circle μ0I/a = 2.51e-5,
+#     circumscribed circle 1.78e-5, four infinite wires 3.20e-5, one side 5.66e-6);
+#   hairpin: R = 5.0 cm, I = 3.0 A: semicircle μ0I/(4R) = 1.885e-5 + two legs μ0I/(4πR) = 6.0e-6 each: 3.085e-5 T out
+#     (sum 3.085e-5, Bz > 0; legs as infinite wires 4.29e-5, full circle 4.97e-5, one leg 2.49e-5).
+
+chapter: 10
+questions:
+  # ---------------------------------------------------------------- OBJ-10.1-1 the field of a current element, its direction
+  - id: Q-10.1-element-direction
+    type: vector
+    objectives: [OBJ-10.1-1]
+    qualitative: true
+    level: basic
+    allowOutIn: true
+    prompt: >-
+      אלמנט זרם קצר $I\,d\vec l$ נמצא בראשית, והזרם בו זורם ימינה. הנקודה $P$ נמצאת מעליו, למעלה
+      ממנו, במישור הדף. מה הכיוון של השדה המגנטי $d\vec B$ שהאלמנט יוצר ב-$P$? (ציר $x$ ימינה, ציר $y$ למעלה, ציר $z$
+      יוצא מהדף, ⊙.)
+    answer: out
+    correctFeedback: >-
+      נכון. לפי חוק ביו־סבר $d\vec B \propto I\,d\vec l\times\hat r$, כאשר $\hat r$ הוא וקטור היחידה מהאלמנט אל $P$.
+      כאן $d\vec l$ בכיוון $\hat x$ ו-$\hat r = \hat y$, ולכן $\hat x\times\hat y = \hat z$: השדה יוצא מהדף. השדה ניצב
+      גם לזרם וגם לקו שמחבר את האלמנט ל-$P$.
+    wrongFeedback: >-
+      חשבו את המכפלה הווקטורית $d\vec l\times\hat r$ עם כלל יד ימין: האצבעות בכיוון הזרם, מתקפלות לכיוון $\hat r$, והאגודל
+      נותן את הכיוון.
+    wrong:
+      - dir: e
+        feedback: >-
+          זה כיוון הזרם. השדה המגנטי של זרם לא פונה לאורכו: הוא ניצב גם ל-$d\vec l$ וגם ל-$\hat r$, כי הוא מכפלה
+          וקטורית שלהם.
+        misconception: MC-10-b-along-current
+      - dir: n
+        feedback: >-
+          זה הכיוון מהאלמנט אל $P$, כמו השדה החשמלי של מטען חיובי. השדה המגנטי של אלמנט זרם אינו רדיאלי: הוא ניצב
+          ל-$\hat r$.
+        misconception: MC-10-b-radial-like-e
+      - dir: in
+        feedback: 'הסדר במכפלה הווקטורית הפוך: $\hat y\times\hat x = -\hat z$. בחוק ביו־סבר הסדר הוא $d\vec l\times\hat r$, הזרם קודם.'
+    hints:
+      - 'מה $\hat x\times\hat y$?'
+
+  - id: Q-10.1-element-magnitude
+    type: numeric
+    objectives: [OBJ-10.1-1]
+    level: basic
+    prompt: >-
+      בקטע קצר של תיל, באורך $dl = 1.0\,\text{mm}$, זורם זרם $I = 5.0\,\text{A}$. הנקודה $P$ נמצאת במרחק
+      $r = 2.0\,\text{cm}$ מהקטע, והקו מהקטע אל $P$ יוצר זווית של $30^\circ$ עם כיוון הזרם. מה גודל השדה המגנטי שהקטע
+      יוצר ב-$P$? ($\mu_0 = 4\pi\cdot10^{-7}\,\text{T}\cdot\text{m}/\text{A}$)
+    answer: 6.25e-7
+    unit: T
+    correctFeedback: >-
+      נכון. $dB = \dfrac{\mu_0}{4\pi}\dfrac{I\,dl\sin\phi}{r^2} = 10^{-7}\cdot\dfrac{5.0\cdot10^{-3}\cdot0.5}{(0.020)^2} = 6.25\cdot10^{-7}\,\text{T}$.
+      הזווית נכנסת דרך $\sin\phi$, כי רק הרכיב של $d\vec l$ שניצב ל-$\hat r$ תורם למכפלה הווקטורית.
+    wrongFeedback: 'גודל המכפלה הווקטורית הוא $dl\sin\phi$. הציבו בחוק ביו־סבר, עם $r^2$ במכנה.'
+    commonWrong:
+      - value: 1.083e-6
+        feedback: 'השתמשתם ב-$\cos30^\circ$. הגודל של $d\vec l\times\hat r$ הוא $dl\sin\phi$, ו-$\phi$ היא הזווית בין הזרם לקו אל $P$.'
+      - value: 1.25e-6
+        feedback: 'השמטתם את $\sin\phi$, כאילו $P$ נמצאת בניצב לקטע. זה השדה המרבי במרחק הזה, לא השדה כאן.'
+      - value: 1.25e-8
+        feedback: 'חילקתם ב-$r$ ולא ב-$r^2$. השדה של אלמנט זרם דועך כמו $1/r^2$, כמו השדה של מטען נקודתי.'
+      - value: 7.854e-6
+        feedback: 'הצבתם $\mu_0$ במקום $\mu_0/4\pi$. המקדם בחוק ביו־סבר הוא $\mu_0/4\pi = 10^{-7}\,\text{T}\cdot\text{m}/\text{A}$.'
+    hints:
+      - 'הגודל של $d\vec l\times\hat r$ הוא $dl\sin\phi$.'
+
+  - id: Q-10.1-rank-angles
+    type: rank
+    objectives: [OBJ-10.1-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      אלמנט זרם קצר נמצא בראשית, והזרם בו בכיוון $+x$. ארבע נקודות נמצאות כולן באותו מרחק $r$ מהאלמנט, בכיוונים שונים.
+      דרגו את גודל השדה המגנטי של האלמנט בנקודות, מהגדול לקטן.
+    items:
+      - id: a
+        label: 'A: על ציר $x$, לפני האלמנט, בכיוון הזרם.'
+      - id: b
+        label: 'B: על ציר $y$, בניצב לזרם.'
+      - id: c
+        label: 'C: בזווית $45^\circ$ מציר $+x$.'
+      - id: d
+        label: 'D: בזווית $135^\circ$ מציר $+x$.'
+    order: [b, [c, d], a]
+    correctFeedback: >-
+      נכון. באותו מרחק $dB \propto \sin\phi$, כאשר $\phi$ הזווית בין הזרם לקו אל הנקודה: B נותנת $\sin90^\circ = 1$, C
+      ו-D נותנות $0.707$ (שוויון, כי $\sin45^\circ = \sin135^\circ$), ו-A נותנת אפס. על הקו של האלמנט עצמו, לפניו או
+      מאחוריו, $d\vec l \parallel \hat r$ והמכפלה הווקטורית מתאפסת. בשונה מהשדה החשמלי של מטען, השדה של אלמנט זרם אינו
+      זהה בכל הכיוונים.
+    wrongFeedback: >-
+      הגודל של $d\vec l\times\hat r$ הוא $dl\sin\phi$. חשבו את $\sin\phi$ לכל נקודה. מה קורה כשהנקודה על הקו של הזרם?
+    hints:
+      - 'חשבו את $\sin\phi$ לכל אחת מהזוויות $0^\circ$, $45^\circ$, $90^\circ$, $135^\circ$.'
+
+  # ---------------------------------------------------------------- OBJ-10.1-2 a finite straight segment
+  - id: Q-10.1-semi-infinite
+    type: twotier
+    objectives: [OBJ-10.1-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      תיל ישר ארוך מאוד נושא זרם $I$, והשדה שלו במרחק $s$ ממנו הוא $B_\infty = \mu_0I/(2\pi s)$. עכשיו התיל מתחיל
+      בנקודה $O$ ונמשך לכיוון אחד בלבד, עד אינסוף (חצי תיל, שהוא חלק ממעגל שאר חלקיו רחוקים מאוד). מה גודל השדה
+      בנקודה $P$ שנמצאת במרחק $s$ מ-$O$, על הניצב לתיל שעובר ב-$O$?
+    choices:
+      - text: '$B_\infty/2$'
+        correct: true
+        feedback: 'נכון. בחרו את הנימוק שמראה את זה בלי לחשב אינטגרל.'
+      - text: '$B_\infty$'
+        feedback: >-
+          חצי מהאלמנטים חסרים, וכל האלמנטים של התיל האינסופי תורמים ב-$P$ שדה באותו כיוון. אם החצי השני חסר, חסרה גם
+          התרומה שלו.
+      - text: '$B_\infty/4$'
+        feedback: >-
+          אין כאן גורם $1/4$: שני החצאים של תיל אינסופי תורמים ב-$P$ שדות שווים, ולכן כל אחד נותן חצי. בנוסחה
+          $\dfrac{\mu_0I}{4\pi s}\left(\sin\theta_2 - \sin\theta_1\right)$ כאן $\sin\theta_1 = 0$ ו-$\sin\theta_2 = 1$.
+      - text: 'אפס, כי $P$ נמצאת מול קצה התיל.'
+        feedback: >-
+          השדה מתאפס רק בנקודות שעל **הקו** של התיל, שם $d\vec l \parallel \hat r$. הנקודה $P$ נמצאת בניצב לתיל, וכל
+          האלמנטים שלו תורמים לה.
+    reasons:
+      - text: >-
+          תיל אינסופי הוא שני חצאי תיל שמתחילים ב-$O$. ב-$P$ כל אלמנט של כל חצי תורם שדה באותו כיוון, והחצאים סימטריים
+          זה לזה ביחס לניצב שעובר ב-$P$, ולכן תורמים שדות שווים. כל חצי נותן חצי מ-$B_\infty$.
+        correct: true
+        feedback: >-
+          זה הנימוק: סופרפוזיציה וסימטריה. בדיקה בנוסחה של קטע ישר: $\theta_1 = 0$ ו-$\theta_2 = 90^\circ$ נותנים
+          $\dfrac{\mu_0I}{4\pi s}$, חצי מ-$\dfrac{\mu_0I}{2\pi s}$.
+      - text: 'האורך של חצי התיל עדיין אינסופי, ולכן השדה שלו זהה לשל תיל אינסופי.'
+        feedback: >-
+          אורך אינסופי לא מבטיח את אותו שדה. מה שקובע הוא אילו אלמנטים נמצאים ליד $P$, ואת התרומה של החצי שנמצא בצד
+          השני של $O$ אין כאן.
+      - text: 'השדה של חצי התיל שווה לשדה של אלמנט אחד ב-$O$, כי $O$ הנקודה הקרובה ביותר ל-$P$.'
+        feedback: >-
+          כל האלמנטים של חצי התיל תורמים, לא רק הקרוב ביותר. התרומה של אלמנט דועכת עם המרחק, אבל הסכום שלהן סופי ושונה
+          מהתרומה של אלמנט בודד.
+    hints:
+      - 'דמיינו תיל אינסופי כשני חצאים שנפגשים ב-$O$. מה כל חצי תורם ב-$P$?'
+
+  - id: Q-10.1-segment-centre
+    type: numeric
+    objectives: [OBJ-10.1-2]
+    level: mid
+    prompt: >-
+      קטע ישר של תיל באורך $L = 20\,\text{cm}$ נושא זרם $I = 4.0\,\text{A}$ (הוא חלק ממעגל ששאר חלקיו רחוקים מאוד).
+      הנקודה $P$ נמצאת על האנך האמצעי של הקטע, במרחק $s = 4.0\,\text{cm}$ ממנו. מה גודל השדה המגנטי שהקטע יוצר ב-$P$?
+    answer: 1.857e-5
+    unit: T
+    correctFeedback: >-
+      נכון. $B = \dfrac{\mu_0I}{4\pi s}\left(\sin\theta_2 - \sin\theta_1\right)$, כאשר $\theta$ נמדדת מהניצב שעובר ב-$P$
+      אל כל קצה. כאן $\sin\theta_2 = -\sin\theta_1 = \dfrac{0.10}{\sqrt{0.10^2 + 0.04^2}} = 0.928$, ו-
+      $$B = 10^{-7}\cdot\frac{4.0}{0.04}\cdot2\cdot0.928 = 1.86\cdot10^{-5}\,\text{T}.$$
+      זה קצת פחות מ-$\mu_0I/(2\pi s) = 2.0\cdot10^{-5}\,\text{T}$ של תיל אינסופי: הקטע ארוך פי 5 מהמרחק, ולכן הוא כמעט
+      אינסופי מנקודת המבט של $P$.
+    wrongFeedback: 'הנוסחה של קטע ישר: $B = \dfrac{\mu_0I}{4\pi s}\left(\sin\theta_2 - \sin\theta_1\right)$, והזוויות נמדדות מהניצב שעובר ב-$P$.'
+    commonWrong:
+      - value: 2.0e-5
+        feedback: 'זה השדה של תיל אינסופי. הקטע סופי, והאלמנטים החסרים מעבר לקצותיו היו מוסיפים שדה: כאן $\sin\theta_2 - \sin\theta_1 = 1.86$, לא 2.'
+      - value: 9.28e-6
+        feedback: 'זו התרומה של חצי אחד של הקטע. $P$ על האנך האמצעי, ושני החצאים תורמים שדה שווה באותו כיוון.'
+      - value: 7.43e-6
+        feedback: 'השתמשתם ב-$\cos\theta$. הזווית בנוסחה נמדדת מהניצב ל-$P$, ולכן $\sin\theta = (L/2)/\sqrt{(L/2)^2 + s^2}$.'
+    hints:
+      - 'מצאו את הזווית מהניצב שעובר ב-$P$ אל כל קצה. מה $\sin$ שלה?'
+
+  - id: Q-10.1-segment-limits
+    type: multi
+    objectives: [OBJ-10.1-2]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      על האנך האמצעי של קטע תיל באורך $L$ שנושא זרם $I$, במרחק $s$ ממנו, השדה הוא
+      $$B = \frac{\mu_0IL}{2\pi s\sqrt{L^2 + 4s^2}}.$$
+      אילו מבדיקות הגבולות הבאות נכונות? סמנו את כל הנכונות.
+    choices:
+      - text: 'כש-$L \gg s$, $B \to \dfrac{\mu_0I}{2\pi s}$, השדה של תיל אינסופי.'
+        correct: true
+        feedback: 'נכון. $\sqrt{L^2 + 4s^2} \to L$, ו-$L$ מתבטל. מנקודה קרובה הקטע נראה אינסופי.'
+      - text: 'כש-$s \gg L$, $B \to \dfrac{\mu_0}{4\pi}\dfrac{IL}{s^2}$, השדה של אלמנט זרם $I\,d\vec l$ עם $dl = L$ בניצב לו.'
+        correct: true
+        feedback: 'נכון. $\sqrt{L^2 + 4s^2} \to 2s$, ו-$B \to \dfrac{\mu_0IL}{4\pi s^2}$: מרחוק כל הקטע הוא אלמנט זרם אחד, וחוק ביו־סבר חוזר.'
+      - text: 'כש-$s \gg L$, $B \to \dfrac{\mu_0I}{2\pi s}$, כי מרחוק כל תיל נראה כמו תיל אינסופי.'
+        feedback: 'להפך: מרחוק הקטע נראה קצר, כמו אלמנט אחד, והשדה דועך כמו $1/s^2$, מהר יותר מ-$1/s$ של תיל אינסופי.'
+        misconception: MC-10-segment-like-infinite-wire
+      - text: 'כש-$L \to 0$, $B \to 0$.'
+        correct: true
+        feedback: 'נכון. בלי תיל אין זרם ואין שדה. השדה מתאפס באופן ליניארי ב-$L$, כמו השדה של אלמנט זרם.'
+      - text: 'כש-$L \gg s$, $B \to \dfrac{\mu_0I}{4\pi s}$.'
+        feedback: 'זה השדה של **חצי** תיל, ש-$P$ נמצאת מול הקצה שלו. על האנך האמצעי יש שני חצאים כאלה, ויחד הם נותנים $\mu_0I/(2\pi s)$.'
+    hints:
+      - 'בכל גבול, השאירו בשורש רק את האיבר הגדול.'
+
+  - id: Q-10.1-square-centre
+    type: numeric
+    objectives: [OBJ-10.1-2]
+    level: bagrut
+    prompt: >-
+      לולאה ריבועית שאורך צלעה $a = 10\,\text{cm}$ נמצאת במישור הדף, וזרם $I = 2.0\,\text{A}$ זורם בה נגד כיוון השעון
+      כשמסתכלים עליה מול הדף. מה גודל השדה המגנטי במרכז הריבוע?
+    answer: 2.263e-5
+    unit: T
+    correctFeedback: >-
+      נכון. כל צלע היא קטע ישר במרחק $s = a/2$ מהמרכז, והמרכז על האנך האמצעי שלה, עם $\sin\theta_2 = -\sin\theta_1 = \sin45^\circ$.
+      כל צלע תורמת $\dfrac{\mu_0I}{4\pi(a/2)}\cdot2\sin45^\circ$, וארבע הצלעות תורמות באותו כיוון, יוצא מהדף:
+      $$B = \frac{2\sqrt2\,\mu_0I}{\pi a} = 2.26\cdot10^{-5}\,\text{T}.$$
+      **בדיקת גבולות:** הריבוע נמצא בין המעגל החסום בו, $R = a/2$, שנותן $\mu_0I/(2R) = 2.51\cdot10^{-5}\,\text{T}$, לבין
+      המעגל החוסם אותו, $R = a/\sqrt2$, שנותן $1.78\cdot10^{-5}\,\text{T}$. התוצאה נמצאת ביניהם, כצפוי.
+    wrongFeedback: 'חשבו את התרומה של צלע אחת בנוסחה של קטע ישר, עם $s = a/2$ וזוויות של $\pm45^\circ$, והכפילו במספר הצלעות.'
+    commonWrong:
+      - value: 2.513e-5
+        feedback: 'זה השדה במרכז של טבעת ברדיוס $a/2$, המעגל החסום בריבוע. לריבוע יש פינות רחוקות יותר מהמרכז, והשדה שלו קטן מעט יותר.'
+      - value: 3.2e-5
+        feedback: 'החשבתם כל צלע כתיל אינסופי, $\mu_0I/(2\pi\cdot a/2)$. הצלע סופית, והזוויות אל קצותיה הן רק $\pm45^\circ$.'
+      - value: 5.657e-6
+        feedback: 'זו התרומה של צלע אחת. ארבע הצלעות תורמות שדה שווה, וכולן באותו כיוון.'
+    hints:
+      - 'המרחק מהמרכז לכל צלע הוא $a/2$. מאיזו זווית רואים מהמרכז את הקצוות של צלע?'
+
+  - id: Q-10.1-hairpin
+    type: numeric
+    objectives: [OBJ-10.1-1, OBJ-10.1-2]
+    level: bagrut
+    prompt: >-
+      תיל מכופף בצורת סיכת ראש במישור הדף: חצי מעגל ברדיוס $R = 5.0\,\text{cm}$ שמרכזו $O$, ומשני קצותיו יוצאות שתי
+      זרועות ישרות ומקבילות, ארוכות מאוד, באותו כיוון. הזרועות משיקות לחצי המעגל, ו-$O$ נמצאת על הקו שמחבר את תחילת
+      שתי הזרועות. בתיל זורם זרם $I = 3.0\,\text{A}$: פנימה בזרוע אחת, סביב חצי המעגל, והחוצה בזרוע השנייה. מה גודל
+      השדה המגנטי ב-$O$?
+    answer: 3.085e-5
+    unit: T
+    correctFeedback: >-
+      נכון. שלוש תרומות, כולן באותו כיוון (ניצב לדף):
+      חצי המעגל: כל אלמנט במרחק $R$, בניצב ל-$\hat r$, ולכן $\dfrac{\mu_0}{4\pi}\dfrac{I\cdot\pi R}{R^2} = \dfrac{\mu_0I}{4R} = 1.885\cdot10^{-5}\,\text{T}$.
+      כל זרוע: חצי תיל ש-$O$ נמצאת מול הקצה שלו, במרחק $R$: $\dfrac{\mu_0I}{4\pi R} = 6.0\cdot10^{-6}\,\text{T}$.
+      יחד $\dfrac{\mu_0I}{4R} + \dfrac{\mu_0I}{2\pi R} = 3.09\cdot10^{-5}\,\text{T}$. שתי הזרועות תורמות באותו כיוון,
+      כי הזרם בהן הפוך ו-$O$ נמצאת בצדדים הפוכים שלהן.
+    wrongFeedback: 'פרקו את התיל לחצי מעגל ולשתי זרועות. מה כל חלק תורם ב-$O$, ובאיזה כיוון?'
+    commonWrong:
+      - value: 1.885e-5
+        feedback: >-
+          זה חצי המעגל לבדו. הזרועות לא מבטלות זו את זו: הזרם בהן הפוך, אבל $O$ נמצאת מתחת לאחת ומעל לשנייה, ושני
+          ההיפוכים יחד נותנים שדות באותו כיוון.
+      - value: 4.285e-5
+        feedback: 'החשבתם כל זרוע כתיל אינסופי. כל זרוע מתחילה מול $O$ ונמשכת לכיוון אחד בלבד, ולכן תורמת חצי: $\mu_0I/(4\pi R)$.'
+      - value: 4.97e-5
+        feedback: 'השתמשתם בשדה של טבעת שלמה, $\mu_0I/(2R)$. כאן יש רק חצי מעגל, וכל אלמנט שלו תורם אותו דבר, ולכן מקבלים חצי.'
+      - value: 2.485e-5
+        feedback: 'ספרתם רק זרוע אחת. שתיהן תורמות, ובאותו כיוון.'
+    hints:
+      - 'השדה במרכז של קשת שזוויתה $\alpha$ הוא $\dfrac{\mu_0I\alpha}{4\pi R}$.'
+      - 'כל זרוע היא חצי תיל ש-$O$ נמצאת על הניצב שעובר בקצה שלו.'

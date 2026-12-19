@@ -1,0 +1,14 @@
+# Misconceptions first detected in lesson 10.2. Each is detected by at least one distractor (its
+# `misconception:` tag) and has a remedy: the lesson that refutes it. Anchors are added once the lesson is written.
+
+- id: MC-10-solenoid-field-depends-on-radius
+  title: השדה בתוך סליל ארוך תלוי ברדיוס שלו
+  belief: בסליל רחב השדה חלש יותר, כמו בטבעת בודדת, או חזק יותר, כי שטח החתך גדול יותר.
+  truth: בסליל ארוך השדה בפנים הוא μ₀nI, ותלוי רק בזרם ליחידת אורך. באינטגרל על הטבעות הרדיוס קובע רק את קנה המידה של המרחקים לאורך הציר, והוא מתבטל.
+  remedy: { lesson: '10.2', label: 'שיעור 10.2: הסליל כסכום של טבעות' }
+
+- id: MC-10-solenoid-end-field-full
+  title: בקצה של סליל ארוך השדה מלא
+  belief: על הציר, בפתח של סליל ארוך, השדה הוא μ₀nI, כמו באמצע הסליל.
+  truth: בפתח חסרות כל הטבעות שבצד השני. סליל אינסופי הוא שני סלילים חצי־אינסופיים, וכל אחד תורם בנקודת המפגש חצי, ולכן השדה בפתח הוא μ₀nI/2.
+  remedy: { lesson: '10.2', label: 'שיעור 10.2: השדה בקצה של סליל' }

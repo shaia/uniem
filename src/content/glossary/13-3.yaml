@@ -1,0 +1,15 @@
+# Terms first defined in lesson 13.3. One spelling per concept, course-wide; `reject` lists spellings that must not
+# appear in course text (lint-content enforces it).
+
+- id: wave-equation
+  term: משוואת הגלים
+  en: wave equation
+  symbol: '\nabla^2 f = \frac{1}{v^2}\frac{\partial^2 f}{\partial t^2}'
+  definition: משוואה דיפרנציאלית חלקית שכל פתרון שלה בממד אחד הוא סכום של צורה שנעה במהירות v בכיוון אחד וצורה שנעה במהירות v בכיוון ההפוך, בלי לשנות את צורתן. בריק כל רכיב של השדה החשמלי והשדה המגנטי מקיים אותה, עם v = 1/√(μ₀ε₀) = c.
+  lesson: '13.3'
+
+- id: electromagnetic-wave
+  term: גל אלקטרומגנטי
+  en: electromagnetic wave
+  definition: שדה חשמלי ושדה מגנטי שמשתנים יחד ומתקדמים במרחב במהירות c בריק, כשכל אחד מהם נוצר מהשינוי של השני (חוק פאראדיי וחוק אמפר־מקסוול). הוא לא צריך תווך, והוא נושא אנרגיה ותנע. אור, גלי רדיו וקרני רנטגן הם גלים אלקטרומגנטיים בתדירויות שונות.
+  lesson: '13.3'

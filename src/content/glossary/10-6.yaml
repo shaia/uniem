@@ -1,0 +1,21 @@
+# Terms first defined in lesson 10.6. One spelling per concept, course-wide; `reject` lists spellings that must not
+# appear in course text (lint-content enforces it).
+
+- id: magnetic-moment
+  term: מומנט מגנטי
+  en: magnetic (dipole) moment
+  symbol: '\vec m = I A\,\hat n'
+  unit: A·m²
+  definition: >-
+    הגודל שמאפיין לולאת זרם מרחוק: הזרם כפול השטח שהלולאה חוסמת, בכיוון הנורמל שנקבע מכיוון הזרם בכלל יד ימין; לסליל
+    שטוח עם N ליפופים, NIA. הוא קובע את השדה הרחוק של הלולאה, את מומנט הכוח m × B עליה ואת האנרגיה שלה −m·B.
+  lesson: '10.6'
+
+- id: magnetic-dipole
+  term: דיפול מגנטי
+  en: magnetic dipole
+  definition: >-
+    לולאת זרם קטנה, או כל התפלגות זרמים כשמסתכלים עליה מרחוק. השדה שלה דועך כמו 1/r³ ויש לו אותה צורה כמו השדה של
+    דיפול חשמלי, עם μ₀m/4π במקום kp. בשדה חיצוני הוא מסתובב כדי להתיישר עם השדה, ובשדה לא אחיד הכוח עליו הוא
+    ∇(m·B). בשונה מדיפול חשמלי, בתוכו קווי השדה ממשיכים בכיוון m.
+  lesson: '10.6'

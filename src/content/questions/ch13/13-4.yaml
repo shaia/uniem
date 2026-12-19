@@ -1,0 +1,264 @@
+# Lesson 13.4 question bank: the comprehension ladder of "הגל המישורי".
+# Objectives: OBJ-13.4-1 (a monochromatic plane wave; transverse, B = E/c, from Maxwell's equations),
+# OBJ-13.4-2 (directions of E, B and propagation; linear and circular polarization).
+# Directions: e = +x (right), n = +y (up the page), out = +z (⊙). Propagation along k̂ = Ê × B̂, B = k̂ × E / c.
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed with src/physics/constants.ts (C_LIGHT = 3.0e8, MU0 = 4π·10⁻⁷) by .scratch/ch13/numbers.ts;
+# c = C_LIGHT throughout (1/√(MU0·EPS0) = 2.998e8 moves every result by 0.06%):
+#   b-amplitude: E0 = 600 V/m: B0 = E0/c = 2.00e-6 T (E0·c: 1.8e11; E0/c²: 6.67e-15; μ0E0: 7.54e-4);
+#   wavelength: ω = 6.0e9 rad/s: k = ω/c = 20 rad/m, λ = 2π/k = 0.314 m (c/ω: 0.050; k itself: 20; f = 9.55e8 Hz);
+#   two-components: E0 = (3.0, 4.0, 0) V/m, k̂ = ẑ: B0 = ẑ × E0 / c = (−1.33e-8, 1.00e-8, 0) T, |B0| = 5.0/c = 1.67e-8 T
+#     (7.0/c: 2.33e-8; 3.0/c: 1.00e-8; 4.0/c: 1.33e-8), E at 53.1° from x;
+#   directions by cross3: x̂ × ŷ = ẑ (k east, E north → B out); ẑ × (−x̂) = −ŷ (E out, B west → k south);
+#   Faraday check: for E_y = E0 cos(kx − ωt), B_z = (E0/c) cos(kx − ωt), ∂E_y/∂x = −∂B_z/∂t to 1e-13.
+
+chapter: 13
+questions:
+  # ---------------------------------------------------------------- OBJ-13.4-1 the plane wave from Maxwell: transverse, B = E/c, in phase
+  - id: Q-13.4-b-amplitude
+    type: numeric
+    objectives: [OBJ-13.4-1]
+    level: basic
+    prompt: >-
+      המשרעת של השדה החשמלי בגל מישורי בריק היא $E_0 = 600\,\text{V/m}$. מה המשרעת של השדה המגנטי? ($c = 3.0\cdot10^{8}\,\text{m/s}$)
+    answer: 2.00e-6
+    unit: T
+    correctFeedback: >-
+      נכון. $B_0 = E_0/c = 600/(3.0\cdot10^{8}) = 2.00\cdot10^{-6}\,\text{T}$. המספר קטן מאוד בטסלה, אבל זה עניין של
+      יחידות: האנרגיה שהשדה המגנטי נושא שווה לזו של השדה החשמלי.
+    wrongFeedback: 'בגל מישורי בריק $B_0 = E_0/c$. בדקו יחידות: $\text{V/m}$ חלקי $\text{m/s}$ הם $\text{V}\cdot\text{s/m}^2 = \text{T}$.'
+    commonWrong:
+      - value: 1.8e11
+        feedback: 'הכפלתם ב-$c$. היחס הוא $E/B = c$, ולכן $B = E/c$.'
+      - value: 6.67e-15
+        feedback: 'חילקתם ב-$c^2$. היחס בין השדות הוא $c$, לא $c^2$.'
+      - value: 7.54e-4
+        feedback: 'הכפלתם ב-$\mu_0$. היחידות לא מתאימות: $\mu_0E$ אינו שדה מגנטי. הקשר הוא $B = E/c$.'
+    hints:
+      - 'מה היחס בין המשרעות של השדות בגל מישורי בריק?'
+
+  - id: Q-13.4-in-phase
+    type: mc
+    objectives: [OBJ-13.4-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      בגל מישורי מונוכרומטי שמתקדם בריק בכיוון $+x$, השדה החשמלי הוא $\vec E = E_0\cos(kx - \omega t)\,\hat y$. איך נראה
+      השדה המגנטי בזמן ובמקום, ביחס לשדה החשמלי?
+    choices:
+      - text: '$\vec B = (E_0/c)\cos(kx - \omega t)\,\hat z$: באותה מופע, כך ששני השדות מגיעים לשיא ולאפס באותו מקום ובאותו רגע.'
+        correct: true
+        feedback: >-
+          נכון. מחוק פאראדיי, $\partial E_y/\partial x = -\partial B_z/\partial t$: השמאלי הוא $-kE_0\sin(kx - \omega t)$,
+          ולכן $B_z = (kE_0/\omega)\cos(kx - \omega t) = (E_0/c)\cos(kx - \omega t)$, בלי שום הפרש מופע. בגל מתקדם השדות
+          "נושמים" יחד.
+      - text: '$\vec B = (E_0/c)\sin(kx - \omega t)\,\hat z$: מוסט ברבע מחזור, כך שכשהשדה החשמלי בשיא, השדה המגנטי אפס.'
+        feedback: >-
+          זה נשמע כמו מתנד, שבו האנרגיה עוברת הלוך ושוב בין שתי צורות. אבל בגל מתקדם האנרגיה לא עוברת בין השדות: היא
+          זורמת קדימה, ושני השדות בשיא יחד. הצבה בחוק פאראדיי נותנת קוסינוס, באותו מופע.
+        misconception: MC-13-e-b-quarter-period
+      - text: '$\vec B = (E_0/c)\cos(kx - \omega t)\,\hat y$: באותו מופע ובאותו כיוון של השדה החשמלי.'
+        feedback: >-
+          המופע נכון אבל הכיוון לא. בגל מישורי $\vec B$ ניצב גם ל-$\vec E$ וגם לכיוון ההתקדמות. שדה מגנטי לאורך $\hat y$
+          היה סותר את חוק פאראדיי.
+      - text: '$\vec B = E_0c\cos(kx - \omega t)\,\hat z$'
+        feedback: 'היחס הפוך: $B_0 = E_0/c$. בדקו יחידות: $\text{V/m}$ כפול $\text{m/s}$ אינו טסלה.'
+    hints:
+      - 'הציבו בחוק פאראדיי, $\partial E_y/\partial x = -\partial B_z/\partial t$, ושלבו לפי הזמן.'
+
+  - id: Q-13.4-wavelength
+    type: numeric
+    objectives: [OBJ-13.4-1]
+    level: mid
+    prompt: >-
+      גל מישורי בריק נתון על ידי $\vec E = E_0\cos(kx - \omega t)\,\hat y$ עם $\omega = 6.0\cdot10^{9}\,\text{rad/s}$. מה
+      אורך הגל? ($c = 3.0\cdot10^{8}\,\text{m/s}$)
+    answer: 0.314
+    unit: m
+    correctFeedback: >-
+      נכון. ההצבה במשוואת הגלים נותנת $\omega = ck$, ולכן $k = \omega/c = 20\,\text{rad/m}$ ו-$\lambda = 2\pi/k = 0.314\,\text{m}$.
+      התדירות היא $f = \omega/2\pi = 9.55\cdot10^{8}\,\text{Hz}$, ואכן $\lambda f = c$: גל מיקרו.
+    wrongFeedback: 'קודם $k = \omega/c$, ואז $\lambda = 2\pi/k$.'
+    commonWrong:
+      - value: 0.050
+        feedback: 'זה $c/\omega = 1/k$. אורך הגל הוא $2\pi/k$: ב-$\lambda$ המופע $kx$ גדל ב-$2\pi$, לא ב-1.'
+      - value: 20
+        feedback: 'זה מספר הגל $k$, ביחידות $\text{rad/m}$. אורך הגל הוא $2\pi/k$.'
+    hints:
+      - 'מה הקשר בין $\omega$ ל-$k$ שמשוואת הגלים דורשת?'
+
+  - id: Q-13.4-transverse
+    type: twotier
+    objectives: [OBJ-13.4-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מציעים גל מישורי בריק שמתקדם בכיוון $+x$ ושיש לשדה החשמלי שלו גם רכיב לאורך כיוון ההתקדמות:
+      $E_x = E_{0x}\cos(kx - \omega t)$, עם $E_{0x} \ne 0$. האם זה אפשרי?
+    choices:
+      - text: 'לא: בגל מישורי בריק השדה החשמלי ניצב לכיוון ההתקדמות.'
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: 'כן: לשדה יכול להיות כל כיוון, והגל עדיין מתקדם.'
+        feedback: >-
+          משוואת הגלים לבדה אכן מקבלת כל רכיב, אבל השדות צריכים לקיים גם את משוואות הדיברגנץ של מקסוול, ואחת מהן פוסלת
+          את הרכיב הזה.
+        misconception: MC-13-field-along-propagation
+      - text: 'כן, אבל רק בתדירויות נמוכות, שבהן הגל דומה לשדה סטטי.'
+        feedback: 'הנימוק לא תלוי בתדירות: הוא פוסל רכיב אורכי שמשתנה עם $x$ בכל $k \ne 0$.'
+        misconception: MC-13-field-along-propagation
+    reasons:
+      - text: >-
+          בריק $\nabla\cdot\vec E = 0$. בגל מישורי השדה תלוי רק ב-$x$, ולכן $\nabla\cdot\vec E = \partial E_x/\partial x = -kE_{0x}\sin(kx - \omega t)$,
+          ויתאפס בכל מקום רק אם $E_{0x} = 0$.
+        correct: true
+        feedback: >-
+          זה הנימוק. אותו טיעון עם $\nabla\cdot\vec B = 0$ פוסל גם רכיב מגנטי לאורך $x$. מכאן שגל אלקטרומגנטי מישורי
+          בריק הוא גל רוחבי.
+      - text: 'רכיב לאורך $x$ היה דוחף את הגל קדימה, וזה היה מאיץ אותו מעבר ל-$c$.'
+        feedback: 'שדה לא "דוחף" גל. הסיבה היא משוואה של מקסוול שהרכיב הזה סותר; חפשו אותה.'
+        misconception: MC-13-field-along-propagation
+      - text: 'גלים אלקטרומגנטיים רוחביים כי הם תמיד נוצרים מאנטנות ניצבות לכיוון ההתקדמות.'
+        feedback: >-
+          האנטנה קובעת את כיוון הקיטוב של הגל, אבל הרוחביות נובעת מהמשוואות של השדה בריק, בלי קשר למקור. זה נכון לכל
+          גל מישורי בריק.
+    hints:
+      - 'אילו משוואות מקסוול בריק לא היו בשימוש בגזירת משוואת הגלים? בדקו אותן על הרכיב $E_x$.'
+
+  - id: Q-13.4-wrong-b
+    type: mc
+    objectives: [OBJ-13.4-1]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      מישהו מציע גל בריק שבו $\vec E = E_0\cos(kx - \omega t)\,\hat y$ ו-$\vec B = (E_0/c)\cos(kx - \omega t)\,\hat y$, עם
+      $\omega = ck$: שני השדות מקבילים. כל רכיב מקיים את משוואת הגלים, והיחס בין המשרעות הוא $c$. איזו ממשוואות מקסוול
+      ההצעה סותרת?
+    choices:
+      - text: >-
+          את שתי משוואות הרוטור. למשל $\nabla\times\vec E = (\partial E_y/\partial x)\,\hat z$ מכוון לאורך $z$, ואילו
+          $-\partial\vec B/\partial t$ מכוון לאורך $y$: חוק פאראדיי לא יכול להתקיים.
+        correct: true
+        feedback: >-
+          נכון. שתי משוואות הדיברגנץ מתקיימות, כי אף שדה לא תלוי בקואורדינטה שבכיוונו. אבל הרוטור של שדה רוחבי מסובב
+          אותו ב-$90^\circ$ סביב כיוון ההתקדמות, ולכן חוק פאראדיי דורש ש-$\vec B$ יהיה ניצב ל-$\vec E$. משוואת הגלים
+          היא תנאי הכרחי, לא מספיק: צריך לבדוק את כל ארבע המשוואות.
+      - text: 'את $\nabla\cdot\vec B = 0$, כי השדה המגנטי משתנה.'
+        feedback: >-
+          $B_y$ תלוי רק ב-$x$ ו-$t$, ולכן $\nabla\cdot\vec B = \partial B_y/\partial y = 0$. הדיברגנץ מתקיים. הבעיה היא
+          בכיוון, והיא מתגלה ברוטור.
+      - text: 'אף אחת: כל רכיב מקיים את משוואת הגלים והיחס בין השדות הוא $c$, וזה כל מה שצריך.'
+        feedback: >-
+          משוואת הגלים נגזרת ממשוואות מקסוול, אבל לא כל פתרון שלה מקיים אותן. כאן חוק פאראדיי דורש ש-$\nabla\times\vec E$,
+          שמכוון לאורך $z$, יהיה שווה ל-$-\partial\vec B/\partial t$, שמכוון לאורך $y$.
+      - text: 'את $\nabla\cdot\vec E = 0$, כי שני שדות מקבילים יוצרים מטען.'
+        feedback: '$E_y$ לא תלוי ב-$y$, ולכן $\nabla\cdot\vec E = 0$. הדיברגנץ של כל שדה נבדק לבד, ואין מטען בבעיה.'
+    hints:
+      - 'חשבו את $\nabla\times\vec E$ ואת $-\partial\vec B/\partial t$. האם הם באותו כיוון?'
+
+  # ---------------------------------------------------------------- OBJ-13.4-2 directions and polarization
+  - id: Q-13.4-b-direction
+    type: vector
+    objectives: [OBJ-13.4-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      גל מישורי מתקדם בריק ימינה. ברגע מסוים, בנקודה $P$, השדה החשמלי מכוון כלפי מעלה. מה הכיוון
+      של השדה המגנטי ב-$P$ באותו רגע?
+    answer: out
+    allowOutIn: true
+    correctFeedback: >-
+      נכון. כיוון ההתקדמות הוא הכיוון של $\vec E\times\vec B$ (הכיוון של וקטור פוינטינג). עם $\hat x$ ימינה, $\hat y$
+      למעלה ו-$\hat z$ החוצה מהדף: $\hat y\times\hat z = \hat x$, ולכן $\vec B$ מכוון החוצה מהדף. באופן שקול, $\vec B = \hat k\times\vec E/c$.
+    wrongFeedback: '$\vec B$ ניצב גם ל-$\vec E$ וגם לכיוון ההתקדמות, ו-$\vec E\times\vec B$ מכוון בכיוון ההתקדמות.'
+    wrong:
+      - dir: in
+        feedback: 'עם $\vec B$ לתוך הדף, $\vec E\times\vec B = \hat y\times(-\hat z) = -\hat x$: הגל היה מתקדם שמאלה.'
+      - dir: n
+        feedback: 'בגל מישורי $\vec B$ ניצב ל-$\vec E$. שדות מקבילים היו סותרים את חוק פאראדיי.'
+      - dir: e
+        feedback: 'גל אלקטרומגנטי מישורי בריק הוא רוחבי: לשדה המגנטי אין רכיב בכיוון ההתקדמות.'
+        misconception: MC-13-field-along-propagation
+    hints:
+      - '$\vec E\times\vec B$ מכוון בכיוון ההתקדמות. איזה כיוון של $\vec B$ נותן $\hat y\times\vec B$ בכיוון $\hat x$?'
+
+  - id: Q-13.4-propagation
+    type: vector
+    objectives: [OBJ-13.4-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בגל מישורי בריק, ברגע מסוים ובנקודה מסוימת, השדה החשמלי מכוון החוצה מהדף (⊙) והשדה המגנטי מכוון שמאלה. לאן
+      מתקדם הגל?
+    answer: s
+    allowOutIn: true
+    correctFeedback: >-
+      נכון. כיוון ההתקדמות הוא כיוון $\vec E\times\vec B = \hat z\times(-\hat x) = -\hat y$, כלומר למטה. בדיקה: עם $\hat k = -\hat y$,
+      $\hat k\times\vec E = -\hat y\times\hat z = -\hat x$, וזה הכיוון של $\vec B$.
+    wrongFeedback: 'כיוון ההתקדמות הוא הכיוון של $\vec E\times\vec B$. כתבו את שני השדות בעזרת $\hat x$, $\hat y$, $\hat z$.'
+    wrong:
+      - dir: n
+        feedback: 'זה כיוון $\vec B\times\vec E$, הפוך. סדר הגורמים במכפלה הווקטורית קובע את הסימן: ההתקדמות היא בכיוון $\vec E\times\vec B$.'
+      - dir: out
+        feedback: 'הגל רוחבי: הוא מתקדם בכיוון ניצב לשני השדות, ולא בכיוון של השדה החשמלי.'
+        misconception: MC-13-field-along-propagation
+      - dir: w
+        feedback: 'הגל מתקדם בכיוון ניצב לשני השדות. לשדה המגנטי אין רכיב בכיוון ההתקדמות.'
+        misconception: MC-13-field-along-propagation
+    hints:
+      - '$\hat z\times\hat x = \hat y$. מה $\hat z\times(-\hat x)$?'
+
+  - id: Q-13.4-circular
+    type: mc
+    objectives: [OBJ-13.4-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      גל מתקדם בריק בכיוון $+z$, והשדה החשמלי שלו הוא
+      $$\vec E = E_0\left[\cos(kz - \omega t)\,\hat x + \sin(kz - \omega t)\,\hat y\right].$$
+      מה נכון לגבי השדה החשמלי במישור $z = 0$?
+    choices:
+      - text: 'הגודל שלו קבוע, $E_0$, והכיוון שלו מסתובב במישור $xy$ בתדירות זוויתית $\omega$: קיטוב מעגלי.'
+        correct: true
+        feedback: >-
+          נכון. ב-$z = 0$, $\vec E = E_0(\cos\omega t,\ -\sin\omega t)$: קצה הווקטור מקיף מעגל ברדיוס $E_0$. שני רכיבים
+          קוויים שווים במשרעת ומוסטים ברבע מחזור זה מזה נותנים קיטוב מעגלי של הגל. השדה המגנטי, $\hat z\times\vec E/c$,
+          מסתובב יחד איתו ונשאר ניצב לו.
+      - text: 'קיטוב קווי בזווית $45^\circ$, עם משרעת $\sqrt2\,E_0$.'
+        feedback: >-
+          זה היה נכון אילו שני הרכיבים היו באותו מופע, $\cos(kz - \omega t)(\hat x + \hat y)$. כאן אחד קוסינוס והשני
+          סינוס: כשאחד בשיא, השני אפס, והגודל הכולל $E_0\sqrt{\cos^2 + \sin^2} = E_0$ קבוע.
+      - text: 'קיטוב אליפטי, כי הרכיבים בכיוונים שונים.'
+        feedback: 'קיטוב אליפטי מתקבל כשהמשרעות שונות או כשהפרש המופע אינו רבע מחזור. כאן המשרעות שוות והפרש המופע בדיוק $\pi/2$, והאליפסה היא מעגל.'
+      - text: 'זה אינו גל אפשרי, כי בגל השדות חייבים להיות באותו מופע.'
+        feedback: >-
+          הדרישה "באותו מופע" היא בין $\vec E$ ל-$\vec B$ של אותו גל, לא בין שני רכיבים של $\vec E$. כל רכיב כאן הוא גל
+          מישורי תקין, וסכום של פתרונות הוא פתרון.
+    hints:
+      - 'חשבו את $|\vec E|^2$ ב-$z = 0$. האם הוא תלוי בזמן?'
+
+  - id: Q-13.4-two-components
+    type: numeric
+    objectives: [OBJ-13.4-2, OBJ-13.4-1]
+    level: bagrut
+    prompt: >-
+      גל מישורי מתקדם בריק בכיוון $+z$, והשדה החשמלי שלו הוא $\vec E = (E_{0x}\hat x + E_{0y}\hat y)\cos(kz - \omega t)$ עם
+      $E_{0x} = 3.0\,\text{V/m}$ ו-$E_{0y} = 4.0\,\text{V/m}$. מה המשרעת של השדה המגנטי? ($c = 3.0\cdot10^{8}\,\text{m/s}$)
+    answer: 1.67e-8
+    unit: T
+    correctFeedback: >-
+      נכון. שני הרכיבים באותו מופע, ולכן זה קיטוב קווי: $\vec E$ מתנודד לאורך קו בזווית $53.1^\circ$ מציר $x$, במשרעת
+      $\sqrt{3.0^2 + 4.0^2} = 5.0\,\text{V/m}$. השדה המגנטי הוא $\vec B = \hat z\times\vec E/c = (-E_{0y}\hat x + E_{0x}\hat y)\cos(kz - \omega t)/c$,
+      במשרעת $5.0/c = 1.67\cdot10^{-8}\,\text{T}$, ניצב ל-$\vec E$. בדיקת גבולות: כש-$E_{0y} \to 0$ חוזרים לגל עם $\vec E$ לאורך $x$ ו-$\vec B$
+      לאורך $y$.
+    wrongFeedback: 'מצאו קודם את המשרעת של $\vec E$ כווקטור, ואז $B_0 = E_0/c$.'
+    commonWrong:
+      - value: 2.33e-8
+        feedback: 'חיברתם את המשרעות כמספרים, $3.0 + 4.0$. הרכיבים ניצבים, והגודל הוא $\sqrt{3.0^2 + 4.0^2} = 5.0\,\text{V/m}$.'
+      - value: 1.33e-8
+        feedback: 'זה רק $E_{0y}/c$, הרכיב $x$ של $\vec B$. לשדה המגנטי יש שני רכיבים, כמו לחשמלי.'
+      - value: 1.00e-8
+        feedback: 'זה רק $E_{0x}/c$, הרכיב $y$ של $\vec B$. לשדה המגנטי יש שני רכיבים, כמו לחשמלי.'
+    hints:
+      - 'שני הרכיבים באותו מופע: הסכום הוא גל אחד עם קיטוב קווי. מה המשרעת שלו?'

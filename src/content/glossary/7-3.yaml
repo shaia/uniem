@@ -1,0 +1,11 @@
+# Terms first defined in lesson 7.3. One spelling per concept, course-wide; `reject` lists spellings that must not
+# appear in course text (lint-content enforces it).
+
+- id: displacement-field
+  term: שדה ההעתקה
+  en: electric displacement
+  symbol: '\vec D = \varepsilon_0\vec E + \vec P'
+  unit: C/m²
+  definition: השדה D = ε₀E + P. מחוק גאוס ומ-ρ_b = −∇·P נובע ∇·D = ρ_f, ובצורה האינטגרלית השטף של D דרך משטח סגור שווה למטען החופשי הכלוא בו. המטען הקשור לא מופיע בחוק הזה, אבל D לא נקבע רק על ידי המטען החופשי, כי הרוטור שלו, ∇×P, לא חייב להתאפס. היחידות שלו כמו של צפיפות מטען משטחית, לא כמו של שדה חשמלי.
+  reject: [שדה התזוזה]
+  lesson: '7.3'

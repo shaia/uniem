@@ -1,0 +1,458 @@
+# Chapter 9 review problems (שאלות חזרה): a scenario with lettered parts (א, ב, ג…), 25 points each, climbing basic →
+# mid → bagrut (exam level). Each problem joins objectives from at least two lessons, and together they touch every
+# lesson of the chapter: 1 (9.1, 9.2, 9.3), 2 (9.1, 9.3, 9.7), 3 (9.1, 9.4, 9.6), 4 (9.4, 9.5).
+# Open parts carry ≥ 13 of 25 points, the first part is auto-graded, and the last part is a symbolic result with a
+# limit check, in the course format: law → manipulation → limit → units → substitution → result.
+#   1: numeric 4, vector 4, open 7, open 10: open 17
+#   2: numeric 4, mc 4, open 7, open 10: open 17
+#   3: numeric 4, mc 4, open 8, open 9: open 17
+#   4: mc 4, numeric 4, numeric 4, open 13: open 13
+# Axes: x to the right, y up the page, z out of the page (⊙). The field of a long wire, B = μ₀I/(2πr), is given as a
+# result to be derived in 10.2.
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed by .scratch/ch9/numbers.ts with src/physics/constants.ts (K, EPS0, MU0, C_LIGHT,
+# E_CHARGE, M_PROTON) and checked by rk4Step (motion.ts) under q(E + v×B):
+#   1: selector E = 4.0·10⁴ V/m, B₁ = 0.10 T: v = 4.0·10⁵ m/s (B/E: 2.5·10⁻⁶; EB: 4.0·10³); B₂ = 0.50 T ⊙, ions +e moving
+#      +y at the slit: force +x̂; ²⁰Ne⁺ 3.32·10⁻²⁶ kg, ²²Ne⁺ 3.65·10⁻²⁶ kg: r = 0.166, 0.1825 m, landing 2r = 0.332,
+#      0.365 m, separation 0.033 m; entry at angle α: landing 2r cos α, RK4 shift at α = ±0.05: 4.14·10⁻⁴ and
+#      4.17·10⁻⁴ m vs rα² = 4.15·10⁻⁴ m; resolvable Δm/m > α²/2 = 1.25·10⁻³ (20 u vs 20.025 u); neon isotopes resolved
+#      while cos α > m₂₀/m₂₂ = 0.9096, α < 0.4285 rad (small-angle √(2Δm/m₂₂) = 0.425);
+#   2: proton from rest, E = 2.0·10⁴ V/m ŷ, B = 0.20 T ẑ: v_d = 1.0·10⁵ m/s (B/E: 1.0·10⁻⁵; EB: 4.0·10³);
+#      y_max = 2mE/(eB²) = 0.0104 m (RK4 0.010438), v_top = 2v_d = 2.0·10⁵ m/s; R = mE/(eB²) = 5.22·10⁻³ m,
+#      T = 2πm/(eB) = 3.28·10⁻⁷ s, drift per period 2πR = 0.0328 m (RK4 0.032790); E/(cB) = 3.3·10⁻⁴;
+#   3: I = 20 A, proton v = 2.0·10⁶ m/s at r = 1.0 cm: B = 4.0·10⁻⁴ T, evB = 1.28·10⁻¹⁶ N (no 2π: 8.04·10⁻¹⁶);
+#      λ′ = γIv/c² = 4.44·10⁻¹⁰ C/m (γ − 1 = 2.2·10⁻⁵), F′ = eλ′/(2πε₀r) = 1.28·10⁻¹⁶ N = γF;
+#   4: copper n = 8.5·10²⁸ m⁻³, w = 1.0 cm, t = 0.50 mm, I = 15 A, B = 0.60 T, L = 4.0 cm: V_H = IB/(net) =
+#      1.32·10⁻⁶ V (w for t: 6.62·10⁻⁸), ILB = 0.36 N (w as length: 0.090); v_d = 2.21·10⁻⁴ m/s, E_H = 1.32·10⁻⁴ V/m,
+#      ion charge in the length L: newtL = 2720 C, force on it 0.36 N.
+
+chapter: 9
+questions:
+  # ------------------------------------------------------------ 1: a mass spectrometer behind a velocity selector
+  - id: Q-9-bagrut-1
+    type: bagrut
+    title: ספקטרומטר מסות עם בורר מהירויות
+    prompt: >-
+      יוני ניאון בעלי מטען $+e$ עוברים קודם דרך בורר מהירויות, עם שדה חשמלי $E = 4.0\cdot10^4\,\text{V/m}$ ושדה מגנטי
+      $B_1 = 0.10\,\text{T}$, ניצבים זה לזה ולקרן. היונים שעוברים בקו ישר יוצאים דרך סדק בראשית, כשהם נעים בכיוון $+y$,
+      אל אזור $y \gt 0$ שבו יש שדה מגנטי אחיד $B_2 = 0.50\,\text{T}$ שיוצא מהדף, $\odot$, ואין שדה חשמלי. הסדק נמצא בלוח
+      שעל ציר $x$, והיונים פוגעים בלוח אחרי חצי סיבוב. בקרן יש שני איזוטופים: ניאון־20, במסה $3.32\cdot10^{-26}\,\text{kg}$,
+      וניאון־22, במסה $3.65\cdot10^{-26}\,\text{kg}$.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        level: basic
+        objectives: [OBJ-9.3-1]
+        prompt: באיזו מהירות יוצאים היונים מהבורר?
+        answer: 4.0e5
+        unit: m/s
+        correctFeedback: >-
+          נכון. בבורר הכוחות מתבטלים כש-$eE = evB_1$, ולכן $v = E/B_1 = 4.0\cdot10^4/0.10 = 4.0\cdot10^5\,\text{m/s}$, לשני
+          האיזוטופים: הבורר לא תלוי במסה.
+        wrongFeedback: 'השוו את הכוח החשמלי לכוח המגנטי בבורר.'
+        commonWrong:
+          - value: 2.5e-6
+            feedback: 'זה $B_1/E$, ביחידות $\text{s/m}$. מ-$eE = evB_1$ יוצא $v = E/B_1$.'
+          - value: 4.0e3
+            feedback: 'כפלתם $E\cdot B_1$. המהירות היא המנה $E/B_1$.'
+        hints:
+          - 'מתי הכוח השקול על יון בבורר אפס?'
+
+      - label: ב
+        type: vector
+        points: 4
+        level: mid
+        allowOutIn: true
+        objectives: [OBJ-9.1-1]
+        prompt: מה כיוון הכוח על יון ברגע שהוא עובר את הסדק ונכנס לשדה $B_2$?
+        answer: e
+        correctFeedback: >-
+          נכון. $e\vec v\times\vec B_2 \propto \hat y\times\hat z = \hat x$: ימינה. היונים מתעקמים ימינה, עם כיוון השעון,
+          ופוגעים בלוח מימין לסדק.
+        wrongFeedback: 'חשבו $\hat y\times\hat z$ בסדר המחזורי, וזכרו שהמטען חיובי.'
+        wrong:
+          - dir: w
+            feedback: 'הפכתם את סדר המכפלה: $\hat z\times\hat y = -\hat x$. הכוח הוא $q\vec v\times\vec B$, עם $\vec v$ קודם.'
+          - dir: out
+            feedback: 'זה כיוון השדה. הכוח המגנטי ניצב לשדה, ולכן הוא במישור הדף.'
+            misconception: MC-9-magnetic-force-along-field
+          - dir: n
+            feedback: 'זה כיוון המהירות. הכוח המגנטי ניצב למהירות, ומכופף את המסלול.'
+            misconception: MC-9-magnetic-force-does-work
+        hints:
+          - '$\vec v \parallel \hat y$, $\vec B_2 \parallel \hat z$.'
+
+      - label: ג
+        type: open
+        points: 7
+        level: mid
+        objectives: [OBJ-9.2-1, OBJ-9.1-2]
+        prompt: >-
+          (1) הראו שגודל המהירות של יון לא משתנה באזור של $B_2$.
+
+          (2) גזרו את המרחק מהסדק לנקודת הפגיעה, $D$, באמצעות $m$, $v$, $e$ ו-$B_2$.
+
+          (3) חשבו את $D$ לשני האיזוטופים ואת המרחק בין נקודות הפגיעה.
+        hints:
+          - 'מה ההספק של כוח שניצב תמיד למהירות?'
+          - 'אחרי חצי סיבוב היון נמצא במרחק של קוטר מהסדק.'
+        solution:
+          - { kind: law, text: 'באזור של $B_2$ פועל רק $\vec F = e\vec v\times\vec B_2$. ההספק שלו $\vec F\cdot\vec v = e(\vec v\times\vec B_2)\cdot\vec v = 0$, ולכן האנרגיה הקינטית וגודל המהירות קבועים: $|\vec v| = v$ לאורך כל המסלול.' }
+          - { kind: manipulation, text: 'כוח קבוע בגודלו וניצב למהירות נותן תנועה מעגלית: $evB_2 = \dfrac{mv^2}{r}$, ולכן $r = \dfrac{mv}{eB_2}$. אחרי חצי סיבוב היון פוגע בלוח במרחק של קוטר: $D = 2r = \dfrac{2mv}{eB_2}$.' }
+          - { kind: limit, text: 'כש-$B_2 \to \infty$, $D \to 0$; כש-$v \to 0$, $D \to 0$. $D$ ביחס ישר ל-$m$, ולכן ההפרש בין האיזוטופים הוא $\Delta D = 2v\,\Delta m/(eB_2)$.' }
+          - { kind: units, text: '$\dfrac{\text{kg}\cdot\text{m/s}}{\text{C}\cdot\text{T}}$, ו-$\text{T} = \text{N}\cdot\text{s}/(\text{C}\cdot\text{m})$, ולכן היחידות $\text{kg}\cdot\text{m}^2/(\text{N}\cdot\text{s}^2) = \text{m}$.' }
+          - { kind: substitution, text: 'ניאון־20: $D = \dfrac{2\cdot3.32\cdot10^{-26}\cdot4.0\cdot10^5}{1.6\cdot10^{-19}\cdot0.50} = 0.332\,\text{m}$. ניאון־22: $0.365\,\text{m}$. המרחק בין נקודות הפגיעה: $0.033\,\text{m}$.' }
+          - { kind: result, text: '$|\vec v|$ קבוע; $D = \dfrac{2mv}{eB_2}$; $D_{20} = 0.332\,\text{m}$, $D_{22} = 0.365\,\text{m}$, והפרש $3.3\,\text{cm}$.' }
+        rubric:
+          - text: 'הראיתי ש-$(\vec v\times\vec B)\cdot\vec v = 0$, ולכן הכוח המגנטי לא משנה את גודל המהירות.'
+          - text: 'השוויתי את $evB_2$ ל-$mv^2/r$ וקיבלתי $D = 2mv/(eB_2)$, קוטר ולא רדיוס.'
+          - text: 'חישבתי $0.332\,\text{m}$ ו-$0.365\,\text{m}$, והפרש של $3.3\,\text{cm}$.'
+
+      - label: ד
+        type: open
+        points: 10
+        level: bagrut
+        objectives: [OBJ-9.2-1, OBJ-9.3-1]
+        prompt: >-
+          הסדק לא מושלם: יונים יוצאים ממנו בזוויות $\alpha$ קטנות משני צדי הכיוון $+y$, במישור הדף, כולם באותה מהירות.
+
+          (1) הראו שיון שנכנס בזווית $\alpha$ פוגע בלוח במרחק $D(\alpha) = D\cos\alpha$ מהסדק, וקרבו לסדר שני ב-$\alpha$.
+
+          (2) הסיקו מה ההפרש היחסי $\Delta m/m$ הקטן ביותר שהמכשיר מפריד כשהזוויות מגיעות עד $\alpha$, ובדקו את התוצאה בגבולות.
+
+          (3) עד איזו זווית $\alpha$ נקודות הפגיעה של שני איזוטופי הניאון עדיין לא חופפות?
+        hints:
+          - 'מרכז המעגל נמצא במרחק $r$ מהסדק, בניצב למהירות ההתחלתית. איפה המעגל חוצה שוב את ציר $x$?'
+          - 'האיזוטופים מופרדים כל עוד הפגיעה הקרובה ביותר של הכבד רחוקה יותר מהפגיעה הרחוקה ביותר של הקל.'
+        solution:
+          - { kind: law, text: 'גודל המהירות קבוע ו-$r = mv/(eB_2)$ לא תלוי בכיוון הכניסה. מרכז המעגל נמצא במרחק $r$ מהסדק, בכיוון של הכוח ההתחלתי, $\hat v_0\times\hat z$, כלומר בזווית $\alpha$ מתחת לציר $x$ (או מעליו).' }
+          - { kind: manipulation, text: 'המרכז ב-$(r\cos\alpha,\ \mp r\sin\alpha)$, והמעגל עובר בראשית. הוא חוצה את ציר $x$ בנקודה השנייה $x = 2r\cos\alpha$: המיתר של מעגל ברדיוס $r$ שמרכזו במרחק $r\sin\alpha$ מהציר. לכן $D(\alpha) = D\cos\alpha \approx D\left(1 - \alpha^2/2\right)$, אותו דבר ל-$\pm\alpha$: השגיאה מסדר שני בלבד (מיקוד מסדר ראשון).' }
+          - { kind: manipulation, text: 'יונים במסה $m$ פוגעים בין $D\cos\alpha$ ל-$D$. יונים במסה $m + \Delta m$ פוגעים בין $D(1 + \Delta m/m)\cos\alpha$ ל-$D(1 + \Delta m/m)$. הם מופרדים אם $D(1 + \Delta m/m)\cos\alpha \gt D$, כלומר $1 + \Delta m/m \gt 1/\cos\alpha$, ובזוויות קטנות $\dfrac{\Delta m}{m} \gt \dfrac{\alpha^2}{2}$.' }
+          - { kind: limit, text: 'כש-$\alpha \to 0$ (סדק מושלם) כל הפרש מסות נפרד. כש-$\Delta m \to 0$ הזווית המותרת מתאפסת: שני יונים זהים לא נפרדים בשום מכשיר. ואם השגיאה הייתה מסדר ראשון ב-$\alpha$, הדרישה הייתה $\Delta m/m \gt \alpha$, חמורה בהרבה.' }
+          - { kind: units, text: '$\alpha$ ברדיאנים ו-$\Delta m/m$ חסרי ממדים, כמו $\cos\alpha$: התנאי עקבי.' }
+          - { kind: substitution, text: 'ב-$\alpha = 0.05$: $D\alpha^2/2 = 0.332\cdot0.00125 = 4.2\cdot10^{-4}\,\text{m}$ ו-$\Delta m/m \gt 1.25\cdot10^{-3}$. לניאון: $\cos\alpha \gt m_{20}/m_{22} = 0.910$, כלומר $\alpha \lt 0.43\,\text{rad}$ (בקירוב $\sqrt{2\Delta m/m_{22}} = 0.425$).' }
+          - { kind: result, text: '$D(\alpha) = D\cos\alpha \approx D(1 - \alpha^2/2)$; ההפרדה דורשת $\Delta m/m \gt \alpha^2/2$; איזוטופי הניאון נפרדים עד $\alpha \approx 0.43\,\text{rad}$.' }
+        rubric:
+          - text: 'מצאתי את מרכז המעגל לכניסה בזווית $\alpha$ והראיתי ש-$D(\alpha) = D\cos\alpha$.'
+          - text: 'הסברתי שהשגיאה מסדר שני ב-$\alpha$, זהה לשני הצדדים.'
+          - text: 'גזרתי את התנאי $\Delta m/m \gt \alpha^2/2$ ובדקתי אותו בגבולות $\alpha \to 0$ ו-$\Delta m \to 0$.'
+          - text: 'חישבתי את הזווית המרבית לאיזוטופי הניאון, כ-$0.43\,\text{rad}$.'
+
+  # ------------------------------------------------------------ 2: a proton in crossed fields, from two frames
+  - id: Q-9-bagrut-2
+    type: bagrut
+    title: פרוטון בשדות ניצבים
+    prompt: >-
+      באזור יש שדה חשמלי אחיד $\vec E = 2.0\cdot10^4\,\hat y\ \text{V/m}$ ושדה מגנטי אחיד $\vec B = 0.20\,\hat z\ \text{T}$.
+      פרוטון ($m = 1.67\cdot10^{-27}\,\text{kg}$, $q = e$) משתחרר במנוחה בראשית ברגע $t = 0$. כוח הכובד זניח.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        level: basic
+        objectives: [OBJ-9.3-2]
+        prompt: מה גודל מהירות הסחיפה של הפרוטון?
+        answer: 1.0e5
+        unit: m/s
+        correctFeedback: 'נכון. $v_d = E/B = 2.0\cdot10^4/0.20 = 1.0\cdot10^5\,\text{m/s}$, בכיוון $\vec E\times\vec B \propto \hat y\times\hat z = +\hat x$.'
+        wrongFeedback: 'מהירות הסחיפה היא המהירות שבה הכוח המגנטי מבטל את החשמלי.'
+        commonWrong:
+          - value: 1.0e-5
+            feedback: 'זה $B/E$. בדקו יחידות: $\text{V/m}$ חלקי $\text{T}$ הם $\text{m/s}$.'
+          - value: 4.0e3
+            feedback: 'כפלתם $E\cdot B$. מהירות הסחיפה היא $E/B$.'
+        hints:
+          - '$v_d = |\vec E\times\vec B|/B^2$.'
+
+      - label: ב
+        type: mc
+        points: 4
+        level: mid
+        qualitative: true
+        objectives: [OBJ-9.3-2]
+        prompt: במקום הפרוטון משחררים אלקטרון באותה נקודה. מה נכון לגבי התנועה שלו?
+        choices:
+          - text: הוא נסחף בכיוון $+x$ באותה מהירות ממוצעת, בלולאות קטנות בהרבה ובכיוון סיבוב הפוך.
+            correct: true
+            feedback: >-
+              נכון. $\vec v_d = \vec E\times\vec B/B^2$ לא תלוי ב-$q$ ובמסה. גודל הלולאות $\propto m/|q|$, קטן פי 1833, וכיוון
+              הסיבוב מתהפך עם סימן המטען. האלקטרון גם יורד אל $y \lt 0$ במקום לעלות.
+          - text: הוא נסחף בכיוון $-x$, כי המטען שלו הפוך.
+            feedback: 'שני הכוחות על האלקטרון מתהפכים, אבל הסחיפה $\vec E\times\vec B/B^2$ לא תלויה בסימן המטען.'
+            misconception: MC-9-drift-depends-on-charge
+          - text: הוא מואץ בכיוון $-y$ בלי הגבלה, כי הכוח החשמלי עליו פונה לשם.
+            feedback: 'השדה המגנטי מסובב את מהירותו, והוא חוזר לגובה ההתחלתי בכל לולאה. בממוצע אין תנועה לאורך $\vec E$.'
+            misconception: MC-9-drift-along-e
+          - text: הוא נסחף בכיוון $+x$ מהר פי 1833, כי הוא קל יותר.
+            feedback: 'המסה לא מופיעה במהירות הסחיפה. היא קובעת רק את גודל הלולאות ואת התדירות שלהן.'
+        hints:
+          - 'האם $q$ או $m$ מופיעים בביטוי למהירות הסחיפה?'
+
+      - label: ג
+        type: open
+        points: 7
+        level: mid
+        objectives: [OBJ-9.3-2]
+        prompt: >-
+          (1) מרכיב $x$ של משוואת התנועה הראו ש-$mv_x = eBy$ לאורך כל התנועה.
+
+          (2) בעזרת שימור אנרגיה, מצאו את הגובה המרבי $y_{\max}$ ואת המהירות בו, באמצעות $m$, $e$, $E$ ו-$B$.
+
+          (3) חשבו את שניהם.
+        hints:
+          - '$m\,dv_x/dt = e(\vec v\times\vec B)_x = ev_yB$, ו-$v_y = dy/dt$.'
+          - 'בשיא $v_y = 0$.'
+        solution:
+          - { kind: law, text: 'כוח לורנץ: $m\dfrac{d\vec v}{dt} = e\left(\vec E + \vec v\times\vec B\right)$, עם $\vec v\times\vec B = B\left(v_y,\ -v_x,\ 0\right)$. הכוח המגנטי לא עושה עבודה, ולכן $\tfrac12mv^2 = eEy$ (מהמנוחה בראשית).' }
+          - { kind: manipulation, text: 'רכיב $x$: $m\dfrac{dv_x}{dt} = eB\dfrac{dy}{dt}$. באינטגרציה מ-$t = 0$, שבו $v_x = 0$ ו-$y = 0$: $mv_x = eBy$. בשיא $v_y = 0$ ו-$v = v_x = eBy_{\max}/m$. מהאנרגיה: $eEy_{\max} = \tfrac12m\left(\dfrac{eBy_{\max}}{m}\right)^2$, ולכן $y_{\max} = \dfrac{2mE}{eB^2}$ ו-$v_{\text{top}} = \dfrac{2E}{B} = 2v_d$.' }
+          - { kind: limit, text: 'כש-$B \to \infty$, $y_{\max} \to 0$: הפרוטון כמעט לא זז לאורך $\vec E$. כש-$B \to 0$, $y_{\max} \to \infty$: בלי שדה מגנטי הוא מואץ לאורך $\vec E$ בלי הגבלה. ו-$v_{\text{top}} = 2v_d$ לא תלוי במסה.' }
+          - { kind: units, text: '$\dfrac{\text{kg}\cdot\text{V/m}}{\text{C}\cdot\text{T}^2}$: עם $\text{T} = \text{V}\cdot\text{s/m}^2$ ו-$\text{C}\cdot\text{V} = \text{J}$ מקבלים $\dfrac{\text{kg}\cdot\text{m}^3}{\text{J}\cdot\text{s}^2} = \text{m}$.' }
+          - { kind: substitution, text: '$y_{\max} = \dfrac{2\cdot1.67\cdot10^{-27}\cdot2.0\cdot10^4}{1.6\cdot10^{-19}\cdot0.20^2} = 0.0104\,\text{m}$, ו-$v_{\text{top}} = 2.0\cdot10^5\,\text{m/s}$ בכיוון $+x$.' }
+          - { kind: result, text: '$mv_x = eBy$; $y_{\max} = \dfrac{2mE}{eB^2} = 1.04\,\text{cm}$; $v_{\text{top}} = 2E/B = 2.0\cdot10^5\,\text{m/s}$.' }
+        rubric:
+          - text: 'כתבתי את רכיב $x$ של כוח לורנץ, ושילבתי אותו ל-$mv_x = eBy$.'
+          - text: 'השתמשתי בכך שהכוח המגנטי לא עושה עבודה, וקיבלתי $y_{\max} = 2mE/(eB^2)$.'
+          - text: 'בדקתי את הגבולות $B \to 0$ ו-$B \to \infty$, וחישבתי $1.04\,\text{cm}$ ו-$2.0\cdot10^5\,\text{m/s}$.'
+
+      - label: ד
+        type: open
+        points: 10
+        level: bagrut
+        objectives: [OBJ-9.7-1, OBJ-9.3-2]
+        prompt: >-
+          (1) עברו למערכת $S'$ שנעה במהירות $v_d\,\hat x$. בעזרת הטרנספורמציה של השדות במהירויות קטנות, מצאו את $\vec E'$ ואת
+          $\vec B'$.
+
+          (2) תארו את התנועה של הפרוטון ב-$S'$, וכתבו את $x(t)$ ואת $y(t)$ במעבדה.
+
+          (3) בדקו את התוצאה מול חלק ג ובגבולות, ומצאו את התקדמות הפרוטון בציר $x$ בכל מחזור. מתי הקירוב של מהירויות קטנות
+          מוצדק?
+        hints:
+          - '$\vec E'' \approx \vec E + \vec v_d\times\vec B$.'
+          - 'ב-$S''$ הפרוטון מתחיל במהירות $-v_d\,\hat x$.'
+        solution:
+          - { kind: law, text: 'במהירויות קטנות $\vec E'' \approx \vec E + \vec v\times\vec B$ ו-$\vec B'' \approx \vec B$, עם $\vec v = v_d\hat x$ המהירות של $S''$.' }
+          - { kind: manipulation, text: '$\vec v_d\times\vec B = v_dB\,(\hat x\times\hat z) = -E\,\hat y$, ולכן $\vec E'' = E\hat y - E\hat y = 0$ ו-$\vec B'' = B\hat z$. ב-$S''$ יש רק שדה מגנטי, והפרוטון, שמתחיל במהירות $-v_d\hat x$, נע במעגל ברדיוס $R = \dfrac{mv_d}{eB} = \dfrac{mE}{eB^2}$ בתדירות $\omega = eB/m$, עם כיוון השעון. הכוח ההתחלתי $e(-v_d\hat x)\times B\hat z = +ev_dB\,\hat y$, ולכן המרכז ב-$(0, R)$: $x'' = -R\sin\omega t$, $y'' = R(1 - \cos\omega t)$.' }
+          - { kind: manipulation, text: 'בחזרה למעבדה, $x = x'' + v_dt$ ו-$v_d = R\omega$: $$x(t) = R\left(\omega t - \sin\omega t\right),\qquad y(t) = R\left(1 - \cos\omega t\right)$$ ציקלואידה: נקודה על גלגל ברדיוס $R$ שמתגלגל לאורך ציר $x$.' }
+          - { kind: limit, text: 'הגובה המרבי $2R = 2mE/(eB^2)$, כמו בחלק ג, ובשיא $\dot x = R\omega(1 - \cos\pi) = 2v_d$. כש-$E \to 0$, $R \to 0$ והפרוטון נשאר במנוחה. בכל מחזור, $T = 2\pi m/(eB)$, הוא מתקדם $v_dT = 2\pi R$. הקירוב תקף כש-$v_d \ll c$, כלומר $E \ll cB$; כש-$E \gt cB$ אין בכלל מערכת שבה $\vec E''$ מתאפס.' }
+          - { kind: units, text: '$R\omega = \dfrac{mE}{eB^2}\cdot\dfrac{eB}{m} = E/B$, ביחידות $\text{m/s}$, ו-$\omega t$ חסר ממדים.' }
+          - { kind: substitution, text: '$R = 5.22\cdot10^{-3}\,\text{m}$, $T = 3.28\cdot10^{-7}\,\text{s}$, התקדמות של $2\pi R = 3.28\,\text{cm}$ בכל מחזור. $E/(cB) = 3.3\cdot10^{-4}$, ולכן הקירוב מצוין.' }
+          - { kind: result, text: '$\vec E'' = 0$, $\vec B'' = \vec B$; $x = R(\omega t - \sin\omega t)$, $y = R(1 - \cos\omega t)$ עם $R = mE/(eB^2)$; התקדמות $2\pi R = 3.28\,\text{cm}$ למחזור.' }
+        rubric:
+          - text: 'הראיתי ש-$\vec E'' = \vec E + \vec v_d\times\vec B = 0$ ו-$\vec B'' \approx \vec B$.'
+          - text: 'תיארתי תנועה מעגלית ב-$S''$ ברדיוס $mE/(eB^2)$, עם מרכז ותחילת תנועה נכונים.'
+          - text: 'קיבלתי את הציקלואידה במעבדה ובדקתי שהגובה המרבי והמהירות בשיא מתאימים לחלק ג.'
+          - text: 'חישבתי $2\pi R = 3.28\,\text{cm}$ למחזור, והסברתי שהקירוב תקף כש-$E \ll cB$.'
+
+  # ------------------------------------------------------------ 3: a proton next to a wire, from two frames
+  - id: Q-9-bagrut-3
+    type: bagrut
+    title: פרוטון ליד תיל, משתי מערכות
+    prompt: >-
+      תיל ישר וארוך מונח על ציר $x$ ונושא זרם $I = 20\,\text{A}$ בכיוון $+x$: במעבדה היונים במנוחה, עם צפיפות $+\lambda_0$,
+      והאלקטרונים נסחפים במהירות $u$ בכיוון $-x$, עם צפיפות $-\lambda_0$, כך ש-$I = \lambda_0u$ והתיל נייטרלי. פרוטון נע
+      במהירות $v = 2.0\cdot10^6\,\text{m/s}$ בכיוון $+x$, במרחק $r = 1.0\,\text{cm}$ מעל התיל (בכיוון $+y$). השדה של תיל ארוך
+      הוא $B = \mu_0I/(2\pi r)$, בכיוון של כלל יד ימין (ייגזר בשיעור 10.2), והשדה של קו טעון הוא $\lambda/(2\pi\varepsilon_0r)$.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        level: basic
+        objectives: [OBJ-9.1-1]
+        prompt: מה גודל הכוח המגנטי על הפרוטון במעבדה?
+        answer: 1.28e-16
+        unit: N
+        correctFeedback: >-
+          נכון. $B = \dfrac{\mu_0I}{2\pi r} = \dfrac{4\pi\cdot10^{-7}\cdot20}{2\pi\cdot0.010} = 4.0\cdot10^{-4}\,\text{T}$, ניצב למהירות, ולכן
+          $F = evB = 1.6\cdot10^{-19}\cdot2.0\cdot10^6\cdot4.0\cdot10^{-4} = 1.28\cdot10^{-16}\,\text{N}$.
+        wrongFeedback: 'חשבו את השדה של התיל במקום הפרוטון, ואז $F = evB\sin\theta$ עם $\theta = 90^\circ$.'
+        commonWrong:
+          - value: 8.04e-16
+            feedback: 'שכחתם את $2\pi$ במכנה של השדה: $B = \mu_0I/(2\pi r)$.'
+        hints:
+          - '$\mu_0/(2\pi) = 2\cdot10^{-7}\,\text{T}\cdot\text{m/A}$.'
+
+      - label: ב
+        type: mc
+        points: 4
+        level: mid
+        qualitative: true
+        objectives: [OBJ-9.4-2]
+        prompt: לאיזה כיוון פועל הכוח המגנטי על הפרוטון?
+        choices:
+          - text: אל התיל (בכיוון $-y$), כמו המשיכה בין זרמים מקבילים.
+            correct: true
+            feedback: >-
+              נכון. מעל התיל, השדה של זרם בכיוון $+x$ יוצא מהדף: $\hat x\times\hat y = \hat z$. הכוח על הפרוטון,
+              $e\vec v\times\vec B \propto \hat x\times\hat z = -\hat y$, פונה אל התיל. פרוטון שנע בכיוון הזרם הוא כמו זרם
+              מקביל, וזרמים מקבילים נמשכים.
+          - text: הרחק מהתיל (בכיוון $+y$), כי זרמים באותו כיוון נדחים.
+            feedback: 'זרמים מקבילים **נמשכים**. החישוב $e\hat x\times\hat z = -e\hat y$ נותן כוח אל התיל.'
+            misconception: MC-9-parallel-currents-repel
+          - text: לאורך התיל, בכיוון $+x$, כמו הזרם.
+            feedback: 'הכוח המגנטי ניצב למהירות, והמהירות כאן לאורך התיל. לכן הכוח לא יכול להיות לאורכו.'
+            misconception: MC-9-magnetic-force-does-work
+          - text: יוצא מהדף, בכיוון השדה.
+            feedback: 'הכוח המגנטי ניצב לשדה. השדה כאן יוצא מהדף, והכוח במישור הדף.'
+            misconception: MC-9-magnetic-force-along-field
+        hints:
+          - 'קבעו את כיוון השדה מעל התיל בכלל יד ימין, ואז חשבו $\hat x\times\vec B$.'
+
+      - label: ג
+        type: open
+        points: 8
+        level: mid
+        objectives: [OBJ-9.6-1]
+        prompt: >-
+          עברו למערכת $S'$ שבה הפרוטון במנוחה.
+
+          (1) מה צפיפות היונים ב-$S'$?
+
+          (2) בעזרת הזהות $\gamma_{u'} = \gamma_u\gamma_v\left(1 + uv/c^2\right)$, כאשר $u'$ גודל מהירות האלקטרונים ב-$S'$,
+          מצאו את צפיפות האלקטרונים ב-$S'$.
+
+          (3) הראו שהצפיפות הכוללת היא $\lambda' = -\gamma_vIv/c^2$, הסבירו את הסימן, וחשבו את גודלה.
+        hints:
+          - 'הצפיפות העצמית של האלקטרונים היא $\lambda_0/\gamma_u$, כי במעבדה הם נעים במהירות $u$.'
+        solution:
+          - { kind: law, text: 'קו של מטענים שצפיפותו העצמית (במערכת שבה הם במנוחה) $\lambda_{\text{rest}}$ נראה במערכת שבה הם נעים במהירות $w$ בצפיפות $\gamma_w\lambda_{\text{rest}}$ (התקצרות אורך; המטען נשמר).' }
+          - { kind: manipulation, text: 'היונים: נחים במעבדה, ולכן $\lambda_{\text{rest}} = \lambda_0$; ב-$S''$ הם נעים במהירות $v$, והצפיפות $+\gamma_v\lambda_0$.' }
+          - { kind: manipulation, text: 'האלקטרונים: במעבדה הם נעים במהירות $u$ עם צפיפות $\lambda_0$, ולכן הצפיפות העצמית $\lambda_0/\gamma_u$. ב-$S''$ הם נעים במהירות $u'' = (u + v)/(1 + uv/c^2)$, והצפיפות $-\gamma_{u''}\lambda_0/\gamma_u = -\gamma_v\left(1 + uv/c^2\right)\lambda_0$. הסכום: $\lambda'' = \gamma_v\lambda_0 - \gamma_v\lambda_0\left(1 + uv/c^2\right) = -\gamma_v\lambda_0uv/c^2 = -\gamma_vIv/c^2$.' }
+          - { kind: limit, text: 'כש-$v \to 0$ (מערכת המעבדה), $\lambda'' \to 0$: התיל נייטרלי, כמו שצריך. כש-$I \to 0$, גם $\lambda'' \to 0$. הסימן שלילי: ב-$S''$ האלקטרונים נעים מהר יותר מהיונים ומתכווצים יותר. התוצאה לא תלויה ב-$u$ וב-$\lambda_0$ בנפרד, רק בזרם.' }
+          - { kind: units, text: '$\text{A}\cdot(\text{m/s})/(\text{m/s})^2 = \text{A}\cdot\text{s/m} = \text{C/m}$, צפיפות קווית.' }
+          - { kind: substitution, text: '$\gamma_v - 1 = 2.2\cdot10^{-5}$, ולכן $|\lambda''| = \dfrac{20\cdot2.0\cdot10^6}{(3.0\cdot10^8)^2} = 4.44\cdot10^{-10}\,\text{C/m}$.' }
+          - { kind: result, text: '$\lambda'' = -\gamma_vIv/c^2 = -4.44\cdot10^{-10}\,\text{C/m}$: ב-$S''$ התיל טעון שלילית.' }
+        rubric:
+          - text: 'זיהיתי לכל רכיב את הצפיפות העצמית שלו: $\lambda_0$ ליונים ו-$\lambda_0/\gamma_u$ לאלקטרונים.'
+          - text: 'השתמשתי בזהות של $\gamma_{u''}$ וקיבלתי $\lambda'' = -\gamma_vIv/c^2$.'
+          - text: 'הסברתי את הסימן השלילי, בדקתי ש-$\lambda'' \to 0$ כש-$v \to 0$, וחישבתי $4.44\cdot10^{-10}\,\text{C/m}$.'
+
+      - label: ד
+        type: open
+        points: 9
+        level: bagrut
+        objectives: [OBJ-9.6-2]
+        prompt: >-
+          (1) חשבו את הכוח $F'$ על הפרוטון ב-$S'$, וקבעו את כיוונו.
+
+          (2) הכוח הרוחבי על גוף שנח ב-$S'$ הוא $F = F'/\gamma_v$ במעבדה. הראו בסמלים ש-$F'/\gamma_v$ שווה לכוח המגנטי של חלק א,
+          בעזרת $\mu_0\varepsilon_0 = 1/c^2$.
+
+          (3) בדקו בגבולות וביחידות.
+        hints:
+          - 'ב-$S''$ הפרוטון במנוחה. איזה כוח יכול לפעול עליו שם?'
+        solution:
+          - { kind: law, text: 'ב-$S''$ הפרוטון במנוחה, ולכן רק השדה החשמלי פועל עליו (גם אם יש שם שדה מגנטי): $\vec F'' = e\vec E''$, עם השדה של קו טעון, $E'' = |\lambda''|/(2\pi\varepsilon_0r)$. הכוח הרוחבי עובר בין המערכות כ-$F = F''/\gamma_v$.' }
+          - { kind: manipulation, text: '$F'' = \dfrac{e\gamma_vIv}{2\pi\varepsilon_0c^2r}$. הקו טעון שלילית, ולכן הוא מושך את הפרוטון: הכוח בכיוון $-y$, אל התיל, כמו בחלק ב.' }
+          - { kind: manipulation, text: '$F = \dfrac{F''}{\gamma_v} = \dfrac{evI}{2\pi\varepsilon_0c^2r} = ev\cdot\dfrac{\mu_0I}{2\pi r} = evB$, כי $\dfrac{1}{\varepsilon_0c^2} = \mu_0$. הכוח המגנטי במעבדה הוא הכוח החשמלי ב-$S''$, בתרגום בין המערכות.' }
+          - { kind: limit, text: 'כש-$v \to 0$, $F \to 0$ בשתי המערכות: מטען שנח ליד תיל נייטרלי לא מרגיש כוח. כש-$v \to -v$ (הפרוטון נע עם האלקטרונים) $\lambda''$ מחליף סימן והכוח דוחה, כמו זרמים מנוגדים. התוצאה מדויקת בכל $v$, לא רק במהירויות קטנות: ה-$\gamma_v$ של הצפיפות מתבטל עם ה-$\gamma_v$ של הכוח.' }
+          - { kind: units, text: '$\mu_0I/(2\pi r)$ בטסלה, ו-$\text{C}\cdot\text{m/s}\cdot\text{T} = \text{N}$.' }
+          - { kind: substitution, text: '$F'' = \dfrac{1.6\cdot10^{-19}\cdot4.44\cdot10^{-10}}{2\pi\cdot8.85\cdot10^{-12}\cdot0.010} = 1.28\cdot10^{-16}\,\text{N}$, ו-$F = F''/\gamma_v = 1.28\cdot10^{-16}\,\text{N}$, כמו בחלק א.' }
+          - { kind: result, text: '$F'' = e\gamma_vIv/(2\pi\varepsilon_0c^2r)$ אל התיל; $F''/\gamma_v = ev\mu_0I/(2\pi r) = 1.28\cdot10^{-16}\,\text{N}$, הכוח המגנטי של חלק א.' }
+        rubric:
+          - text: 'הסברתי שב-$S''$ הכוח חשמלי בלבד, כי הפרוטון במנוחה, וקבעתי שהוא מושך.'
+          - text: 'הראיתי ש-$F''/\gamma_v = ev\mu_0I/(2\pi r)$ בעזרת $\mu_0\varepsilon_0 = 1/c^2$.'
+          - text: 'בדקתי את הגבול $v \to 0$ ואת היפוך הסימן, ואת היחידות.'
+          - text: 'חישבתי $1.28\cdot10^{-16}\,\text{N}$ בשתי הדרכים.'
+
+  # ------------------------------------------------------------ 4: a Hall strip and the force on a wire
+  - id: Q-9-bagrut-4
+    type: bagrut
+    title: פס הול והכוח על התיל
+    prompt: >-
+      פס נחושת מונח במישור הדף: אורכו לאורך ציר $x$, רוחבו $w = 1.0\,\text{cm}$ לאורך $y$ ועוביו $t = 0.50\,\text{mm}$ לאורך $z$.
+      זרם $I = 15\,\text{A}$ עובר בו בכיוון $+x$. קטע באורך $L = 4.0\,\text{cm}$ מהפס נמצא בשדה מגנטי אחיד $B = 0.60\,\text{T}$
+      שיוצא מהדף, $\odot$. נשאי המטען הם אלקטרונים, בצפיפות $n = 8.5\cdot10^{28}\,\text{m}^{-3}$.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        level: basic
+        qualitative: true
+        objectives: [OBJ-9.5-2]
+        prompt: איזו שפה של הפס, בקטע שבשדה, נמצאת בפוטנציאל הגבוה יותר?
+        choices:
+          - text: השפה העליונה ($+y$).
+            correct: true
+            feedback: >-
+              נכון. האלקטרונים נעים בכיוון $-x$: $(-e)(-v\hat x)\times(B\hat z) = -evB\,\hat y$, והם נדחפים לשפה התחתונה, שנטענת
+              שלילית. השפה העליונה, שחסרים בה אלקטרונים, נמצאת בפוטנציאל הגבוה.
+          - text: השפה התחתונה ($-y$).
+            feedback: >-
+              הנשאים אכן נדחפים לשפה התחתונה, אבל הם אלקטרונים: הם מטעינים אותה שלילית ומורידים את הפוטנציאל שלה. נשאים
+              חיוביים היו נותנים את התשובה הזו.
+            misconception: MC-9-hall-sign-fixed-by-current
+          - text: לשתי השפות אותו פוטנציאל, כי הנחושת מוליך טוב.
+            feedback: 'גם במוליך טוב הכוח המגנטי מפריד מטען בין השפות. המתח קטן מאוד, אבל לא אפס.'
+          - text: הפאה הקדמית של הפס, בכיוון השדה.
+            feedback: 'הכוח המגנטי ניצב לשדה, ולכן הוא מפריד מטען בין השפות שבמישור הדף, לא בין הפאות.'
+            misconception: MC-9-magnetic-force-along-field
+        hints:
+          - 'לאיזה כיוון נעים האלקטרונים, ולאן דוחף אותם $q\vec v\times\vec B$?'
+
+      - label: ב
+        type: numeric
+        points: 4
+        level: mid
+        objectives: [OBJ-9.5-1]
+        prompt: מה גודל מתח הול בין שתי השפות?
+        answer: 1.32e-6
+        unit: V
+        correctFeedback: 'נכון. $V_H = \dfrac{IB}{net} = \dfrac{15\cdot0.60}{8.5\cdot10^{28}\cdot1.6\cdot10^{-19}\cdot5.0\cdot10^{-4}} = 1.32\cdot10^{-6}\,\text{V}$.'
+        wrongFeedback: '$V_H = IB/(nqt)$, עם $t$ העובי, הממד לאורך השדה.'
+        commonWrong:
+          - value: 6.62e-8
+            feedback: 'הצבתם את הרוחב $w$ במקום העובי $t$. הרוחב מצטמצם; נשאר העובי, לאורך השדה.'
+        hints:
+          - 'העובי לאורך השדה: $t = 5.0\cdot10^{-4}\,\text{m}$.'
+
+      - label: ג
+        type: numeric
+        points: 4
+        level: mid
+        objectives: [OBJ-9.4-1]
+        prompt: מה גודל הכוח המגנטי הכולל על קטע הפס שבשדה?
+        answer: 0.36
+        unit: N
+        correctFeedback: >-
+          נכון. $\vec F = I\vec L\times\vec B = ILB\,(\hat x\times\hat z) = -ILB\,\hat y$, וגודלו $15\cdot0.040\cdot0.60 = 0.36\,\text{N}$,
+          אל השפה התחתונה.
+        wrongFeedback: '$F = ILB$, עם $L$ אורך הקטע שבשדה, לאורך הזרם.'
+        commonWrong:
+          - value: 0.090
+            feedback: 'הצבתם את הרוחב $w$ כאורך. הכוח תלוי באורך הקטע לאורך הזרם, $L = 4.0\,\text{cm}$.'
+        hints:
+          - 'הזרם ניצב לשדה.'
+
+      - label: ד
+        type: open
+        points: 13
+        level: bagrut
+        objectives: [OBJ-9.5-1, OBJ-9.4-1]
+        prompt: >-
+          הכוח המגנטי פועל על האלקטרונים, אבל הפס כולו, כלומר סריג היונים, הוא שנדחף.
+
+          (1) גזרו את מתח הול $V_H = IB/(net)$ מתנאי שיווי המשקל של האלקטרונים.
+
+          (2) הראו שהכוח ששדה הול מפעיל על היונים החיוביים בקטע באורך $L$ שווה בדיוק ל-$ILB$, ובאותו כיוון.
+
+          (3) בדקו בגבולות: מה קורה ל-$V_H$, לשדה הול ולכוח על הפס כשצפיפות הנשאים גדלה מאוד, באותו זרם?
+        hints:
+          - 'מטען היונים בקטע הוא $+ne$ כפול הנפח $wtL$, כי הפס נייטרלי.'
+          - 'הזרם: $I = nev_dwt$.'
+        solution:
+          - { kind: law, text: 'על אלקטרון שנסחף במהירות $-v_d\hat x$ פועל $-e\left(\vec E_H + (-v_d\hat x)\times B\hat z\right)$. בשיווי משקל הרכיב הרוחבי מתאפס. הזרם $I = nev_dwt$.' }
+          - { kind: manipulation, text: 'הכוח המגנטי על אלקטרון הוא $-ev_dB\,\hat y$ (למטה), ולכן שדה הול חייב לדחוף אותו למעלה: $-e\vec E_H = +ev_dB\,\hat y$, כלומר $\vec E_H = -v_dB\,\hat y$, מהשפה העליונה לתחתונה. $V_H = E_Hw = v_dBw = \dfrac{I}{newt}Bw = \dfrac{IB}{net}$.' }
+          - { kind: manipulation, text: 'היונים בקטע נושאים מטען $Q = newtL$, וכוח הול עליהם $Q\vec E_H = newtL\cdot(-v_dB\,\hat y) = -(nev_dwt)LB\,\hat y = -ILB\,\hat y$: בדיוק $I\vec L\times\vec B$. על האלקטרונים הכוח הרוחבי השקול אפס, והכוח המגנטי עובר לסריג דרך השדה החשמלי של המטען שהצטבר על השפות.' }
+          - { kind: limit, text: 'כש-$n \to \infty$ באותו זרם: $v_d \to 0$, $E_H \to 0$ ו-$V_H \propto 1/n \to 0$, אבל המכפלה $n\cdot E_H = IB/(ewt)$ קבועה, והכוח על הפס נשאר $ILB$. לכן מוליך טוב מאוד כמעט בלי מתח הול מרגיש את אותו כוח. וכש-$B \to 0$ גם $V_H$ וגם הכוח מתאפסים.' }
+          - { kind: units, text: '$\dfrac{\text{A}\cdot\text{T}}{\text{m}^{-3}\cdot\text{C}\cdot\text{m}} = \dfrac{\text{A}\cdot\text{T}\cdot\text{m}^2}{\text{C}}$, ועם $\text{T} = \text{V}\cdot\text{s/m}^2$ ו-$\text{A} = \text{C/s}$ מתקבל וולט.' }
+          - { kind: substitution, text: '$v_d = I/(newt) = 2.21\cdot10^{-4}\,\text{m/s}$, $E_H = v_dB = 1.32\cdot10^{-4}\,\text{V/m}$, $V_H = 1.32\cdot10^{-6}\,\text{V}$. מטען היונים בקטע $newtL = 2720\,\text{C}$, והכוח עליהם $2720\cdot1.32\cdot10^{-4} = 0.36\,\text{N}$, כמו בחלק ג.' }
+          - { kind: result, text: '$V_H = IB/(net) = 1.32\,\mu\text{V}$; הכוח של שדה הול על היונים הוא $-ILB\,\hat y = 0.36\,\text{N}$ למטה, הכוח המגנטי על התיל.' }
+        rubric:
+          - text: 'כתבתי את שיווי המשקל הרוחבי של אלקטרון, עם הסימנים, וקיבלתי את כיוון $\vec E_H$.'
+          - text: 'גזרתי $V_H = IB/(net)$ מ-$V_H = E_Hw$ ומ-$I = nev_dwt$.'
+          - text: 'הראיתי שהכוח של $\vec E_H$ על היונים בקטע הוא $ILB$ ובכיוון של $I\vec L\times\vec B$.'
+          - text: 'בדקתי את הגבול $n \to \infty$: המתח מתאפס, והכוח על הפס לא משתנה.'
+          - text: 'חישבתי $1.32\,\mu\text{V}$ ו-$0.36\,\text{N}$.'

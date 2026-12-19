@@ -1,0 +1,24 @@
+# Terms first defined in lesson 9.3. One spelling per concept, course-wide; `reject` lists spellings that must not
+# appear in course text (lint-content enforces it).
+
+- id: velocity-selector
+  term: בורר מהירויות
+  en: velocity selector
+  symbol: 'v = E/B'
+  definition: אזור שבו שדה חשמלי ושדה מגנטי אחידים ניצבים זה לזה ולמהירות החלקיקים. חלקיק טעון עובר בו בקו ישר רק כשהכוח החשמלי והכוח המגנטי מתבטלים, כלומר במהירות E/B, בלי קשר למטען ולמסה שלו.
+  lesson: '9.3'
+
+- id: mass-spectrometer
+  term: ספקטרומטר מסות
+  en: mass spectrometer
+  definition: מכשיר שממיין יונים לפי היחס בין המסה למטען. יונים במהירות ידועה (מבורר מהירויות, או מהאצה במתח ידוע) נכנסים לשדה מגנטי אחיד, ורדיוס המסלול שלהם, mv/(qB), קובע איפה הם פוגעים.
+  reject: [ספקטרומטר מסה]
+  lesson: '9.3'
+
+- id: exb-drift
+  term: סחיפה בשדות ניצבים
+  en: E×B drift
+  symbol: '\vec v_d = \vec E\times\vec B/B^2'
+  unit: m/s
+  definition: התנועה הממוצעת של מטען בשדה חשמלי ובשדה מגנטי אחידים וניצבים. המטען נע בלולאות (ציקלואידה), ומרכזן נע במהירות E×B/B², שלא תלויה במטען ובמסה. במערכת שנעה במהירות הזו השדה החשמלי מתאפס, והמטען רק מסתובב.
+  lesson: '9.3'

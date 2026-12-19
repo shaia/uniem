@@ -1,0 +1,9 @@
+# Terms first defined in lesson 9.7. One spelling per concept, course-wide; `reject` lists spellings that must not
+# appear in course text (lint-content enforces it).
+
+- id: field-transformation
+  term: טרנספורמציית השדות
+  en: transformation of the fields
+  symbol: '\vec E''_\perp = \gamma\left(\vec E + \vec v\times\vec B\right)_\perp'
+  definition: הכללים שנותנים את השדה החשמלי והשדה המגנטי במערכת S′ שנעה במהירות v ביחס ל-S. הרכיבים המקבילים ל-v לא משתנים; הרכיבים הניצבים הם E′⊥ = γ(E + v×B)⊥ ו-B′⊥ = γ(B − v×E/c²)⊥. במהירויות קטנות E′ ≈ E + v×B. החשמל והמגנטיות הם שני פנים של שדה אחד.
+  lesson: '9.7'

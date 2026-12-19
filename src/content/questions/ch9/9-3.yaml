@@ -1,0 +1,273 @@
+# Lesson 9.3 question bank: the comprehension ladder of "שדה חשמלי ומגנטי יחד".
+# Every objective has ≥ 3 questions, one of them qualitative, and the lesson climbs basic → mid → bagrut (exam level).
+# Axes in every prompt: x to the right, y up the page, z out of the page (⊙).
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed by .scratch/ch9/numbers.ts with src/physics/constants.ts (E_CHARGE = 1.6e-19,
+# M_PROTON = 1.67e-27, M_ELECTRON = 9.11e-31); the cycloid was integrated with rk4Step (motion.ts) under
+# q(E + v×B) as a check:
+#   selector-speed: E = 6.0·10⁴ V/m, B = 0.30 T: v = E/B = 2.0·10⁵ m/s (B/E: 5.0·10⁻⁶; EB: 1.8·10⁴);
+#   selector-faster: v right, B ⊗: x̂ × (−ẑ) = +ŷ, so the magnetic force on a proton is up the page and E points down;
+#   spectrometer-separation: v = 2.0·10⁵ m/s, B′ = 0.50 T, ¹²C⁺ 1.99·10⁻²⁶ kg, ¹⁴C⁺ 2.32·10⁻²⁶ kg: r = 0.0498 m,
+#     0.0580 m, separation 2Δr = 0.0165 m (Δr: 8.25·10⁻³; r₁₄: 0.0580; 2πΔr: 0.0518);
+#   ion-mass: V = 1.0 kV, B = 0.20 T, landing 0.18 m from the slit (r = 0.090 m): m = eB²r²/(2V) = 2.59·10⁻²⁶ kg
+#     = 15.5 m_p (diameter as radius: 1.04·10⁻²⁵; no 2: 5.18·10⁻²⁶; B not squared: 1.30·10⁻²⁵);
+#   drift-speed: E = 2.0·10³ V/m, B = 0.050 T: v = E/B = 4.0·10⁴ m/s (B/E: 2.5·10⁻⁵; EB: 100);
+#   drift-direction: E × B with E = ŷ, B = ẑ is +x̂, for either sign of charge (RK4: proton and electron both advance
+#     +v_d T per period);
+#   cycloid: proton from rest, E = 1.0·10³ V/m ŷ, B = 0.10 T ẑ: v_d = 1.0·10⁴ m/s, y_max = 2mE/(eB²) = 2.09·10⁻³ m
+#     (RK4 2.0875·10⁻³; maximum speed 2v_d by RK4), rolling radius mE/(eB²) = 1.04·10⁻³; electron mass: 1.14·10⁻⁶.
+
+chapter: 9
+questions:
+  # ---------------------------------------------------------------- OBJ-9.3-1 velocity selector and mass spectrometer
+  - id: Q-9.3-selector-speed
+    type: numeric
+    objectives: [OBJ-9.3-1]
+    level: basic
+    prompt: >-
+      בבורר מהירויות יש שדה חשמלי של $6.0\cdot10^4\,\text{V/m}$ ושדה מגנטי של $0.30\,\text{T}$, ניצבים זה לזה ולמהירות
+      של היונים שנכנסים. באיזו מהירות עוברים יונים בקו ישר, בלי לסטות?
+    answer: 2.0e5
+    unit: m/s
+    correctFeedback: >-
+      נכון. היון לא סוטה כשהכוח החשמלי והכוח המגנטי מתבטלים: $qE = qvB$, ולכן $v = \dfrac EB = \dfrac{6.0\cdot10^4}{0.30} = 2.0\cdot10^5\,\text{m/s}$.
+      המטען מצטמצם.
+    wrongFeedback: 'השוו את גודל הכוח החשמלי, $qE$, לגודל הכוח המגנטי, $qvB$, ובודדו את $v$.'
+    commonWrong:
+      - value: 5.0e-6
+        feedback: 'זה $B/E$, ביחידות $\text{s/m}$. בדקו: $\text{V/m}$ חלקי $\text{T}$ הם $\text{m/s}$.'
+      - value: 1.8e4
+        feedback: 'כפלתם $E\cdot B$. מ-$qE = qvB$ יוצא $v = E/B$.'
+    hints:
+      - 'מתי הכוח השקול על היון אפס?'
+
+  - id: Q-9.3-selector-charge
+    type: twotier
+    objectives: [OBJ-9.3-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בורר מהירויות כוון כך שפרוטונים במהירות $v_0$ עוברים בו בקו ישר. בלי לשנות את השדות, שולחים דרכו אלקטרונים, ואחר כך
+      חלקיקי אלפא (מטען $2e$, מסה $4m_p$), כולם באותה מהירות $v_0$ ובאותו כיוון. מי עובר בקו ישר?
+    choices:
+      - text: גם האלקטרונים וגם חלקיקי האלפא.
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: רק חלקיקי האלפא, כי הם חיוביים כמו הפרוטונים.
+        feedback: >-
+          לאלקטרון שני הכוחות מתהפכים יחד: גם $q\vec E$ וגם $q\vec v\times\vec B$. הם עדיין מנוגדים ושווים, והאלקטרון
+          עובר.
+        misconception: MC-9-selector-depends-on-charge
+      - text: אף אחד מהם, כי הבורר כוון ליחס מטען למסה של הפרוטון.
+        feedback: 'בתנאי $qE = qvB$ המסה לא מופיעה, והמטען מצטמצם. הבורר בוחר מהירות בלבד.'
+        misconception: MC-9-selector-depends-on-charge
+      - text: רק האלקטרונים, כי הם קלים והכוחות לא מספיקים כדי להסיט אותם.
+        feedback: 'אם הכוחות לא היו מתבטלים, דווקא החלקיק הקל היה סוטה יותר. כאן הם מתבטלים לכל מטען ולכל מסה.'
+        misconception: MC-9-selector-depends-on-charge
+    reasons:
+      - text: 'התנאי לתנועה ישרה הוא $qE = qv_0B$, כלומר $v_0 = E/B$: המטען מצטמצם, והמסה לא נכנסת.'
+        correct: true
+        feedback: >-
+          זה הנימוק. בגלל זה בורר המהירויות עומד בכניסה של ספקטרומטר מסות: הוא קובע את $v$, והשדה שאחריו ממיין לפי
+          $m/q$.
+      - text: הכוח המגנטי על כל החלקיקים באותו כיוון, והכוח החשמלי תלוי בסימן.
+        feedback: 'שני הכוחות מוכפלים ב-$q$, ולכן שניהם מתהפכים כשהסימן מתהפך. היחס ביניהם לא משתנה.'
+        misconception: MC-9-negative-charge-same-direction
+      - text: חלקיקים כבדים פחות מושפעים מכוחות, ולכן הם ממשיכים ישר.
+        feedback: 'מסה גדולה מקטינה את התאוצה רק כשיש כוח שקול. בבורר המכוון הכוח השקול אפס, בלי קשר למסה.'
+    hints:
+      - 'כתבו את הכוח השקול $q\left(\vec E + \vec v\times\vec B\right)$. מה קורה לו כש-$q \to -q$ או $q \to 2q$?'
+
+  - id: Q-9.3-selector-faster
+    type: vector
+    objectives: [OBJ-9.3-1]
+    level: mid
+    allowOutIn: true
+    prompt: >-
+      פרוטונים נכנסים לבורר מהירויות כשהם נעים ימינה. השדה המגנטי נכנס לדף, $\otimes$, והשדה החשמלי פונה למטה
+      בדף, כך שפרוטונים במהירות $E/B$ עוברים בקו ישר. לאיזה כיוון יסטה פרוטון שמהירותו **גדולה** מ-$E/B$, ברגע
+      הכניסה?
+    answer: n
+    correctFeedback: >-
+      נכון. הכוח המגנטי $q\vec v\times\vec B \propto \hat x\times(-\hat z) = +\hat y$, למעלה, וגודלו $qvB$. הכוח החשמלי $qE$
+      למטה, ולא תלוי במהירות. כש-$v \gt E/B$ הכוח המגנטי גדול מהחשמלי, והשקול פונה למעלה.
+    wrongFeedback: 'קבעו קודם את כיוון הכוח המגנטי, $\hat x\times(-\hat z)$, ואז השוו את הגודל שלו, $qvB$, לגודל של $qE$.'
+    wrong:
+      - dir: s
+        feedback: >-
+          זה הכיוון של הכוח החשמלי, והוא שולט רק כש-$v \lt E/B$. הכוח המגנטי גדל עם המהירות, ובפרוטון מהיר הוא חזק יותר.
+      - dir: e
+        feedback: 'בקו ישר עוברים רק פרוטונים במהירות $E/B$ בדיוק. בכל מהירות אחרת הכוחות לא מתבטלים.'
+      - dir: in
+        feedback: 'זה כיוון השדה המגנטי. הכוח המגנטי ניצב לשדה, ולכן השקול כאן במישור הדף.'
+        misconception: MC-9-magnetic-force-along-field
+    hints:
+      - 'איזה משני הכוחות תלוי במהירות?'
+
+  - id: Q-9.3-spectrometer-separation
+    type: numeric
+    objectives: [OBJ-9.3-1]
+    level: mid
+    prompt: >-
+      בספקטרומטר מסות, יונים בעלי מטען $+e$ יוצאים מבורר מהירויות במהירות $2.0\cdot10^5\,\text{m/s}$, נכנסים דרך סדק לשדה
+      מגנטי אחיד $B' = 0.50\,\text{T}$ הניצב למהירותם, משלימים חצי מעגל ופוגעים בלוח שבו נמצא הסדק. בקרן יש יונים של
+      פחמן־12 (מסה $1.99\cdot10^{-26}\,\text{kg}$) ושל פחמן־14 (מסה $2.32\cdot10^{-26}\,\text{kg}$). מה המרחק בין שתי
+      נקודות הפגיעה על הלוח?
+    answer: 0.0165
+    unit: m
+    correctFeedback: >-
+      נכון. כל יון פוגע במרחק $2r = \dfrac{2mv}{eB'}$ מהסדק, ולכן המרחק בין הנקודות הוא
+      $\Delta x = \dfrac{2v\,\Delta m}{eB'} = \dfrac{2\cdot2.0\cdot10^5\cdot0.33\cdot10^{-26}}{1.6\cdot10^{-19}\cdot0.50} = 0.0165\,\text{m}$.
+      הרדיוסים עצמם הם $4.98\,\text{cm}$ ו-$5.80\,\text{cm}$.
+    wrongFeedback: 'היון פוגע בלוח אחרי חצי מעגל, כלומר במרחק של קוטר אחד מהסדק. חשבו את הקוטר לכל איזוטופ.'
+    commonWrong:
+      - value: 0.00825
+        feedback: 'זה ההפרש בין הרדיוסים. נקודת הפגיעה נמצאת במרחק של **קוטר** מהסדק, ולכן ההפרש כפול.'
+      - value: 0.0580
+        feedback: 'זה הרדיוס של פחמן־14 לבדו. השאלה שואלת על המרחק בין שתי נקודות הפגיעה.'
+      - value: 0.0518
+        feedback: 'הכפלתם את הפרש הרדיוסים ב-$2\pi$, כמו בהיקף. היון משלים רק חצי מעגל, והפגיעה היא במרחק של קוטר.'
+    hints:
+      - '$r = mv/(eB'')$. מה המרחק מהסדק לנקודת הפגיעה, במונחי $r$?'
+
+  - id: Q-9.3-ion-mass
+    type: numeric
+    objectives: [OBJ-9.3-1]
+    level: bagrut
+    prompt: >-
+      יונים בעלי מטען $+e$ מואצים ממנוחה בהפרש פוטנציאל $V = 1.0\,\text{kV}$, נכנסים דרך סדק בניצב לשדה מגנטי אחיד של
+      $0.20\,\text{T}$, משלימים חצי מעגל, ופוגעים בלוח $18\,\text{cm}$ מהסדק. מה המסה של יון?
+    answer: 2.59e-26
+    unit: kg
+    correctFeedback: >-
+      נכון. $eV = \tfrac12mv^2$ ו-$r = \dfrac{mv}{eB}$. מסלקים את $v$: $r^2 = \dfrac{2mV}{eB^2}$, ולכן
+      $$m = \frac{eB^2r^2}{2V} = \frac{1.6\cdot10^{-19}\cdot0.20^2\cdot0.090^2}{2\cdot1.0\cdot10^3} = 2.59\cdot10^{-26}\,\text{kg},$$
+      כ-15.5 מסות פרוטון, עם $r = 9.0\,\text{cm}$, חצי מהמרחק לנקודת הפגיעה. **בדיקת גבולות:** $m \propto r^2$, ולכן
+      יון כבד פי 4 פוגע רחוק פי 2. ומתח האצה גדול יותר נותן, לאותה מסה, רדיוס גדול יותר: $r \propto \sqrt V$.
+    wrongFeedback: 'בטאו את $r$ ב-$m$, $V$, $e$ ו-$B$ (סלקו את $v$), ואז בודדו את $m$. זכרו שהמרחק לנקודת הפגיעה הוא קוטר.'
+    commonWrong:
+      - value: 1.04e-25
+        feedback: 'הצבתם $18\,\text{cm}$ כרדיוס. אחרי חצי מעגל היון פוגע במרחק של קוטר מהסדק, ולכן $r = 9.0\,\text{cm}$.'
+      - value: 5.18e-26
+        feedback: 'שכחתם את ה-2 של האנרגיה הקינטית: $eV = \tfrac12mv^2$, ולכן $m = eB^2r^2/(2V)$.'
+      - value: 1.30e-25
+        feedback: 'בדקו יחידות: $m$ מתקבל רק עם $B^2$. מ-$r^2 = 2mV/(eB^2)$, השדה נכנס בריבוע.'
+    hints:
+      - 'מהאצה $v = \sqrt{2eV/m}$; הציבו ב-$r = mv/(eB)$ והעלו בריבוע.'
+
+  # ---------------------------------------------------------------- OBJ-9.3-2 the E×B drift
+  - id: Q-9.3-drift-direction
+    type: vector
+    objectives: [OBJ-9.3-2]
+    qualitative: true
+    level: basic
+    allowOutIn: true
+    prompt: >-
+      באזור יש שדה חשמלי אחיד שפונה למעלה בדף ושדה מגנטי אחיד שיוצא מהדף, $\odot$. אלקטרון משתחרר במנוחה. הוא נע
+      בלולאות, אבל בממוצע הוא נסחף. לאיזה כיוון הוא נסחף?
+    answer: e
+    correctFeedback: >-
+      נכון. מהירות הסחיפה היא $\vec v_d = \dfrac{\vec E\times\vec B}{B^2}$, ו-$\hat y\times\hat z = \hat x$: ימינה. בביטוי
+      אין $q$ ואין $m$, ולכן אלקטרון ופרוטון נסחפים יחד, לאותו כיוון ובאותה מהירות. רק הלולאות שלהם שונות.
+    wrongFeedback: 'חשבו את $\vec E\times\vec B$. האם הסימן של המטען מופיע בביטוי למהירות הסחיפה?'
+    wrong:
+      - dir: w
+        feedback: >-
+          זה היה נכון אילו הסחיפה הייתה מתהפכת עם הסימן של המטען. אבל באלקטרון גם הכוח החשמלי וגם הכוח המגנטי מתהפכים,
+          והלולאות מתהפכות, אבל הסחיפה לא: $\vec v_d = \vec E\times\vec B/B^2$.
+        misconception: MC-9-drift-depends-on-charge
+      - dir: s
+        feedback: 'זה הכיוון של הכוח החשמלי על האלקטרון. אבל השדה המגנטי מסובב את המהירות, ובממוצע התנועה ניצבת ל-$\vec E$.'
+        misconception: MC-9-drift-along-e
+      - dir: n
+        feedback: 'הסחיפה ניצבת גם ל-$\vec E$ וגם ל-$\vec B$. לאורך $\vec E$ המטען רק מתנדנד הלוך וחזור, ובממוצע לא מתקדם.'
+        misconception: MC-9-drift-along-e
+    hints:
+      - 'הסחיפה בשדות ניצבים היא בכיוון $\vec E\times\vec B$.'
+
+  - id: Q-9.3-drift-speed
+    type: numeric
+    objectives: [OBJ-9.3-2]
+    level: basic
+    prompt: >-
+      שדה חשמלי של $2.0\cdot10^3\,\text{V/m}$ ושדה מגנטי של $0.050\,\text{T}$ ניצבים זה לזה. מה מהירות הסחיפה של יון
+      בשדות האלה?
+    answer: 4.0e4
+    unit: m/s
+    correctFeedback: >-
+      נכון. $v_d = \dfrac EB = \dfrac{2.0\cdot10^3}{0.050} = 4.0\cdot10^4\,\text{m/s}$. במערכת שנעה במהירות הזו, הכוח
+      המגנטי על יון שנע איתה מבטל בדיוק את הכוח החשמלי.
+    wrongFeedback: 'מהירות הסחיפה היא המהירות שבה $qE = qvB$. בודדו את $v$.'
+    commonWrong:
+      - value: 2.5e-5
+        feedback: 'זה $B/E$. בדקו יחידות: $\text{V/m}$ חלקי $\text{T}$ נותן $\text{m/s}$.'
+      - value: 100
+        feedback: 'כפלתם $E\cdot B$. מהירות הסחיפה היא $E/B$, כמו מהירות המעבר בבורר מהירויות.'
+    hints:
+      - 'באיזו מהירות הכוח המגנטי שווה בגודלו לכוח החשמלי?'
+
+  - id: Q-9.3-drift-mass
+    type: twotier
+    objectives: [OBJ-9.3-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      פרוטון ואלקטרון משתחררים במנוחה, זה ליד זה, באזור עם שדה חשמלי ושדה מגנטי אחידים וניצבים. כל אחד נע במסלול של
+      לולאות. מה נכון לגבי התנועה הממוצעת שלהם, אחרי הרבה לולאות?
+    choices:
+      - text: שניהם נסחפים באותו כיוון ובאותה מהירות ממוצעת.
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: הם נסחפים באותה מהירות, אבל בכיוונים הפוכים.
+        feedback: 'הכוחות על האלקטרון הפוכים, ולכן גם הלולאות שלו הפוכות, אבל הסחיפה $\vec E\times\vec B/B^2$ לא תלויה בסימן.'
+        misconception: MC-9-drift-depends-on-charge
+      - text: האלקטרון נסחף מהר יותר, כי הוא קל פי 1833.
+        feedback: 'המסה קובעת את גודל הלולאות ואת התדירות שלהן, אבל לא את מהירות הסחיפה $E/B$.'
+      - text: שניהם מואצים לאורך השדה החשמלי, בכיוונים הפוכים.
+        feedback: 'כך היה בלי שדה מגנטי. השדה המגנטי מסובב את המהירות, ובממוצע אין תנועה לאורך $\vec E$.'
+        misconception: MC-9-drift-along-e
+    reasons:
+      - text: >-
+          במערכת שנעה במהירות $\vec v_d = \vec E\times\vec B/B^2$, הכוח החשמלי מתבטל בכוח המגנטי על כל מטען שנע איתה, בלי
+          קשר ל-$q$ ול-$m$. שם כל מטען רק מסתובב במעגל, ובמעבדה המעגל הזה נסחף ב-$\vec v_d$.
+        correct: true
+        feedback: >-
+          זה הנימוק. רדיוס המעגל, $mv_d/(|q|B)$, וכיוון הסיבוב תלויים ב-$m$ וב-$q$; לכן הלולאה של האלקטרון זעירה והפוכה,
+          אבל מרכזי המעגלים נסחפים יחד.
+      - text: הכוח המגנטי גדול בהרבה מהחשמלי, ולכן המסלול לא תלוי ב-$\vec E$.
+        feedback: 'בלי $\vec E$ לא הייתה סחיפה בכלל, רק מעגל במקום. מהירות הסחיפה $E/B$ פרופורציונית ל-$E$.'
+      - text: לאלקטרון ולפרוטון מטען שווה בגודלו, ולכן אותה תאוצה.
+        feedback: 'אותו כוח לא נותן אותה תאוצה כשהמסות שונות. מה שמשותף להם הוא מהירות הסחיפה, לא התאוצה.'
+        misconception: MC-1-same-force-same-acceleration
+    hints:
+      - 'עברו למערכת שנעה ב-$\vec v_d$. מה הכוח השקול על מטען שנח במערכת הזו?'
+
+  - id: Q-9.3-cycloid
+    type: numeric
+    objectives: [OBJ-9.3-2]
+    level: bagrut
+    prompt: >-
+      פרוטון משתחרר במנוחה בראשית, באזור שבו $\vec E = 1.0\cdot10^3\,\hat y\ \text{V/m}$ ו-$\vec B = 0.10\,\hat z\ \text{T}$.
+      הוא נע במסלול ציקלואידי: מתרומם בכיוון $+y$, נסחף בכיוון $+x$, וחוזר לגובה $y = 0$ שוב ושוב. מה הגובה המרבי
+      $y_{\max}$ שהוא מגיע אליו?
+    answer: 2.09e-3
+    unit: m
+    correctFeedback: >-
+      נכון. במערכת שנעה ב-$v_d = E/B = 1.0\cdot10^4\,\text{m/s}$ בכיוון $+x$, הפרוטון מסתובב במעגל במהירות $v_d$, ברדיוס
+      $R = \dfrac{mv_d}{eB} = \dfrac{mE}{eB^2}$. במעבדה הוא נקודה על גלגל מתגלגל, והגובה המרבי הוא קוטר:
+      $$y_{\max} = \frac{2mE}{eB^2} = \frac{2\cdot1.67\cdot10^{-27}\cdot1.0\cdot10^3}{1.6\cdot10^{-19}\cdot0.10^2} = 2.09\cdot10^{-3}\,\text{m}.$$
+      בדיקה באנרגיה: בשיא המהירות היא $2v_d$, והשדה המגנטי לא עושה עבודה, ולכן $eEy_{\max} = \tfrac12m(2v_d)^2$, אותה
+      תוצאה. **בדיקת גבולות:** כש-$B \to \infty$, $y_{\max} \to 0$: הפרוטון כמעט לא מתרומם ונסחף ישר.
+    wrongFeedback: >-
+      הפרוטון לא נע בקו ישר לאורך $\vec E$. השתמשו בשימור אנרגיה בין הראשית לשיא (הכוח המגנטי לא עושה עבודה), ומצאו
+      את המהירות בשיא מהתמונה של מעגל שנסחף ב-$v_d$.
+    commonWrong:
+      - value: 1.04e-3
+        feedback: >-
+          זה הרדיוס של המעגל המתגלגל, $mE/(eB^2)$. הנקודה על הגלגל מגיעה לגובה של קוטר, $2R$, ושם מהירותה $2v_d$.
+      - value: 1.14e-6
+        feedback: 'זה הגובה המרבי של אלקטרון. לפרוטון, כבד פי 1833, הלולאה גדולה באותו יחס.'
+    hints:
+      - 'בשיא, מהירות הפרוטון היא $2v_d$ בכיוון $+x$. מה האנרגיה הקינטית שם?'
+      - 'הכוח המגנטי לא עושה עבודה: $eEy_{\max} = \tfrac12mv_{\text{top}}^2$.'

@@ -1,0 +1,14 @@
+# Misconceptions first detected in lesson 9.2. Each is detected by at least one distractor (its `misconception:`
+# tag) and has a remedy: the lesson that refutes it. No anchors until the lesson is written.
+
+- id: MC-9-period-depends-on-speed
+  title: זמן המחזור של מטען בשדה מגנטי תלוי במהירות
+  belief: מטען מהיר יותר בשדה מגנטי אחיד משלים סיבוב בזמן אחר, ארוך יותר כי המעגל גדול או קצר יותר כי הוא מהיר.
+  truth: הרדיוס mv/(qB) גדל ביחס ישר למהירות, ולכן זמן המחזור 2πm/(qB) לא תלוי בה (כל עוד v ≪ c). רק ליד מהירות האור התדירות קטנה, כמו 1/γ.
+  remedy: { lesson: '9.2', label: 'שיעור 9.2: תדירות הציקלוטרון לא תלויה במהירות' }
+
+- id: MC-9-pitch-uses-total-speed
+  title: הפסיעה היא המהירות כולה כפול זמן המחזור
+  belief: בתנועה סלילית, המרחק שהמטען מתקדם לאורך השדה בסיבוב אחד הוא vT, עם גודל המהירות כולה.
+  truth: לאורך השדה המטען מתקדם רק ברכיב המהירות המקביל לשדה, ולכן הפסיעה היא v cosθ · T. הרכיב הניצב קובע את הרדיוס.
+  remedy: { lesson: '9.2', label: 'שיעור 9.2: פירוק המהירות בתנועה סלילית' }

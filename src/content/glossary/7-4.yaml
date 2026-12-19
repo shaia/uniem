@@ -1,0 +1,31 @@
+# Terms first defined in lesson 7.4. One spelling per concept, course-wide; `reject` lists spellings that must not
+# appear in course text (lint-content enforces it).
+
+- id: linear-dielectric
+  term: דיאלקטרי ליניארי
+  en: linear dielectric
+  definition: חומר דיאלקטרי שבו הקיטוב פרופורציוני לשדה החשמלי הכולל בנקודה, P = ε₀χeE, כל עוד השדה חלש לעומת השדות שבתוך האטומים. כשהחומר גם איזוטרופי, P מקביל ל-E, ו-χe מספר אחד שאינו תלוי בכיוון. השדה E בנוסחה הוא השדה הכולל, כולל השדה של המטען הקשור עצמו.
+  lesson: '7.4'
+
+- id: electric-susceptibility
+  term: סוספטיביליות חשמלית
+  en: electric susceptibility
+  symbol: '\chi_e'
+  definition: המקדם חסר היחידות בקשר P = ε₀χeE בחומר דיאלקטרי ליניארי. היא מודדת כמה החומר מגיב לשדה, והיא אפס בריק. בגז דליל χe ≈ Nα/ε₀, כש-N מספר האטומים ליחידת נפח ו-α הקיטוביות של כל אחד.
+  reject: [סוסצפטיביליות]
+  lesson: '7.4'
+
+- id: dielectric-constant
+  term: קבוע דיאלקטרי
+  en: dielectric constant (relative permittivity)
+  symbol: '\varepsilon_r'
+  definition: היחס בין המקדם החשמלי של חומר לזה של הריק, εr = ε/ε₀ = 1 + χe. חסר יחידות, 1 בריק, וגדול מ-1 בכל חומר דיאלקטרי. קבל שמלא חומר כזה במלואו מקבל קיבול גדול פי εr.
+  lesson: '7.4'
+
+- id: permittivity
+  term: מקדם חשמלי
+  en: permittivity
+  symbol: '\varepsilon = \varepsilon_0\varepsilon_r'
+  unit: C²/(N·m²)
+  definition: המקדם בקשר D = εE בחומר דיאלקטרי ליניארי, ε = ε₀(1 + χe) = ε₀εr. בבעיה שבה כל המרחב מלא חומר אחד, החוקים של הריק נשארים נכונים אם מחליפים את ε₀ ב-ε, ואת המטען במטען החופשי. בריק הוא המקדם החשמלי של הריק, ε₀.
+  lesson: '7.4'

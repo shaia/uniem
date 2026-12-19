@@ -1,0 +1,22 @@
+# Terms first defined in lesson 7.2. One spelling per concept, course-wide; `reject` lists spellings that must not
+# appear in course text (lint-content enforces it).
+
+- id: polarization
+  term: קיטוב
+  en: polarization (of matter)
+  symbol: '\vec P'
+  unit: C/m²
+  definition: מומנט הדיפול ליחידת נפח של חומר, P = Np כשיש N דיפולים זהים ומיושרים ליחידת נפח. זהו שדה וקטורי, שמוגדר בכל נקודה בחומר כממוצע על נפח קטן שמכיל הרבה מולקולות. היחידות שלו כמו של צפיפות מטען משטחית. לא להתבלבל עם קיטוב של גל (פרק 13), שהוא הכיוון של השדה החשמלי בגל.
+  lesson: '7.2'
+
+- id: bound-charge
+  term: מטען קשור
+  en: bound charge
+  definition: המטען שנוצר מקיטוב לא אחיד או מקצה של חומר מקוטב. בנפח צפיפותו ρ_b = −∇·P, ועל פני השטח σ_b = P·n̂, עם הנורמל החיצוני. הוא מטען אמיתי, שיוצר שדה כמו כל מטען אחר, אבל הוא לא יכול לעזוב את המולקולות שלו. בגוף נייטרלי המטען הקשור הכולל אפס.
+  lesson: '7.2'
+
+- id: free-charge
+  term: מטען חופשי
+  en: free charge
+  definition: כל מטען שאינו מטען קשור של קיטוב. למשל המטען על לוחות של קבל, אלקטרונים עודפים על מוליך, או יונים שהוכנסו לתוך חומר. זה המטען שאנחנו שולטים בו מבחוץ, ומופיע בחוק גאוס לשדה ההעתקה.
+  lesson: '7.2'

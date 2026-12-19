@@ -1,0 +1,33 @@
+# Terms first defined in lesson 13.5. One spelling per concept, course-wide; `reject` lists spellings that must not
+# appear in course text (lint-content enforces it).
+
+- id: poynting-vector
+  term: וקטור פוינטינג
+  en: Poynting vector
+  symbol: '\vec S = \frac{1}{\mu_0}\vec E\times\vec B'
+  unit: W/m²
+  definition: וקטור שמתאר את זרימת האנרגיה האלקטרומגנטית - כיוונו הוא כיוון הזרימה, וגודלו הוא ההספק שעובר דרך יחידת שטח שניצבת לו. בגל מישורי הוא מכוון בכיוון ההתקדמות; בנגד נושא זרם הוא מכוון פנימה דרך פני השטח.
+  reject: [וקטור פויינטינג]
+  lesson: '13.5'
+
+- id: poynting-theorem
+  term: משפט פוינטינג
+  en: Poynting's theorem
+  symbol: '-\frac{dU}{dt} = \int_V \vec J\cdot\vec E\,dV + \oint \vec S\cdot d\vec A'
+  definition: שימור אנרגיה לשדות - קצב הירידה של האנרגיה האלקטרומגנטית בנפח שווה לעבודה שהשדות עושים על המטענים בתוכו ביחידת זמן, ועוד ההספק שיוצא דרך המשטח הסגור שתוחם אותו. הוא נגזר מחוק פאראדיי ומחוק אמפר־מקסוול.
+  lesson: '13.5'
+
+- id: intensity
+  term: עוצמה
+  en: intensity
+  symbol: 'I = \langle S\rangle'
+  unit: W/m²
+  definition: הממוצע בזמן של גודל וקטור פוינטינג - ההספק הממוצע של גל ליחידת שטח. בגל מישורי מונוכרומטי בריק I = E₀²/(2μ₀c) = ½cε₀E₀², כאשר E₀ המשרעת (לא הערך האפקטיבי).
+  lesson: '13.5'
+
+- id: radiation-pressure
+  term: לחץ קרינה
+  en: radiation pressure
+  unit: Pa
+  definition: הלחץ שגל אלקטרומגנטי מפעיל על משטח שהוא פוגע בו, כי הגל נושא תנע. בפגיעה ניצבת הלחץ הוא I/c על משטח בולע ו-2I/c על משטח מחזיר.
+  lesson: '13.5'

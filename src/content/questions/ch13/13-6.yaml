@@ -1,0 +1,264 @@
+# Lesson 13.6 question bank: the comprehension ladder of "גלים עומדים".
+# Objectives: OBJ-13.6-1 (a standing wave as the sum of two opposite waves; the nodes of E and B),
+# OBJ-13.6-2 (the modes of a cavity between two conducting mirrors; the energy flow in a standing wave).
+# Model: a conducting wall at x = 0, incident E0 cos(kx − ωt) ŷ plus reflected −E0 cos(kx + ωt) ŷ:
+#   E = 2E0 sin(kx) sin(ωt) ŷ, B = (2E0/c) cos(kx) cos(ωt) ẑ, S = (E0²/(μ0c)) sin(2kx) sin(2ωt) x̂, ⟨S⟩ = 0.
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed with src/physics/constants.ts (C_LIGHT = 3.0e8, MU0) by .scratch/ch13/numbers.ts:
+#   node-spacing: λ = 12 cm: λ/2 = 6.0 cm (λ: 12; λ/4: 3.0);
+#   b-near-wall: f = 2.45 GHz, λ = 0.1224 m, E0 = 100 V/m, 2.0 cm from the wall: kx = 1.026 rad,
+#     (2E0/c)|cos kx| = 3.45e-7 T; the maximum over a period of the superposed incident + reflected B at that point
+#     gives the same (antinode 2E0/c: 6.67e-7; no factor 2: 1.73e-7; |sin| instead of |cos|: 5.70e-7); the numerical
+#     ⟨E·B⟩/μ0 there is 0 to 1e-17, and E at the wall is 0;
+#   lowest-mode: L = 15 cm: f1 = c/(2L) = 1.00e9 Hz (c/L: 2.0e9; c/(4L): 5.0e8);
+#   cavity-length: adjacent modes 2.40 and 2.70 GHz: L = c/(2Δf) = 0.500 m, n = 8 for 2.40 GHz (c/Δf: 1.0;
+#     c/(2·2.40e9): 0.0625; c/(4Δf): 0.25).
+
+chapter: 13
+questions:
+  # ---------------------------------------------------------------- OBJ-13.6-1 building the standing wave; nodes of E and B
+  - id: Q-13.6-sum
+    type: mc
+    objectives: [OBJ-13.6-1]
+    level: basic
+    prompt: >-
+      גל $E_0\cos(kx - \omega t)\,\hat y$ פוגע בקיר מוליך ומוחזר כגל $-E_0\cos(kx + \omega t)\,\hat y$. מה השדה החשמלי
+      הכולל? (העזרו בזהות $\cos(a - b) - \cos(a + b) = 2\sin a\sin b$.)
+    choices:
+      - text: '$2E_0\sin(kx)\sin(\omega t)\,\hat y$'
+        correct: true
+        feedback: >-
+          נכון. התלות במקום ובזמן נפרדה למכפלה: הצורה $\sin(kx)$ עומדת במקום, ורק הגובה שלה מתנודד עם $\sin(\omega t)$.
+          זה גל עומד, והשדה מתאפס בכל רגע ב-$kx = n\pi$, כולל הקיר ב-$x = 0$.
+      - text: '$2E_0\cos(kx)\cos(\omega t)\,\hat y$'
+        feedback: 'זה הסכום עם סימן פלוס, $\cos(a - b) + \cos(a + b)$. לגל המוחזר יש כאן מינוס, כדי שהשדה החשמלי על הקיר המוליך יתאפס.'
+      - text: '$2E_0\cos(kx - \omega t)\,\hat y$'
+        feedback: 'שני הגלים מתקדמים בכיוונים מנוגדים, ולכן אי אפשר פשוט לחבר את המשרעות: התלות $kx - \omega t$ ו-$kx + \omega t$ שונה.'
+      - text: 'אפס בכל מקום, כי שני הגלים מנוגדים.'
+        feedback: 'הם מתבטלים רק במקומות מסוימים (הצמתים), כי המופעים שלהם $kx - \omega t$ ו-$kx + \omega t$ שונים בכל נקודה אחרת.'
+    hints:
+      - 'הציבו $a = kx$ ו-$b = \omega t$.'
+
+  - id: Q-13.6-node-spacing
+    type: numeric
+    objectives: [OBJ-13.6-1]
+    level: basic
+    prompt: >-
+      גל אלקטרומגנטי באורך גל $\lambda = 12\,\text{cm}$ מוחזר מקיר מוליך ויוצר גל עומד. מה המרחק בין שני צמתים סמוכים
+      של השדה החשמלי?
+    answer: 6.0
+    unit: cm
+    correctFeedback: >-
+      נכון. השדה החשמלי פרופורציוני ל-$\sin(kx)$, שמתאפס ב-$kx = n\pi$, כלומר ב-$x = n\lambda/2$. המרחק בין צמתים
+      סמוכים הוא $\lambda/2 = 6.0\,\text{cm}$. צמתים של השדה המגנטי נמצאים באמצע ביניהם.
+    wrongFeedback: '$\sin(kx)$ מתאפס בכל $kx = n\pi$. מה המרחק בין שני ערכים סמוכים של $x$?'
+    commonWrong:
+      - value: 12
+        feedback: 'זה אורך הגל. $\sin(kx)$ מתאפס פעמיים בכל אורך גל, ב-$kx = 0$ וב-$kx = \pi$.'
+      - value: 3.0
+        feedback: 'זה $\lambda/4$, המרחק בין צומת של השדה החשמלי לצומת הסמוך של השדה המגנטי.'
+        misconception: MC-13-standing-nodes-coincide
+    hints:
+      - '$k = 2\pi/\lambda$.'
+
+  - id: Q-13.6-wall-nodes
+    type: twotier
+    objectives: [OBJ-13.6-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      גל מישורי פוגע בניצב בקיר מוליך אידיאלי ומוחזר ממנו לגמרי. מה קורה לשני השדות על הקיר עצמו?
+    choices:
+      - text: 'השדה החשמלי אפס בכל רגע (צומת), והשדה המגנטי מתנודד במשרעת הגדולה ביותר, $2E_0/c$ (שיא).'
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: 'שני השדות אפס על הקיר, כי שם יש צומת של הגל.'
+        feedback: >-
+          לשדות יש צמתים במקומות שונים. על הקיר השדה החשמלי מתאפס, אבל השדה המגנטי בשיא: בגל המוחזר השדה המגנטי לא
+          מחליף סימן, ושני החלקים שלו מתחברים.
+        misconception: MC-13-standing-nodes-coincide
+      - text: 'שני השדות בשיא על הקיר, כי שם הגל הפוגע והמוחזר נפגשים.'
+        feedback: >-
+          הם אכן נפגשים, אבל השדה החשמלי של הגל המוחזר הפוך לזה של הגל הפוגע, ולכן הוא מתבטל. רק השדה המגנטי מתחבר.
+        misconception: MC-13-standing-nodes-coincide
+    reasons:
+      - text: >-
+          הרכיב המשיקי של $\vec E$ על מוליך אידיאלי אפס, ולכן הגל המוחזר הופך את הסימן של $\vec E$. כיוון ההתקדמות
+          התהפך גם הוא, ולכן $\vec B = \hat k\times\vec E/c$ נשאר באותו סימן, ושני החלקים שלו מתחברים.
+        correct: true
+        feedback: >-
+          זה הנימוק. $E = 2E_0\sin(kx)\sin(\omega t)$ ו-$B = (2E_0/c)\cos(kx)\cos(\omega t)$: הצמתים של $E$ הם השיאים
+          של $B$, ולהפך, במרחק $\lambda/4$ זה מזה.
+      - text: 'בגל עומד השדה המגנטי תמיד גדול כשהשדה החשמלי קטן, כי האנרגיה הכוללת קבועה בכל נקודה.'
+        feedback: >-
+          האנרגיה **אינה** קבועה בכל נקודה בגל עומד: היא זורמת הלוך ושוב לאורך $\lambda/4$. הסיבה לשיא של $B$ על הקיר
+          היא תנאי השפה על $\vec E$ ושינוי כיוון ההתקדמות.
+      - text: 'הקיר המוליך מושך את קווי השדה המגנטי, כמו ברזל.'
+        feedback: >-
+          מוליך אידיאלי אינו חומר מגנטי. השדה המגנטי על הקיר גדול כי זרמים משטחיים בקיר יוצרים את הגל המוחזר, שהשדה
+          המגנטי שלו מצטרף לזה של הגל הפוגע.
+    hints:
+      - 'מה הרכיב המשיקי של $\vec E$ על פני מוליך? ואיך $\vec B$ קשור ל-$\vec E$ ולכיוון ההתקדמות של כל גל?'
+
+  - id: Q-13.6-time-phase
+    type: mc
+    objectives: [OBJ-13.6-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בגל עומד בין קירות מוליכים $E = 2E_0\sin(kx)\sin(\omega t)$ ו-$B = (2E_0/c)\cos(kx)\cos(\omega t)$. ברגע שבו השדה
+      החשמלי מגיע לשיא בכל מקום, מה השדה המגנטי?
+    choices:
+      - text: 'אפס בכל מקום: בגל עומד השדות מוסטים ברבע מחזור בזמן וברבע אורך גל במקום.'
+        correct: true
+        feedback: >-
+          נכון. כש-$\sin(\omega t) = \pm1$, $\cos(\omega t) = 0$. כל האנרגיה חשמלית באותו רגע, ורבע מחזור אחר כך כולה
+          מגנטית. זה ההבדל מגל מתקדם, שבו השדות באותו מופע.
+      - text: 'גם הוא בשיא בכל מקום, כמו בגל מתקדם, שבו השדות באותו מופע.'
+        feedback: >-
+          בגל מתקדם השדות אכן באותו מופע. אבל בגל עומד התלות בזמן היא $\sin(\omega t)$ לשדה החשמלי ו-$\cos(\omega t)$
+          למגנטי: רבע מחזור ביניהם.
+        misconception: MC-13-standing-nodes-coincide
+      - text: 'הוא בשיא רק באותם מקומות שבהם השדה החשמלי בשיא.'
+        feedback: 'במקום, השיאים של $B$ נמצאים בצמתים של $E$ ($\cos(kx) = \pm1$ כש-$\sin(kx) = 0$). ובזמן, הם רבע מחזור אחרי.'
+        misconception: MC-13-standing-nodes-coincide
+    hints:
+      - 'מה $\cos(\omega t)$ כש-$\sin(\omega t) = 1$?'
+
+  - id: Q-13.6-b-near-wall
+    type: numeric
+    objectives: [OBJ-13.6-1]
+    level: bagrut
+    prompt: >-
+      גל מיקרו בתדירות $f = 2.45\,\text{GHz}$, במשרעת $E_0 = 100\,\text{V/m}$, פוגע בניצב בקיר מתכת (מוליך אידיאלי)
+      ומוחזר ממנו לגמרי. מה המשרעת של התנודה של השדה המגנטי במרחק $2.0\,\text{cm}$ מהקיר? ($c = 3.0\cdot10^{8}\,\text{m/s}$)
+    answer: 3.45e-7
+    unit: T
+    correctFeedback: >-
+      נכון. $\lambda = c/f = 12.2\,\text{cm}$, $k = 2\pi/\lambda$ ו-$kx = 1.03\,\text{rad}$. השדה המגנטי של הגל העומד הוא
+      $(2E_0/c)\cos(kx)\cos(\omega t)$, ולכן המשרעת היא $\dfrac{2E_0}{c}|\cos(kx)| = 6.67\cdot10^{-7}\cdot0.518 = 3.45\cdot10^{-7}\,\text{T}$.
+      בדיקת גבולות: ב-$x = 0$ מתקבל $2E_0/c$, השיא שעל הקיר, וב-$x = \lambda/4 = 3.06\,\text{cm}$ צומת.
+    wrongFeedback: 'השדה המגנטי של גל עומד ליד מוליך הוא $(2E_0/c)\cos(kx)\cos(\omega t)$, כש-$x$ המרחק מהקיר.'
+    commonWrong:
+      - value: 6.67e-7
+        feedback: 'זה $2E_0/c$, המשרעת על הקיר עצמו. במרחק $2.0\,\text{cm}$ צריך להכפיל ב-$|\cos(kx)|$.'
+      - value: 1.73e-7
+        feedback: 'חסר הגורם 2: הגל הפוגע והגל המוחזר תורמים כל אחד $E_0/c$.'
+      - value: 5.70e-7
+        feedback: >-
+          השתמשתם ב-$|\sin(kx)|$, הצורה של השדה **החשמלי**. לשדה המגנטי יש שיא על הקיר, ולכן הצורה שלו היא $\cos(kx)$.
+        misconception: MC-13-standing-nodes-coincide
+    hints:
+      - 'קודם $\lambda = c/f$ ו-$kx$ ברדיאנים. לשדה המגנטי על הקיר יש שיא.'
+
+  # ---------------------------------------------------------------- OBJ-13.6-2 cavity modes; energy flow in a standing wave
+  - id: Q-13.6-lowest-mode
+    type: numeric
+    objectives: [OBJ-13.6-2]
+    level: basic
+    prompt: >-
+      שתי מראות מוליכות מקבילות נמצאות במרחק $L = 15\,\text{cm}$ זו מזו, וגל עומד נוצר ביניהן לאורך הקו שניצב להן. מה
+      התדירות הנמוכה ביותר האפשרית? ($c = 3.0\cdot10^{8}\,\text{m/s}$)
+    answer: 1.00e9
+    unit: Hz
+    correctFeedback: >-
+      נכון. השדה החשמלי צריך להתאפס על שתי המראות: $\sin(kL) = 0$, כלומר $k_n = n\pi/L$ ו-$\lambda_n = 2L/n$. האופן הנמוך,
+      $n = 1$, הוא חצי אורך גל בין המראות: $f_1 = c/(2L) = 1.00\cdot10^{9}\,\text{Hz}$.
+    wrongFeedback: 'צמתים של השדה החשמלי על שתי המראות: כמה חצאי אורך גל נכנסים ב-$L$ באופן הנמוך?'
+    commonWrong:
+      - value: 2.0e9
+        feedback: 'זה $c/L$, אורך גל שלם בין המראות ($n = 2$). באופן הנמוך נכנס רק חצי אורך גל.'
+      - value: 5.0e8
+        feedback: 'זה $c/(4L)$, רבע אורך גל בין המראות. אז השדה החשמלי היה מתאפס רק על אחת המראות.'
+    hints:
+      - 'המרחק בין צמתים סמוכים של השדה החשמלי הוא $\lambda/2$.'
+
+  - id: Q-13.6-energy-flow
+    type: multi
+    objectives: [OBJ-13.6-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בחלל בין שתי מראות מוליכות אידיאליות יש גל עומד באופן יחיד. אילו מהטענות נכונות? סמנו את כל הנכונות.
+    choices:
+      - text: 'הממוצע בזמן של וקטור פוינטינג אפס בכל נקודה.'
+        correct: true
+        feedback: >-
+          נכון. $S \propto \sin(2kx)\sin(2\omega t)$, והממוצע של $\sin(2\omega t)$ על מחזור אפס. שני הגלים המרכיבים נושאים
+          עוצמות שוות בכיוונים מנוגדים.
+      - text: 'האנרגיה הכוללת בחלל קבועה בזמן.'
+        correct: true
+        feedback: >-
+          נכון. המראות לא בולעות ולא מעבירות, ולכן לפי משפט פוינטינג האנרגיה בחלל נשמרת. היא רק עוברת בין צורה חשמלית
+          לצורה מגנטית ובין מקומות.
+      - text: 'האנרגיה זורמת הלוך ושוב, למרחק של רבע אורך גל, בין האזורים שבהם השדה החשמלי בשיא לאזורים שבהם השדה המגנטי בשיא.'
+        correct: true
+        feedback: >-
+          נכון. $\vec S$ שונה מאפס בין צומת של $E$ לצומת של $B$, ומחליף כיוון פעמיים בכל מחזור. האנרגיה "מתנדנדת" בתוך
+          תאים ברוחב $\lambda/4$, ולא עוברת מקצה לקצה.
+      - text: 'הגל העומד מעביר אנרגיה ממראה אחת לשנייה, בקצב שווה לעוצמה של כל אחד מהגלים המרכיבים.'
+        feedback: >-
+          כל גל מרכיב אכן נושא עוצמה, אבל בכיוונים מנוגדים, והסכום הוא אפס בממוצע. גל עומד אוגר אנרגיה, לא מעביר אותה.
+        misconception: MC-13-standing-wave-transports-energy
+      - text: 'צפיפות האנרגיה בכל נקודה קבועה בזמן, כמו בגל מתקדם.'
+        feedback: >-
+          גם בגל מתקדם צפיפות האנרגיה בנקודה אינה קבועה ($\cos^2$). ובגל עומד היא משתנה בזמן כמעט בכל נקודה: בצומת של
+          $E$, למשל, היא כולה מגנטית ומתאפסת פעמיים במחזור. רק באמצע בין צומת של $E$ לצומת של $B$ (ב-$x = \lambda/8$
+          מהקיר) היא קבועה.
+    hints:
+      - 'כתבו את $\vec S = \vec E\times\vec B/\mu_0$ עם $E \propto \sin(kx)\sin(\omega t)$ ו-$B \propto \cos(kx)\cos(\omega t)$.'
+
+  - id: Q-13.6-cavity-length
+    type: numeric
+    objectives: [OBJ-13.6-2]
+    level: mid
+    prompt: >-
+      בחלל בין שתי מראות מוליכות מקבילות נמדדים שני אופנים סמוכים (לאורך הקו שניצב למראות) בתדירויות $2.40\,\text{GHz}$
+      ו-$2.70\,\text{GHz}$. מה המרחק בין המראות? ($c = 3.0\cdot10^{8}\,\text{m/s}$)
+    answer: 0.500
+    unit: m
+    correctFeedback: >-
+      נכון. $f_n = nc/(2L)$, ולכן ההפרש בין אופנים סמוכים הוא $\Delta f = c/(2L)$, ו-$L = c/(2\Delta f) = 3.0\cdot10^{8}/(2\cdot3.0\cdot10^{8}) = 0.500\,\text{m}$.
+      בדיקה: $2.40\,\text{GHz}$ הוא האופן $n = 8$ ו-$2.70\,\text{GHz}$ הוא $n = 9$.
+    wrongFeedback: 'אל תניחו שאחד מהם הוא האופן הנמוך. מה ההפרש בין שני אופנים סמוכים, $f_{n+1} - f_n$?'
+    commonWrong:
+      - value: 1.0
+        feedback: 'זה $c/\Delta f$. האופנים מופרדים ב-$c/(2L)$, כי בכל אופן נכנס מספר שלם של **חצאי** אורך גל.'
+      - value: 0.0625
+        feedback: 'הנחתם ש-$2.40\,\text{GHz}$ הוא האופן הנמוך, $n = 1$. אבל אז האופן הבא היה ב-$4.80\,\text{GHz}$, לא ב-$2.70$.'
+      - value: 0.25
+        feedback: 'חילקתם ב-$4\Delta f$. על שתי המראות יש צמתים של השדה החשמלי, ולכן $L = n\lambda/2$, ו-$\Delta f = c/(2L)$.'
+    hints:
+      - '$f_n = nc/(2L)$: ההפרש בין אופנים סמוכים לא תלוי ב-$n$.'
+
+  - id: Q-13.6-poynting-pattern
+    type: mc
+    objectives: [OBJ-13.6-2, OBJ-13.6-1]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      בגל עומד ליד קיר מוליך ב-$x = 0$, $\vec E = 2E_0\sin(kx)\sin(\omega t)\,\hat y$ ו-$\vec B = (2E_0/c)\cos(kx)\cos(\omega t)\,\hat z$.
+      מה נכון לגבי וקטור פוינטינג $\vec S(x, t)$?
+    choices:
+      - text: >-
+          $\vec S = \dfrac{E_0^2}{\mu_0c}\sin(2kx)\sin(2\omega t)\,\hat x$: הוא אפס תמיד בצמתים של $E$ ובצמתים של $B$,
+          ובין צומת לצומת הוא מתנודד בתדירות $2\omega$ סביב ממוצע אפס.
+        correct: true
+        feedback: >-
+          נכון. $\hat y\times\hat z = \hat x$, ו-$4\sin(kx)\cos(kx)\sin(\omega t)\cos(\omega t) = \sin(2kx)\sin(2\omega t)$.
+          הצמתים של $\sin(2kx)$ הם כל הכפולות של $\lambda/4$: הצמתים של שני השדות. בדיקת גבולות: על הקיר, $x = 0$,
+          $S = 0$, כמו שצריך למוליך אידיאלי שלא בולע אנרגיה. ובממוצע על מחזור $\langle S\rangle = 0$ בכל $x$.
+      - text: '$\vec S = \dfrac{4E_0^2}{\mu_0c}\sin^2(kx)\,\hat x$ בממוצע: הגל העומד דוחף אנרגיה אל הקיר.'
+        feedback: >-
+          זה היה המצב אילו הגל המוחזר לא היה קיים. גל עומד הוא סכום של שתי זרימות שוות ומנוגדות, והממוצע של $\vec S$ אפס.
+        misconception: MC-13-standing-wave-transports-energy
+      - text: '$\vec S = 0$ בכל מקום ובכל רגע, כי בגל עומד אין זרימת אנרגיה.'
+        feedback: >-
+          רק **הממוצע** אפס. ברגע נתון יש זרימה: אנרגיה עוברת מהאזורים שבהם השדה החשמלי בשיא אל האזורים שבהם השדה המגנטי
+          בשיא, וחוזרת.
+      - text: '$\vec S$ מכוון לאורך $\hat y$, כמו השדה החשמלי.'
+        feedback: 'וקטור פוינטינג ניצב לשני השדות: $\hat y\times\hat z = \hat x$.'
+        misconception: MC-13-field-along-propagation
+    hints:
+      - 'חשבו $\vec E\times\vec B/\mu_0$ והשתמשו ב-$2\sin a\cos a = \sin 2a$.'

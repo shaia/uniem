@@ -1,0 +1,28 @@
+# Terms first defined in lesson 10.1. One spelling per concept, course-wide; `reject` lists spellings that must not
+# appear in course text (lint-content enforces it).
+
+- id: biot-savart-law
+  term: חוק ביו־סבר
+  en: Biot–Savart law
+  symbol: 'd\vec B = \dfrac{\mu_0}{4\pi}\dfrac{I\,d\vec l\times\hat r}{r^2}'
+  definition: השדה המגנטי שיוצר אלמנט זרם I dl בנקודה במרחק r ממנו. הגודל דועך כמו 1/r², והכיוון הוא של המכפלה הווקטורית dl × r̂, כאשר r̂ פונה מהאלמנט אל הנקודה, ולכן השדה ניצב גם לזרם וגם לקו אל הנקודה. השדה של זרם בתיל שלם הוא הסכום (האינטגרל) של התרומות של כל האלמנטים שלו.
+  reject: [חוק ביו סבר, חוק ביו-סבארט]
+  lesson: '10.1'
+
+- id: vacuum-permeability
+  term: המקדם המגנטי של הריק
+  en: vacuum permeability (magnetic constant)
+  symbol: '\mu_0'
+  unit: T·m/A
+  definition: הקבוע שקובע את עוצמת השדה המגנטי שזרם יוצר, μ₀ = 4π·10⁻⁷ T·m/A, ולכן μ₀/4π = 10⁻⁷ T·m/A. הוא קשור למקדם החשמלי של הריק ולמהירות האור בקשר μ₀ε₀ = 1/c².
+  reject: [פרמאביליות הריק, חדירות הריק]
+  lesson: '10.1'
+
+- id: current-element
+  term: אלמנט זרם
+  en: current element
+  symbol: 'I\,d\vec l'
+  unit: A·m
+  definition: >-
+    קטע קצר מאוד של תיל, באורך dl ובכיוון הזרם, כפול הזרם שבו. זו יחידת הבנייה של חוק ביו־סבר, כמו שמטען נקודתי הוא יחידת הבנייה של חוק קולון. אלמנט זרם לבדו אינו מעגל: זרם קבוע זורם תמיד במסלול סגור, ורק הסכום על כל המעגל הוא שדה פיזיקלי.
+  lesson: '10.1'

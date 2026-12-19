@@ -1,0 +1,8 @@
+# Misconceptions first detected in lesson 13.2. Each is detected by at least one distractor (its `misconception:`
+# tag) and has a remedy: the lesson that refutes it. No anchors until the lesson is written.
+
+- id: MC-13-pole-flux-nonzero
+  title: קוטב מגנטי הוא מקור של שדה מגנטי
+  belief: הקוטב הצפוני של מגנט הוא כמו מטען חיובי, ולכן השטף המגנטי דרך משטח סגור שעוטף אותו חיובי.
+  truth: הדיברגנץ של השדה המגנטי הוא אפס בכל מקום, ולכן השטף המגנטי דרך כל משטח סגור אפס. קווי השדה סגורים, ובתוך המגנט הם עוברים מהקוטב הדרומי לצפוני. חיתוך מגנט נותן שני מגנטים, לא קוטב בודד.
+  remedy: { lesson: '13.2', label: 'שיעור 13.2: חוק גאוס למגנטיות' }

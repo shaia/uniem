@@ -1,0 +1,14 @@
+# Misconceptions first detected in lesson 10.4. Each is detected by at least one distractor (its
+# `misconception:` tag) and has a remedy: the lesson that refutes it. Anchors are added once the lesson is written.
+
+- id: MC-10-field-lines-start-end
+  title: קווי השדה המגנטי מתחילים ונגמרים
+  belief: קווי השדה המגנטי יוצאים מהקוטב הצפוני של מגנט ונגמרים בקוטב הדרומי, כמו קווי שדה חשמלי שיוצאים ממטען חיובי ונגמרים בשלילי.
+  truth: ∇·B = 0 בכל מקום, ולכן השטף המגנטי דרך כל משטח סגור אפס ואין "מטען מגנטי". קווי השדה של מגנט ממשיכים בתוכו מהדרום לצפון וסוגרים לולאות; אין להם נקודת התחלה ואין נקודת סוף.
+  remedy: { lesson: '10.4', label: 'שיעור 10.4: הדיברגנץ של השדה המגנטי' }
+
+- id: MC-10-b-jump-normal
+  title: על משטח זרם קופץ הרכיב הניצב של השדה המגנטי
+  belief: כשחוצים משטח זרם, הרכיב הניצב למשטח של B קופץ, כמו הרכיב הניצב של E כשחוצים משטח טעון.
+  truth: ∇·B = 0 נותן רכיב ניצב רציף. הזרם המשטחי מופיע ברוטור, והוא גורם לקפיצה של μ₀K ברכיב שמקביל למשטח וניצב לזרם.
+  remedy: { lesson: '10.4', label: 'שיעור 10.4: השדה המגנטי משני צדי משטח זרם' }

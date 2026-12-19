@@ -1,0 +1,286 @@
+# Lesson 10.6 question bank: the comprehension ladder of "לולאת זרם והדיפול המגנטי".
+# Every objective has ≥ 3 questions, one of them qualitative, and the lesson climbs basic → mid → bagrut (exam level).
+# Conventions: m = N I A n̂, with n̂ tied to the current's sense by the right-hand rule; τ = m × B, U = −m·B,
+# F = ∇(m·B). Far field: B = (μ0/4π)(3(m·r̂)r̂ − m)/r³. Axes are stated in every prompt.
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed with src/physics/constants.ts (MU0 = 4π·10⁻⁷) by .scratch/ch10/l106.ts, with a
+# Biot–Savart sum over a loop and a direct sum of r × (I dl × B) as independent checks:
+#   moment-value: 4.0 cm × 6.0 cm, N = 20, I = 0.50 A: m = 0.0240 A·m² (without N 1.2e-3; perimeter 2.0);
+#   far-field: m = 0.50 A·m², z = 0.40 m on the axis: μ0m/(2πz³) = 1.5625e-6 T (a loop of R = 2.0 cm with the same m:
+#     Biot–Savart 1.557e-6; equatorial 7.81e-7 (loop sum −7.83e-7, opposite to m); 1/z² 6.25e-7; μ0m/(2z³) 4.91e-6);
+#   rank-far (units μ0m/(4πr³)): axis r 2, equator r 1, axis 1.5r 0.593, axis 2r 0.25, equator 2r 0.125;
+#   torque: m = 0.024 A·m², B = 0.30 T, 30°: τ = mB sin30° = 3.60e-3 N·m (the direct sum over the rectangle's sides
+#     gives 3.600e-3; cos 6.24e-3, mB 7.2e-3);
+#   flip-work: 0° → 180°, W = 2mB = 0.0144 J (mB 7.2e-3);
+#   force-direction: a coil of R = 10 cm on the x axis, a small m along +x at x = 15 cm: dBx/dx < 0 (−1.48e-4 T/m
+#     for 10 A), so F = m dBx/dx points to −x, toward the coil.
+
+chapter: 10
+questions:
+  # ---------------------------------------------------------------- OBJ-10.6-1 the magnetic moment, the far field
+  - id: Q-10.6-moment-value
+    type: numeric
+    objectives: [OBJ-10.6-1]
+    level: basic
+    prompt: >-
+      סליל מלבני שטוח, $4.0\,\text{cm}$ על $6.0\,\text{cm}$, עשוי $N = 20$ ליפופים ונושא זרם $I = 0.50\,\text{A}$. מה גודל
+      המומנט המגנטי שלו?
+    answer: 0.024
+    unit: A·m²
+    correctFeedback: >-
+      נכון. $m = NIA = 20\cdot0.50\cdot(0.040\cdot0.060) = 2.4\cdot10^{-2}\,\text{A}\cdot\text{m}^2$. הכיוון ניצב למישור
+      הסליל, לפי כלל יד ימין עם כיוון הזרם.
+    wrongFeedback: 'המומנט המגנטי של לולאה שטוחה הוא הזרם כפול השטח שהיא חוסמת, כפול מספר הליפופים.'
+    commonWrong:
+      - value: 1.2e-3
+        feedback: 'זה המומנט של ליפוף אחד. $N$ ליפופים צמודים הם $N$ לולאות זהות, והמומנטים שלהן מצטרפים.'
+      - value: 2.0
+        feedback: 'השתמשתם בהיקף, $0.20\,\text{m}$, במקום בשטח. המומנט המגנטי הוא זרם כפול **שטח**, ביחידות $\text{A}\cdot\text{m}^2$.'
+    hints:
+      - '$m = NIA$, עם $A$ שטח הלולאה.'
+
+  - id: Q-10.6-moment-direction
+    type: vector
+    objectives: [OBJ-10.6-1]
+    qualitative: true
+    level: basic
+    allowOutIn: true
+    prompt: >-
+      לולאת זרם מונחת במישור הדף, והזרם בה זורם עם כיוון השעון כשמסתכלים עליה מול הדף. מה הכיוון של המומנט המגנטי
+      $\vec m$ שלה?
+    answer: in
+    correctFeedback: >-
+      נכון. $\vec m = IA\,\hat n$, ו-$\hat n$ נקבע בכלל יד ימין: האצבעות עם הזרם (כאן עם כיוון השעון), והאגודל אל
+      תוך הדף. זה גם כיוון השדה של הלולאה במרכזה.
+    wrongFeedback: 'המומנט המגנטי ניצב למישור הלולאה. כלל יד ימין: האצבעות עם הזרם, האגודל בכיוון $\vec m$.'
+    wrong:
+      - dir: out
+        feedback: 'זה הכיוון לזרם נגד כיוון השעון. עם כיוון השעון האגודל של יד ימין פונה אל תוך הדף.'
+      - dir: e
+        feedback: >-
+          המומנט המגנטי לא נמצא במישור הלולאה. הוא ניצב לשטח שהלולאה חוסמת, כמו הנורמל של המשטח.
+        misconception: MC-10-moment-in-plane-of-loop
+      - dir: zero
+        feedback: 'הזרם אכן זורם בכיוונים הפוכים בצדדים הפוכים של הלולאה, אבל המומנט המגנטי הוא זרם כפול שטח, והשטח לא מתבטל.'
+    hints:
+      - 'כלל יד ימין ללולאה: האצבעות עם הזרם.'
+
+  - id: Q-10.6-same-area
+    type: twotier
+    objectives: [OBJ-10.6-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      לולאה מעגלית ולולאה ריבועית, באותו שטח $A$ ובאותו מישור, נושאות אותו זרם $I$ באותו כיוון. משווים את השדות שלהן
+      בנקודה רחוקה מאוד, במרחק גדול בהרבה מגודל הלולאות. מה נכון?
+    choices:
+      - text: 'השדות זהים.'
+        correct: true
+        feedback: 'נכון. בחרו את הנימוק.'
+      - text: 'השדה של הריבוע חזק יותר, כי לפינות שלו יש תרומה נוספת.'
+        feedback: >-
+          ליד הלולאה הצורה משנה, למשל במרכז. אבל מרחוק לולאה קטנה נראית רק דרך המומנט שלה, $\vec m = IA\,\hat n$, ושם
+          אין זכר לפינות.
+        misconception: MC-10-moment-depends-on-shape
+      - text: 'השדה של המעגל חזק יותר, כי ההיקף שלו קצר יותר והזרם "מרוכז".'
+        feedback: 'ההיקף לא נכנס למומנט המגנטי. רק הזרם והשטח קובעים את השדה הרחוק.'
+        misconception: MC-10-moment-depends-on-shape
+    reasons:
+      - text: >-
+          השדה הרחוק של כל לולאה שטוחה קטנה הוא שדה דיפול, שתלוי רק ב-$\vec m = IA\,\hat n$. לשתי הלולאות אותו $I$, אותו
+          $A$ ואותו $\hat n$, ולכן אותו $\vec m$ ואותו שדה רחוק.
+        correct: true
+        feedback: >-
+          זה הנימוק, וזה אותו רעיון כמו בפיתוח המולטיפולים החשמלי: מרחוק שורד רק האיבר המוביל. הצורה משפיעה רק על
+          איברים מסדר גבוה יותר, שדועכים מהר יותר.
+      - text: 'השדה הרחוק של לולאה הוא $\mu_0I/(2\pi r)$, כמו של תיל, ולא תלוי בצורה.'
+        feedback: 'מרחוק הזרמים בצדדים הפוכים של הלולאה כמעט מבטלים זה את זה, והשדה דועך כמו $1/r^3$, לא כמו $1/r$.'
+        misconception: MC-6-dipole-decays-as-inverse-square
+      - text: 'הזרם בשתי הלולאות שווה, וזה מה שקובע את השדה.'
+        feedback: 'הזרם לבדו לא מספיק: לולאה בשטח כפול עם אותו זרם יוצרת מרחוק שדה כפול. מה שקובע הוא $IA$.'
+    hints:
+      - 'מה הגודל היחיד של לולאה קטנה שמופיע בשדה הדיפול?'
+
+  - id: Q-10.6-far-field
+    type: numeric
+    objectives: [OBJ-10.6-1]
+    level: mid
+    prompt: >-
+      סליל קטן עם מומנט מגנטי $m = 0.50\,\text{A}\cdot\text{m}^2$. מה גודל השדה המגנטי על ציר הסליל, במרחק
+      $z = 40\,\text{cm}$ ממנו, הרבה יותר מגודל הסליל?
+    answer: 1.5625e-6
+    unit: T
+    correctFeedback: >-
+      נכון. על הציר של דיפול מגנטי
+      $$B = \frac{\mu_0}{4\pi}\frac{2m}{z^3} = 10^{-7}\cdot\frac{2\cdot0.50}{(0.40)^3} = 1.56\cdot10^{-6}\,\text{T},$$
+      בכיוון $\vec m$. סכום ביו־סבר על טבעת ברדיוס $2.0\,\text{cm}$ עם אותו $m$ נותן $1.557\cdot10^{-6}\,\text{T}$, 0.4% פחות.
+    wrongFeedback: 'השדה הרחוק של דיפול מגנטי הוא $\dfrac{\mu_0}{4\pi}\dfrac{3(\vec m\cdot\hat r)\hat r - \vec m}{r^3}$. מה הוא על הציר?'
+    commonWrong:
+      - value: 7.81e-7
+        feedback: 'זה השדה במישור של הסליל, $\dfrac{\mu_0}{4\pi}\dfrac{m}{r^3}$. על הציר $\vec m\cdot\hat r = m$, והשדה כפול.'
+      - value: 6.25e-7
+        feedback: 'חילקתם ב-$z^2$. השדה של דיפול דועך כמו $1/z^3$.'
+        misconception: MC-6-dipole-decays-as-inverse-square
+      - value: 4.909e-6
+        feedback: 'זה $\mu_0m/(2z^3)$, בלי $\pi$ במכנה. בדקו בגבול של טבעת: $\dfrac{\mu_0IR^2}{2z^3}$ עם $m = I\pi R^2$ נותן $\dfrac{\mu_0m}{2\pi z^3}$.'
+    hints:
+      - 'הדיפול המגנטי והחשמלי נותנים אותה צורה, עם $k\vec p \to \dfrac{\mu_0}{4\pi}\vec m$.'
+
+  - id: Q-10.6-rank-far
+    type: rank
+    objectives: [OBJ-10.6-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      לולאת זרם קטנה עם מומנט מגנטי $\vec m$ נמצאת בראשית, ו-$r$ גדול בהרבה מגודלה. דרגו את גודל השדה המגנטי בנקודות
+      הבאות, מהגדול לקטן.
+    items:
+      - id: a
+        label: 'A: על ציר $\vec m$, במרחק $r$.'
+      - id: b
+        label: 'B: במישור הלולאה, במרחק $r$.'
+      - id: c
+        label: 'C: על ציר $\vec m$, במרחק $1.5r$.'
+      - id: d
+        label: 'D: על ציר $\vec m$, במרחק $2r$.'
+      - id: e
+        label: 'E: במישור הלולאה, במרחק $2r$.'
+    order: [a, b, c, d, e]
+    correctFeedback: >-
+      נכון. ביחידות $\dfrac{\mu_0m}{4\pi r^3}$: על הציר $2$, במישור $1$, ובכל הכפלה של המרחק השדה קטן פי 8. לכן A $= 2$,
+      B $= 1$, C $= 2/1.5^3 = 0.59$, D $= 0.25$, E $= 0.125$. שימו לב ל-B ול-C: הנקודה על הציר רחוקה רק פי 1.5,
+      אבל $1/r^3$ מקטין את השדה שם פי 3.4, יותר מהגורם 2 שהציר נותן.
+    wrongFeedback: >-
+      השדה של דיפול על הציר כפול מהשדה במישור באותו מרחק, וכל הכפלה של המרחק מקטינה אותו פי $2^3 = 8$. חשבו כל ערך ביחידות
+      $\mu_0m/(4\pi r^3)$.
+    hints:
+      - 'על הציר $B = \dfrac{\mu_0}{4\pi}\dfrac{2m}{r^3}$, ובמישור $B = \dfrac{\mu_0}{4\pi}\dfrac{m}{r^3}$.'
+
+  # ---------------------------------------------------------------- OBJ-10.6-2 torque, energy, force; comparison with the electric dipole
+  - id: Q-10.6-torque
+    type: numeric
+    objectives: [OBJ-10.6-2]
+    level: mid
+    prompt: >-
+      סליל שטוח עם מומנט מגנטי $m = 0.024\,\text{A}\cdot\text{m}^2$ נמצא בשדה מגנטי אחיד $B = 0.30\,\text{T}$, והזווית בין
+      $\vec m$ ל-$\vec B$ היא $30^\circ$. מה גודל מומנט הכוח על הסליל?
+    answer: 3.6e-3
+    unit: N·m
+    correctFeedback: >-
+      נכון. $\vec\tau = \vec m\times\vec B$, ו-$\tau = mB\sin\theta = 0.024\cdot0.30\cdot0.5 = 3.6\cdot10^{-3}\,\text{N}\cdot\text{m}$.
+      סכום של $\vec r\times(I\,d\vec l\times\vec B)$ על צלעות הסליל נותן אותו ערך: הנוסחה $\vec m\times\vec B$ היא קיצור
+      של הכוחות על הצלעות.
+    wrongFeedback: '$\tau = mB\sin\theta$, כאשר $\theta$ היא הזווית בין $\vec m$ (הניצב למישור הסליל) ל-$\vec B$.'
+    commonWrong:
+      - value: 6.235e-3
+        feedback: 'השתמשתם ב-$\cos30^\circ$. גודל המכפלה הווקטורית כולל $\sin\theta$, עם $\theta$ בין $\vec m$ ל-$\vec B$.'
+      - value: 7.2e-3
+        feedback: 'זה $mB$, מומנט הכוח המרבי, כש-$\vec m$ ניצב ל-$\vec B$. כאן הזווית $30^\circ$.'
+    hints:
+      - 'גודל $\vec m\times\vec B$ הוא $mB\sin\theta$.'
+
+  - id: Q-10.6-stable
+    type: mc
+    objectives: [OBJ-10.6-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מחט מצפן היא דיפול מגנטי קטן שחופשי להסתובב בשדה מגנטי אחיד. האנרגיה שלה היא $U = -\vec m\cdot\vec B$. באיזה
+      כיוון של $\vec m$ היא בשיווי משקל יציב?
+    choices:
+      - text: '$\vec m$ מקביל ל-$\vec B$.'
+        correct: true
+        feedback: >-
+          נכון. שם $U = -mB$, המינימום, ומומנט הכוח $\vec m\times\vec B$ אפס. אחרי סטייה קטנה מומנט הכוח מחזיר את המחט.
+          זו הסיבה שהקצה הצפוני של מחט מצפן פונה בכיוון השדה.
+      - text: '$\vec m$ הפוך ל-$\vec B$.'
+        feedback: >-
+          גם שם מומנט הכוח אפס, אבל $U = +mB$, המקסימום: שיווי משקל לא יציב. סטייה קטנה מגדלת את מומנט הכוח, והמחט
+          מתהפכת.
+        misconception: MC-6-dipole-energy-sign
+      - text: '$\vec m$ ניצב ל-$\vec B$, כי שם השדה "תופס" את המחט הכי חזק.'
+        feedback: 'שם מומנט הכוח **מרבי**, $mB$, ולכן זה בכלל לא שיווי משקל: המחט מתחילה להסתובב.'
+        misconception: MC-6-torque-max-when-aligned
+      - text: 'בכל כיוון, כי בשדה אחיד הכוח השקול על המחט אפס.'
+        feedback: 'הכוח השקול אכן אפס בשדה אחיד, אבל מומנט הכוח לא. הוא מסובב את המחט עד ש-$\vec m$ מקביל ל-$\vec B$.'
+    hints:
+      - 'איפה $U(\theta) = -mB\cos\theta$ מינימלית?'
+
+  - id: Q-10.6-flip-work
+    type: numeric
+    objectives: [OBJ-10.6-2]
+    level: bagrut
+    prompt: >-
+      סליל עם מומנט מגנטי $m = 0.024\,\text{A}\cdot\text{m}^2$ נמצא בשדה מגנטי אחיד $B = 0.30\,\text{T}$, עם $\vec m$ מקביל
+      ל-$\vec B$. כמה עבודה צריך כוח חיצוני לעשות כדי לסובב אותו לאט, בזרם קבוע, עד ש-$\vec m$ הפוך ל-$\vec B$?
+    answer: 0.0144
+    unit: J
+    correctFeedback: >-
+      נכון. $W = U(180^\circ) - U(0^\circ) = (+mB) - (-mB) = 2mB = 2\cdot0.024\cdot0.30 = 1.44\cdot10^{-2}\,\text{J}$. בדיקה
+      באינטגרל של מומנט הכוח: $\int_0^\pi mB\sin\theta\,d\theta = 2mB$.
+    wrongFeedback: 'העבודה של הכוח החיצוני בסיבוב איטי היא השינוי ב-$U = -mB\cos\theta$ בין המצב הסופי להתחלתי.'
+    commonWrong:
+      - value: 7.2e-3
+        feedback: 'זה $mB$, השינוי באנרגיה בסיבוב של $90^\circ$ בלבד. מ-$0^\circ$ עד $180^\circ$ האנרגיה עולה מ-$-mB$ עד $+mB$.'
+      - value: -0.0144
+        feedback: 'זו העבודה של השדה, לא של הכוח החיצוני. הסליל עולה באנרגיה, ולכן הכוח החיצוני עושה עבודה חיובית.'
+        misconception: MC-6-dipole-energy-sign
+    hints:
+      - 'מה $U = -mB\cos\theta$ ב-$\theta = 0$ וב-$\theta = 180^\circ$?'
+
+  - id: Q-10.6-force-direction
+    type: vector
+    objectives: [OBJ-10.6-2]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      טבעת זרם גדולה נמצאת בראשית, וצירה ציר $x$, ימינה בדף. על הציר, מימין לטבעת, השדה שלה פונה ימינה ונחלש ככל
+      שמתרחקים. לולאה קטנה עם מומנט מגנטי $\vec m$ שפונה ימינה, בכיוון השדה, נמצאת על הציר מימין לטבעת. מה הכיוון של
+      הכוח השקול על הלולאה הקטנה?
+    answer: w
+    correctFeedback: >-
+      נכון. $\vec F = \nabla(\vec m\cdot\vec B)$, ועל הציר $F_x = m\,\dfrac{dB_x}{dx}$. השדה נחלש עם $x$, ולכן $F_x < 0$: הלולאה
+      נמשכת אל הטבעת, אל השדה החזק. כך מגנט נמשך למגנט שמיושר איתו. אותו דבר קורה לדיפול חשמלי שמיושר עם שדה לא אחיד.
+    wrongFeedback: 'הכוח על דיפול נקבע לפי האופן שבו השדה משתנה, לא לפי כיוונו. כש-$\vec m$ מיושר עם השדה, האנרגיה $-mB$ נמוכה יותר איפה ש-$B$ חזק.'
+    wrong:
+      - dir: e
+        feedback: >-
+          זה כיוון השדה. הכוח על דיפול לא פונה בכיוון השדה: הוא פונה לכיוון שבו $\vec m\cdot\vec B$ גדל. כאן $\vec m$
+          מיושר עם השדה, והשדה גדל שמאלה, אל הטבעת.
+        misconception: MC-6-dipole-force-along-field
+      - dir: zero
+        feedback: 'הכוח השקול על לולאה סגורה אפס רק בשדה **אחיד**. כאן השדה חזק יותר בצד הקרוב לטבעת, והכוחות על הלולאה לא מתבטלים.'
+      - dir: n
+        feedback: 'על הציר, מהסימטריה סביבו, אין כיוון מועדף בניצב לציר. הכוח לאורך הציר.'
+    hints:
+      - 'איפה האנרגיה $U = -\vec m\cdot\vec B$ נמוכה יותר: קרוב לטבעת או רחוק ממנה?'
+
+  - id: Q-10.6-compare-electric
+    type: multi
+    objectives: [OBJ-10.6-2, OBJ-10.6-1]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      משווים דיפול מגנטי $\vec m$ (לולאת זרם קטנה) לדיפול חשמלי $\vec p$ (זוג מטענים $\pm q$ קרובים). אילו מההשוואות
+      נכונות? סמנו את כל הנכונות.
+    choices:
+      - text: 'הרחק מהדיפול לשני השדות אותה צורה, עם $k\vec p \to \dfrac{\mu_0}{4\pi}\vec m$.'
+        correct: true
+        feedback: 'נכון. $\vec B = \dfrac{\mu_0}{4\pi}\dfrac{3(\vec m\cdot\hat r)\hat r - \vec m}{r^3}$, אותה צורה כמו $\vec E$ של $\vec p$.'
+      - text: 'מומנט הכוח בשדה אחיד הוא $\vec m\times\vec B$, והאנרגיה $-\vec m\cdot\vec B$, כמו $\vec p\times\vec E$ ו-$-\vec p\cdot\vec E$.'
+        correct: true
+        feedback: 'נכון. לכן מחט מצפן מתיישרת עם $\vec B$ כמו שדיפול חשמלי מתיישר עם $\vec E$.'
+      - text: 'בתוך הדיפול השדות שונים: במרכז הלולאה $\vec B$ פונה בכיוון $\vec m$, ובין שני המטענים $\vec E$ פונה הפוך ל-$\vec p$.'
+        correct: true
+        feedback: >-
+          נכון. קווי השדה המגנטי עוברים דרך הלולאה וממשיכים, כי הם סגורים; קווי השדה החשמלי מתחילים ב-$+q$ ונגמרים
+          ב-$-q$. ההבדל הזה נעלם רחוק מהדיפול, ומופיע שוב בחומרים: מגנטיזציה מול קיטוב.
+      - text: 'גם הכוח השקול על דיפול מגנטי בשדה אחיד שונה מאפס, כי הלולאה נושאת זרם.'
+        feedback: 'בשדה אחיד $\oint I\,d\vec l\times\vec B = I\left(\oint d\vec l\right)\times\vec B = 0$, כי $\oint d\vec l = 0$ ללולאה סגורה. בדיוק כמו בדיפול חשמלי.'
+        misconception: MC-1-dipole-net-force
+      - text: 'השדה של דיפול מגנטי דועך כמו $1/r^2$, ושל דיפול חשמלי כמו $1/r^3$.'
+        feedback: 'שניהם דועכים כמו $1/r^3$. בשניהם התרומות של שני "חצאי" הדיפול כמעט מבטלות זו את זו מרחוק.'
+        misconception: MC-6-dipole-decays-as-inverse-square
+    hints:
+      - 'השוו את הנוסחאות של השדה הרחוק, של מומנט הכוח ושל האנרגיה. ואז חשבו על כיוון השדה במרכז של כל אחד.'

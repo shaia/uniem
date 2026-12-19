@@ -1,0 +1,306 @@
+# Lesson 7.4 question bank: the comprehension ladder of "סוספטיביליות, קבוע דיאלקטרי ותנאי שפה".
+# Model: src/content/questions/ch2/2-2.yaml (structure, feedback density, YAML style).
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed with src/physics/constants.ts (K = 8.99e9, EPS0 = 1/(4πK)) by .scratch/ch7/ladder.ts
+# (key() flags any two values within the 3% tolerance):
+#   p-from-e: χe = 2.5, E = 4.0e4 V/m: P = ε₀χeE = 8.85e-7 C/m² (ε₀εrE = 1.24e-6; no ε₀: 1.0e5; ε₀E = 3.54e-7);
+#   p-over-d: εr = 5.0: P/D = χe/εr = 0.800 (1/εr = 0.200; χe = 4.00; εr/χe = 1.25);
+#   helium-chi: N = 2.69e25 m⁻³, α/(4πε₀) = 0.205e-30 m³: χe = Nα/ε₀ = 4πNα′ = 6.93e-5 (no 4π: 5.51e-6;
+#     /3: 2.31e-5), εr = 1.00007 (.scratch/ch7/review.ts);
+#   refraction-direction: air → εr = 6 at 45°: tan θ₂ = 6, θ₂ = 80.5°;
+#   refraction-angle: εr1 = 2.0, εr2 = 6.0, θ₁ = 30°: tan θ₂ = 3 tan 30° → θ₂ = 60.0° (inverse 10.9°);
+#   field-across: E₁ = 5.0e3 V/m: E∥ = 2500, E₁⊥ = 4330, E₂⊥ = 1443, E₂ = 2887 V/m, at 60.0° to the normal
+#     (E₁/3 = 1667; unchanged 5000; tangential scaled instead: 4410); D⊥ = 7.67e-8 C/m² on both sides;
+#   interface-bound: σ_b = ε₀(E₂⊥ − E₁⊥) = −2.56e-8 C/m²; from P: P₁⊥ = ε₀·1·4330 = 3.83e-8 on medium 1's top face,
+#     −P₂⊥ = −ε₀·5·1443 = −6.39e-8 on medium 2's bottom face, sum −2.56e-8.
+
+chapter: 7
+questions:
+  # ---------------------------------------------------------------- OBJ-7.4-1 P, E and D in a linear dielectric: χe and εr
+  - id: Q-7.4-p-from-e
+    type: numeric
+    objectives: [OBJ-7.4-1]
+    level: basic
+    prompt: >-
+      בחומר דיאלקטרי ליניארי שהסוספטיביליות החשמלית שלו $\chi_e = 2.5$ השדה החשמלי הוא $E = 4.0\cdot10^{4}\,\text{V/m}$.
+      מה גודל הקיטוב? ($\varepsilon_0 = 8.85\cdot10^{-12}\,\text{C}^2/(\text{N}\cdot\text{m}^2)$)
+    answer: 8.85e-7
+    unit: C/m²
+    correctFeedback: >-
+      נכון. $P = \varepsilon_0\chi_eE = 8.85\cdot10^{-12}\cdot2.5\cdot4.0\cdot10^{4} = 8.85\cdot10^{-7}\,\text{C/m}^2$,
+      בכיוון השדה. שדה ההעתקה כאן הוא $D = \varepsilon_0E + P = \varepsilon_0(1 + \chi_e)E$, כלומר
+      $\varepsilon_r = 3.5$.
+    wrongFeedback: 'בחומר ליניארי $\vec P = \varepsilon_0\chi_e\vec E$.'
+    commonWrong:
+      - value: 1.24e-6
+        feedback: >-
+          זה $\varepsilon_0(1 + \chi_e)E = \varepsilon_0\varepsilon_rE$, שהוא $D$ ולא $P$. הקיטוב הוא רק החלק של החומר,
+          $\varepsilon_0\chi_eE$; את $\varepsilon_0E$ יש גם בריק.
+        misconception: MC-7-chi-equals-epsr
+      - value: 1.0e5
+        feedback: 'שכחתם את $\varepsilon_0$. הסוספטיביליות חסרת יחידות, והקיטוב ביחידות $\text{C/m}^2$ מקבל אותן מ-$\varepsilon_0E$.'
+      - value: 3.54e-7
+        feedback: 'זה $\varepsilon_0E$ לבדו. הקיטוב הוא $\chi_e$ כפול זה.'
+    hints:
+      - 'איזה מקדם מקשר בין $P$ ל-$E$: $\chi_e$ או $\varepsilon_r$?'
+
+  - id: Q-7.4-p-over-d
+    type: numeric
+    objectives: [OBJ-7.4-1]
+    level: mid
+    prompt: >-
+      בחומר דיאלקטרי ליניארי שבו $\varepsilon_r = 5.0$ יש שדה חשמלי אחיד. איזה חלק משדה ההעתקה הוא הקיטוב, כלומר מה
+      היחס $P/D$?
+    answer: 0.8
+    unit: ''
+    correctFeedback: >-
+      נכון. $P = \varepsilon_0\chi_eE$ ו-$D = \varepsilon_0\varepsilon_rE$, ולכן
+      $\dfrac{P}{D} = \dfrac{\chi_e}{\varepsilon_r} = \dfrac{\varepsilon_r - 1}{\varepsilon_r} = 0.80$. רוב שדה ההעתקה בא
+      מהחומר, ורק החמישית הנותרת, $\varepsilon_0E$, היא "השדה עצמו". **בדיקת גבולות:** בריק, $\varepsilon_r = 1$, היחס
+      אפס; וכש-$\varepsilon_r \to \infty$ הוא שואף ל-1.
+    wrongFeedback: 'כתבו את $P$ ואת $D$ במונחי $E$, וחלקו.'
+    commonWrong:
+      - value: 0.2
+        feedback: 'זה $1/\varepsilon_r = \varepsilon_0E/D$, החלק של $\varepsilon_0E$. הקיטוב הוא כל השאר.'
+      - value: 4
+        feedback: >-
+          זה $\chi_e = P/(\varepsilon_0E)$, היחס בין הקיטוב ל-$\varepsilon_0E$, לא ל-$D$. $D$ כולל גם את $\varepsilon_0E$
+          וגם את $P$.
+        misconception: MC-7-chi-equals-epsr
+      - value: 1.25
+        feedback: 'הפכתם את היחס: $D/P$. הקיטוב הוא חלק מ-$D$, ולכן $P/D \lt 1$.'
+    hints:
+      - '$\varepsilon_r = 1 + \chi_e$.'
+
+  - id: Q-7.4-slab-in-field
+    type: twotier
+    objectives: [OBJ-7.4-1, OBJ-7.4-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      לוח רחב של חומר דיאלקטרי ליניארי, שבו $\varepsilon_r = 4.0$, מוכנס לשדה חשמלי אחיד $\vec E_0$ שניצב לפאות שלו. על
+      הלוח אין מטען חופשי. מה השדה בתוך הלוח, רחוק מהשוליים?
+    choices:
+      - text: '$E_0/4$, באותו כיוון.'
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: '$4E_0$, באותו כיוון.'
+        feedback: >-
+          החומר מתקטב בכיוון השדה, אבל המטען הקשור שעל הפאות, חיובי בפאה שהשדה יוצא ממנה ושלילי בפאה שהוא נכנס אליה, יוצר
+          בתוך הלוח שדה **הפוך** לשדה החיצוני. השדה בפנים נחלש.
+        misconception: MC-7-dielectric-increases-field
+      - text: '$E_0$: השדה עובר דרך הלוח בלי שינוי, כי הוא ניצב לפאות.'
+        feedback: >-
+          הרכיב **המקביל** לפאות של $\vec E$ עובר בלי שינוי. הרכיב הניצב קופץ, כי על הפאות יש מטען קשור.
+        misconception: MC-7-e-normal-continuous
+    reasons:
+      - text: >-
+          על הפאות אין מטען חופשי, ולכן הרכיב הניצב של $\vec D$ רציף: $\varepsilon_0E_0 = \varepsilon_r\varepsilon_0E$.
+        correct: true
+        feedback: >-
+          זה הנימוק. מאותו חשבון: $P = \varepsilon_0\chi_eE = \tfrac34\varepsilon_0E_0$, והמטען הקשור $\sigma_b = \pm P$ על
+          הפאות יוצר בפנים שדה $P/\varepsilon_0 = \tfrac34E_0$ הפוך ל-$\vec E_0$. נשאר רבע.
+      - text: 'הרכיב הניצב של $\vec E$ רציף על הפאות, כי אין עליהן מטען חופשי.'
+        feedback: >-
+          בלי מטען חופשי רציף הרכיב הניצב של $\vec D$, לא של $\vec E$. ל-$\vec E$ אכפת מכל המטען, ועל הפאות יושב מטען קשור.
+        misconception: MC-7-e-normal-continuous
+      - text: הדיפולים המושרים מצביעים בכיוון השדה, ולכן השדה שלהם מצטרף לשדה החיצוני ומחזק אותו.
+        feedback: >-
+          מחוץ לדיפול, לאורך הציר שלו, השדה אכן בכיוון $\vec p$. אבל בתוך החומר כל נקודה נמצאת **בין** הקצוות של דיפולים,
+          ושם השדה שלהם הפוך ל-$\vec p$. בממוצע על החומר זה השדה של המטען הקשור שעל הפאות.
+        misconception: MC-7-dielectric-increases-field
+    hints:
+      - 'מה רציף על פני הלוח, כשאין עליהם מטען חופשי: $E_\perp$ או $D_\perp$?'
+
+  - id: Q-7.4-helium-chi
+    type: numeric
+    objectives: [OBJ-7.4-1]
+    level: bagrut
+    prompt: >-
+      בגז הליום בתנאים רגילים יש $N = 2.69\cdot10^{25}$ אטומים במטר מעוקב, והקיטוביות של כל אטום היא $\alpha$, עם
+      $\alpha/(4\pi\varepsilon_0) = 0.205\cdot10^{-30}\,\text{m}^3$. הגז דליל, ולכן כל אטום מרגיש את השדה המקרוסקופי $E$
+      שבגז. מה הסוספטיביליות החשמלית של הגז?
+    answer: 6.93e-5
+    unit: ''
+    correctFeedback: >-
+      נכון. $P = Np = N\alpha E$, ומהגדרת הסוספטיביליות $P = \varepsilon_0\chi_eE$, ולכן
+      $$\chi_e = \frac{N\alpha}{\varepsilon_0} = 4\pi N\frac{\alpha}{4\pi\varepsilon_0} = 4\pi\cdot2.69\cdot10^{25}\cdot0.205\cdot10^{-30} = 6.93\cdot10^{-5}$$
+      ו-$\varepsilon_r = 1.00007$: בגז החומר כמעט לא משנה את השדה. זה הקשר בין העולם המיקרוסקופי, הקיטוביות של אטום,
+      לבין המקרוסקופי, הסוספטיביליות של החומר.
+      **בדיקת גבולות:** כש-$N \to 0$, $\chi_e \to 0$ וחוזרים לריק. וההנחה של גז דליל: השדה של שאר האטומים על אטום אחד
+      הוא מסדר $P/(3\varepsilon_0) = \chi_eE/3$, כלומר תיקון יחסי של פחות מאחד לעשרת אלפים.
+    wrongFeedback: 'כתבו את $P$ פעם מהאטומים, $P = N\alpha E$, ופעם מההגדרה $P = \varepsilon_0\chi_eE$, והשוו.'
+    commonWrong:
+      - value: 5.51e-6
+        feedback: >-
+          כפלתם $N$ ב-$\alpha/(4\pi\varepsilon_0)$ ושכחתם את ה-$4\pi$: $\chi_e = N\alpha/\varepsilon_0$, ו-
+          $\alpha/\varepsilon_0 = 4\pi\cdot\alpha/(4\pi\varepsilon_0)$.
+      - value: 2.31e-5
+        feedback: >-
+          חילקתם ב-3. הגורם $1/3$ מופיע רק בתיקון של השדה המקומי, $P/(3\varepsilon_0)$, שבגז דליל זניח. הקשר הבסיסי הוא
+          $\chi_e = N\alpha/\varepsilon_0$.
+    hints:
+      - 'מומנט הדיפול של כל אטום הוא $\alpha E$. מה הקיטוב, מומנט הדיפול ליחידת נפח?'
+
+  # ---------------------------------------------------------------- OBJ-7.4-2 boundary conditions on E and D; refraction of field lines
+  - id: Q-7.4-which-continuous
+    type: multi
+    objectives: [OBJ-7.4-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      שדה חשמלי עובר דרך משטח מישורי שמפריד בין שני חומרים דיאלקטריים ליניאריים שונים, ועל המשטח אין מטען חופשי. אילו
+      גדלים **רציפים** במעבר דרך המשטח? סמנו את כל הנכונים.
+    choices:
+      - text: הרכיב של $\vec E$ שמקביל למשטח.
+        correct: true
+        feedback: >-
+          נכון. $\oint\vec E\cdot d\vec\ell = 0$ על מסלול מלבני דק שחוצה את המשטח: השדה משמר, והרכיב המקביל רציף תמיד,
+          גם כשיש מטען על המשטח.
+      - text: הרכיב של $\vec D$ שניצב למשטח.
+        correct: true
+        feedback: >-
+          נכון. חוק גאוס לשדה ההעתקה על קופסה שטוחה שחוצה את המשטח: $D_{2\perp} - D_{1\perp} = \sigma_f = 0$.
+      - text: הרכיב של $\vec E$ שניצב למשטח.
+        feedback: >-
+          על המשטח יש מטען **קשור**, והוא גורם לקפיצה ברכיב הניצב של $\vec E$: $\varepsilon_1E_{1\perp} = \varepsilon_2E_{2\perp}$.
+        misconception: MC-7-e-normal-continuous
+      - text: הרכיב של $\vec D$ שמקביל למשטח.
+        feedback: >-
+          $D_\parallel = \varepsilon E_\parallel$, ו-$E_\parallel$ רציף, ולכן $D_\parallel$ קופץ ביחס $\varepsilon_2/\varepsilon_1$.
+      - text: הרכיב של $\vec P$ שניצב למשטח.
+        feedback: >-
+          הקפיצה ב-$P_\perp$ היא בדיוק המטען הקשור על המשטח. בשני חומרים שונים היא בדרך כלל שונה מאפס.
+    hints:
+      - 'לכל רכיב: איזה חוק (סירקולציה של $\vec E$ או חוק גאוס לשדה ההעתקה), על איזו צורה קטנה שחוצה את המשטח?'
+
+  - id: Q-7.4-refraction-direction
+    type: twotier
+    objectives: [OBJ-7.4-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      קו שדה חשמלי עובר מאוויר, $\varepsilon_r \approx 1$, לתוך זכוכית שבה $\varepsilon_r = 6$, ובאוויר הוא יוצר זווית
+      $45^\circ$ עם הנורמל למשטח. על המשטח אין מטען חופשי. מה הזווית שלו עם הנורמל בתוך הזכוכית?
+    choices:
+      - text: 'גדולה מ-$45^\circ$: הקו מתרחק מהנורמל.'
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: 'קטנה מ-$45^\circ$: הקו מתקרב לנורמל, כמו אור שנכנס לזכוכית.'
+        feedback: >-
+          האנלוגיה לאור מטעה כאן. הרכיב הניצב של $\vec E$ קטן בזכוכית פי 6, והרכיב המקביל נשאר, ולכן הקו נוטה יותר
+          לכיוון המשטח.
+        misconception: MC-7-refraction-like-light
+      - text: '$45^\circ$: קווי שדה לא נשברים.'
+        feedback: 'היה כך אילו כל רכיבי $\vec E$ היו רציפים. אבל הרכיב הניצב קופץ בגלל המטען הקשור שעל המשטח.'
+        misconception: MC-7-e-normal-continuous
+    reasons:
+      - text: >-
+          $E_\parallel$ רציף ו-$\varepsilon E_\perp$ רציף, ולכן $\dfrac{\tan\theta_2}{\tan\theta_1} = \dfrac{E_\parallel/E_{2\perp}}{E_\parallel/E_{1\perp}} = \dfrac{\varepsilon_2}{\varepsilon_1} = 6$.
+        correct: true
+        feedback: >-
+          זה הנימוק: $\tan\theta_2 = 6$, כלומר $\theta_2 = 80.5^\circ$. בחומר בעל $\varepsilon$ גדול מאוד הקווים כמעט
+          מקבילים למשטח, ובגבול $\varepsilon_2 \to \infty$ הרכיב הניצב בפנים מתאפס, כמו בתוך מוליך.
+      - text: 'כמו בחוק סנל, $\varepsilon_1\sin\theta_1 = \varepsilon_2\sin\theta_2$.'
+        feedback: >-
+          חוק סנל באופטיקה נובע מתנאי שפה של גל, עם מקדם השבירה. בשדה סטטי תנאי השפה הם $E_\parallel$ ו-$D_\perp$
+          רציפים, והם נותנים יחס של טנגנסים, הפוך בכיוונו.
+        misconception: MC-7-refraction-like-light
+      - text: 'גם $E_\parallel$ וגם $E_\perp$ רציפים על המשטח, כי אין עליו מטען חופשי.'
+        feedback: 'בלי מטען חופשי רציף $D_\perp$, לא $E_\perp$. על המשטח יש מטען קשור.'
+        misconception: MC-7-e-normal-continuous
+    hints:
+      - 'איזה רכיב של $\vec E$ קטן בזכוכית, ואיזה לא משתנה?'
+
+  - id: Q-7.4-refraction-angle
+    type: numeric
+    objectives: [OBJ-7.4-2]
+    level: mid
+    prompt: >-
+      משטח אופקי מפריד בין חומר 1 למטה, שבו $\varepsilon_{r1} = 2.0$, לבין חומר 2 למעלה, שבו $\varepsilon_{r2} = 6.0$. על
+      המשטח אין מטען חופשי. בחומר 1 השדה החשמלי יוצר זווית $30^\circ$ עם הנורמל למשטח. מה הזווית שלו עם הנורמל בחומר 2?
+    answer: 60.0
+    unit: °
+    correctFeedback: >-
+      נכון. $\dfrac{\tan\theta_2}{\tan\theta_1} = \dfrac{\varepsilon_2}{\varepsilon_1} = 3$, ולכן
+      $\tan\theta_2 = 3\tan30^\circ = \sqrt3$ ו-$\theta_2 = 60.0^\circ$. בחומר בעל ה-$\varepsilon$ הגדול הקו מתרחק
+      מהנורמל.
+    wrongFeedback: '$E_\parallel$ רציף ו-$\varepsilon E_\perp$ רציף. כתבו את $\tan\theta = E_\parallel/E_\perp$ בכל צד.'
+    commonWrong:
+      - value: 10.9
+        feedback: >-
+          הפכתם את היחס, $\tan\theta_2 = \tfrac13\tan30^\circ$, כאילו הקו מתקרב לנורמל כמו אור. בחומר 2 הרכיב הניצב **קטן**
+          פי 3, והמקביל לא משתנה, ולכן הזווית גדלה.
+        misconception: MC-7-refraction-like-light
+      - value: 90
+        feedback: >-
+          הכפלתם את הזווית עצמה ביחס $\varepsilon_2/\varepsilon_1$. היחס חל על הטנגנסים, והזווית לא יכולה להגיע ל-$90^\circ$
+          כל עוד יש רכיב ניצב.
+    hints:
+      - 'כתבו את $\tan\theta$ בכל צד כיחס בין הרכיב המקביל לרכיב הניצב.'
+
+  - id: Q-7.4-field-across
+    type: numeric
+    objectives: [OBJ-7.4-2]
+    level: bagrut
+    prompt: >-
+      משטח אופקי מפריד בין חומר 1 למטה, שבו $\varepsilon_{r1} = 2.0$, לבין חומר 2 למעלה, שבו $\varepsilon_{r2} = 6.0$. על
+      המשטח אין מטען חופשי. ממש מתחת למשטח השדה הוא $E_1 = 5.0\cdot10^{3}\,\text{V/m}$, בזווית $30^\circ$ עם הנורמל, ופונה
+      אל חומר 2. מה גודל השדה ממש מעל המשטח?
+    answer: 2890
+    unit: V/m
+    correctFeedback: >-
+      נכון. פרקו לרכיבים: $E_\parallel = E_1\sin30^\circ = 2500\,\text{V/m}$, רציף, ו-$E_{1\perp} = E_1\cos30^\circ = 4330\,\text{V/m}$.
+      מרציפות $D_\perp$: $E_{2\perp} = \dfrac{\varepsilon_1}{\varepsilon_2}E_{1\perp} = 1443\,\text{V/m}$. לכן
+      $$E_2 = \sqrt{2500^2 + 1443^2} = 2.89\cdot10^{3}\,\text{V/m}$$
+      בזווית $60^\circ$ עם הנורמל, כמו שנותן היחס בין הטנגנסים.
+      **בדיקת גבולות:** כש-$\varepsilon_2 = \varepsilon_1$ אין שבירה ו-$E_2 = E_1$; כשהשדה ב-1 ניצב למשטח, $E_2 = E_1\varepsilon_1/\varepsilon_2$;
+      וכשהוא מקביל למשטח, $E_2 = E_1$.
+    wrongFeedback: 'פרקו את $\vec E_1$ לרכיב מקביל ולרכיב ניצב, והעבירו כל אחד דרך המשטח לפי תנאי השפה שלו.'
+    commonWrong:
+      - value: 1667
+        feedback: >-
+          חילקתם את כל השדה ביחס $\varepsilon_2/\varepsilon_1 = 3$. רק הרכיב הניצב קטן פי 3; הרכיב המקביל רציף.
+      - value: 5000
+        feedback: 'השארתם את השדה כמו שהוא. הרכיב הניצב של $\vec E$ קופץ, כי על המשטח יש מטען קשור.'
+        misconception: MC-7-e-normal-continuous
+      - value: 4410
+        feedback: >-
+          החלפתם את התפקידים: חילקתם ב-3 את הרכיב המקביל והשארתם את הניצב. הרכיב המקביל של $\vec E$ רציף, והניצב של
+          $\vec D$ רציף.
+    hints:
+      - 'איזה רכיב של $\vec E$ רציף, ואיזה רכיב של $\vec D$?'
+
+  - id: Q-7.4-interface-bound
+    type: numeric
+    objectives: [OBJ-7.4-2, OBJ-7.4-1]
+    level: bagrut
+    prompt: >-
+      משטח אופקי מפריד בין חומר 1 למטה, שבו $\varepsilon_{r1} = 2.0$, לבין חומר 2 למעלה, שבו $\varepsilon_{r2} = 6.0$. על
+      המשטח אין מטען חופשי. ממש מתחת למשטח הרכיב הניצב של השדה הוא $E_{1\perp} = 4330\,\text{V/m}$, כלפי מעלה. מה צפיפות
+      המטען הקשור הכוללת על המשטח (שני החומרים יחד)?
+      ($\varepsilon_0 = 8.85\cdot10^{-12}\,\text{C}^2/(\text{N}\cdot\text{m}^2)$)
+    answer: -2.56e-8
+    unit: C/m²
+    correctFeedback: >-
+      נכון. מרציפות $D_\perp$, $E_{2\perp} = \tfrac13E_{1\perp} = 1443\,\text{V/m}$. דרך אחת, חוק גאוס לשדה החשמלי על
+      קופסה שטוחה, עם ציר חיובי כלפי מעלה: $\sigma_b = \varepsilon_0(E_{2\perp} - E_{1\perp}) = -2.56\cdot10^{-8}\,\text{C/m}^2$.
+      דרך שנייה, מהקיטוב: על הפאה העליונה של חומר 1 (נורמל חיצוני למעלה)
+      $\sigma = P_{1\perp} = \varepsilon_0\cdot1.0\cdot4330 = 3.83\cdot10^{-8}$, ועל הפאה התחתונה של חומר 2 (נורמל חיצוני
+      למטה) $\sigma = -P_{2\perp} = -\varepsilon_0\cdot5.0\cdot1443 = -6.39\cdot10^{-8}$; הסכום $-2.56\cdot10^{-8}\,\text{C/m}^2$.
+      **בדיקת גבולות:** כש-$\varepsilon_2 = \varepsilon_1$ שתי התרומות מתבטלות ואין מטען על המשטח.
+    wrongFeedback: >-
+      מצאו את $E_{2\perp}$ מרציפות $D_\perp$. אחר כך: איזה מטען נדרש כדי שהשדה הניצב יקפוץ מ-$E_{1\perp}$ ל-$E_{2\perp}$?
+    commonWrong:
+      - value: 2.56e-8
+        feedback: >-
+          הסימן הפוך. השדה הניצב **קטן** כשעוברים כלפי מעלה, כלומר יותר קווי שדה נכנסים למשטח משיוצאים ממנו: המטען עליו
+          שלילי.
+      - value: -6.39e-8
+        feedback: >-
+          זה רק המטען הקשור של חומר 2. גם לחומר 1 יש פאה על אותו משטח, והקיטוב שלו נותן שם $+P_{1\perp}$.
+      - value: 3.83e-8
+        feedback: 'זה רק המטען הקשור של חומר 1. הוסיפו את זה של חומר 2, $-P_{2\perp}$, שגדול ממנו.'
+    hints:
+      - 'שתי דרכים: חוק גאוס לשדה החשמלי על קופסה שטוחה, או $\sigma_b = \vec P\cdot\hat n$ על הפאה של כל חומר.'

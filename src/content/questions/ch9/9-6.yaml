@@ -1,0 +1,288 @@
+# Lesson 9.6 question bank: the comprehension ladder of "מגנטיות כתופעה יחסותית".
+# Every objective has ≥ 3 questions, one of them qualitative, and the lesson climbs basic → mid → bagrut (exam level).
+# Conventions: the wire lies along x; the lab frame S has the positive ions at rest; a primed frame S′ moves at +v
+# along x; γ = 1/√(1 − β²). A line charge of proper density λ₀ (measured where its charges are at rest) has density
+# γλ₀ in a frame where its charges move. The transverse force on a body at rest in S′ is F = F′/γ in S (Δp_y is
+# the same in both frames and Δt = γΔt′). The field of a long line charge, E = λ/(2πε₀r), is chapter 2's.
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed by .scratch/ch9/numbers.ts with src/physics/constants.ts (K = 8.99e9, EPS0 = 1/(4πK),
+# MU0 = 4π·10⁻⁷, C_LIGHT = 3.0e8, E_CHARGE = 1.6e-19) and gammaOf (relativity.ts):
+#   net-density: λ₀ = 2.0 nC/m, β = 0.60, γ = 1.25: λ′ = γλ₀ − λ₀/γ = γβ²λ₀ = 9.0·10⁻¹⁰ C/m (ions only (γ − 1)λ₀:
+#     5.0·10⁻¹⁰; λ₀β²: 7.2·10⁻¹⁰; electrons contracted instead, λ₀ − γλ₀: −5.0·10⁻¹⁰);
+#   real-wire: copper n = 8.5·10²⁸ m⁻³, A = 1.0 mm²: λ₀ = neA = 1.36·10⁴ C/m, drift 1.0·10⁻⁴ m/s (I = 1.36 A),
+#     β = 3.3·10⁻¹³: λ′ ≈ λ₀β² = 1.51·10⁻²¹ C/m (first order λ₀β: 4.53·10⁻⁹; β² alone: 1.11·10⁻²⁵); at r = 1.0 cm
+#     E′ = 2kλ′/r = 2.72·10⁻⁹ V/m, eE′ = 4.35·10⁻²⁸ N, lab evB = 4.35·10⁻²⁸ N with B = 2.72·10⁻⁵ T; one species alone
+#     would give e·2kλ₀/r = 3.9·10⁻³ N;
+#   force-ratio: F′/F = γ = 1.25 (inverse 0.80; γ²: 1.56);
+#   frame-force: I = 10 A, proton v = 1.0·10⁶ m/s at r = 2.0 cm: λ′ = Iv/c² = 1.11·10⁻¹⁰ C/m (γ − 1 = 5.6·10⁻⁶),
+#     F′ = eλ′/(2πε₀r) = 1.60·10⁻¹⁷ N; lab evμ₀I/(2πr) = 1.60·10⁻¹⁷ N (the two differ by 0.1%, the gap between
+#     C_LIGHT and 1/√(μ₀ε₀) = 2.998·10⁸); no factor 2: 7.99·10⁻¹⁸.
+
+chapter: 9
+questions:
+  # ---------------------------------------------------------------- OBJ-9.6-1 the neutral wire looks charged to a moving charge
+  - id: Q-9.6-lab-neutral
+    type: mc
+    objectives: [OBJ-9.6-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      תיל נחושת ישר נושא זרם קבוע, והוא מחובר לסוללה. במערכת המעבדה, שבה התיל במנוחה, מה המטען הכולל ליחידת אורך של
+      התיל?
+    choices:
+      - text: אפס. בכל קטע של התיל יש בדיוק כמה אלקטרונים שיש יונים חיוביים.
+        correct: true
+        feedback: >-
+          נכון. בזרם קבוע, לכל קטע נכנסים בכל שנייה אותם מספר אלקטרונים שיוצאים ממנו, וצפיפות האלקטרונים נשארת שווה
+          לצפיפות היונים. לכן מטען בוחן **במנוחה** ליד התיל לא מרגיש שום כוח.
+      - text: חיובי, כי האלקטרונים זורמים החוצה מהתיל אל הסוללה.
+        feedback: >-
+          האלקטרונים אכן יוצאים בקצה אחד, אבל באותו קצב נכנסים אלקטרונים בקצה השני. המעגל סגור, והמטען בכל קטע לא משתנה.
+        misconception: MC-9-current-wire-charged
+      - text: שלילי, כי זורמים בו אלקטרונים נוספים מהסוללה.
+        feedback: >-
+          הסוללה לא מוסיפה אלקטרונים לתיל; היא מניעה את האלקטרונים שכבר בו. בזרם קבוע, צפיפות המטען בכל נקודה קבועה,
+          ובמתכת היא אפס.
+        misconception: MC-9-current-wire-charged
+      - text: נייטרלי רק כשהזרם חלש; בזרם חזק הוא טעון.
+        feedback: 'בכל זרם קבוע התיל נייטרלי במערכת שלו. הזרם קובע את מהירות הסחיפה, לא את המספר של הנשאים בכל קטע.'
+        misconception: MC-9-current-wire-charged
+    hints:
+      - 'מה קורה למספר האלקטרונים בקטע של תיל כשבכל שנייה נכנסים אליו ויוצאים ממנו אותם מספר אלקטרונים?'
+
+  - id: Q-9.6-which-contracts
+    type: twotier
+    objectives: [OBJ-9.6-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מודל של תיל: במערכת המעבדה $S$, יונים חיוביים במנוחה עם צפיפות קווית $+\lambda_0$, ואלקטרונים שנעים במהירות $v$
+      בכיוון $+x$ עם צפיפות $-\lambda_0$, כך שהתיל נייטרלי. מטען בוחן נע לצד התיל באותה מהירות $v$. מה צפיפות המטען
+      הכוללת של התיל במערכת $S'$ של מטען הבוחן?
+    choices:
+      - text: 'חיובית: $\lambda'' = \gamma\lambda_0 - \lambda_0/\gamma$.'
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: אפס, כי מטען חשמלי נשמר בכל מערכת ייחוס.
+        feedback: >-
+          המטען הכולל של כל יון ושל כל אלקטרון אכן זהה בכל המערכות. אבל **צפיפות** היא מטען חלקי אורך, והאורכים משתנים:
+          המרווחים בין היונים ובין האלקטרונים משתנים ביחסים שונים.
+        misconception: MC-9-density-invariant
+      - text: 'שלילית: $\lambda'' = \lambda_0 - \gamma\lambda_0$, כי האלקטרונים הם אלה שנעים.'
+        feedback: >-
+          האלקטרונים נעים במעבדה, ושם הצפיפות שלהם היא $\lambda_0$, כבר מכווצת. ב-$S'$ הם במנוחה, ולכן הצפיפות שלהם
+          היא הצפיפות העצמית, **קטנה** פי $\gamma$. דווקא היונים נעים ב-$S'$, והם שמתכווצים.
+      - text: אפס, כי גם היונים וגם האלקטרונים מתכווצים באותו יחס.
+        feedback: >-
+          ב-$S'$ רק היונים נעים. האלקטרונים עוברים מתנועה למנוחה, ולכן המרווחים ביניהם **גדלים**. ההתכווצויות הפוכות,
+          לא שוות.
+        misconception: MC-9-density-invariant
+    reasons:
+      - text: >-
+          היונים נחים ב-$S$, ולכן $\lambda_0$ היא הצפיפות העצמית שלהם; ב-$S'$ הם נעים, ומתכווצים ל-$\gamma\lambda_0$.
+          האלקטרונים נעים ב-$S$, ולכן הצפיפות העצמית שלהם $\lambda_0/\gamma$; ב-$S'$ הם במנוחה, ושם זו הצפיפות שלהם.
+        correct: true
+        feedback: >-
+          זה הנימוק. $\lambda' = \gamma\lambda_0 - \lambda_0/\gamma = \gamma\beta^2\lambda_0 \gt 0$. מטען הבוחן, במנוחה ב-$S'$,
+          רואה תיל טעון חיובית ומרגיש כוח **חשמלי**.
+      - text: בכל מערכת, הרכיב שנע מתכווץ פי $\gamma$ ביחס למעבדה.
+        feedback: 'התכווצות היא ביחס למערכת שבה הגוף **במנוחה**, לא ביחס למעבדה. צריך לזהות לכל רכיב את הצפיפות העצמית שלו.'
+      - text: צפיפות מטען היא גודל שלא תלוי במערכת, כמו המטען עצמו.
+        feedback: 'המטען אינווריאנטי, אבל אורך לא. לכן צפיפות קווית תלויה במערכת: $\lambda = \gamma\lambda_{\text{rest}}$.'
+        misconception: MC-9-density-invariant
+    hints:
+      - 'לכל רכיב: באיזו מערכת הוא במנוחה, ומה הצפיפות שלו שם?'
+
+  - id: Q-9.6-net-density
+    type: numeric
+    objectives: [OBJ-9.6-1]
+    level: mid
+    prompt: >-
+      בתיל ניסוי מחשבתי, היונים נחים במעבדה עם צפיפות $\lambda_0 = 2.0\,\text{nC/m}$, והאלקטרונים נעים במהירות $v = 0.60c$
+      עם צפיפות $-\lambda_0$ (במעבדה). מה צפיפות המטען הכוללת של התיל במערכת שנעה עם האלקטרונים?
+    answer: 9.0e-10
+    unit: C/m
+    correctFeedback: >-
+      נכון. $\gamma = 1/\sqrt{1 - 0.36} = 1.25$. היונים נעים במערכת הזו: $\gamma\lambda_0 = 2.5\,\text{nC/m}$. האלקטרונים במנוחה,
+      עם הצפיפות העצמית שלהם: $-\lambda_0/\gamma = -1.6\,\text{nC/m}$. הסכום $\lambda' = \gamma\beta^2\lambda_0 = 0.90\,\text{nC/m}$.
+    wrongFeedback: 'מצאו לכל רכיב את הצפיפות העצמית שלו, ואז את הצפיפות שלו במערכת של האלקטרונים.'
+    commonWrong:
+      - value: 5.0e-10
+        feedback: 'כיווצתם את היונים, אבל השארתם את האלקטרונים ב-$-\lambda_0$. כשהם עוברים למנוחה, הצפיפות שלהם קטנה ל-$-\lambda_0/\gamma$.'
+        misconception: MC-9-density-invariant
+      - value: 7.2e-10
+        feedback: 'זה $\beta^2\lambda_0$, הקירוב למהירויות קטנות. ב-$\beta = 0.60$ צריך את הביטוי המדויק, $\gamma\beta^2\lambda_0$.'
+      - value: -5.0e-10
+        feedback: 'כיווצתם את האלקטרונים במקום את היונים. במערכת שנעה עם האלקטרונים הם במנוחה; היונים הם שנעים.'
+    hints:
+      - '$\gamma\lambda_0 - \lambda_0/\gamma = \lambda_0\dfrac{\gamma^2 - 1}{\gamma}$.'
+
+  - id: Q-9.6-drift-small
+    type: mc
+    objectives: [OBJ-9.6-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מהירות הסחיפה של אלקטרונים בתיל היא בערך $10^{-4}\,\text{m/s}$, כלומר $\beta^2 \sim 10^{-25}$. ובכל זאת, הכוח המגנטי בין
+      שני תילים ביתיים מורגש היטב. איך אפשר להסביר אותו כתוצאה יחסותית?
+    choices:
+      - text: >-
+          הצפיפות של כל אחד מסוגי המטען בתיל עצומה, כ-$10^4\,\text{C/m}$, והכוחות החשמליים של כל סוג לבדו עצומים. הם
+          מתבטלים כמעט בדיוק, וההפרש היחסי $\beta^2$ שנשאר הוא הכוח שאנחנו מודדים.
+        correct: true
+        feedback: >-
+          נכון. בתיל נחושת ששטח החתך שלו $1\,\text{mm}^2$, לאלקטרון במרחק $1\,\text{cm}$ סוג מטען אחד לבדו היה מפעיל
+          $4\cdot10^{-3}\,\text{N}$, פי $10^{25}$ מהכוח המגנטי עליו. מגנטיות היא תיקון זעיר לכוח חשמלי עצום שמתבטל כמעט לגמרי.
+      - text: הכוח המגנטי אינו תוצאה יחסותית; יחסות חשובה רק במהירויות קרובות למהירות האור.
+        feedback: >-
+          ההשפעה היחסותית על **צפיפות** המטען אכן זעירה, $\beta^2 \sim 10^{-25}$. אבל היא מוכפלת בכוח חשמלי עצום. גודל
+          ההשפעה תלוי במה שהיא מתקנת, לא רק ב-$\beta$.
+        misconception: MC-9-relativistic-effect-negligible
+      - text: האלקטרונים בתיל נעים בעצם במהירות האור, ומהירות הסחיפה היא רק ממוצע.
+        feedback: >-
+          המהירויות האקראיות של האלקטרונים מתבטלות בממוצע ולא תורמות לצפיפות הכוללת. מה שקובע את הזרם ואת הכוח הוא
+          מהירות הסחיפה, והיא באמת זעירה.
+      - text: הכוח מגיע מהשדה של הסוללה, לא מהזרם.
+        feedback: 'הכוח בין שני תילים תלוי במכפלת הזרמים, בלי קשר לסוללה שמניעה אותם. זה כוח בין מטענים נעים.'
+    hints:
+      - 'כמה מטען יש בסנטימטר של תיל נחושת, אם סופרים רק את האלקטרונים החופשיים?'
+
+  - id: Q-9.6-real-wire
+    type: numeric
+    objectives: [OBJ-9.6-1]
+    level: bagrut
+    prompt: >-
+      תיל נחושת ששטח החתך שלו $1.0\,\text{mm}^2$, עם $8.5\cdot10^{28}$ אלקטרונים חופשיים במטר מעוקב, נושא זרם שבו מהירות
+      הסחיפה היא $1.0\cdot10^{-4}\,\text{m/s}$. מה צפיפות המטען הכוללת של התיל במערכת שנעה עם האלקטרונים? (הניחו
+      $\gamma\beta^2 \approx \beta^2$.)
+    answer: 1.51e-21
+    unit: C/m
+    correctFeedback: >-
+      נכון. צפיפות האלקטרונים במעבדה: $\lambda_0 = neA = 8.5\cdot10^{28}\cdot1.6\cdot10^{-19}\cdot1.0\cdot10^{-6} = 1.36\cdot10^4\,\text{C/m}$,
+      ו-$\beta = 3.3\cdot10^{-13}$. לכן $\lambda' \approx \beta^2\lambda_0 = 1.51\cdot10^{-21}\,\text{C/m}$. השדה של הצפיפות הזו
+      במרחק $1.0\,\text{cm}$ הוא $2k\lambda'/r = 2.7\cdot10^{-9}\,\text{V/m}$, והכוח על אלקטרון שנח שם במערכת הזו,
+      $4.35\cdot10^{-28}\,\text{N}$, שווה לכוח המגנטי $evB$ במעבדה, עם $B = \mu_0I/(2\pi r) = 2.72\cdot10^{-5}\,\text{T}$.
+      **בדיקת גבולות:** כש-$v \to 0$, $\lambda' \to 0$ ואין כוח; והתוצאה ריבועית ב-$\beta$: אם הופכים את כיוון הזרם, ומטען הבוחן נע שוב יחד עם האלקטרונים, $\lambda'$ לא משתנה.
+    wrongFeedback: 'קודם $\lambda_0 = neA$, אחר כך $\lambda'' = \gamma\beta^2\lambda_0 \approx \beta^2\lambda_0$.'
+    commonWrong:
+      - value: 4.53e-9
+        feedback: 'זה $\beta\lambda_0$, סדר ראשון ב-$\beta$. ההפרש בין ההתכווצות של היונים להתרחבות של האלקטרונים הוא מסדר $\beta^2$.'
+      - value: 1.11e-25
+        feedback: 'זה $\beta^2$ לבדו, בלי הצפיפות. $\lambda''$ הוא $\beta^2$ **כפול** $\lambda_0 = neA$.'
+    hints:
+      - '$\lambda_0 = neA$, ו-$\beta = v/c$.'
+
+  # ---------------------------------------------------------------- OBJ-9.6-2 magnetic force in one frame = electric in another
+  - id: Q-9.6-force-agree
+    type: mc
+    objectives: [OBJ-9.6-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      מטען בוחן נע לצד תיל נייטרלי נושא זרם. במערכת המעבדה הוא מרגיש כוח מגנטי, $q\vec v\times\vec B$, ונע לכיוון התיל או
+      ממנו. מה אומרת על כך מערכת הייחוס שבה מטען הבוחן במנוחה (ברגע מסוים)?
+    choices:
+      - text: גם בה המטען מואץ לכיוון התיל או ממנו, אבל הכוח שם הוא כוח חשמלי, כי התיל טעון במערכת הזו.
+        correct: true
+        feedback: >-
+          נכון. אם המטען פוגע בתיל, הוא פוגע בכל המערכות: זו עובדה, לא פרשנות. ההבדל הוא רק בשם של הכוח. במעבדה הוא
+          מגנטי, ובמערכת של המטען הוא חשמלי.
+      - text: בה המטען במנוחה, ולכן אין עליו כוח מגנטי, והוא לא סוטה.
+        feedback: >-
+          נכון שאין עליו כוח מגנטי, אבל אם הוא לא היה סוטה, שתי מערכות היו חלוקות על השאלה אם הוא פוגע בתיל. לכן חייב
+          להיות שם כוח אחר: התיל טעון במערכת הזו, והכוח חשמלי.
+        misconception: MC-9-frames-disagree-on-deflection
+      - text: בה המטען מרגיש כוח מגנטי, כי התיל עדיין נושא זרם.
+        feedback: 'במערכת הזו יש שדה מגנטי, אבל המטען בה במנוחה, ולכן $q\vec v\times\vec B = 0$. הכוח שהוא מרגיש שם הוא חשמלי.'
+        misconception: MC-9-charge-at-rest-feels-b
+      - text: אי אפשר לדעת, כי חוקי האלקטרומגנטיות נכונים רק במערכת המעבדה.
+        feedback: 'עיקרון היחסות: החוקים זהים בכל מערכת אינרציאלית. משוואות מקסוול וכוח לורנץ נכונים גם במערכת של המטען.'
+    hints:
+      - 'האם השאלה "האם המטען פוגע בתיל" יכולה לקבל תשובות שונות בשתי מערכות?'
+
+  - id: Q-9.6-force-ratio
+    type: numeric
+    objectives: [OBJ-9.6-2]
+    level: mid
+    prompt: >-
+      מטען בוחן נע במהירות $\beta = 0.60$ במקביל לתיל. במערכת שבה הוא במנוחה הוא מרגיש כוח חשמלי $F'$ בניצב לתיל, ובמעבדה
+      כוח $F$ בניצב לתיל. התנע הרוחבי שהוא מקבל, $\Delta p_y$, זהה בשתי המערכות, וזמן שבמערכת שלו נמשך $\Delta t'$ נמשך
+      במעבדה $\Delta t = \gamma\,\Delta t'$. מה היחס $F'/F$?
+    answer: 1.25
+    unit: ''
+    correctFeedback: >-
+      נכון. $F' = \Delta p_y/\Delta t'$ ו-$F = \Delta p_y/\Delta t = \Delta p_y/(\gamma\Delta t')$, ולכן $F'/F = \gamma = 1/\sqrt{1 - 0.36} = 1.25$.
+      הכוח הרוחבי גדול ביותר במערכת שבה הגוף במנוחה. זה מה שמאפשר להשוות את החישוב החשמלי ב-$S'$ לכוח המגנטי ב-$S$.
+    wrongFeedback: 'כוח הוא קצב השינוי של התנע. אותו $\Delta p_y$, זמנים שונים: באיזו מערכת הזמן ארוך יותר?'
+    commonWrong:
+      - value: 0.80
+        feedback: 'הפכתם את היחס. הזמן ארוך יותר במעבדה, $\Delta t = \gamma\Delta t''$, ולכן הכוח שם **קטן** יותר: $F = F''/\gamma$.'
+      - value: 1.5625
+        feedback: 'זה $\gamma^2$. התנע הרוחבי לא משתנה, ורק הזמן מתארך פי $\gamma$, ולכן היחס $\gamma$ בחזקה ראשונה.'
+    hints:
+      - '$F = \Delta p_y/\Delta t$ בכל מערכת.'
+
+  - id: Q-9.6-frame-force
+    type: numeric
+    objectives: [OBJ-9.6-2]
+    level: bagrut
+    prompt: >-
+      תיל ארוך נושא זרם $I = 10\,\text{A}$. פרוטון נע במקביל לתיל, בכיוון הזרם, במהירות $v = 1.0\cdot10^6\,\text{m/s}$,
+      במרחק $r = 2.0\,\text{cm}$ ממנו. במערכת שבה הפרוטון במנוחה, צפיפות המטען הכוללת של התיל היא $\lambda'$ שגודלה
+      $\gamma Iv/c^2$, והשדה של קו טעון הוא $\lambda'/(2\pi\varepsilon_0r)$. מה גודל הכוח החשמלי $F'$ על הפרוטון במערכת הזו?
+    answer: 1.60e-17
+    unit: N
+    correctFeedback: >-
+      נכון. $\gamma - 1 = 5.6\cdot10^{-6}$, ולכן $\lambda' = Iv/c^2 = \dfrac{10\cdot1.0\cdot10^6}{(3.0\cdot10^8)^2} = 1.11\cdot10^{-10}\,\text{C/m}$, ו-
+      $$F' = \frac{e\lambda'}{2\pi\varepsilon_0r} = \frac{1.6\cdot10^{-19}\cdot1.11\cdot10^{-10}}{2\pi\cdot8.85\cdot10^{-12}\cdot0.020} = 1.60\cdot10^{-17}\,\text{N}.$$
+      במעבדה: $evB = ev\dfrac{\mu_0I}{2\pi r} = 1.6\cdot10^{-19}\cdot1.0\cdot10^6\cdot1.0\cdot10^{-4} = 1.60\cdot10^{-17}\,\text{N}$, וגם $F = F'/\gamma$ שווה לזה.
+      בסמלים: $F'/\gamma = \dfrac{evI}{2\pi\varepsilon_0c^2r} = ev\dfrac{\mu_0I}{2\pi r}$, כי $\mu_0\varepsilon_0 = 1/c^2$.
+      **בדיקת גבולות:** כש-$v \to 0$ שני הכוחות מתאפסים: מטען במנוחה ליד תיל נייטרלי לא מרגיש כלום.
+    wrongFeedback: 'חשבו את $\lambda''$ (כאן $\gamma \approx 1$), ואז את השדה של קו טעון במרחק $r$, וכפלו במטען הפרוטון.'
+    commonWrong:
+      - value: 7.99e-18
+        feedback: 'חסר פקטור 2: השדה של קו טעון הוא $\lambda/(2\pi\varepsilon_0r) = 2k\lambda/r$, לא $k\lambda/r$.'
+      - value: 4.80e-15
+        feedback: 'הצבתם $\lambda'' = I/c$, בלי מהירות הפרוטון. הצפיפות נטו נוצרת רק כי הפרוטון נע, ולכן היא פרופורציונית ל-$v$: $Iv/c^2$.'
+    hints:
+      - '$1/(2\pi\varepsilon_0) = 2k$.'
+
+  - id: Q-9.6-attract-or-repel
+    type: twotier
+    objectives: [OBJ-9.6-2, OBJ-9.6-1]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      בתיל ארוך עובר זרם בכיוון $+x$, כלומר האלקטרונים נסחפים בכיוון $-x$. פרוטון נע לצד התיל בכיוון $+x$. במערכת שבה
+      הפרוטון במנוחה, האם התיל מושך אותו או דוחה אותו?
+    choices:
+      - text: מושך.
+        correct: true
+        feedback: נכון. בחרו את הנימוק.
+      - text: דוחה.
+        feedback: >-
+          במעבדה, הפרוטון שנע בכיוון הזרם הוא כמו זרם מקביל, וזרמים מקבילים נמשכים. כל המערכות מסכימות על הכיוון, ולכן גם
+          במערכת של הפרוטון התיל מושך.
+        misconception: MC-9-parallel-currents-repel
+      - text: לא מושך ולא דוחה, כי התיל נייטרלי והפרוטון במנוחה.
+        feedback: >-
+          התיל נייטרלי במעבדה, לא בהכרח במערכת של הפרוטון. אילו לא היה שם כוח, הפרוטון לא היה סוטה, בסתירה למעבדה.
+        misconception: MC-9-density-invariant
+    reasons:
+      - text: >-
+          במערכת של הפרוטון היונים נעים ב-$-v$ והאלקטרונים ב-$-(u + v)/(1 + uv/c^2)$, מהר יותר. האלקטרונים מתכווצים יותר,
+          צפיפותם בגודל גדולה מזו של היונים, והתיל טעון **שלילית**.
+        correct: true
+        feedback: >-
+          זה הנימוק. החישוב נותן $\lambda' = -\gamma_v\lambda_0uv/c^2$, ובמעבדה $F = F'/\gamma_v = ev\mu_0I/(2\pi r)$ לכיוון התיל,
+          בדיוק המשיכה בין זרמים מקבילים. **בדיקת גבולות:** אם הפרוטון נע בכיוון $-x$, יחד עם האלקטרונים, הסימן מתהפך
+          ($v \to -v$), והתיל דוחה אותו.
+      - text: במערכת של הפרוטון יש רק שדה מגנטי, והוא מושך.
+        feedback: 'במערכת הזו הפרוטון במנוחה, ולכן שום שדה מגנטי לא מפעיל עליו כוח. הכוח שם חשמלי.'
+        misconception: MC-9-charge-at-rest-feels-b
+      - text: היונים נעים במערכת של הפרוטון ומתכווצים, ולכן התיל טעון חיובית.
+        feedback: >-
+          היונים אכן מתכווצים, אבל גם האלקטרונים נעים, ומהר יותר, ולכן הם מתכווצים יותר. צריך להשוות את שתי ההתכווצויות.
+    hints:
+      - 'במערכת של הפרוטון, מי נע מהר יותר: היונים או האלקטרונים?'

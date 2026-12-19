@@ -1,0 +1,294 @@
+# Lesson 10.3 question bank: the comprehension ladder of "חוק אמפר".
+# Every objective has ≥ 3 questions, one of them qualitative, and the lesson climbs basic → mid → bagrut (exam level).
+# Orientation: an Amperian loop's direction fixes the normal of the surface it bounds by the right-hand rule, and a
+# current counts positive in I_enc when it crosses that surface along the normal. Every solution states it first.
+# YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
+#
+# Every number was computed with src/physics/constants.ts (MU0 = 4π·10⁻⁷) by .scratch/ch10/l103.ts, each Ampère result
+# checked by superposing the Biot–Savart fields of thin filaments (or a Biot–Savart sum over every turn):
+#   enclosed-current: 5.0 A out and 2.0 A in inside a counterclockwise loop, 3.0 A out outside: μ0·3.0 = 3.77e-6 T·m
+#     (numerical circulation of the three wires 3.770e-6; magnitudes 8.80e-6, with the outside wire 7.54e-6,
+#     reversed −3.77e-6);
+#   thick-wire: a = 2.0 mm, I = 10 A uniform, s = 1.0 mm: μ0Is/(2πa²) = 5.00e-4 T (a 400×400 filament grid gives
+#     4.999e-4; total current 2.00e-3, linear fraction s/a 1.00e-3);
+#   toroid: N = 400, I = 0.80 A, section 8–12 cm × 4.0 cm, s = 9.0 cm: μ0NI/(2πs) = 7.11e-4 T (Biot–Savart sum over
+#     the 400 rectangular turns 7.112e-4; at s = 15 cm and in the hole at s = 4 cm the sum gives < 1e-8 T; mean
+#     radius 6.40e-4, inner radius 8.00e-4, without 2π 4.47e-3);
+#   sheet: K = 200 A/m out of the page in the plane y = 0: above it Bx = −μ0K/2 = −1.257e-4 T, west (a strip of
+#     100 000 filaments 1 mm apart gives −1.2565e-4); μ0K = 2.51e-4;
+#   nonuniform-wire: J ∝ s, a = 4.0 mm, I = 12 A, s = 2.0 mm: μ0Is²/(2πa³) = 1.50e-4 T (filament grid 1.4996e-4;
+#     uniform formula 3.00e-4, total current 1.20e-3, linear fraction 6.00e-4); at s = a both give μ0I/(2πa) = 6.0e-4.
+
+chapter: 10
+questions:
+  # ---------------------------------------------------------------- OBJ-10.3-1 the law, its orientation, the loop that fits the symmetry
+  - id: Q-10.3-enclosed-current
+    type: numeric
+    objectives: [OBJ-10.3-1]
+    level: basic
+    prompt: >-
+      מסלול סגור $C$ במישור הדף מוקף נגד כיוון השעון, כשמסתכלים עליו מול הדף. שלושה תילים ארוכים ניצבים לדף: בתוך $C$
+      עובר תיל עם זרם $5.0\,\text{A}$ שיוצא מהדף (⊙) ותיל עם זרם $2.0\,\text{A}$ שנכנס לדף (⊗); מחוץ ל-$C$ עובר תיל עם
+      זרם $3.0\,\text{A}$ שיוצא מהדף. מה $\oint_C\vec B\cdot d\vec l$ בכיוון ההקפה הנתון?
+    answer: 3.77e-6
+    unit: T·m
+    correctFeedback: >-
+      נכון. הקפה נגד כיוון השעון קובעת, בכלל יד ימין, נורמל שיוצא מהדף, ולכן זרם שיוצא מהדף נספר חיובי:
+      $I_{\text{enc}} = 5.0 - 2.0 = 3.0\,\text{A}$, ו-$\oint\vec B\cdot d\vec l = \mu_0I_{\text{enc}} = 3.77\cdot10^{-6}\,\text{T}\cdot\text{m}$.
+      התיל שבחוץ משנה את השדה על $C$, אבל לא את האינטגרל.
+    wrongFeedback: 'קבעו קודם את כיוון הנורמל מכיוון ההקפה (כלל יד ימין), ואז סכמו רק את הזרמים שחוצים את המשטח שבתוך $C$, כל אחד עם הסימן שלו.'
+    commonWrong:
+      - value: 7.54e-6
+        feedback: 'ספרתם גם את התיל שבחוץ. הוא תורם לשדה על המסלול, אבל התרומה שלו לאינטגרל הסגור אפס: הוא לא חוצה את המשטח שהמסלול חוסם.'
+        misconception: MC-10-ienc-counts-outside-current
+      - value: 8.796e-6
+        feedback: 'חיברתם את הגדלים, $5.0 + 2.0$. זרם שנכנס לדף מנוגד לנורמל, ונספר שלילי.'
+      - value: -3.77e-6
+        feedback: 'הסימן הפוך. הקפה נגד כיוון השעון כשמסתכלים מול הדף נותנת נורמל שיוצא מהדף, וזרם שיוצא מהדף חיובי.'
+    hints:
+      - 'כלל יד ימין: האצבעות בכיוון ההקפה, האגודל בכיוון הנורמל. איזה זרם נספר חיובי?'
+
+  - id: Q-10.3-azimuthal
+    type: twotier
+    objectives: [OBJ-10.3-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      כדי להשתמש בחוק אמפר לתיל ישר אינסופי בוחרים מסלול אמפר מעגלי סביב התיל, ומניחים שהשדה משיק למעגל וגודלו קבוע
+      עליו. מאיפה בא הכיוון המשיק, כלומר מדוע לשדה אין רכיב רדיאלי ואין רכיב לאורך התיל?
+    choices:
+      - text: 'מחוק ביו־סבר ומהסימטריה של התיל, **לפני** שמפעילים את חוק אמפר.'
+        correct: true
+        feedback: 'נכון. חוק אמפר נותן רק את הסירקולציה; את הכיוון ואת האחידות על המעגל צריך לדעת מראש. בחרו את הנימוק.'
+      - text: מחוק אמפר עצמו.
+        feedback: >-
+          חוק אמפר נותן מספר אחד, האינטגרל של הרכיב המשיק על כל המסלול. הוא לא יודע מה הכיוון של השדה ולא אם הוא קבוע
+          על המעגל. אם לא יודעים את זה מראש, אי אפשר "לחלץ" את $B$ מהאינטגרל.
+        misconception: MC-10-ampere-always-gives-field
+      - text: 'מהניסיון: כך נראות שבבי ברזל סביב תיל.'
+        feedback: 'הניסוי מאשר, אבל לא מוכיח. הכיוון נובע מהחוק של השדה של אלמנט זרם ומהסימטריה, בלי ניסוי.'
+    reasons:
+      - text: >-
+          כל אלמנט $I\,d\vec l$ של התיל תורם שדה בכיוון $d\vec l\times\hat r$, ניצב ל-$d\vec l$ (שלאורך התיל) וניצב
+          ל-$\hat r$ (שנמצא במישור שמכיל את התיל ואת הנקודה). לכן כל תרומה ניצבת למישור הזה, כלומר משיקה למעגל. הגודל
+          קבוע על המעגל כי התיל נראה אותו דבר מכל נקודה עליו.
+        correct: true
+        feedback: >-
+          זה הנימוק. אותו טיעון של סימטריה פותח כל שימוש בחוק אמפר: קודם קובעים את הכיוון ואת האחידות, ורק אז מוציאים
+          את $B$ מהאינטגרל.
+      - text: השדה פונה בכיוון הזרם ואז "מסתובב" סביב התיל.
+        feedback: 'השדה של אלמנט זרם אף פעם לא פונה בכיוון הזרם: $d\vec l\times\hat r$ ניצב ל-$d\vec l$.'
+        misconception: MC-10-b-along-current
+      - text: השדה רדיאלי כמו השדה של תיל טעון, וחוק אמפר מסובב אותו למשיק.
+        feedback: 'חוק אמפר לא "מסובב" שדות. השדה של זרם ניצב ל-$\hat r$ כבר מחוק ביו־סבר.'
+        misconception: MC-10-b-radial-like-e
+    hints:
+      - 'מה הכיוון של $d\vec l\times\hat r$, כש-$d\vec l$ לאורך התיל ו-$\hat r$ במישור שמכיל את התיל?'
+
+  - id: Q-10.3-finite-segment
+    type: mc
+    objectives: [OBJ-10.3-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      קטע תיל ישר באורך $L$ נושא זרם $I$, והוא חלק ממעגל ששאר חלקיו רחוקים. סטודנטית מקיפה את אמצע הקטע במעגל ברדיוס
+      $s$, כותבת $B\cdot2\pi s = \mu_0I$ ומסיקה $B = \mu_0I/(2\pi s)$. מה נכון לגבי החישוב?
+    choices:
+      - text: >-
+          השדה על המעגל אינו השדה של הקטע לבדו, והתוצאה לא נכונה. חוק אמפר עצמו מתקיים, אבל לשדה של כל המעגל אין
+          סימטריה גלילית שמאפשרת להוציא את $B$ מהאינטגרל.
+        correct: true
+        feedback: >-
+          נכון. $\oint\vec B\cdot d\vec l = \mu_0I$ נכון על כל מסלול שהזרם חוצה, אבל $\vec B$ שם הוא השדה של **כל**
+          המעגל, ולשדה הזה אין סימטריה סביב הקטע. חוק ביו־סבר לקטע לבדו נותן
+          $\dfrac{\mu_0IL}{2\pi s\sqrt{L^2 + 4s^2}}$, פחות מ-$\mu_0I/(2\pi s)$; השוויון מתקבל רק כש-$L \gg s$.
+      - text: החישוב נכון, כי חוק אמפר נכון לכל מסלול סגור.
+        feedback: >-
+          החוק נכון לכל מסלול, אבל הוא נותן רק את האינטגרל. כדי לכתוב $\oint\vec B\cdot d\vec l = B\cdot2\pi s$ צריך שהשדה
+          יהיה משיק וקבוע על המעגל, וזה נכון רק לתיל אינסופי.
+        misconception: MC-10-ampere-always-gives-field
+      - text: 'החישוב נכון רק כש-$s < L/2$, כי אז המעגל כולו מול הקטע.'
+        feedback: >-
+          גם כש-$s < L/2$ התוצאה של ביו־סבר קטנה מ-$\mu_0I/(2\pi s)$. מה שחסר הוא הסימטריה, והיא חסרה בכל $s$.
+        misconception: MC-10-ampere-always-gives-field
+      - text: 'חוק אמפר לא חל כאן כלל, ו-$\oint\vec B\cdot d\vec l$ שונה מ-$\mu_0I$.'
+        feedback: >-
+          חוק אמפר חל על זרם קבוע במעגל סגור, וכאן זה המצב: הקטע הוא חלק ממעגל. האינטגרל של השדה **הכולל** שווה
+          ל-$\mu_0I$; הבעיה היא רק בחילוץ $B$.
+    hints:
+      - 'מה צריך לדעת על השדה כדי לכתוב $\oint\vec B\cdot d\vec l = B\cdot2\pi s$?'
+
+  - id: Q-10.3-zero-circulation
+    type: multi
+    objectives: [OBJ-10.3-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      במצב מגנטוסטטי, האינטגרל $\oint_C\vec B\cdot d\vec l$ סביב מסלול סגור $C$ הוא אפס. אילו מהטענות **חייבות** להיות
+      נכונות? סמנו את כל הנכונות.
+    choices:
+      - text: 'הזרם נטו שחוצה משטח ש-$C$ חוסם הוא אפס.'
+        correct: true
+        feedback: 'נכון. $I_{\text{enc}} = \oint\vec B\cdot d\vec l/\mu_0 = 0$. זה כל מה שהאינטגרל אומר.'
+      - text: 'התרומות של החלקים של $C$ שבהם $\vec B$ פונה עם כיוון ההקפה מתקזזות עם אלה שבהם הוא פונה נגדו.'
+        correct: true
+        feedback: 'נכון. האינטגרל הוא סכום של תרומות עם סימנים, ואפס פירושו שהן מתקזזות.'
+      - text: 'השדה המגנטי אפס בכל נקודה של $C$.'
+        feedback: >-
+          לא חייב. מעגל שלא מקיף תיל, ליד התיל, נמצא בשדה חזק, והאינטגרל עליו אפס. גם מסלול שמקיף שני תילים עם זרמים
+          הפוכים נמצא בשדה שונה מאפס.
+        misconception: MC-10-zero-circulation-zero-field
+      - text: 'אין שום זרם בקרבת $C$.'
+        feedback: 'זרמים שלא חוצים את המשטח, גם קרובים מאוד, לא משנים את האינטגרל. הם משנים את השדה על $C$, לא את הסכום.'
+        misconception: MC-10-ienc-counts-outside-current
+      - text: 'אין שום תיל שחוצה את המשטח ש-$C$ חוסם.'
+        feedback: 'לא חייב: שני תילים עם זרמים שווים והפוכים חוצים את המשטח, ו-$I_{\text{enc}} = 0$.'
+    hints:
+      - 'חפשו דוגמה נגדית לכל טענה: מסלול ליד תיל שלא מקיף אותו, או מסלול שמקיף שני זרמים הפוכים.'
+
+  # ---------------------------------------------------------------- OBJ-10.3-2 thick wire, solenoid, toroid, current sheet
+  - id: Q-10.3-sheet-direction
+    type: vector
+    objectives: [OBJ-10.3-2]
+    qualitative: true
+    level: basic
+    allowOutIn: true
+    prompt: >-
+      משטח זרם אינסופי ניצב לדף וחותך אותו לאורך קו אופקי. זרם משטחי בצפיפות אחידה $K$ זורם בו בכיוון שיוצא מהדף (⊙).
+      הנקודה $P$ נמצאת מעל המשטח, למעלה ממנו בדף. מה הכיוון של השדה המגנטי ב-$P$?
+    answer: w
+    correctFeedback: >-
+      נכון. חשבו על המשטח כשורה צפופה של תילים שהזרם בהם יוצא מהדף. כל תיל יוצר קווי שדה מעגליים נגד כיוון השעון; מעל
+      התיל הם פונים שמאלה. הרכיבים האנכיים של תילים סמוכים מתבטלים בזוגות, ונשאר שדה מקביל למשטח, שמאלה מעליו וימינה
+      מתחתיו, בגודל $\mu_0K/2$ (מסלול אמפר מלבני שחוצה את המשטח).
+    wrongFeedback: 'חשבו על המשטח כשורה של תילים. לאן פונה השדה של כל תיל מעליו, ומה נשאר כשמחברים את כולם?'
+    wrong:
+      - dir: e
+        feedback: 'זה הכיוון מתחת למשטח. מעל המשטח, לזרם שיוצא מהדף, כלל יד ימין נותן שדה שמאלה.'
+      - dir: n
+        feedback: 'השדה לא פונה הרחק מהמשטח כמו שדה של משטח טעון. השדה של זרם ניצב לקו אל הזרם, ולכן מקביל למשטח.'
+        misconception: MC-10-b-radial-like-e
+      - dir: out
+        feedback: 'זה כיוון הזרם. השדה המגנטי ניצב לזרם.'
+        misconception: MC-10-b-along-current
+    hints:
+      - 'לאן פונה השדה מעל תיל בודד שהזרם בו יוצא מהדף?'
+
+  - id: Q-10.3-thick-wire
+    type: numeric
+    objectives: [OBJ-10.3-2]
+    level: mid
+    prompt: >-
+      תיל גלילי ארוך ברדיוס $a = 2.0\,\text{mm}$ נושא זרם $I = 10\,\text{A}$, שמתפזר באופן אחיד על חתך התיל. מה גודל
+      השדה המגנטי **בתוך** התיל, במרחק $s = 1.0\,\text{mm}$ מהציר?
+    answer: 5.0e-4
+    unit: T
+    correctFeedback: >-
+      נכון. מסלול אמפר מעגלי ברדיוס $s$ סביב הציר, בכיוון שקובע נורמל עם הזרם. הזרם שחוצה אותו הוא החלק היחסי של השטח,
+      $I_{\text{enc}} = I\,s^2/a^2$, ולכן
+      $$B\cdot2\pi s = \mu_0I\frac{s^2}{a^2}\quad\Rightarrow\quad B = \frac{\mu_0Is}{2\pi a^2} = 5.0\cdot10^{-4}\,\text{T}.$$
+      השדה גדל ליניארית מאפס בציר עד $\mu_0I/(2\pi a) = 1.0\cdot10^{-3}\,\text{T}$ על פני התיל.
+    wrongFeedback: 'כמה מהזרם חוצה עיגול ברדיוס $s$? הזרם אחיד על השטח.'
+    commonWrong:
+      - value: 2.0e-3
+        feedback: 'הצבתם את כל הזרם $I$. הזרם שזורם בין $s$ ל-$a$ נמצא מחוץ למסלול האמפר, ולא נכנס ל-$I_{\text{enc}}$.'
+        misconception: MC-10-ienc-counts-outside-current
+      - value: 1.0e-3
+        feedback: 'לקחתם חלק יחסי של רדיוס, $s/a$. הזרם מתפזר על **שטח**, ולכן החלק הכלוא הוא $s^2/a^2$.'
+    hints:
+      - 'הזרם הכלוא בעיגול ברדיוס $s$ הוא $I$ כפול היחס בין השטחים.'
+
+  - id: Q-10.3-toroid
+    type: numeric
+    objectives: [OBJ-10.3-2]
+    level: mid
+    prompt: >-
+      טורואיד עם חתך מלבני: הרדיוס הפנימי $8.0\,\text{cm}$, החיצוני $12\,\text{cm}$, והגובה $4.0\,\text{cm}$. עליו
+      מלופפים בצפיפות $N = 400$ ליפופים שנושאים זרם $I = 0.80\,\text{A}$. מה גודל השדה המגנטי בתוך הטורואיד, במרחק
+      $s = 9.0\,\text{cm}$ מציר הסימטריה שלו?
+    answer: 7.111e-4
+    unit: T
+    correctFeedback: >-
+      נכון. מסלול אמפר: מעגל ברדיוס $s$ סביב ציר הטורואיד, בתוך הליפופים. הוא חוצה כל ליפוף פעם אחת, ולכן
+      $I_{\text{enc}} = NI$, ו-$B\cdot2\pi s = \mu_0NI$:
+      $$B = \frac{\mu_0NI}{2\pi s} = \frac{4\pi\cdot10^{-7}\cdot400\cdot0.80}{2\pi\cdot0.090} = 7.11\cdot10^{-4}\,\text{T}.$$
+      השדה תלוי ב-$s$: הוא חזק יותר בצד הפנימי ($8.0\cdot10^{-4}\,\text{T}$) מבחיצוני. סכום ביו־סבר על כל 400 הליפופים
+      נותן את אותו ערך.
+    wrongFeedback: 'מעגל אמפר ברדיוס $s$ בתוך הטורואיד חוצה כל ליפוף פעם אחת. מה $I_{\text{enc}}$, ומה אורך המסלול?'
+    commonWrong:
+      - value: 6.4e-4
+        feedback: 'חישבתם ברדיוס הממוצע, $10\,\text{cm}$, כאילו השדה אחיד בחתך. השדה בטורואיד דועך כמו $1/s$, וב-$9.0\,\text{cm}$ הוא חזק יותר.'
+        misconception: MC-10-toroid-field-uniform
+      - value: 4.468e-3
+        feedback: 'שכחתם את $2\pi$: אורך מסלול האמפר הוא ההיקף, $2\pi s$.'
+      - value: 8.0e-4
+        feedback: 'זה השדה ברדיוס הפנימי, $8.0\,\text{cm}$. הנקודה נמצאת ב-$9.0\,\text{cm}$.'
+    hints:
+      - 'מה אורך מעגל ברדיוס $s$, וכמה פעמים הוא חוצה את הליפופים?'
+
+  - id: Q-10.3-solenoid-outside
+    type: twotier
+    objectives: [OBJ-10.3-1, OBJ-10.3-2]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      בסליל אידיאלי, ארוך אינסופית וצפוף, אומרים שהשדה **מחוץ** לסליל הוא אפס. מה הטיעון שמוכיח זאת?
+    choices:
+      - text: 'השדה בחוץ אחיד, ומכיוון שהוא שואף לאפס רחוק מאוד, הוא אפס בכל מקום בחוץ.'
+        correct: true
+        feedback: 'נכון. בחרו את הנימוק שמראה למה השדה בחוץ אחיד.'
+      - text: הליפופים "חוסמים" את קווי השדה, והם לא יוצאים מהסליל.
+        feedback: >-
+          תיל לא חוסם שדה מגנטי: השדה של כל ליפוף מגיע לכל מקום. האפס בחוץ הוא תוצאה של ביטול בין התרומות, לא של
+          חסימה.
+      - text: 'השדה בחוץ הוא $\mu_0nI$ בכיוון הפוך, כי קווי השדה חייבים לחזור.'
+        feedback: >-
+          קווי השדה אכן סגורים, אבל בסליל אינסופי הם "חוזרים" דרך מרחב אינסופי בחוץ, והשדה שם אפס. בסליל סופי השדה
+          בחוץ קטן, לא $\mu_0nI$.
+    reasons:
+      - text: >-
+          מסלול אמפר מלבני שכולו מחוץ לסליל, עם שתי צלעות מקבילות לציר במרחקים שונים, לא חוצה זרם. מכאן
+          $\left[B(s_1) - B(s_2)\right]\ell = 0$: השדה לאורך הציר זהה בכל מרחק בחוץ, ולכן שווה לערכו באינסוף, אפס.
+        correct: true
+        feedback: >-
+          זה הנימוק. מסלול דומה שצלע אחת שלו בפנים וצלע אחת בחוץ חוצה $n\ell$ ליפופים, ונותן $B_{\text{in}}\ell = \mu_0nI\ell$:
+          השדה בפנים, $\mu_0nI$, יוצא מאותו טיעון. (הסימטריה קובעת מראש שהשדה לאורך הציר ותלוי רק במרחק ממנו.)
+      - text: 'מעגל אמפר סביב הסליל, מחוצה לו, לא חוצה זרם, ולכן השדה עליו אפס.'
+        feedback: >-
+          מעגל כזה חוצה את הסליל כולו. אם הליפופים מתקדמים לאורך הציר, הוא דווקא חוצה זרם $I$, ונותן שדה משיק קטן
+          $\mu_0I/(2\pi s)$, כמו של תיל אחד. ובכל מקרה אינטגרל אפס לא אומר שדה אפס.
+        misconception: MC-10-zero-circulation-zero-field
+      - text: 'חוק אמפר נותן ישירות $B = 0$ בכל מקום שבו $I_{\text{enc}} = 0$.'
+        feedback: >-
+          חוק אמפר נותן את האינטגרל, לא את השדה בנקודה. גם ליד תיל, על מסלול שלא מקיף אותו, $I_{\text{enc}} = 0$ והשדה
+          חזק. צריך מסלול שבו הסימטריה מאפשרת לחלץ את $B$.
+        misconception: MC-10-ampere-always-gives-field
+    hints:
+      - 'בחרו מלבן שצלעותיו הארוכות מקבילות לציר, ושתיהן מחוץ לסליל. כמה זרם הוא חוצה?'
+
+  - id: Q-10.3-nonuniform-wire
+    type: numeric
+    objectives: [OBJ-10.3-2]
+    level: bagrut
+    prompt: >-
+      תיל גלילי ארוך ברדיוס $a = 4.0\,\text{mm}$ נושא זרם כולל $I = 12\,\text{A}$ לאורך הציר, אבל צפיפות הזרם בו גדלה
+      עם המרחק מהציר: $J(s) = J_0\,s/a$. מה גודל השדה המגנטי בתוך התיל, ב-$s = 2.0\,\text{mm}$?
+    answer: 1.5e-4
+    unit: T
+    correctFeedback: >-
+      נכון. הזרם הכלוא: $I_{\text{enc}}(s) = \int_0^s J_0\dfrac{s'}{a}\,2\pi s'\,ds' = \dfrac{2\pi J_0s^3}{3a}$, ולכן
+      $I = 2\pi J_0a^2/3$ ו-$I_{\text{enc}} = I\,s^3/a^3$. מעגל אמפר ברדיוס $s$:
+      $$B = \frac{\mu_0Is^2}{2\pi a^3} = \frac{2\cdot10^{-7}\cdot12\cdot(0.002)^2}{(0.004)^3} = 1.50\cdot10^{-4}\,\text{T}.$$
+      **בדיקת גבולות:** ב-$s = a$ מקבלים $\mu_0I/(2\pi a) = 6.0\cdot10^{-4}\,\text{T}$, השדה של תיל דק מבחוץ: השדה רציף
+      על פני התיל. ובציר, $s \to 0$, השדה מתאפס.
+    wrongFeedback: 'צפיפות הזרם לא אחידה: חשבו את $I_{\text{enc}}(s)$ באינטגרל של $J$ על עיגול ברדיוס $s$, ובטאו את $J_0$ דרך $I$.'
+    commonWrong:
+      - value: 3.0e-4
+        feedback: 'השתמשתם בתוצאה של זרם אחיד, $\mu_0Is/(2\pi a^2)$. כאן רוב הזרם זורם קרוב לפני התיל, והחלק הכלוא הוא $s^3/a^3$, לא $s^2/a^2$.'
+      - value: 1.2e-3
+        feedback: 'הצבתם את כל הזרם $I$. הזרם שזורם בין $s$ ל-$a$ מחוץ למסלול האמפר.'
+        misconception: MC-10-ienc-counts-outside-current
+      - value: 6.0e-4
+        feedback: 'זה השדה על פני התיל. בתוך התיל רק חלק מהזרם כלוא: $I\,s^3/a^3 = I/8$ כאן.'
+    hints:
+      - 'אלמנט השטח של טבעת דקה ברדיוס $s''$ הוא $2\pi s''\,ds''$.'
