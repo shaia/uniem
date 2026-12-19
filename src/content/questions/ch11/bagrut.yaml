@@ -22,10 +22,11 @@
 #   3: ℰ = 12 V, R₁ = 6.0 Ω, L = 0.30 H, C = 30 μF: I₀ = 2.00 A (ℰ/L: 40.0); dV_C/dt = I₀/C = 6.67·10⁴ V/s
 #      (I₀C: 6.0·10⁻⁵); ω₀ = 333 rad/s, f = 53.1 Hz, T/4 = 4.71 ms, V_max = I₀√(L/C) = 200 V, U₀ = 0.600 J; with
 #      R = 2.0 Ω: R_c = 200 Ω, L/R = 0.150 s, ω_d = 333.3 rad/s, cycles in L/R: 7.96 (RK4 U(L/R)/U₀ = 0.370, e⁻¹ = 0.368;
-#      RK4 first maximum of V_C with R: 197 V);
+#      RK4 first maximum of V_C with R: 197 V); .scratch/ch11/ped.ts: mean of I² over the first cycle by RK4 = 1.879 A²
+#      = (mean U)/L = 1.880 (U₀/L = I₀²/2 = 2.00 A² before damping);
 #   4: R = 20 Ω, L = 0.10 H, C = 10 μF, V₀ = 10 V: at ω = 500 rad/s Z = 20 − 150i, |Z| = 151 Ω (R + |X|: 170;
 #      √(R² + (X_L + X_C)²): 251; R + X_L + X_C: 270), current leads by 82.4° (complement 7.59), I₀ = 0.0661 A,
-#      P = 0.0437 W; ω₀ = 1000 rad/s, I₀ = 0.500 A (RMS 0.354 A), P = 2.50 W, V_C = 50.0 V, Q = 5;
+#      P = 0.0437 W; ω₀ = 1000 rad/s, I₀ = 0.500 A (RMS 0.354 A), P = 2.50 W, V_C = 50.0 V, quality factor 5;
 #      half-power ω± = √(ω₀² + (R/2L)²) ± R/2L = 905, 1105 rad/s, width R/L = 200 rad/s.
 
 chapter: 11
@@ -199,7 +200,8 @@ questions:
           (2) מעבירים עכשיו זרם משתנה $I_2(t)$ ב**טבעת**, והסליל לא מחובר למקור. הסבירו למה קשה לחשב ישירות את הכא״מ בסליל,
           ואיך עושים זאת בכל זאת.
 
-          (3) חשבו את $M$ ואת הכא״מ בטבעת במצב של השאלה, ובדקו שהוא מתאים לשדה של חלק ב.
+          (3) חזרו למצב של פתיח השאלה: הזרם זורם בסליל וגדל בקצב $dI/dt = 50\,\text{A/s}$, ובטבעת אין מקור. חשבו את $M$
+          ואת הכא״מ בטבעת, ובדקו שהוא מתאים לשדה של חלק ב.
         hints:
           - 'בכיוון הקל: זרם בסליל, והשטף שלו דרך הטבעת.'
         solution:
@@ -247,7 +249,7 @@ questions:
       סוללה של $\mathcal{E} = 12\,\text{V}$ מחוברת זמן רב בטור לנגד $R_1 = 6.0\,\Omega$ ולמשרן $L = 0.30\,\text{H}$. בזמן $t = 0$
       מתג מנתק את הסוללה ואת $R_1$, ובאותו רגע מחבר את המשרן לקבל לא טעון $C = 30\,\mu\text{F}$, כך שהמשרן והקבל יוצרים
       לולאה. הזרם $I$ חיובי בכיוון שבו הוא זרם במשרן לפני המיתוג, והמטען $q$ הוא המטען על לוח הקבל שהזרם החיובי זורם
-      אליו, כך ש-$I = dq/dt$. המתחים בהסכם הסימנים הפסיבי.
+      אליו, כך ש-$I = dq/dt$. המתחים לפי מוסכמת הסימנים הפסיבית.
     parts:
       - label: א
         type: numeric
@@ -258,13 +260,13 @@ questions:
         answer: 2.0
         unit: A
         correctFeedback: >-
-          נכון. אחרי זמן רב הזרם קבוע, $dI/dt = 0$, ואין מתח על המשרן: הוא מתנהג כמו חוט. $I_0 = \mathcal{E}/R_1 = 2.00\,\text{A}$.
-        wrongFeedback: 'אחרי זמן רב הזרם קבוע. מה המתח על המשרן כשהזרם בו לא משתנה?'
+          נכון. אחרי זמן רב הזרם אינו משתנה בזמן, $dI/dt = 0$, ואין מתח על המשרן: הוא מתנהג כמו חוט. $I_0 = \mathcal{E}/R_1 = 2.00\,\text{A}$.
+        wrongFeedback: 'אחרי זמן רב הזרם אינו משתנה בזמן. מה המתח על המשרן כשהזרם בו לא משתנה?'
         commonWrong:
           - value: 0
-            feedback: 'משרן חוסם שינויים בזרם, לא זרם קבוע. אחרי זמן רב אין עליו מתח, וכל הכא״מ נופל על הנגד.'
+            feedback: 'משרן חוסם שינויים בזרם, לא זרם שאינו משתנה בזמן. אחרי זמן רב אין עליו מתח, וכל הכא״מ נופל על הנגד.'
           - value: 40
-            feedback: 'זה $\mathcal{E}/L$, קצב העלייה של הזרם ברגע החיבור, ביחידות $\text{A/s}$. אחרי זמן רב הזרם קבוע, $\mathcal{E}/R_1$.'
+            feedback: 'זה $\mathcal{E}/L$, קצב העלייה של הזרם ברגע החיבור, ביחידות $\text{A/s}$. אחרי זמן רב הזרם אינו משתנה בזמן, והוא $\mathcal{E}/R_1$.'
         hints:
           - 'אחרי זמן רב המשרן מתנהג כמו חוט.'
 
@@ -305,14 +307,14 @@ questions:
         hints:
           - 'סביב הלולאה: $L\,dI/dt + q/C = 0$.'
         solution:
-          - { kind: law, text: 'חוק הלולאה של קירכהוף בהסכם הפסיבי: סכום המתחים סביב הלולאה אפס, $L\dfrac{dI}{dt} + \dfrac qC = 0$, ועם $I = \dot q$: $\ddot q + \omega_0^2q = 0$, $\omega_0 = 1/\sqrt{LC}$. זה מתנד הרמוני.' }
+          - { kind: law, text: 'חוק הלולאה של קירכהוף במוסכמת הסימנים הפסיבית: סכום המתחים סביב הלולאה אפס, $L\dfrac{dI}{dt} + \dfrac qC = 0$, ועם $I = \dot q$: $\ddot q + \omega_0^2q = 0$, $\omega_0 = 1/\sqrt{LC}$. זה מתנד הרמוני.' }
           - { kind: manipulation, text: 'תנאי ההתחלה: $q(0) = 0$ (המתח על הקבל רציף) ו-$\dot q(0) = I_0$ (הזרם במשרן רציף). הפתרון: $q(t) = \dfrac{I_0}{\omega_0}\sin\omega_0t$, והמתח $V_C = q/C$ מרבי ב-$\omega_0t = \pi/2$, כלומר ב-$t = T/4 = \dfrac\pi2\sqrt{LC}$: $$V_{\max} = \frac{I_0}{\omega_0C} = I_0\sqrt{\frac LC}$$' }
           - { kind: limit, text: 'שימור אנרגיה: $\tfrac12LI_0^2 = \tfrac12CV_{\max}^2$ נותן בדיוק $V_{\max} = I_0\sqrt{L/C}$. כש-$C \to \infty$ הקבל "בולע" את המטען בלי מתח, $V_{\max} \to 0$; כש-$L \to 0$ אין אנרגיה במשרן, ושוב $V_{\max} \to 0$.' }
           - { kind: units, text: '$\sqrt{L/C}$: $\sqrt{(\text{V}\cdot\text{s/A})/(\text{A}\cdot\text{s/V})} = \text{V/A} = \Omega$, ולכן $I_0\sqrt{L/C}$ בוולט. $\sqrt{LC}$: $\sqrt{\Omega\cdot\text{s}\cdot\text{s}/\Omega} = \text{s}$.' }
           - { kind: substitution, text: '$\omega_0 = 1/\sqrt{0.30\cdot30\cdot10^{-6}} = 333\,\text{rad/s}$, $t = T/4 = 4.71\,\text{ms}$, $V_{\max} = 2.0\cdot\sqrt{10^4} = 200\,\text{V}$, ו-$\tfrac12LI_0^2 = 0.600\,\text{J} = \tfrac12CV_{\max}^2$.' }
           - { kind: result, text: '$q(t) = \dfrac{I_0}{\omega_0}\sin\omega_0t$; $V_{\max} = I_0\sqrt{L/C} = 200\,\text{V}$ ב-$t = \tfrac\pi2\sqrt{LC} = 4.71\,\text{ms}$.' }
         rubric:
-          - text: 'כתבתי את חוק הלולאה עם הסימנים של ההסכם, וזיהיתי מתנד הרמוני עם $\omega_0 = 1/\sqrt{LC}$.'
+          - text: 'כתבתי את חוק הלולאה עם הסימנים של המוסכמה, וזיהיתי מתנד הרמוני עם $\omega_0 = 1/\sqrt{LC}$.'
           - text: 'השתמשתי ברציפות: $q(0) = 0$ ו-$\dot q(0) = I_0$, וקיבלתי $q = (I_0/\omega_0)\sin\omega_0t$.'
           - text: 'מצאתי $V_{\max} = I_0\sqrt{L/C}$ ב-$T/4$, ובדקתי בשימור אנרגיה וביחידות.'
           - text: 'חישבתי $200\,\text{V}$ ו-$4.71\,\text{ms}$.'
@@ -330,9 +332,13 @@ questions:
           (2) גזרו את הקצב שבו האנרגיה במעגל, $U = \dfrac{q^2}{2C} + \tfrac12LI^2$, קטנה, ומצאו את הזמן שבו האנרגיה הממוצעת
           יורדת פי $e$. כמה תנודות מלאות עושה המעגל בזמן הזה?
 
-          (3) כמה חום מתפזר בנגד עד שהמעגל נרגע? בדקו בגבולות $R \to 0$ ו-$R \to 2\sqrt{L/C}$.
+          (3) כמה חום מתפזר בנגד עד שהמעגל נרגע? בדקו את זמן הדעיכה $L/R$ ואת $\omega_d$, התדירות הזוויתית של התנודות
+          המרוסנות, בגבולות $R \to 0$ ו-$R \to 2\sqrt{L/C}$. (החום הכולל עצמו לא תלוי ב-$R$.)
         hints:
           - 'הכפילו את משוואת המעגל, $L\ddot q + R\dot q + q/C = 0$, ב-$\dot q$.'
+          - >-
+            כדי למצע על מחזור: בריסון חלש האנרגיה עוברת הלוך ושוב בין הקבל למשרן, ובממוצע על מחזור חציה מגנטית,
+            $\overline{\tfrac12LI^2} = \tfrac12\overline U$. לכן $\overline{I^2} = \overline U/L$.
         solution:
           - { kind: law, text: 'משוואת המעגל: $L\ddot q + R\dot q + q/C = 0$, מתנד מרוסן עם $\gamma = R/L$ ו-$\omega_0 = 1/\sqrt{LC}$. הריסון חלש כש-$R \lt R_c = 2\sqrt{L/C}$.' }
           - { kind: manipulation, text: '$R_c = 2\sqrt{0.30/(30\cdot10^{-6})} = 200\,\Omega$, ו-$R = 2.0\,\Omega$ קטן ממנו פי 100: ריסון חלש. מכפילים את המשוואה ב-$\dot q = I$: $$\frac{dU}{dt} = \frac{d}{dt}\left(\tfrac12LI^2 + \frac{q^2}{2C}\right) = -I^2R$$ הממוצע של $I^2$ על מחזור הוא $U/L$ (חצי מהאנרגיה מגנטית בממוצע, $\tfrac12L\overline{I^2} = \tfrac12U$), ולכן $d\overline U/dt = -(R/L)\overline U$ ו-$\overline U = U_0e^{-Rt/L}$. הזמן לירידה פי $e$: $L/R$. מספר התנודות: $\dfrac{L/R}{2\pi/\omega_d}$ עם $\omega_d \approx \omega_0$.' }
@@ -415,15 +421,15 @@ questions:
           - 'בתהודה $Z = R$.'
         solution:
           - { kind: law, text: '$Z(\omega) = R + i\left(\omega L - \dfrac{1}{\omega C}\right)$, $\tilde I = \tilde V/Z$, וההספק הממוצע $\overline P = \tfrac12V_0I_0\cos\varphi = \tfrac12I_0^2R$.' }
-          - { kind: manipulation, text: 'התהודה, $|Z|$ מינימלי, ב-$\omega_0 = 1/\sqrt{LC}$, ושם $Z = R$: $I_0 = V_0/R$, $\cos\varphi = 1$, $\overline P = V_0^2/(2R)$. המתח על הקבל $I_0/(\omega_0C) = V_0\cdot\dfrac{1}{\omega_0RC} = QV_0$ עם $Q = \omega_0L/R$. ב-$\omega = 500\,\text{rad/s}$: $I_0 = V_0/|Z|$ ו-$\overline P = \tfrac12I_0^2R$.' }
-          - { kind: limit, text: 'כש-$R \to 0$ הזרם וההספק בתהודה שואפים לאינסוף, ו-$Q \to \infty$; כל התנגדות סופית מגבילה אותם. מחוץ לתהודה ההספק קטן כי $\cos\varphi$ קטן והזרם קטן: ב-$500\,\text{rad/s}$, $\cos\varphi = 20/151$.' }
+          - { kind: manipulation, text: 'התהודה, $|Z|$ מינימלי, ב-$\omega_0 = 1/\sqrt{LC}$, ושם $Z = R$: $I_0 = V_0/R$, $\cos\varphi = 1$, $\overline P = V_0^2/(2R)$. המתח על הקבל $I_0/(\omega_0C) = V_0\cdot\dfrac{1}{\omega_0RC} = \mathcal QV_0$ עם מקדם האיכות $\mathcal Q = \omega_0L/R$. ב-$\omega = 500\,\text{rad/s}$: $I_0 = V_0/|Z|$ ו-$\overline P = \tfrac12I_0^2R$.' }
+          - { kind: limit, text: 'כש-$R \to 0$ הזרם וההספק בתהודה שואפים לאינסוף, ו-$\mathcal Q \to \infty$; כל התנגדות סופית מגבילה אותם. מחוץ לתהודה ההספק קטן כי $\cos\varphi$ קטן והזרם קטן: ב-$500\,\text{rad/s}$, $\cos\varphi = 20/151$.' }
           - { kind: units, text: '$V_0^2/R$ ביחידות $\text{V}^2/\Omega = \text{W}$; $\omega_0L/R$ חסר ממדים, כפי שמקדם איכות צריך להיות.' }
-          - { kind: substitution, text: '$\omega_0 = 1/\sqrt{10^{-6}} = 1000\,\text{rad/s}$; $I_0 = 10/20 = 0.500\,\text{A}$, $I_{\text{rms}} = 0.354\,\text{A}$; $\overline P = 100/40 = 2.50\,\text{W}$; $Q = 1000\cdot0.10/20 = 5$, $V_C = 50.0\,\text{V}$, פי 5 ממתח המקור. ב-$500\,\text{rad/s}$: $I_0 = 10/151 = 0.0661\,\text{A}$ ו-$\overline P = 0.0437\,\text{W}$, פחות מ-2% מההספק בתהודה.' }
-          - { kind: result, text: '$\omega_0 = 1000\,\text{rad/s}$; $I_0 = 0.500\,\text{A}$ ($I_{\text{rms}} = 0.354\,\text{A}$); $\overline P = 2.50\,\text{W}$; $V_C = 50.0\,\text{V} = QV_0$; ב-$500\,\text{rad/s}$ רק $0.0437\,\text{W}$.' }
+          - { kind: substitution, text: '$\omega_0 = 1/\sqrt{10^{-6}} = 1000\,\text{rad/s}$; $I_0 = 10/20 = 0.500\,\text{A}$, $I_{\text{rms}} = 0.354\,\text{A}$; $\overline P = 100/40 = 2.50\,\text{W}$; $\mathcal Q = 1000\cdot0.10/20 = 5$, $V_C = 50.0\,\text{V}$, פי 5 ממתח המקור. ב-$500\,\text{rad/s}$: $I_0 = 10/151 = 0.0661\,\text{A}$ ו-$\overline P = 0.0437\,\text{W}$, פחות מ-2% מההספק בתהודה.' }
+          - { kind: result, text: '$\omega_0 = 1000\,\text{rad/s}$; $I_0 = 0.500\,\text{A}$ ($I_{\text{rms}} = 0.354\,\text{A}$); $\overline P = 2.50\,\text{W}$; $V_C = 50.0\,\text{V} = \mathcal QV_0$; ב-$500\,\text{rad/s}$ רק $0.0437\,\text{W}$.' }
         rubric:
           - text: 'מצאתי $\omega_0 = 1000\,\text{rad/s}$ והשתמשתי בכך שבתהודה $Z = R$.'
           - text: 'הבחנתי בין משרעת ($0.500\,\text{A}$) לערך אפקטיבי ($0.354\,\text{A}$), וחישבתי $\overline P = 2.50\,\text{W}$ עם ה-$\tfrac12$.'
-          - text: 'חישבתי $V_C = 50\,\text{V} = QV_0$, גדול ממתח המקור, והסברתי למה זה אפשרי.'
+          - text: 'חישבתי $V_C = 50\,\text{V} = \mathcal QV_0$, גדול ממתח המקור, והסברתי למה זה אפשרי.'
           - text: 'השוויתי להספק ב-$500\,\text{rad/s}$, $0.0437\,\text{W}$.'
 
       - label: ד

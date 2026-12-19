@@ -4,7 +4,7 @@
 # YAML note: plain, single-quoted and >- strings keep backslashes literally; never use "…" for TeX.
 #
 # Every number was computed by .scratch/ch11/numbers.ts with the complex arithmetic of complexnum.ts:
-#   reactance-C: C = 10 μF, f = 50 Hz: 1/(ωC) = 318 Ω (1/(fC): 2000; ωC: 3.14·10⁻³);
+#   reactance-C: C = 10 μF, f = 50 Hz: 1/(ωC) = 318 Ω, signed reactance X_C = −1/(ωC) = −318 Ω (1/(fC): 2000; ωC: 3.14·10⁻³);
 #   phasor-sum: V_R = 30, V_L = 80, V_C = 40 V amplitudes: |30 + i(80 − 40)| = 50.0 V (sum: 150; 30 + 80 − 40: 70.0;
 #     √(30² + 120²): 124);
 #   series-RL: R = 50 Ω, L = 0.30 H, ω = 400 rad/s, V₀ = 26 V: Z = 50 + 120i, |Z| = 130 Ω, I₀ = 0.200 A (|Z| as R + X:
@@ -27,8 +27,9 @@ questions:
     unit: Ω
     correctFeedback: >-
       נכון. $|Z_C| = \dfrac{1}{\omega C} = \dfrac{1}{2\pi\cdot50\cdot10^{-5}} = 318\,\Omega$. בתדירות גבוהה יותר העכבה
-      קטנה: הקבל "מעביר" זרם חילופין מהיר בקלות.
-    wrongFeedback: '$Z_C = 1/(i\omega C)$, עם $\omega = 2\pi f$.'
+      קטנה: הקבל "מעביר" זרם חילופין מהיר בקלות. העכבה עצמה מדומה, $Z_C = \dfrac{1}{i\omega C} = -\dfrac{i}{\omega C}$,
+      וההיגב, החלק המדומה שלה, נכתב בקורס עם סימן: $X_C = -\dfrac{1}{\omega C} = -318\,\Omega$, שלילי לכל קבל, ו-$|X_C| = 318\,\Omega$.
+    wrongFeedback: '$Z_C = 1/(i\omega C)$, עם $\omega = 2\pi f$, וגודלה $1/(\omega C)$.'
     commonWrong:
       - value: 2000
         feedback: 'הצבתם $f$ במקום $\omega = 2\pi f$. העכבה נובעת מהנגזרת, $I = C\,dV/dt$, והנגזרת מוציאה $\omega$.'
@@ -44,6 +45,8 @@ questions:
     level: basic
     prompt: >-
       על משרן אידאלי מופעל מתח חילופין $v(t) = V_0\cos\omega t$. בייצוג עם $e^{i\omega t}$, מה הקשר בין הזרם למתח?
+      (מספרים מרוכבים, נוסחת אוילר והשיטה המרוכבת מוכרים מקורס המכניקה 77101: שיעור 0.6 ושיעור המתנד המאולץ.
+      כאן $v(t) = \mathrm{Re}(\tilde Ve^{i\omega t})$, ו-$\tilde I = \tilde V/Z_L$ עם $Z_L = i\omega L$.)
     choices:
       - text: 'הזרם מפגר אחרי המתח ברבע מחזור, $90^\circ$.'
         correct: true
@@ -72,7 +75,7 @@ questions:
         feedback: 'נכון. $|Z_C| = 1/(\omega C) \to \infty$: בזרם ישר, אחרי זמן ארוך, קבל לא מעביר זרם.'
       - text: 'בתדירות נמוכה מאוד משרן מתנהג כמו חוט.'
         correct: true
-        feedback: 'נכון. $|Z_L| = \omega L \to 0$: בזרם ישר קבוע אין על המשרן מתח.'
+        feedback: 'נכון. $|Z_L| = \omega L \to 0$: בזרם ישר, שאינו משתנה בזמן, אין על המשרן מתח.'
       - text: 'בתדירות גבוהה מאוד קבל מתנהג כמו חוט.'
         correct: true
         feedback: 'נכון. $|Z_C| \to 0$: הקבל נטען ונפרק כל כך מהר שהמתח עליו לא מספיק לגדול.'
@@ -116,7 +119,7 @@ questions:
     qualitative: true
     level: bagrut
     prompt: >-
-      במעגל זרם חילופין $v(t) = \mathrm{Re}\left(\tilde Ve^{i\omega t}\right)$ ו-$i(t) = \mathrm{Re}\left(\tilde Ie^{i\omega t}\right)$. סטודנט מחשב
+      במעגל זרם חילופין $v(t) = \mathrm{Re}\left(\tilde Ve^{i\omega t}\right)$ ו-$i(t) = \mathrm{Re}\left(\tilde Ie^{i\omega t}\right)$. מישהו מחשב
       את ההספק הרגעי כ-$p(t) = \mathrm{Re}\left(\tilde V\tilde Ie^{2i\omega t}\right)$. האם זה נכון?
     choices:
       - text: לא.
@@ -131,7 +134,8 @@ questions:
     reasons:
       - text: >-
           לקיחת חלק ממשי מתחלפת עם חיבור, עם גזירה בזמן ועם כפל במספר ממשי, אבל לא עם כפל של שני מספרים מרוכבים:
-          $\mathrm{Re}(a)\,\mathrm{Re}(b) \ne \mathrm{Re}(ab)$. ההספק הממוצע הנכון הוא $\overline{p} = \tfrac12\mathrm{Re}\left(\tilde V\tilde I^*\right)$.
+          $\mathrm{Re}(a)\,\mathrm{Re}(b) \ne \mathrm{Re}(ab)$. ההספק הממוצע על מחזור (שיעור 11.9) הוא $\overline{p} = \tfrac12\mathrm{Re}\left(\tilde V\tilde I^*\right)$,
+          כש-$\tilde I^*$ הוא הצמוד המרוכב של $\tilde I$: אותו גודל, ארגומנט הפוך בסימן.
         correct: true
         feedback: >-
           זה הנימוק. שיטת הפאזורים עובדת כי משוואות המעגל ליניאריות עם מקדמים ממשיים. הספק ריבועי בגדלים, ולכן חוזרים
@@ -179,16 +183,17 @@ questions:
     level: mid
     prompt: >-
       נגד $R = 100\,\Omega$ וקבל $C = 20\,\mu\text{F}$ מחוברים בטור למקור חילופין בתדירות זוויתית $\omega = 1000\,\text{rad/s}$.
-      בכמה מעלות הזרם **מקדים** את מתח המקור? (אם הוא מפגר, כתבו מספר שלילי.)
+      בכמה מעלות הזרם **מקדים** את מתח המקור? (אם הוא מפגר, כתבו מספר שלילי. ההיגב של הקבל נכתב עם סימן:
+      $Z_C = iX_C$ עם $X_C = -1/(\omega C)$.)
     answer: 26.6
     unit: °
     correctFeedback: >-
-      נכון. $Z = R + \dfrac{1}{i\omega C} = 100 - 50i\,\Omega$, ו-$\tilde I = \tilde V/Z$. הארגומנט של $1/Z$ הוא $+\arctan(50/100) = +26.6^\circ$:
+      נכון. $X_C = -1/(\omega C) = -50\,\Omega$, ולכן $Z = R + iX_C = 100 - 50i\,\Omega$, ו-$\tilde I = \tilde V/Z$. הארגומנט של $1/Z$ הוא $+\arctan(50/100) = +26.6^\circ$:
       הזרם מקדים. בדיקת גבולות: כש-$C \to \infty$ הקבל הוא חוט והמופע אפס; כש-$\omega \to 0$ המופע שואף ל-$90^\circ$.
-    wrongFeedback: 'כתבו $Z = R - i/(\omega C)$ וחשבו את הארגומנט של $1/Z$. $\tan\varphi = X_C/R$, לא להפך.'
+    wrongFeedback: 'כתבו $Z = R + iX_C$ עם $X_C = -1/(\omega C)$, וחשבו את הארגומנט של $1/Z$. הזווית של $Z$ מקיימת $\tan\varphi_Z = X_C/R$, לא להפך.'
     commonWrong:
       - value: 63.4
-        feedback: 'חישבתם $\arctan(R/X)$. הזווית של $Z$ היא החלק המדומה חלקי הממשי: $\tan\varphi = -50/100$.'
+        feedback: 'חישבתם $\arctan(R/|X_C|)$, הזווית המשלימה. הזווית של $Z$ נמדדת מהציר הממשי: $\tan\varphi_Z = X_C/R = -50/100$.'
       - value: -26.6
         feedback: 'הגודל נכון, אבל במעגל קיבולי הזרם **מקדים**: הארגומנט של $Z$ שלילי, ושל $1/Z$ חיובי.'
     hints:

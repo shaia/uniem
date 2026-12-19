@@ -12,10 +12,11 @@
 #   critical-R: L = 0.10 H, C = 10 μF: R_c = 2√(L/C) = 200 Ω (√(L/C): 100; ω₀: 1000);
 #   overdamped: same L, C: time for q to stay below 1 % of q₀ (from rest): R = 200 Ω (critical) 6.6 ms, R = 800 Ω (over)
 #     36 ms, slow root −127 1/s ≈ −1/(RC) = −125 1/s; R = 50 Ω (under) 17 ms;
-#   energy-half: L = 0.10 H, R = 2.0 Ω, C = 10 μF (Q = 50): t = (L/R) ln 2 = 34.7 ms (RK4 energy ratio at that time
+#   energy-half: L = 0.10 H, R = 2.0 Ω, C = 10 μF (quality factor ω₀L/R = 50, 5.52 cycles in t½, ω_d = 999.95): t = (L/R) ln 2 = 34.7 ms (RK4 energy ratio at that time
 #     0.501; charge halving 2(L/R) ln 2: 69.3 ms; L/R: 50.0 ms);
 #   damped-frequency: L = 0.10 H, C = 10 μF, R = 120 Ω: γ = R/L = 1200 1/s, ω_d = √(ω₀² − γ²/4) = 800 rad/s
 #     (solveSecondOrder roots ±800i − 600, regime under; ω₀: 1000; ω₀ − γ/2: 400).
+#   .scratch/ch11/ped.ts: overdamped γ = R/L = 8000 1/s = 8ω₀, slow root −ω₀²/γ = −1/(RC) = −125 (exact −127.0).
 
 chapter: 11
 questions:
@@ -180,13 +181,15 @@ questions:
       - text: >-
           בריסון חזק שני השורשים של $Ls^2 + Rs + 1/C = 0$ ממשיים. השורש האיטי, $s \approx -1/(RC) = -125\,\text{s}^{-1}$
           כאן, קובע את הקצב, והוא קטן בגודלו ככל ש-$R$ גדל: הקבל מתרוקן כמו במעגל RC עם $\tau \approx RC = 8\,\text{ms}$.
+          (מאיפה $-1/(RC)$: עם $\gamma = R/L = 8000\,\text{s}^{-1} \gg \omega_0$, פיתוח השורש
+          $s = -\tfrac\gamma2 + \tfrac\gamma2\sqrt{1 - 4\omega_0^2/\gamma^2} \approx -\omega_0^2/\gamma = -1/(RC)$.)
         correct: true
         feedback: >-
           זה הנימוק. בדיקת גבולות: כש-$R \to \infty$ הקבל לא מתרוקן כלל, $\tau \approx RC \to \infty$. הפריקה המהירה ביותר
           בלי תנודות היא בדיוק בריסון הקריטי.
       - text: 'קצב איבוד האנרגיה הוא $I^2R$, ולכן הוא גדל עם $R$, והמטען יורד מהר יותר.'
         feedback: >-
-          $I^2R$ גדל עם $R$ רק כשהזרם קבוע. כאן הזרם עצמו קטן בערך כמו $1/R$, ולכן $I^2R$ דווקא קטן.
+          $I^2R$ גדל עם $R$ רק כשהזרם לא תלוי ב-$R$. כאן הזרם עצמו קטן בערך כמו $1/R$, ולכן $I^2R$ דווקא קטן.
         misconception: MC-11-more-resistance-faster-decay
       - text: 'קצב הדעיכה הוא תמיד $\gamma/2 = R/2L$, ולכן הוא גדל עם $R$.'
         feedback: >-
@@ -195,30 +198,6 @@ questions:
         misconception: MC-11-more-resistance-faster-decay
     hints:
       - 'מצאו את שני השורשים של המשוואה האופיינית עם $R = 800\,\Omega$. איזה מהם שולט אחרי זמן קצר?'
-
-  - id: Q-11.7-energy-half
-    type: numeric
-    objectives: [OBJ-11.7-2]
-    level: bagrut
-    prompt: >-
-      במעגל RLC טורי, $L = 0.10\,\text{H}$, $C = 10\,\mu\text{F}$ ו-$R = 2.0\,\Omega$, הקבל טעון והזרם אפס בזמן $t = 0$.
-      אחרי כמה זמן האנרגיה במעגל, בממוצע על מחזור, יורדת לחצי מערכה ההתחלתי?
-    answer: 0.0347
-    unit: s
-    correctFeedback: >-
-      נכון. הריסון חלש, $R \ll R_c = 200\,\Omega$, והמטען הוא $q \approx Q_0e^{-Rt/2L}\cos\omega_dt$. האנרגיה ריבועית במטען
-      ובזרם, ולכן המעטפת שלה $U_0e^{-Rt/L}$:
-      $$t_{1/2} = \frac LR\ln2 = 0.050\cdot0.693 = 0.0347\,\text{s}$$
-      בדיקת גבולות: $R \to 0$ נותן $t_{1/2} \to \infty$, מעגל LC אידאלי. מקדם האיכות $Q = \omega_0L/R = 50$: האנרגיה
-      יורדת לחצי אחרי כ-5.5 מחזורים.
-    wrongFeedback: 'המשרעת של המטען דועכת כמו $e^{-Rt/2L}$. איך דועכת האנרגיה, שהיא ריבועית בו?'
-    commonWrong:
-      - value: 0.0693
-        feedback: 'זה הזמן שבו **משרעת** המטען יורדת לחצי, $\tfrac{2L}{R}\ln2$. האנרגיה ריבועית במשרעת, ולכן היא יורדת לחצי מהר פי 2.'
-      - value: 0.05
-        feedback: 'זה $L/R$, הזמן שבו האנרגיה יורדת פי $e$, לא פי 2. הכפילו ב-$\ln2$.'
-    hints:
-      - 'בריסון חלש $U(t) \approx U_0e^{-\gamma t}$ עם $\gamma = R/L$.'
 
   - id: Q-11.7-damped-frequency
     type: numeric
@@ -241,3 +220,29 @@ questions:
         feedback: 'חיסרתם $\omega_0 - \gamma/2$. הריסון נכנס בריבוע: $\omega_d = \sqrt{\omega_0^2 - \gamma^2/4}$.'
     hints:
       - '$\omega_d = \sqrt{\omega_0^2 - (R/2L)^2}$.'
+
+  - id: Q-11.7-energy-half
+    type: numeric
+    objectives: [OBJ-11.7-2]
+    level: bagrut
+    prompt: >-
+      במעגל RLC טורי, $L = 0.10\,\text{H}$, $C = 10\,\mu\text{F}$ ו-$R = 2.0\,\Omega$, הקבל טעון והזרם אפס בזמן $t = 0$.
+      אחרי כמה זמן האנרגיה במעגל, בממוצע על מחזור, יורדת לחצי מערכה ההתחלתי?
+    answer: 0.0347
+    unit: s
+    correctFeedback: >-
+      נכון. הריסון חלש, $R \ll R_c = 200\,\Omega$, והמטען הוא $q \approx Q_0e^{-Rt/2L}\cos\omega_dt$, עם $\omega_d$ התדירות
+      הזוויתית של התנודות המרוסנות (השאלה הקודמת), כאן כמעט $\omega_0$. האנרגיה ריבועית במטען
+      ובזרם, ולכן המעטפת שלה $U_0e^{-Rt/L}$:
+      $$t_{1/2} = \frac LR\ln2 = 0.050\cdot0.693 = 0.0347\,\text{s}$$
+      בדיקת גבולות: $R \to 0$ נותן $t_{1/2} \to \infty$, מעגל LC אידאלי. מקדם האיכות, המוכר מהמתנד המרוסן בקורס
+      המכניקה, הוא כאן $\mathcal Q = \omega_0L/R = 50$, בערך $2\pi$ כפול האנרגיה האגורה חלקי האנרגיה שאובדת במחזור
+      אחד (אל תבלבלו אותו עם המטען $Q_0$): האנרגיה יורדת לחצי אחרי כ-5.5 מחזורים.
+    wrongFeedback: 'המשרעת של המטען דועכת כמו $e^{-Rt/2L}$. איך דועכת האנרגיה, שהיא ריבועית בו?'
+    commonWrong:
+      - value: 0.0693
+        feedback: 'זה הזמן שבו **משרעת** המטען יורדת לחצי, $\tfrac{2L}{R}\ln2$. האנרגיה ריבועית במשרעת, ולכן היא יורדת לחצי מהר פי 2.'
+      - value: 0.05
+        feedback: 'זה $L/R$, הזמן שבו האנרגיה יורדת פי $e$, לא פי 2. הכפילו ב-$\ln2$.'
+    hints:
+      - 'בריסון חלש $U(t) \approx U_0e^{-\gamma t}$ עם $\gamma = R/L$.'

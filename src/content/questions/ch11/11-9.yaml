@@ -7,8 +7,9 @@
 # Every number was computed by .scratch/ch11/numbers.ts with complexnum.ts, and checked against the driven oscillator
 # of oscillator.ts (steadyState: charge amplitude times ω) and its halfPowerFrequencies:
 #   resonance: L = 40 mH, C = 0.25 μF: ω₀ = 1.00·10⁴ rad/s, f₀ = 1.59·10³ Hz (ω₀: 1.00·10⁴);
-#   width: R = 10 Ω: Δω = R/L = 250 rad/s (half-power points 9876 and 10126 rad/s; R/2L: 125; Δf = 39.8 Hz), Q = 40;
-#   vl-at-resonance: V₀ = 2.0 V: I₀ = V₀/R = 0.200 A, V_L = I₀ω₀L = 80.0 V = QV₀ (source: 2.00);
+#   half-power (.scratch/ch11/ped.ts): at |X| = R, |Z| = √2 R, P/P₀ = 0.500 (current ratio 0.707; |Z| = 2R: 0.250);
+#   width: R = 10 Ω: Δω = R/L = 250 rad/s (half-power points 9876 and 10126 rad/s; R/2L: 125; Δf = 39.8 Hz), quality factor 40;
+#   vl-at-resonance: V₀ = 2.0 V: I₀ = V₀/R = 0.200 A, V_L = I₀ω₀L = 80.0 V = (quality factor)·V₀ (source: 2.00);
 #   off-resonance: ω = 1.1ω₀ = 1.10·10⁴ rad/s: X = ωL − 1/(ωC) = 76.4 Ω, |Z| = 77.0 Ω, I₀ = 0.0260 A (oscillator check
 #     0.02597; R + X: 0.0232; X_L only: 0.00455; resonance 0.200);
 #   power-amplitude: V₀ = 170 V on R = 100 Ω: V₀²/(2R) = 144.5 W (V₀²/R: 289), V_rms = 120 V;
@@ -38,6 +39,34 @@ questions:
         feedback: 'זו התדירות הזוויתית, ברדיאנים לשנייה. בהרץ חלקו ב-$2\pi$.'
     hints:
       - 'ההיגב הכולל $\omega L - 1/(\omega C)$ מתאפס ב-$\omega_0 = 1/\sqrt{LC}$.'
+
+  - id: Q-11.9-half-power
+    type: mc
+    objectives: [OBJ-11.9-1]
+    level: basic
+    prompt: >-
+      מעגל RLC טורי מחובר למקור חילופין שמשרעת המתח שלו קבועה. משנים את התדירות עד שגודל ההיגב הכולל שווה
+      להתנגדות, $|X| = \left|\omega L - \dfrac{1}{\omega C}\right| = R$. איזה חלק מההספק הממוצע בתהודה מקבל המעגל
+      בתדירות הזאת?
+    choices:
+      - text: 'חצי.'
+        correct: true
+        feedback: >-
+          נכון. $|Z|^2 = R^2 + X^2 = 2R^2$, ולכן $I_0^2 = V_0^2/|Z|^2$ קטן פי 2 מערכו בתהודה, שבה $|Z| = R$. ההספק
+          הממוצע מתפזר רק בנגד, $\overline P = \tfrac12I_0^2R$, ולכן גם הוא קטן פי 2. זה התנאי לתדירויות חצי ההספק:
+          $|X| = R$.
+      - text: '$1/\sqrt2$ ממנו.'
+        feedback: >-
+          זה היחס בין **משרעות הזרם**: $|Z| = \sqrt2\,R$, והזרם קטן פי $\sqrt2$. ההספק ריבועי בזרם, ולכן הוא קטן פי 2.
+      - text: 'רבע.'
+        feedback: >-
+          חיברתם $|Z| = R + |X| = 2R$. ההתנגדות וההיגב ניצבים במישור המרוכב: $|Z| = \sqrt{R^2 + X^2} = \sqrt2\,R$.
+        misconception: MC-11-phasors-add-as-magnitudes
+      - text: 'כל ההספק, כי רק הנגד מפזר הספק, וההתנגדות לא השתנתה.'
+        feedback: >-
+          נכון שרק הנגד מפזר הספק, אבל ההספק בו הוא $\tfrac12I_0^2R$, והזרם בו קטן: ההיגב מגדיל את העכבה.
+    hints:
+      - 'מה $|Z|$ כש-$|X| = R$, ופי כמה קטן $I_0^2$ לעומת התהודה?'
 
   - id: Q-11.9-current-at-resonance
     type: twotier
@@ -88,7 +117,7 @@ questions:
     correctFeedback: >-
       נכון. $\overline P \propto \dfrac{R}{R^2 + X^2}$ יורד לחצי כש-$|X| = |\omega L - 1/(\omega C)| = R$. שתי התדירויות הן
       $\omega_\pm = \sqrt{\omega_0^2 + (R/2L)^2} \pm R/2L$, וההפרש ביניהן בדיוק $\Delta\omega = R/L = 250\,\text{rad/s}$. מקדם האיכות
-      $Q = \omega_0/\Delta\omega = 40$: תהודה צרה.
+      $\mathcal Q = \omega_0/\Delta\omega = 40$ (המוכר מהמתנד המאולץ בקורס המכניקה): תהודה צרה.
     wrongFeedback: 'ההספק יורד לחצי כש-$|X| = R$. פתרו את $\omega L - 1/(\omega C) = \pm R$ והחסירו את שני הפתרונות החיוביים.'
     commonWrong:
       - value: 125
@@ -96,7 +125,10 @@ questions:
       - value: 39.8
         feedback: 'זה הרוחב בהרץ, $\Delta f = \Delta\omega/2\pi$. השאלה שואלת על תדירות זוויתית.'
     hints:
-      - 'בתדירויות חצי ההספק $|Z|^2 = 2R^2$.'
+      - 'בתדירויות חצי ההספק $|Z|^2 = 2R^2$, כלומר $|X| = R$ (השאלה על חצי ההספק).'
+      - >-
+        כתבו $\omega L - \dfrac{1}{\omega C} = \pm R$ וכפלו ב-$\omega/L$: $\omega^2 \mp \dfrac RL\omega - \dfrac{1}{LC} = 0$. לכל
+        סימן יש שורש חיובי אחד. הראו שההפרש בין שני השורשים החיוביים הוא $R/L$.
 
   - id: Q-11.9-vl-at-resonance
     type: numeric
@@ -109,8 +141,8 @@ questions:
     unit: V
     correctFeedback: >-
       נכון. $I_0 = V_0/R = 0.20\,\text{A}$ ו-$\omega_0 = 10^4\,\text{rad/s}$, ולכן $V_L = I_0\omega_0L = 0.20\cdot400 = 80\,\text{V}$,
-      פי 40 ממתח המקור. היחס הוא בדיוק $Q = \omega_0L/R$. על הקבל אותה משרעת במופע הפוך, ולכן הם מבטלים זה את זה. בדיקת
-      גבולות: כש-$R \to 0$ גם $V_L = QV_0 \to \infty$; ולכן קבלים במעגלי תהודה צריכים לעמוד במתח גבוה בהרבה ממתח המקור.
+      פי 40 ממתח המקור. היחס הוא בדיוק מקדם האיכות, $\mathcal Q = \omega_0L/R$. על הקבל אותה משרעת במופע הפוך, ולכן הם מבטלים זה את זה. בדיקת
+      גבולות: כש-$R \to 0$ גם $V_L = \mathcal QV_0 \to \infty$; ולכן קבלים במעגלי תהודה צריכים לעמוד במתח גבוה בהרבה ממתח המקור.
     wrongFeedback: 'מצאו את משרעת הזרם בתהודה, $V_0/R$, ואז את המתח על המשרן, $I_0\omega_0L$.'
     commonWrong:
       - value: 2
@@ -134,7 +166,7 @@ questions:
     unit: A
     correctFeedback: >-
       נכון. $\omega L = 440\,\Omega$ ו-$1/(\omega C) = 364\,\Omega$, ולכן $X = 76.4\,\Omega$ ו-$|Z| = \sqrt{10^2 + 76.4^2} = 77.0\,\Omega$:
-      $I_0 = 2.0/77.0 = 0.0260\,\text{A}$, כ-13% מהזרם בתהודה. כשהתהודה חדה, $Q = 40$, סטייה של 10% בתדירות
+      $I_0 = 2.0/77.0 = 0.0260\,\text{A}$, כ-13% מהזרם בתהודה. כשהתהודה חדה, $\mathcal Q = 40$, סטייה של 10% בתדירות
       מוציאה את המעגל הרחק מחוץ לרוחב התהודה, $250\,\text{rad/s}$.
     wrongFeedback: 'חשבו את ההיגב הכולל $\omega L - 1/(\omega C)$ ואת $|Z| = \sqrt{R^2 + X^2}$.'
     commonWrong:

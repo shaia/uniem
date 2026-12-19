@@ -22,7 +22,7 @@ questions:
     type: numeric
     objectives: [OBJ-11.5-1]
     level: basic
-    prompt: 'במשרן שהשראותו $L = 0.40\,\text{H}$ זורם זרם קבוע $I = 3.0\,\text{A}$. כמה אנרגיה אגורה בו?'
+    prompt: 'במשרן שהשראותו $L = 0.40\,\text{H}$ זורם זרם שאינו משתנה בזמן, $I = 3.0\,\text{A}$. כמה אנרגיה אגורה בו?'
     answer: 1.8
     unit: J
     correctFeedback: 'נכון. $U = \tfrac12LI^2 = \tfrac12\cdot0.40\cdot9.0 = 1.80\,\text{J}$.'
@@ -42,7 +42,7 @@ questions:
     objectives: [OBJ-11.5-1]
     qualitative: true
     level: basic
-    prompt: 'מכפילים את הזרם הקבוע במשרן. פי כמה גדלה האנרגיה האגורה בו?'
+    prompt: 'מכפילים את הזרם שזורם במשרן. פי כמה גדלה האנרגיה האגורה בו?'
     choices:
       - text: פי 4.
         correct: true
